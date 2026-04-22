@@ -1,5 +1,2 @@
 # Thesis
-Repository containing code for the Seminar and Thesis
-
-Tjeh (Jay) Chou 
-1778749
+Repository containing code for the Master Thesis of Tjeh Chou 1778749.
