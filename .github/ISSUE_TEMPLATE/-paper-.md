@@ -1,19 +1,19 @@
 ---
 name: "[PAPER]"
 about: Organising the papers I have read
-title: "[PAPER] {Title}"
+title: "[PAPER]"
 labels: paper
 assignees: ''
 
 ---
 
-Paper Link: 
+# [Title](link)
 
-## Short Summary
+### Short Summary
 
 
-## Conclusion
+### Conclusion
 - 
 
-## Limitations
+### Limitations
 -
