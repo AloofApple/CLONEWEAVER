@@ -1,0 +1,130 @@
+package com.thesis.alignment;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+import com.thesis._model.term.Match1;
+
+import com.thesis._model.term.Term;
+
+public class NeedleManWunsch implements RigidityFunction {
+
+	private int MATCH = 1;
+	private int MISMATCH = -1;
+	private int GAP = -1;
+
+	public NeedleManWunsch() {
+		this(1, -1, -1);
+	}
+
+	public NeedleManWunsch(int match, int mismatch, int gap) {
+		this.MATCH = match;
+		this.MISMATCH = mismatch;
+		this.GAP = gap;
+	}
+
+	// 0 based index
+	public Set<List<Match1>> align(Term[] s1, Term[] s2,
+			int max) {
+		int m = s1.length;
+		int n = s2.length;
+		int[][] dp = new int[m + 1][n + 1];
+
+		// Initialize
+		for (int i = 1; i <= m; i++) {
+			dp[i][0] = dp[i - 1][0] + GAP;
+		}
+
+		for (int j = 1; j <= n; j++) {
+			dp[0][j] = dp[0][j - 1] + GAP;
+		}
+
+		// Fill in dp
+		for (int i = 1; i <= m; i++) {
+			for (int j = 1; j <= n; j++) {
+
+				int top = dp[i - 1][j] + GAP;
+				int left = dp[i][j - 1] + GAP;
+				int diagonal = dp[i - 1][j - 1];
+
+				if (s1[i - 1].top().equals(s2[j - 1].top())) {
+					diagonal += MATCH;
+				} else {
+					diagonal += MISMATCH;
+				}
+
+				dp[i][j] = Math.max(diagonal,
+						Math.max(top, left));
+			}
+		}
+
+		Set<List<Match1>> results = new LinkedHashSet<>(); // NEEDS TO BE
+																												// LINKEDHASHSET TO
+																												// PRESERVE ORDER
+
+		backtrack(dp, s1, s2, m, n, new ArrayList<>(), results,
+				max);
+
+		return results;
+	}
+
+	private void backtrack(int[][] dp, Term[] s1, Term[] s2,
+			int i, int j, List<Match1> current,
+			Set<List<Match1>> results, int max) {
+		if (results.size() >= max) {
+			return;
+		}
+
+		// Reached the beginning
+		if (i == 0 && j == 0) {
+			List<Match1> solution = new ArrayList<>(current);
+			Collections.reverse(solution);
+			results.add(solution);
+			return;
+		}
+
+		// Match diagonal
+		if (i > 0 && j > 0) {
+			boolean matches = s1[i - 1].top()
+					.equals(s2[j - 1].top());
+
+			int diagonal = dp[i - 1][j - 1];
+
+			if (matches) {
+				diagonal += MATCH;
+			} else {
+				diagonal += MISMATCH;
+			}
+
+			if (dp[i][j] == diagonal) {
+
+				if (matches) {
+					current.add(new Match1(i - 1, j - 1));
+				}
+
+				backtrack(dp, s1, s2, i - 1, j - 1, current,
+						results, max);
+
+				if (matches) {
+					current.remove(current.size() - 1);
+				}
+			}
+		}
+
+		// Explore left
+		if (i > 0 && dp[i - 1][j] + GAP == dp[i][j]) {
+			backtrack(dp, s1, s2, i - 1, j, current, results,
+					max);
+			if (results.size() >= max)
+				return;
+		}
+
+		// Explore up
+		if (j > 0 && dp[i][j - 1] + GAP == dp[i][j]) {
+			backtrack(dp, s1, s2, i, j - 1, current, results,
+					max);
+		}
+	}
+}

@@ -1,0 +1,7 @@
+.venv
+_tmp
+_tools
+data
+docs
+target/
+__pycache__/

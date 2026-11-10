@@ -1,0 +1,197 @@
+package com.thesis._util;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import com.thesis._model.term.Term;
+import com.thesis._model.term.TermPair;
+import com.thesis._model.term.Variable;
+import com.thesis._model.term.pGen;
+
+public class auUtils {
+
+	/*************************************************************
+	 * PRINT STORE AND SUBS
+	 ************************************************************/
+
+	public static void print1(
+			Map<Variable, Term> subst,
+			Map<TermPair, Variable> store) {
+
+		System.out.println("\n SUBSTITUTIONS");
+		subst.forEach((var, term) -> System.out
+				.printf("     %s -> %s%n", var.top(), term));
+
+		System.out.println("\n STORE");
+		store.forEach((pair, var) -> System.out.printf(
+				"     %s -> %s vs %s%n", var.top(),
+				Arrays.toString(pair.left()),
+				Arrays.toString(pair.right())));
+	}
+
+	public static void print2(
+			Map<Variable, List<List<Term>>> subst,
+			Map<TermPair, Variable> store) {
+
+		System.out.println("\n SUBSTITUTIONS");
+		subst.forEach((var, terms) -> System.out
+				.printf("     %s -> %s%n", var.top(), terms));
+
+		System.out.println("\n STORE");
+		store.forEach((pair, var) -> System.out.printf(
+				"     %s -> %s vs %s%n", var.top(),
+				Arrays.toString(pair.left()),
+				Arrays.toString(pair.right())));
+	}
+
+	public static void printPGens(Variable X0,
+			Map<Variable, List<List<Term>>> subs,
+			Map<TermPair, Variable> store) {
+		List<pGen> gens = processTerm(X0, subs);
+		System.out.println("\npGens (" + gens.size() + "):");
+
+		for (int i = 0; i < gens.size(); i++) {
+			pGen gen = gens.get(i);
+			System.out.println(gen);
+			System.out.println(gen.metrics(store));
+		}
+	}
+
+	////
+	/// Preserved sizes Ranked
+	///
+
+	// Term should be the starting variable X0
+	public static int pSize1(Term term,
+			Map<Variable, Term> substitutions) {
+		return pSize1(term, substitutions, new HashSet<>());
+	}
+
+	public static int pSize1(Term term,
+			Map<Variable, Term> substitutions,
+			Set<Variable> variables) {
+		Term tree = substitutions.get(term);
+
+		if (tree != null) {
+			return pSize1(tree, substitutions, variables);
+		}
+
+		if (term instanceof Variable variable) {
+			if (variables.add(variable)) {
+				return 1;
+			}
+
+			return 0;
+		}
+
+		int size = 1;
+
+		for (Term arg : term.arguments()) {
+			size += pSize1(arg, substitutions, variables);
+		}
+
+		return size;
+	}
+
+	////
+	/// Preserved sizes Unranked
+	///
+
+	public static List<pGen> pGens(Variable X0,
+			Map<Variable, List<List<Term>>> subs) {
+		List<pGen> pGens = new ArrayList<>();
+
+		for (pGen gen : processTerm(X0, subs)) {
+			pGens.add(gen);
+		}
+
+		return pGens;
+	}
+
+	public static pGen pickBest(List<pGen> gens,
+			Map<TermPair, Variable> store) {
+		pGen best = gens.get(0);
+		int bestSize = best.metrics(store).differences();
+
+		for (int i = 1; i < gens.size(); i++) {
+			pGen g = gens.get(i);
+			int currentSize = g.metrics(store).differences();
+
+			if (currentSize < bestSize) {
+				best = g;
+				bestSize = currentSize;
+			}
+		}
+
+		return best;
+	}
+
+	// X0 -> [[Root(X1)]] <-- Start here
+	// X1 -> [[Modifier:public, SimpleName:add, VoidType:void, BlockStmt(X3)]]
+	// X3 -> [[X4, ExpressionStmt(X5)], [X6, ExpressionStmt(X7), X8],
+	// [ExpressionStmt(X9), X10]]
+	private static List<pGen> processTerm(Term term,
+			Map<Variable, List<List<Term>>> subs) {
+		// Process Variable
+		if (term instanceof Variable v) {
+			List<List<Term>> alternatives = subs.get(v);
+
+			if (alternatives == null) {
+				return List.of(pGen.placeholder(v)); // unsubstituted =
+																							// placeholder
+			}
+
+			List<pGen> result = new ArrayList<>();
+
+			for (List<Term> alt : alternatives) {
+				result.addAll(processHedge(alt, subs));
+			}
+
+			return result;
+
+			// Process Term
+		} else {
+			return processHedge(term.arguments(), subs);
+		}
+	}
+
+	private static List<pGen> processHedge(List<Term> terms,
+			Map<Variable, List<List<Term>>> subs) {
+		List<pGen> acc = List.of(pGen.EMPTY);
+
+		for (Term t : terms) {
+			acc = product(acc, processTerm(t, subs));
+		}
+
+		return acc;
+	}
+
+	private static List<pGen> processHedge(Term[] terms,
+			Map<Variable, List<List<Term>>> subs) {
+		List<pGen> acc = List.of(pGen.EMPTY);
+
+		for (Term t : terms) {
+			acc = product(acc, processTerm(t, subs));
+		}
+
+		return acc;
+	}
+
+	private static List<pGen> product(List<pGen> left,
+			List<pGen> right) {
+		List<pGen> result = new ArrayList<>(
+				left.size() * right.size());
+
+		for (pGen a : left) {
+			for (pGen b : right) {
+				result.add(a.combine(b));
+			}
+		}
+
+		return result;
+	}
+}

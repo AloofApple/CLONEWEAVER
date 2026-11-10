@@ -1,0 +1,38 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:venv",
+    "python-envs.defaultPackageManager": "ms-python.python:pip",
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "workbench.editorAssociations": {
+        "*.copilotmd": "vscode.markdown.preview.editor",
+        "*.parquet": "duckdb.dataFileViewer",
+        "*.csv": "duckdb.dataFileViewer",
+        "*.tsv": "duckdb.dataFileViewer",
+        "*.xlsx": "duckdb.dataFileViewer"
+    },
+    "duckdb.databases": [
+        {
+            "alias": "bcb",
+            "type": "file",
+            "path": "/home/aloofapple/Main/Thesis/CLONEWEAVER/data/_dbs/bcb.duckdb",
+            "readOnly": false,
+            "attached": true
+        },
+        {
+            "alias": "hpc",
+            "type": "file",
+            "path": "/home/aloofapple/Main/Thesis/CLONEWEAVER/data/_dbs/hpc.duckdb",
+            "attached": false,
+            "readOnly": false
+        }
+    ],
+    "duckdb.defaultDatabase": "memory",
+    "java.format.settings.url": "eclipse-formatter.xml",
+    "java.compile.nullAnalysis.mode": "disabled",
+    "java.project.resourceFilters": [
+        "**/",
+        "**/.git",
+        "**/target",
+        "**/tools",
+        "**/data"
+    ]
+}
