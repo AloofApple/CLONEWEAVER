@@ -9,9 +9,7 @@ import com.thesis._model.term.Match1;
 
 import com.thesis._model.term.Term;
 
-public class LongestCommonSubstring
-		implements
-		RigidityFunction {
+public class alLCSS implements alI {
 
 	// 0 based index
 	public Set<List<Match1>> align(Term[] s1, Term[] s2,

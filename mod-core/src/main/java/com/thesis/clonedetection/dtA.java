@@ -5,10 +5,10 @@ import java.util.List;
 import com.thesis._model.clone.ClonePair;
 import com.thesis._model.clone.Candidate;
 
-public abstract class DetectorAbstract {
+public abstract class dtA {
 	protected final double similarityThreshold;
 
-	public DetectorAbstract(double similarityThreshold) {
+	public dtA(double similarityThreshold) {
 		this.similarityThreshold = similarityThreshold;
 	}
 

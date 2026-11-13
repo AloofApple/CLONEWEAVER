@@ -10,29 +10,19 @@ import com.thesis._model.term.AUP1;
 import com.thesis._model.term.Term;
 import com.thesis._model.term.TermPair;
 import com.thesis._model.term.Variable;
-import com.thesis._util.auUtils;
 
-public final class FirstOrderRanked {
-
-	// Always add a AUP to the store.
-	// Don't add AUPs that are already solved before.
-	// Don't add AUPs that can not be decomposed further.
-
-	private final boolean DEBUG;
+// Always add a AUP to the store.
+// Don't add AUPs that are already solved before.
+// Don't add AUPs that can not be decomposed further.
+public final class Ranked1 {
 
 	private final Deque<AUP1> worklist = new ArrayDeque<>();
 	private final Map<TermPair, Variable> store = new HashMap<>();
 	private final Map<Variable, Term> subst = new LinkedHashMap<>();
 
 	private int varCounter = 0;
-	private int iterations = 0;
 
-	public FirstOrderRanked() {
-		this(false);
-	}
-
-	public FirstOrderRanked(boolean debug) {
-		this.DEBUG = debug;
+	public Ranked1() {
 	}
 
 	public void antiunify(Term left, Term right) {
@@ -42,7 +32,6 @@ public final class FirstOrderRanked {
 		worklist.add(new AUP1(X0, left, right));
 
 		while (!worklist.isEmpty()) {
-			iterations++;
 			AUP1 aup = worklist.poll();
 
 			TermPair termPair = aup.termPair();
@@ -55,18 +44,11 @@ public final class FirstOrderRanked {
 				decompose(aup, t1, t2);
 			}
 		}
-
-		if (DEBUG) {
-			System.out.print("\nIterations: " + iterations);
-			System.out.print("\nPreservedsize: "
-					+ auUtils.pSize1(X0, subst));
-			auUtils.print1(subst, store);
-		}
 	}
 
-	////
-	/// Rules
-	///
+/***************************************************************
+ * RULES
+ **************************************************************/
 
 	private void decompose(AUP1 aup, Term left, Term right) {
 		Term[] leftArgs = left.arguments();
@@ -104,21 +86,9 @@ public final class FirstOrderRanked {
 				new Term(left.top(), arguments));
 	}
 
-	////
-	/// Helpers
-	///
-
-	private Variable getVar(TermPair pair) {
-		Variable var = store.get(pair);
-
-		// Store pair if not seen before
-		if (var == null) {
-			var = freshVariable();
-			store.put(pair, var);
-		}
-
-		return var;
-	}
+/***************************************************************
+ * HELPERS
+ **************************************************************/
 
 	private Variable freshVariable() {
 		return new Variable("X" + (varCounter++));
@@ -129,7 +99,6 @@ public final class FirstOrderRanked {
 		store.clear();
 		subst.clear();
 		varCounter = 0;
-		iterations = 0;
 	}
 
 	public Map<Variable, Term> getSubst() {

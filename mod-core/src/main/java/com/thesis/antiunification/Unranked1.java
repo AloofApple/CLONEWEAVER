@@ -6,8 +6,8 @@ import com.thesis._model.term.*;
 import com.thesis._model.term.Variable;
 import com.thesis._model.term.AUP1;
 import com.thesis._util.auUtils;
-import com.thesis.alignment.LongestCommonSubsequence;
-import com.thesis.alignment.RigidityFunction;
+import com.thesis.alignment.alLCSQ;
+import com.thesis.alignment.alI;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -19,25 +19,23 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public final class FirstOrderUnranked {
+public final class Unranked1 {
 
-	private final boolean DEBUG;
-	private final RigidityFunction strategy;
-
-	private final Deque<AUP1> worklist = new ArrayDeque<>();
-	private final Map<TermPair, Variable> store = new HashMap<>();
-	private final Map<Variable, List<List<Term>>> subst = new LinkedHashMap<>();
+	private final alI strategy;
+	private final Deque<AUP1> worklist
+		= new ArrayDeque<>();
+	private final Map<TermPair, Variable> store
+		= new HashMap<>();
+	private final Map<Variable, List<List<Term>>> subst
+		= new LinkedHashMap<>();
 
 	private int varCounter = 0;
-	private int iterations = 0;
 
-	public FirstOrderUnranked() {
-		this(false, new LongestCommonSubsequence());
+	public Unranked1() {
+		this(new alLCSQ());
 	}
 
-	public FirstOrderUnranked(boolean debug,
-			RigidityFunction strategy) {
-		this.DEBUG = debug;
+	public Unranked1(alI strategy) {
 		this.strategy = strategy;
 	}
 
@@ -47,7 +45,6 @@ public final class FirstOrderUnranked {
 
 		Variable X0 = freshVariable();
 		// worklist.add(new AUP1(X0, new TermPair(left, right)));
-
 		// Small hardcoded optimisation for the Root(X1) by not putting X1 into
 		// the
 		// store can never
@@ -58,7 +55,6 @@ public final class FirstOrderUnranked {
 				right.arguments())));
 
 		while (!worklist.isEmpty()) {
-			iterations++;
 			AUP1 aup = worklist.poll();
 
 			TermPair termPair = aup.termPair();
@@ -69,25 +65,15 @@ public final class FirstOrderUnranked {
 			Set<List<Match1>> alignment = strategy.align(hedge1,
 					hedge2, maxbranch);
 
-			// System.out.println("hedge1: " + Arrays.toString(hedge1));
-			// System.out.println("hedge2: " + Arrays.toString(hedge2));
-			// System.out.println("Alignment: " + alignment);
-
 			if (!alignment.isEmpty()) {
 				decompose(var, hedge1, hedge2, alignment);
 			}
 		}
-
-		if (DEBUG) {
-			// System.out.print("\nIterations: " + iterations);
-			// auUtils.print2(subst, store);
-			// auUtils.printPGens(X0, subst, store);
-		}
 	}
 
-	////
-	/// Rules
-	///
+/***************************************************************
+ * RULES
+ **************************************************************/
 
 	private void decompose(Variable var, Term[] left,
 			Term[] right, Set<List<Match1>> alignments) {
@@ -186,9 +172,9 @@ public final class FirstOrderUnranked {
 		return hedge;
 	}
 
-	////
-	/// Helpers
-	///
+/***************************************************************
+ * HELPERS
+ **************************************************************/
 
 	private Variable getVar(TermPair pair) {
 		Variable var = store.get(pair);
@@ -211,7 +197,6 @@ public final class FirstOrderUnranked {
 		store.clear();
 		subst.clear();
 		varCounter = 0;
-		iterations = 0;
 	}
 
 	public Map<Variable, List<List<Term>>> getSubst() {

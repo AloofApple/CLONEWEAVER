@@ -2,12 +2,8 @@
 
 ## Commands
 ```
-mvn clean spotless:apply
-```
-```
 mvn package clean
 ```
-
 ### Ranked
 
 

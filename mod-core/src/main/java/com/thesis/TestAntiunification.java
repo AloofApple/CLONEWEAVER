@@ -4,21 +4,22 @@ import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.body.CallableDeclaration;
 import com.thesis._model.term.Term;
 import com.thesis._util.TermPrinter;
-import com.thesis.alignment.LongestCommonSubsequence;
-import com.thesis.alignment.LongestCommonSubstring;
-import com.thesis.alignment.NWheurstic;
-import com.thesis.alignment.NeedleManWunsch;
-import com.thesis.antiunification.FirstOrderRanked;
-import com.thesis.antiunification.FirstOrderUnranked;
+import com.thesis._util.auUtils;
+import com.thesis.alignment.alLCSQ;
+import com.thesis.antiunification.Ranked1;
+import com.thesis.antiunification.Unranked1;
 import com.thesis.clonedetection.ParserTree;
 
 /***************************************************************
  * ANTIUNIFICATION MANUAL TESTS
  **************************************************************/
 
-public class Test {
+public class TestAntiunification {
+	public static void main(String[] args) {
+		test11();
+	}
 
-	private static void runAntiUnification(
+ 	private static void runAntiUnification(
 			String code1,
 			String code2) {
 
@@ -39,22 +40,21 @@ public class Test {
 		Term term2 = ParserTree.parse(method2);
 		TermPrinter.print(term2, maxdepth);
 
-		FirstOrderRanked ranked = new FirstOrderRanked(true);
+		Ranked1 ranked = new Ranked1();
 
-		FirstOrderUnranked algorithm1 = new FirstOrderUnranked(
-				true, new LongestCommonSubsequence());
-		FirstOrderUnranked algorithm2 = new FirstOrderUnranked(
-				true, new LongestCommonSubstring());
-		FirstOrderUnranked algorithm3 = new FirstOrderUnranked(
-				true, new NeedleManWunsch());
-		FirstOrderUnranked algorithm4 = new FirstOrderUnranked(
-				true, new NWheurstic());
+		Unranked1 a1 = new Unranked1(new alLCSQ());
+		// FirstOrderUnranked algorithm2 = new FirstOrderUnranked(new LongestCommonSubstring());
+		// FirstOrderUnranked algorithm3 = new FirstOrderUnranked(new NeedleManWunsch());
+		// FirstOrderUnranked algorithm4 = new FirstOrderUnranked(new NWheurstic());
 
-		System.out.println("Ranked");
-		ranked.antiunify(term1, term2);
+		// System.out.println("Ranked");
+		// ranked.antiunify(term1, term2);
 
-		// System.out.println("LCSubsequence");
-		// algorithm1.antiunify(term1, term2, 1);
+		System.out.println("LCSubsequence");
+		a1.antiunify(term1, term2, 1);
+		auUtils.print2(a1.getSubst(), a1.getStore());
+
+
 		// System.out.println("LCSubstring");
 		// algorithm2.antiunify(term1, term2, 1);
 		// System.out.println("NeedleManWunsch");
@@ -66,13 +66,11 @@ public class Test {
 		// ranked.antiunify(term1, term2);
 	}
 
-	public static void main(String[] args) {
-		test11();
-	}
+/***************************************************************
+ *	TESTCASES
+ **************************************************************/
 
-	/************************************************************/
-
-	private static void test11() {
+ 	private static void test11() {
 		String code1 = """
 				public void test() {
 				    int i = 0;

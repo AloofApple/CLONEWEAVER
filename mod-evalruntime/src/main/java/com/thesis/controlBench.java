@@ -34,7 +34,7 @@ public class controlBench {
 	public String detectorType;
 
 	private List<Candidate> methods;
-	private DetectorAbstract detector;
+	private dtA detector;
 
 	@Setup(Level.Trial)
 	public void setup() {
@@ -44,10 +44,10 @@ public class controlBench {
 				Path.of(System.getProperty("repo"), folder));
 
 		if ("U".equalsIgnoreCase(detectorType)) {
-			detector = new DetectorU(maxbranch, 0.70,
-					Rigidity.LCSubsequence);
+			detector = new dtUnranked1(maxbranch, 0.70,
+					eALIGN.LCSQ);
 		} else if ("R".equalsIgnoreCase(detectorType)) {
-			detector = new DetectorR(0.70);
+			detector = new dtRanked1(0.70);
 		}
 	}
 

@@ -1,18 +1,22 @@
-package com.thesis.alignment;
+package com.thesis;
 
 import java.util.List;
 import java.util.Set;
 
 import com.thesis._model.term.Term;
+import com.thesis.alignment.alI;
+import com.thesis.alignment.alLCSQ;
+import com.thesis.alignment.alLCSS;
+import com.thesis.alignment.alNW;
 import com.thesis._model.term.Match1;
 
-public class RigidityFunctionTest {
+public class TestAlignment {
 
 	public static void main(String[] args) {
-		RigidityFunction[] algorithms = {
-				new LongestCommonSubsequence(),
-				new LongestCommonSubstring(),
-				new NeedleManWunsch() };
+		alI[] algorithms = {
+				new alLCSQ(),
+				new alLCSS(),
+				new alNW() };
 
 		Term[] s1 = terms("A", "B", "A",
 				"C");
@@ -33,14 +37,14 @@ public class RigidityFunctionTest {
 	}
 
 	private static void test(Term[] s1, Term[] s2,
-			RigidityFunction[] algorithms, int maxbranch) {
+			alI[] algorithms, int maxbranch) {
 
 		System.out.println(
 				"s1: " + java.util.Arrays.toString(s1));
 		System.out.println(
 				"s2: " + java.util.Arrays.toString(s2));
 
-		for (RigidityFunction algorithm : algorithms) {
+		for (alI algorithm : algorithms) {
 			Set<List<Match1>> results = algorithm.align(s1, s2,
 					maxbranch);
 

@@ -1,23 +1,23 @@
 package com.thesis.clonedetection;
 
-import com.thesis._enum.Rigidity;
+import com.thesis._enum.eALIGN;
 import com.thesis._model.clone.Candidate;
 import com.thesis._model.term.Term;
 import com.thesis._model.term.Variable;
 import com.thesis._model.term.pGen;
 import com.thesis._model.term.pGenMetrics;
-import com.thesis.antiunification.FirstOrderUnranked;
+import com.thesis.antiunification.Unranked1;
 import com.thesis._model.clone.ClonePair;
 import com.thesis._util.auUtils;
 import com.thesis.alignment.*;
 
-public class DetectorU extends DetectorAbstract {
+public class dtUnranked1 extends dtA {
 	private final int maxBranch;
-	private final Rigidity rigidity;
+	private final eALIGN rigidity;
 
-	public DetectorU(int maxBranch, double similarityThreshold,
-			Rigidity strategy) {
-		super(similarityThreshold);
+	public dtUnranked1(int maxBranch, double theta, eALIGN strategy) {
+
+		super(theta);
 		this.maxBranch = maxBranch;
 		this.rigidity = strategy;
 	}
@@ -27,7 +27,7 @@ public class DetectorU extends DetectorAbstract {
 		Term ast1 = m1.ast;
 		Term ast2 = m2.ast;
 
-		FirstOrderUnranked au = new FirstOrderUnranked(false,
+		Unranked1 au = new Unranked1(
 				getRigidityStrategy(this.rigidity));
 		au.antiunify(ast1, ast2, maxBranch);
 
@@ -45,14 +45,13 @@ public class DetectorU extends DetectorAbstract {
 		return new ClonePair(m1, m2, similarity, metrics);
 	}
 
-	private RigidityFunction getRigidityStrategy(
-			Rigidity strategy) {
+	private alI getRigidityStrategy(eALIGN strategy) {
 		return switch (strategy) {
-			case LCSubsequence ->
-				new LongestCommonSubsequence();
-			case LCSubstring -> new LongestCommonSubstring();
-			case NeedleManWunsch -> new NeedleManWunsch();
-			case NWheuristic -> new NWheurstic();
+			case LCSQ -> new alLCSQ();
+			case LCSS -> new alLCSS();
+			case NW -> new alNW();
+			case NWD -> new alNWh();
+			case STM -> new alNWh();
 		};
 	}
 }

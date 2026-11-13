@@ -5,11 +5,11 @@ import com.thesis._model.clone.ClonePair;
 import com.thesis._model.term.Term;
 import com.thesis._model.term.Variable;
 import com.thesis._util.auUtils;
-import com.thesis.antiunification.FirstOrderRanked;
+import com.thesis.antiunification.Ranked1;
 
-public class DetectorR extends DetectorAbstract {
+public class dtRanked1 extends dtA {
 
-	public DetectorR(double similarityThreshold) {
+	public dtRanked1(double similarityThreshold) {
 		super(similarityThreshold);
 	}
 
@@ -18,7 +18,7 @@ public class DetectorR extends DetectorAbstract {
 		Term ast1 = m1.ast;
 		Term ast2 = m2.ast;
 
-		FirstOrderRanked au = new FirstOrderRanked(false);
+		Ranked1 au = new Ranked1();
 		au.antiunify(ast1, ast2);
 
 		int preservedSize = auUtils

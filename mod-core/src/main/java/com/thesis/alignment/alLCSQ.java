@@ -13,8 +13,7 @@ import com.thesis._model.term.Term;
  * aa
  **************************************************************/
 
-public class LongestCommonSubsequence
-		implements RigidityFunction {
+public class alLCSQ implements alI {
 
 	public Set<List<Match1>> align(
 			Term[] s1, Term[] s2, int max) {

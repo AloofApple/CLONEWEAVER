@@ -6,6 +6,6 @@ import java.util.Set;
 import com.thesis._model.term.Term;
 import com.thesis._model.term.Match1;
 
-public interface RigidityFunction {
+public interface alI {
 	Set<List<Match1>> align(Term[] left, Term[] right, int max);
 }

@@ -2,6 +2,7 @@ package com.thesis.alignment;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -9,20 +10,13 @@ import com.thesis._model.term.Match1;
 
 import com.thesis._model.term.Term;
 
-public class NeedleManWunsch implements RigidityFunction {
+public class alNWh implements alI {
 
 	private int MATCH = 1;
-	private int MISMATCH = -1;
-	private int GAP = -1;
+	private int MISMATCH = 0;
+	private int GAP = 0;
 
-	public NeedleManWunsch() {
-		this(1, -1, -1);
-	}
-
-	public NeedleManWunsch(int match, int mismatch, int gap) {
-		this.MATCH = match;
-		this.MISMATCH = mismatch;
-		this.GAP = gap;
+	public alNWh() {
 	}
 
 	// 0 based index
@@ -47,13 +41,8 @@ public class NeedleManWunsch implements RigidityFunction {
 
 				int top = dp[i - 1][j] + GAP;
 				int left = dp[i][j - 1] + GAP;
-				int diagonal = dp[i - 1][j - 1];
-
-				if (s1[i - 1].top().equals(s2[j - 1].top())) {
-					diagonal += MATCH;
-				} else {
-					diagonal += MISMATCH;
-				}
+				int diagonal = dp[i - 1][j - 1]
+						+ H(s1[i - 1], s2[j - 1]);
 
 				dp[i][j] = Math.max(diagonal,
 						Math.max(top, left));
@@ -90,13 +79,8 @@ public class NeedleManWunsch implements RigidityFunction {
 			boolean matches = s1[i - 1].top()
 					.equals(s2[j - 1].top());
 
-			int diagonal = dp[i - 1][j - 1];
-
-			if (matches) {
-				diagonal += MATCH;
-			} else {
-				diagonal += MISMATCH;
-			}
+			int diagonal = dp[i - 1][j - 1]
+					+ H(s1[i - 1], s2[j - 1]);
 
 			if (dp[i][j] == diagonal) {
 
@@ -126,5 +110,27 @@ public class NeedleManWunsch implements RigidityFunction {
 			backtrack(dp, s1, s2, i, j - 1, current, results,
 					max);
 		}
+	}
+
+	private int H(Term t1, Term t2) {
+		if (!t1.top().equals(t2.top())) {
+			return 0;
+		}
+
+		// For now just a set but not bags of tokens maybe better...
+		Set<Object> tops1 = new HashSet<>();
+		Set<Object> tops2 = new HashSet<>();
+
+		for (Term arg : t1.arguments()) {
+			tops1.add(arg.top());
+		}
+
+		for (Term arg : t2.arguments()) {
+			tops2.add(arg.top());
+		}
+
+		tops1.retainAll(tops2);
+
+		return 1 + tops1.size();
 	}
 }
