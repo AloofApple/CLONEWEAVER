@@ -15,4 +15,4 @@ module load Java/21.0.2
 
 source .venv/bin/activate
 
-mvn -pl mod-core -am compile exec:java -Dexec.mainClass="com.thesis._test.expAlignments"
+./mvnw -pl :core compile exec:java -Dexec.mainClass="com.thesis._test.expAlignments"

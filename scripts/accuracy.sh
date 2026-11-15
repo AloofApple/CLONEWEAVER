@@ -16,7 +16,7 @@ module load Java/21.0.2
 source .venv/bin/activate
 # pip install -r requirements.txt
 
-mvn -pl mod-core clean package -DskipTests
+./mvnw clean package
 
 python scripts/database/makeBenchmark.py
 

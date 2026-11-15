@@ -1,6 +1,9 @@
 # CLONE WEAVER
 
 ## Commands
+```
+mvn wrapper:wrapper
+```
 
 ```
 mvn package clean

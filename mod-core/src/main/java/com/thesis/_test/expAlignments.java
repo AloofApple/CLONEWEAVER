@@ -37,7 +37,7 @@ public class expAlignments {
       }
 
       for (eALIGN strategy : eALIGN.values()) {
-        for (int maxBranch = 1; maxBranch <= 2; maxBranch++) {
+        for (int maxBranch = 1; maxBranch <= 1; maxBranch++) {
           System.out.println(
             "Running " + strategy + " , a=" + maxBranch
           );
