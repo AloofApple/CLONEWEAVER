@@ -9,7 +9,6 @@ import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.CallableDeclaration;
 import com.thesis._model.clone.Candidate;
 import com.thesis._model.term.Term;
-
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
@@ -17,129 +16,143 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class ParserRepo {
-	private static final JavaParser PARSER = new JavaParser(
-			new ParserConfiguration()
-					.setLanguageLevel(LanguageLevel.JAVA_8));
 
-	// Extracts all methods from a folder
-	public static List<Candidate> parse(Path folder) {
-		try (Stream<Path> paths = Files.find(folder,
-				Integer.MAX_VALUE,
-				(path, attrs) -> attrs.isRegularFile()
-						&& path.toString().endsWith(".java"),
-				FileVisitOption.FOLLOW_LINKS)) {
+  private static final JavaParser PARSER = new JavaParser(
+    new ParserConfiguration().setLanguageLevel(
+      LanguageLevel.JAVA_8
+    )
+  );
 
-			return paths.flatMap(
-					path -> parseFile(path, folder).stream())
-					.collect(Collectors
-							.toCollection(ArrayList::new));
+  private static final Path CACHEDIR = Path.of(
+    "mod-core/target/cache"
+  );
 
-		} catch (IOException e) {
-			throw new RuntimeException(
-					"Failed to parse repo: " + folder, e);
-		}
-	}
+  public static List<Candidate> parse(Path folder) {
+    try (
+      Stream<Path> paths = Files.find(
+        folder, Integer.MAX_VALUE, (path, attrs) ->
+          attrs.isRegularFile() &&
+          path.toString().endsWith(".java"),
+        FileVisitOption.FOLLOW_LINKS
+      )
+    ) {
+      return paths
+        .flatMap(path -> parseFile(path, folder).stream())
+        .collect(Collectors.toCollection(ArrayList::new));
+    }
+    catch (IOException e) {
+      throw new RuntimeException("[E] parse" + folder, e);
+    }
+  }
 
-	private static List<Candidate> parseFile(Path path,
-			Path folder) {
-		try {
+  private static List<Candidate> parseFile(
+    Path path,
+    Path folder
+  ) {
+    try {
+      ParseResult<CompilationUnit> result = PARSER.parse(path);
 
-			ParseResult<CompilationUnit> result = PARSER
-					.parse(path);
+      if (!result.isSuccessful()) {
+        System.err.println("[E] parse: " + path);
 
-			if (!result.isSuccessful()) {
-				System.err.println(
-						"[WARNING] Could not parse: " + path);
-				// result.getProblems().forEach(problem -> System.err.println("
-				// " + problem));
-				return Collections.emptyList();
-			}
+        return Collections.emptyList();
+      }
 
-			CompilationUnit cu = result.getResult()
-					.orElseThrow();
-			List<Candidate> methods = new ArrayList<>();
+      CompilationUnit cu = result.getResult().orElseThrow();
+      List<Candidate> methods = new ArrayList<>();
 
-			for (CallableDeclaration<?> callable : cu
-					.findAll(CallableDeclaration.class)) {
-				var rangeOpt = callable.getRange();
-				if (rangeOpt.isEmpty())
-					continue;
+      for (CallableDeclaration<?> callable : cu.findAll(
+        CallableDeclaration.class
+      )) {
+        var rangeOpt = callable.getRange();
+        if (rangeOpt.isEmpty()) continue;
 
-				var range = rangeOpt.get();
-				int lineCount = (range.end.line
-						- range.begin.line) + 1;
-				// if (lineCount < minLine) continue;
+        var range = rangeOpt.get();
+        int lineCount = range.end.line - range.begin.line + 1;
+        // if (lineCount < minLine) continue;
 
-				Path relative = folder.relativize(path);
-				String parent = path.getParent()
-						.getFileName().toString();
-				String filename = relative.getFileName()
-						.toString();
+        Path relative = folder.relativize(path);
+        String parent = path
+          .getParent()
+          .getFileName()
+          .toString();
+        String filename = relative.getFileName().toString();
 
-				Term ast = ParserTree.parse(callable);
-				double nodeCount = ast.size();
+        Term ast = ParserTree.parse(callable);
+        double nodeCount = ast.size();
 
-				methods.add(new Candidate(parent, filename,
-						range.begin.line, range.end.line,
-						nodeCount, ast));
-			}
+        methods.add(
+          new Candidate(
+            parent,
+            filename,
+            range.begin.line,
+            range.end.line,
+            nodeCount,
+            ast
+          )
+        );
+      }
 
-			return methods;
+      return methods;
+    }
+    catch (Exception e) {
+      System.err.println("[E] parse: "+ path + e.getMessage());
 
-		} catch (Exception e) {
-			System.err.println("[Parse error] " + path
-					+ "\n  Details: " + e.getMessage());
-			return Collections.emptyList();
-		}
-	}
+      return Collections.emptyList();
+    }
+  }
 
-	////
-	/// Helper saving
-	///
+/***************************************************************
+ * SAVE PARSED TREES
+ **************************************************************/
 
-	private static Kryo createConfiguredKryo() {
-		Kryo kryo = new Kryo();
+  private static Kryo configureKryo() {
+    Kryo kryo = new Kryo();
 
-		kryo.setRegistrationRequired(false);
+    kryo.setRegistrationRequired(false);
 
-		kryo.register(ArrayList.class);
-		kryo.register(Candidate.class);
-		kryo.register(Candidate[].class);
+    kryo.register(ArrayList.class);
+    kryo.register(Candidate.class);
+    kryo.register(Candidate[].class);
 
-		kryo.register(Term.class);
-		kryo.register(Term[].class);
+    kryo.register(Term.class);
+    kryo.register(Term[].class);
 
-		kryo.register(List.of().getClass());
-		kryo.register(List.of("a", "b").getClass());
-		kryo.register(Arrays.asList().getClass());
-		kryo.register(Collections.emptyList().getClass());
+    kryo.register(List.of().getClass());
+    kryo.register(List.of("a", "b").getClass());
+    kryo.register(Arrays.asList().getClass());
+    kryo.register(Collections.emptyList().getClass());
 
-		return kryo;
-	}
+    return kryo;
+  }
 
-	public static void saveCandidatesKryo(
-			List<Candidate> candidates, Path outputPath)
-			throws IOException {
-		if (outputPath.getParent() != null) {
-			Files.createDirectories(outputPath.getParent());
-		}
+  public static void saveCache(
+    List<Candidate> candidates,
+    String cacheName
+  ) throws IOException {
+    Files.createDirectories(CACHEDIR);
 
-		Kryo kryo = createConfiguredKryo();
+    Path outP = CACHEDIR.resolve(cacheName + ".kryo");
+    Kryo kryo = configureKryo();
 
-		try (Output output = new Output(
-				Files.newOutputStream(outputPath))) {
-			kryo.writeObject(output, candidates);
-		}
-	}
+    try (Output out = new Output(Files.newOutputStream(outP))) {
+      kryo.writeObject(out, candidates);
+    }
+  }
 
-	@SuppressWarnings("unchecked")
-	public static List<Candidate> loadCandidatesKryo(
-			Path inputPath) throws IOException {
-		Kryo kryo = createConfiguredKryo();
+  @SuppressWarnings("unchecked")
+  public static List<Candidate> loadCache(String cacheName)
+  throws IOException {
+    Kryo kryo = configureKryo();
+    Path inP = CACHEDIR.resolve(cacheName + ".kryo");
 
-		try (Input input = new Input(
-				Files.newInputStream(inputPath))) {
-			return kryo.readObject(input, ArrayList.class);
-		}
-	}
+    try (Input in = new Input(Files.newInputStream(inP))) {
+      return kryo.readObject(in, ArrayList.class);
+    }
+  }
+
+  public static void deleteCache(String cacheName)
+  throws IOException {
+    Files.deleteIfExists(CACHEDIR.resolve(cacheName + ".kryo"));
+  }
 }

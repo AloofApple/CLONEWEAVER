@@ -1,9 +1,19 @@
 # CLONE WEAVER
 
 ## Commands
+
 ```
 mvn package clean
 ```
+
+```
+duckdb -ui data/_dbs/hpc.duckdb
+```
+
+```
+duckdb -ui data/_dbs/bcb.duckdb
+```
+
 ### Ranked
 
 

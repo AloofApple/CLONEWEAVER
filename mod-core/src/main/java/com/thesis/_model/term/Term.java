@@ -3,63 +3,74 @@ package com.thesis._model.term;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import java.util.stream.Collectors;
 
 public class Term {
-	private String top;
-	private Term[] arguments;
 
-	public Term() {
-	}
+  private String root;
+  private Term[] args;
 
-	public Term(String top, Term... arguments) {
-		this.top = top;
-		this.arguments = arguments;
-	}
+  public Term() {}
 
-	public String top() {
-		return top;
-	}
+  public Term(String root, Term... args) {
+    this.root = root;
+    this.args = args;
+  }
 
-	public Term[] arguments() {
-		return arguments;
-	}
+  public String top() {
+    return root;
+  }
 
-	public int size() {
-		int count = 1;
-		for (Term arg : arguments) {
-			count += arg.size();
-		}
-		return count;
-	}
+  public Term[] args() {
+    return args;
+  }
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o)
-			return true;
-		if (!(o instanceof Term other))
-			return false;
+  public int size() {
+    int count = 1;
+    for (Term arg : args) {
+      count += arg.size();
+    }
+    return count;
+  }
 
-		return Objects.equals(top, other.top)
-				&& Arrays.equals(arguments, other.arguments);
-	}
+  public String summarize() {
+      if (args == null || args.length == 0) {
+        return root;
+      }
+      return root + "(" + size() + ")";
+    }
 
-	@Override
-	public int hashCode() {
-		return Objects.hash(top, Arrays.hashCode(arguments));
-	}
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) return true;
+    if (!(o instanceof Term other)) return false;
 
-	@Override
-	public String toString() {
-		if (arguments.length == 0) {
-			return top;
-		}
+    return (
+      Objects.equals(root, other.root) &&
+      Arrays.equals(args, other.args)
+    );
+  }
 
-		StringJoiner joiner = new StringJoiner(", ", top + "(",
-				")");
-		for (Term arg : arguments) {
-			joiner.add(arg.toString());
-		}
+  @Override
+  public int hashCode() {
+    return Objects.hash(root, Arrays.hashCode(args));
+  }
 
-		return joiner.toString();
-	}
+  @Override
+  public String toString() {
+    if (args.length == 0) {
+      return root;
+    }
+
+    StringJoiner joiner = new StringJoiner(
+      ", ",
+      root + "(",
+      ")"
+    );
+    for (Term arg : args) {
+      joiner.add(arg.toString());
+    }
+
+    return joiner.toString();
+  }
 }

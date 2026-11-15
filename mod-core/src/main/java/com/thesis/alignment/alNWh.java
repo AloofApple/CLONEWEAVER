@@ -121,11 +121,11 @@ public class alNWh implements alI {
 		Set<Object> tops1 = new HashSet<>();
 		Set<Object> tops2 = new HashSet<>();
 
-		for (Term arg : t1.arguments()) {
+		for (Term arg : t1.args()) {
 			tops1.add(arg.top());
 		}
 
-		for (Term arg : t2.arguments()) {
+		for (Term arg : t2.args()) {
 			tops2.add(arg.top());
 		}
 

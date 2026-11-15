@@ -39,8 +39,8 @@ public final class Ranked1 {
 			Term t2 = termPair.right()[0];
 
 			if (t1.top().equals(t2.top())
-					&& t1.arguments().length == t2
-							.arguments().length) {
+					&& t1.args().length == t2
+							.args().length) {
 				decompose(aup, t1, t2);
 			}
 		}
@@ -51,8 +51,8 @@ public final class Ranked1 {
  **************************************************************/
 
 	private void decompose(AUP1 aup, Term left, Term right) {
-		Term[] leftArgs = left.arguments();
-		Term[] rightArgs = right.arguments();
+		Term[] leftArgs = left.args();
+		Term[] rightArgs = right.args();
 		// int minLength = Math.min(leftArgs.length, rightArgs.length);
 		Term[] arguments = new Term[leftArgs.length];
 
@@ -74,7 +74,7 @@ public final class Ranked1 {
 
 			if (!leftChild.top().equals(rightChild.top())) {
 				arguments[i] = newVar;
-			} else if (leftChild.arguments().length > 0) {
+			} else if (leftChild.args().length > 0) {
 				arguments[i] = newVar;
 				worklist.add(new AUP1(newVar, pair));
 			} else {

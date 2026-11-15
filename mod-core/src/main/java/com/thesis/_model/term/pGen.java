@@ -24,7 +24,7 @@ public record pGen(Set<Variable> storeVars) {
 	}
 
 	public pGenMetrics metrics(Map<TermPair, Variable> store) {
-		int totalSize = 0;
+		int differences = 0;
 
 		for (Variable v : storeVars) {
 			for (Map.Entry<TermPair, Variable> entry : store
@@ -33,15 +33,15 @@ public record pGen(Set<Variable> storeVars) {
 					TermPair pair = entry.getKey();
 
 					for (Term t : pair.left()) {
-						totalSize += t.size();
+						differences += t.size();
 					}
 					for (Term t : pair.right()) {
-						totalSize += t.size();
+						differences += t.size();
 					}
 				}
 			}
 		}
 
-		return new pGenMetrics(totalSize); // retainedTypes
+		return new pGenMetrics(differences); 
 	}
 }

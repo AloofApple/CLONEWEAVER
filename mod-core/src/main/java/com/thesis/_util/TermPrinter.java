@@ -31,7 +31,7 @@ public final class TermPrinter {
 			return;
 		}
 
-		Term[] args = term.arguments();
+		Term[] args = term.args();
 		if (args == null)
 			return;
 

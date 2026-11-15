@@ -1,7 +1,6 @@
 package com.thesis;
 
-import com.thesis._enum.eAUT;
-import com.thesis._enum.eALIGN;
+import com.thesis._enum.*;
 import com.thesis._model.clone.Candidate;
 import com.thesis._model.clone.ClonePair;
 import com.thesis.clonedetection.CloneWriter;
@@ -22,90 +21,81 @@ import picocli.CommandLine.Option;
 	name = "CLONEWEAVER",
 	mixinStandardHelpOptions = true,
 	version = "1.0",
-	description = """
-		CLONEWEAVER code clone detector
-	""")
+	description = "CLONEWEAVER code clone detector")
 public class Main implements Callable<Integer> {
 
+/***************************************************************
+ *	ARGS
+ **************************************************************/
 	@Option(
-		names = { "-c", "--code" },
-		description = """
-			Path to the repository source code.
-		""",
+		names = { "-i" },
+		description = "Input path to the repository source code.",
 		required = true)
-	private Path repoPath;
+	private Path inP;
 
 	@Option(
-		names = { "-o", "--output" },
-		description = """
-			Path to write the CSV output.
-		""",
+		names = { "-o" },
+		description = "Output path to write the clones.",
 		required = true)
-	private Path csvOutputPath;
+	private Path outP;
 
 	@Option(
-		names = { "-a", "--algorithm" },
-		description = """
-			Clone detection algorithm (${COMPLETION-CANDIDATES})
-		""")
+		names = { "-au" },
+		description = "Anti-unification (${COMPLETION-CANDIDATES})",
+		required = false)
 	private eAUT AUtype = eAUT.R1;
 
 	@Option(
-		names = { "-t", "--theta" },
-		description = """
-			Similarity threshold
-		""",
-		defaultValue = "0.70")
-	private double theta;
-
-	@Option(
-		names = { "-b", "--branch" },
-		description = "Max number of alignments",
-		defaultValue = "1")
-	private int maxbranch;
-
-	@Option(
-		names = { "-r", "--report" },
-		description = "Report Results",
-		defaultValue = "true")
-	private boolean report;
-
-	@Option(
-		names = { "-pp", "--preprocess" },
-		description = "Only preprocess",
-		defaultValue = "true")
-	private boolean preprocess;
-
-	@Option(
-		names = { "-pc", "--compare" },
-		description = "Only compare last preprocessed files",
-		defaultValue = "true")
-	private boolean compare;
+		names = { "-t" },
+		description = "Minimum similarity threshold",
+		required = false)
+	private double theta = 0.70;
 
 	@Option(
 		names = { "-rf", "--rigidityfunction" },
 		description = "Aligment Algorithm",
-		defaultValue = "LCSubsequence")
-	private eALIGN rigidity;
+		required = false)
+	private eALIGN alignE = eALIGN.LCSQ;
 
-	private Path preprocessPath = Path
-			.of("mod-core/target/cache/candidates.kryo");
+	@Option(
+		names = { "-a" },
+		description = "Max number of alignments",
+		required = false)
+	private int maxbranch = 1;
 
-	@Override
+	@Option(
+    names = { "-p", "--phase" },
+    description = "Detection phase: ${COMPLETION-CANDIDATES}",
+    required = false)
+	private ePHASE phase = ePHASE.BOTH;
+
+	@Option(
+    names = { "-m", "--mode" },
+    description = "Execution mode: ${COMPLETION-CANDIDATES}",
+    required = false)
+	private eMODE mode = eMODE.PROJECT;
+
+/***************************************************************
+ * CLI
+ **************************************************************/
+
+ @Override
 	public Integer call() {
 
-		if (preprocess) {
-			System.out.println(
-				"Repository path: " + repoPath.toAbsolutePath()
-			);
+		inP = inP.toAbsolutePath();
+		String repoName = inP.getFileName().toString();
 
-			List<Candidate> methods = ParserRepo.parse(repoPath);
+		if (phase == ePHASE.BOTH || phase == ePHASE.PREPROCESS ) {
+			System.out.println("[I] process: " + inP);
+
+			List<Candidate> methods = ParserRepo.parse(inP);
 
 			try {
-				ParserRepo.saveCandidatesKryo(methods, preprocessPath);
-			} catch (IOException e) {
-				System.err.println(
-						"Failed to save candidates file:" + e.getMessage());
+				ParserRepo.saveCache(methods, repoName);
+			}
+			catch (IOException e) {
+				System.err.println("[E] process: " + e.getMessage());
+
 				return 1;
 			}
 
@@ -114,19 +104,22 @@ public class Main implements Callable<Integer> {
 			);
 		}
 
-		if (compare) {
+		if (phase == ePHASE.BOTH || phase == ePHASE.COMPARE) {
 			System.out.println(
 				"Detecting clones using " + AUtype +
-				" (maxbranch=" + maxbranch + "theta=" + theta + ")");
+				" (maxbranch=" + maxbranch + "theta=" + theta + ")"
+			);
+
 			List<Candidate> methods;
 
 			try {
-				methods = ParserRepo
-						.loadCandidatesKryo(preprocessPath);
-			} catch (IOException e) {
+				methods = ParserRepo.loadCache(repoName);
+			}
+			catch (IOException e) {
 				System.err.println(
-						"Failed to load candidates file: "
-								+ e.getMessage());
+						"Failed to load candidates file: " + e.getMessage()
+				);
+
 				return 1;
 			}
 
@@ -138,28 +131,30 @@ public class Main implements Callable<Integer> {
 					break;
 				default:
 					detector = new dtUnranked1(maxbranch, theta,
-							rigidity);
+							alignE);
 					break;
 			}
 
-			List<ClonePair> clones = detector
-					.findClones(methods);
+			List<ClonePair> clones = detector.findClones(methods);
+			System.out.println("Detected Clones: " + clones.size());
 
-			System.out.println(
-					"Detected Clones: " + clones.size());
+			try {
+				System.out.println("[I] saved:"+ outP.toAbsolutePath());
+				CloneWriter.writeClonesToCsv(clones, outP);
+			}
+			catch (IOException e) {
+				System.err.println("[E] write:" + e.getMessage());
+				return 1;
+			}
+		}
 
-			if (report) {
-				try {
-					System.out.println("Output CSV path: "
-							+ csvOutputPath.toAbsolutePath());
-					CloneWriter.writeClonesToCsv(clones,
-							csvOutputPath);
-				} catch (IOException e) {
-					System.err.println(
-							"Failed to write CSV file: "
-									+ e.getMessage());
-					return 1;
-				}
+		if (phase == ePHASE.BOTH) {
+		  try {
+				ParserRepo.deleteCache(repoName);
+			}
+			catch (IOException e) {
+  			System.err.println("[E] delete:" + e.getMessage());
+  			return 1;
 			}
 		}
 
@@ -167,8 +162,8 @@ public class Main implements Callable<Integer> {
 	}
 
 	public static void main(String[] args) {
-		int exitCode = new CommandLine(new Main())
-				.execute(args);
+		int exitCode = new CommandLine(new Main()).execute(args);
 		System.exit(exitCode);
 	}
+
 }

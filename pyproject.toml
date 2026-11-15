@@ -1,0 +1,6 @@
+[tool.ruff.format]
+indent-style = "space"
+
+[tool.ruff]
+indent-width = 2
+line-length = 64

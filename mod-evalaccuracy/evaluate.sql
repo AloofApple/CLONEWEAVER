@@ -1,15 +1,15 @@
 ----
 ---- Compute metrics per functionality ID and overall
----- 
+----
 
 WITH recall_by_type AS (
-    SELECT 
+    SELECT
         ---- Scope = overall or per functionality based if Functionality_ID is rolled up.
-        CASE 
+        CASE
             WHEN GROUPING(FUNCTIONALITY_ID) = 1 THEN 'Overall'
             ELSE 'Per functionality'
         END                                 AS scope,
-        FUNCTIONALITY_ID                    AS functionality_id, 
+        FUNCTIONALITY_ID                    AS functionality_id,
         CLONE_TYPE                          AS metric,
         ---- True Positives
         COUNT(*) FILTER (WHERE is_matched)  AS matched_count,
@@ -22,12 +22,12 @@ WITH recall_by_type AS (
 ),
 
 recall_total AS (
-    SELECT 
-        CASE 
+    SELECT
+        CASE
             WHEN GROUPING(FUNCTIONALITY_ID) = 1 THEN 'Overall'
             ELSE 'Per functionality'
         END                                 AS scope,
-        FUNCTIONALITY_ID                    AS functionality_id, 
+        FUNCTIONALITY_ID                    AS functionality_id,
         'Recall'                            AS metric,
         ---- True Positives
         COUNT(*) FILTER (WHERE is_matched)  AS matched_count,
@@ -39,17 +39,17 @@ recall_total AS (
 ),
 
 precision_total AS (
-    SELECT 
-        CASE 
+    SELECT
+        CASE
             WHEN GROUPING(FUNCTIONALITY_ID) = 1 THEN 'Overall'
             ELSE 'Per functionality'
         END                                             AS scope,
-        FUNCTIONALITY_ID                                AS functionality_id, 
+        FUNCTIONALITY_ID                                AS functionality_id,
         'Precision'                                     AS metric,
         ---- True Positives
-        COUNT(*) FILTER (WHERE IS_CLONE AND is_matched) AS matched_count, 
+        COUNT(*) FILTER (WHERE IS_CLONE AND is_matched) AS matched_count,
         ---- True Positives + False Positives
-        COUNT(*) FILTER (WHERE is_matched)              AS total_count  
+        COUNT(*) FILTER (WHERE is_matched)              AS total_count
     FROM matched
     GROUP BY GROUPING SETS ((FUNCTIONALITY_ID), ())
 ),
@@ -60,7 +60,7 @@ recall_macro AS (
         NULL::VARCHAR                                                   AS functionality_id,
         metric || ' Macro'                                              AS metric,
         NULL::BIGINT                                                    AS matched_count,
-        COUNT(*)                                                        AS total_count, 
+        COUNT(*)                                                        AS total_count,
         ROUND(AVG(matched_count::DOUBLE / NULLIF(total_count, 0)), 3)   AS ratio
     FROM (
         SELECT FUNCTIONALITY_ID, 'Recall' AS metric, matched_count, total_count
@@ -77,7 +77,7 @@ recall_macro AS (
 
 ----
 ---- Show all results
----- 
+----
 
 SELECT scope, functionality_id, metric, matched_count, total_count, ratio
 FROM (
@@ -100,8 +100,8 @@ ORDER BY
     scope,
     functionality_id,
     CASE metric
-        WHEN 'Recall'       THEN 0 
-        WHEN 'Recall Macro' THEN 1 
+        WHEN 'Recall'       THEN 0
+        WHEN 'Recall Macro' THEN 1
         WHEN 'T1'           THEN 2
         WHEN 'T1 Macro'     THEN 3
         WHEN 'T2'           THEN 4

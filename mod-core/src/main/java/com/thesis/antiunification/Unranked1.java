@@ -39,20 +39,13 @@ public final class Unranked1 {
 		this.strategy = strategy;
 	}
 
-	public void antiunify(Term left, Term right,
-			int maxbranch) {
+	public void antiunify(Term left, Term right, int maxbranch) {
 		resetState();
-
 		Variable X0 = freshVariable();
-		// worklist.add(new AUP1(X0, new TermPair(left, right)));
-		// Small hardcoded optimisation for the Root(X1) by not putting X1 into
-		// the
-		// store can never
-		// occur again.
 		Variable X1 = freshVariable();
 		subst.put(X0, List.of(List.of(new Term("Root", X1))));
-		worklist.add(new AUP1(X1, new TermPair(left.arguments(),
-				right.arguments())));
+		worklist.add(new AUP1(X1, new TermPair(left.args(),
+				right.args())));
 
 		while (!worklist.isEmpty()) {
 			AUP1 aup = worklist.poll();
@@ -96,8 +89,8 @@ public final class Unranked1 {
 				}
 
 				// Match
-				Term[] leftArgs = left[i].arguments();
-				Term[] rightArgs = right[j].arguments();
+				Term[] leftArgs = left[i].args();
+				Term[] rightArgs = right[j].args();
 
 				if (leftArgs.length == 0
 						&& rightArgs.length == 0) {

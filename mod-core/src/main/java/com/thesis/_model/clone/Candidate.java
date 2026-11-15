@@ -7,7 +7,7 @@ public class Candidate {
 	public String filename;
 	public int startLine;
 	public int endLine;
-	public double nodeCount;
+	public double size;
 	public Term ast;
 
 	public Candidate() {
@@ -20,7 +20,7 @@ public class Candidate {
 		this.filename = filename;
 		this.startLine = startLine;
 		this.endLine = endLine;
-		this.nodeCount = nodeCount;
+		this.size = nodeCount;
 		this.ast = ast;
 	}
 

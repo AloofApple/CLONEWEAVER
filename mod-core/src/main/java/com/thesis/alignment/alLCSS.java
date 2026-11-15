@@ -57,41 +57,4 @@ public class alLCSS implements alI {
 		return results;
 	}
 
-	private static void backtrack(int[][] dp, Term[] s1,
-			Term[] s2, int i, int j, List<Match1> current,
-			Set<List<Match1>> results, int max) {
-		if (results.size() >= max) {
-			return;
-		}
-
-		// Reached the beginning
-		if (i == 0 || j == 0) {
-			List<Match1> solution = new ArrayList<>(current);
-			Collections.reverse(solution);
-			results.add(solution);
-			return;
-		}
-
-		// Match diagonal
-		if (s1[i - 1].top().equals(s2[j - 1].top())) {
-			current.add(new Match1(i - 1, j - 1));
-			backtrack(dp, s1, s2, i - 1, j - 1, current,
-					results, max);
-			current.remove(current.size() - 1);
-		}
-
-		// Explore left
-		if (dp[i - 1][j] == dp[i][j]) {
-			backtrack(dp, s1, s2, i - 1, j, current, results,
-					max);
-			if (results.size() >= max)
-				return;
-		}
-
-		// Explore up
-		if (dp[i][j - 1] == dp[i][j]) {
-			backtrack(dp, s1, s2, i, j - 1, current, results,
-					max);
-		}
-	}
 }

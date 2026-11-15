@@ -1,30 +1,35 @@
 package com.thesis.clonedetection;
 
+import com.thesis._model.clone.ClonePair;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-import com.thesis._model.clone.ClonePair;
-
 public class CloneWriter {
 
-	public static void writeClonesToCsv(List<ClonePair> clones,
-			Path outputPath) throws IOException {
-		if (outputPath.getParent() != null) {
-			Files.createDirectories(outputPath.getParent());
-		}
+  public static void writeClonesToCsv(
+    List<ClonePair> clones,
+    Path outputPath
+  ) throws IOException {
 
-		try (BufferedWriter writer = Files
-				.newBufferedWriter(outputPath)) {
-			writer.write(ClonePair.getCsvHeader());
-			writer.newLine();
+    if (outputPath.getParent() != null) {
+      Files.createDirectories(outputPath.getParent());
+    }
 
-			for (ClonePair clone : clones) {
-				writer.write(clone.toRowCSV());
-				writer.newLine();
-			}
-		}
-	}
+    try (
+      BufferedWriter writer = Files.newBufferedWriter(
+        outputPath
+      )
+    ) {
+      writer.write(ClonePair.getCsvHeader());
+      writer.newLine();
+
+      for (ClonePair clone : clones) {
+        writer.write(clone.toRowCSV());
+        writer.newLine();
+      }
+    }
+  }
 }
