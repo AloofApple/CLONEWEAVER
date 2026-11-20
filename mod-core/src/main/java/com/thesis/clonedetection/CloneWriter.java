@@ -1,11 +1,12 @@
 package com.thesis.clonedetection;
 
-import com.thesis._model.clone.ClonePair;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+
+import com.thesis.clonedetection._models.ClonePair;
 
 public class CloneWriter {
 

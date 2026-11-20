@@ -1,4 +1,4 @@
-package com.thesis._model;
+package com.thesis.clonedetection._models;
 
 import com.thesis._enum.eALIGN;
 import com.thesis._enum.eAUT;

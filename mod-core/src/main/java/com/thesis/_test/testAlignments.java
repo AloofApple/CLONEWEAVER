@@ -1,13 +1,14 @@
 package com.thesis._test;
 
-import com.thesis._model.term.Match1;
-import com.thesis._model.term.Term;
-import com.thesis._util.TermPrinter;
-import com.thesis.alignment.alI;
-import com.thesis.alignment.alLCSQ;
-import com.thesis.alignment.alLCSS;
-import com.thesis.alignment.alNW;
-import com.thesis.alignment.alSTM;
+import com.thesis.antiunification._models.Match;
+import com.thesis.antiunification._models.Term;
+import com.thesis.antiunification._models.TermPrinter;
+import com.thesis.antiunification.alignment.alI;
+import com.thesis.antiunification.alignment.alLCSQ;
+import com.thesis.antiunification.alignment.alLCSS;
+import com.thesis.antiunification.alignment.alNW;
+import com.thesis.antiunification.alignment.alSTM;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
@@ -16,7 +17,7 @@ import java.util.Set;
  * ALIGNMENT MANUAL TESTS
  **************************************************************/
 
-public class TestAlignment {
+public class testAlignments {
 
   public static void main(String[] args) {
     test2();
@@ -48,7 +49,7 @@ public class TestAlignment {
     }
 
     for (alI algorithm : algorithms()) {
-      Set<List<Match1>> results = algorithm.align(
+      Set<List<Match>> results = algorithm.align(
         s1,
         s2,
         maxbranch
@@ -62,7 +63,7 @@ public class TestAlignment {
         "Number of alignments: " + results.size()
       );
 
-      for (List<Match1> alignment : results) {
+      for (List<Match> alignment : results) {
         System.out.println(alignment);
       }
     }

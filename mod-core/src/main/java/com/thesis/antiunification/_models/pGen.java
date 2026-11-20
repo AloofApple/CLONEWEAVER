@@ -1,7 +1,6 @@
-package com.thesis._model.term;
+package com.thesis.antiunification._models;
 
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 
 public record pGen(Set<Variable> storeVars) {
@@ -23,25 +22,11 @@ public record pGen(Set<Variable> storeVars) {
 		return "pGen(storeVars=" + storeVars + ")";
 	}
 
-	public pGenMetrics metrics(Map<TermPair, Variable> store) {
-		int differences = 0;
-
+	public int differences() {
+		int sum = 0;
 		for (Variable v : storeVars) {
-			for (Map.Entry<TermPair, Variable> entry : store
-					.entrySet()) {
-				if (entry.getValue().equals(v)) {
-					TermPair pair = entry.getKey();
-
-					for (Term t : pair.left()) {
-						differences += t.size();
-					}
-					for (Term t : pair.right()) {
-						differences += t.size();
-					}
-				}
-			}
+			sum += v.cost();
 		}
-
-		return new pGenMetrics(differences); 
+		return sum;
 	}
 }

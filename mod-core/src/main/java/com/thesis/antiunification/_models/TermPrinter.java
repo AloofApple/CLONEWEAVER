@@ -1,6 +1,4 @@
-package com.thesis._util;
-
-import com.thesis._model.term.Term;
+package com.thesis.antiunification._models;
 
 public final class TermPrinter {
 

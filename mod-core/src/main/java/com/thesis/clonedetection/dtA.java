@@ -2,8 +2,9 @@ package com.thesis.clonedetection;
 
 import java.util.ArrayList;
 import java.util.List;
-import com.thesis._model.clone.ClonePair;
-import com.thesis._model.clone.Candidate;
+
+import com.thesis.clonedetection._models.Candidate;
+import com.thesis.clonedetection._models.ClonePair;
 
 public abstract class dtA {
 	protected final double similarityThreshold;

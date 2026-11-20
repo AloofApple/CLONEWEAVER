@@ -1,18 +1,17 @@
 package com.thesis.clonedetection;
 
 import com.thesis._enum.eALIGN;
-import com.thesis._model.clone.Candidate;
-import com.thesis._model.clone.ClonePair;
-import com.thesis._model.term.Term;
-import com.thesis._model.term.pGen;
-import com.thesis._model.term.pGenMetrics;
-import com.thesis._util.auUtils;
-import com.thesis.alignment.*;
-import com.thesis.antiunification.Unranked1;
+import com.thesis.antiunification._models.Term;
+import com.thesis.antiunification.alignment.*;
+import com.thesis.antiunification.au1Unranked;
+import com.thesis.antiunification._models.pGen;
+import com.thesis.clonedetection._models.Candidate;
+import com.thesis.clonedetection._models.ClonePair;
+
 import java.util.List;
 
 public class dtUnranked1 extends dtA {
-
+  private final boolean hashCons;
   private final int maxBranch;
   private final eALIGN rigidity;
 
@@ -21,9 +20,19 @@ public class dtUnranked1 extends dtA {
     double theta,
     eALIGN strategy
   ) {
+    this(maxBranch, theta, strategy, true);
+  }
+  
+  public dtUnranked1(
+    int maxBranch,
+    double theta,
+    eALIGN strategy,
+    boolean hashCons
+  ) {
     super(theta);
     this.maxBranch = maxBranch;
     this.rigidity = strategy;
+    this.hashCons = hashCons;
   }
 
   @Override
@@ -31,19 +40,17 @@ public class dtUnranked1 extends dtA {
     Term ast1 = m1.ast;
     Term ast2 = m2.ast;
 
-    Unranked1 au = new Unranked1(getStrategy(this.rigidity));
-    au.antiunify(ast1, ast2, maxBranch);
-
-    List<pGen> gens = auUtils.pGens(au.getSubst());
-    pGen bestGen = auUtils.pickBest(gens, au.getStore());
-
-    pGenMetrics metrics = bestGen.metrics(au.getStore());
-    int differences = metrics.differences();
-
-    double similarity =
-       1.0 - (double) differences / (m1.size + m2.size);
-
-    return new ClonePair(m1, m2, similarity, metrics);
+    au1Unranked au = new au1Unranked(
+      this.hashCons,
+      getStrategy(this.rigidity)
+    );
+//     au.antiunify(ast1, ast2, maxBranch);
+//
+//     pGen gen = au.getGen();
+//     int diffs = gen.differences();
+//     double sim = 1.0 - (double) diffs / (m1.size + m2.size);
+    return new ClonePair(m1, m2, 0, 0);
+    // return new ClonePair(m1, m2, sim, diffs);
   }
 
   private alI getStrategy(eALIGN strategy) {

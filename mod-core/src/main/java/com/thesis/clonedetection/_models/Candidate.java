@@ -1,6 +1,6 @@
-package com.thesis._model.clone;
+package com.thesis.clonedetection._models;
 
-import com.thesis._model.term.Term;
+import com.thesis.antiunification._models.Term;
 
 public class Candidate {
 	public String folder;

@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #SBATCH --job-name=accuracy
-#SBATCH --output=_output_%j.txt
+#SBATCH --output=_accuracy_%j.txt
 #SBATCH --partition=tue.cpu3.q
 #SBATCH --time=20:00:00
 #SBATCH --nodes=1

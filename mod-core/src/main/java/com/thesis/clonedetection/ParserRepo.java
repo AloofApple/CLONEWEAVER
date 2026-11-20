@@ -7,15 +7,17 @@ import com.github.javaparser.*;
 import com.github.javaparser.ParserConfiguration.LanguageLevel;
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.body.CallableDeclaration;
-import com.thesis._model.clone.Candidate;
-import com.thesis._model.term.Term;
+import com.thesis.antiunification._models.Term;
+import com.thesis.clonedetection._models.Candidate;
+
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import com.thesis.antiunification._models.TermGenerator;
 
-public class ParserRepo {
+public final class ParserRepo {
 
   private static final JavaParser PARSER = new JavaParser(
     new ParserConfiguration().setLanguageLevel(
@@ -27,7 +29,12 @@ public class ParserRepo {
     "mod-core/target/cache"
   );
 
-  public static List<Candidate> parse(Path folder) {
+  public static List<Candidate> parse(
+    Path folder, 
+    boolean hashCons
+  ) {
+    TermGenerator prod = new TermGenerator(hashCons);
+    
     try (
       Stream<Path> paths = Files.find(
         folder, Integer.MAX_VALUE, (path, attrs) ->
@@ -37,23 +44,27 @@ public class ParserRepo {
       )
     ) {
       return paths
-        .flatMap(path -> parseFile(path, folder).stream())
+        .flatMap(path -> parseFile(path, folder, prod).stream())
         .collect(Collectors.toCollection(ArrayList::new));
     }
     catch (IOException e) {
       throw new RuntimeException("[E] parse" + folder, e);
+    } 
+    finally {
+      prod.clear();
     }
   }
 
   private static List<Candidate> parseFile(
-    Path path,
-    Path folder
+    Path file,
+    Path folder,
+    TermGenerator prod
   ) {
     try {
-      ParseResult<CompilationUnit> result = PARSER.parse(path);
+      ParseResult<CompilationUnit> result = PARSER.parse(file);
 
       if (!result.isSuccessful()) {
-        System.err.println("[E] parse: " + path);
+        System.err.println("[E] parse: " + file);
 
         return Collections.emptyList();
       }
@@ -71,14 +82,14 @@ public class ParserRepo {
         int lineCount = range.end.line - range.begin.line + 1;
         // if (lineCount < minLine) continue;
 
-        Path relative = folder.relativize(path);
-        String parent = path
+        Path relative = folder.relativize(file);
+        String parent = file
           .getParent()
           .getFileName()
           .toString();
         String filename = relative.getFileName().toString();
 
-        Term ast = ParserTree.parse(callable);
+        Term ast = ParserTree.parse(callable, prod);
         double nodeCount = ast.size();
 
         methods.add(
@@ -96,7 +107,7 @@ public class ParserRepo {
       return methods;
     }
     catch (Exception e) {
-      System.err.println("[E] parse: "+ path + e.getMessage());
+      System.err.println("[E] parse: "+ file + e.getMessage());
 
       return Collections.emptyList();
     }
@@ -110,6 +121,7 @@ public class ParserRepo {
     Kryo kryo = new Kryo();
 
     kryo.setRegistrationRequired(false);
+    kryo.setReferences(true);
 
     kryo.register(ArrayList.class);
     kryo.register(Candidate.class);

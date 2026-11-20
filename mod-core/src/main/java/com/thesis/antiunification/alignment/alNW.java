@@ -1,26 +1,31 @@
-package com.thesis.alignment;
+package com.thesis.antiunification.alignment;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-import com.thesis._model.term.Match1;
+import com.thesis.antiunification._models.Term;
+import com.thesis.antiunification._models.Match;
 
-import com.thesis._model.term.Term;
-
-public class alNWh implements alI {
-
+public class alNW implements alI {
+  static final boolean DEBUG = false;
+  
 	private int MATCH = 1;
-	private int MISMATCH = 0;
-	private int GAP = 0;
+	private int MISMATCH = -1;
+	private int GAP = -1;
 
-	public alNWh() {
+	public alNW() {
+		this(1, -1, -1);
 	}
 
-	// 0 based index
-	public Set<List<Match1>> align(Term[] s1, Term[] s2,
+	public alNW(int match, int mismatch, int gap) {
+		this.MATCH = match;
+		this.MISMATCH = mismatch;
+		this.GAP = gap;
+	}
+
+	public Set<List<Match>> align(Term[] s1, Term[] s2,
 			int max) {
 		int m = s1.length;
 		int n = s2.length;
@@ -41,17 +46,20 @@ public class alNWh implements alI {
 
 				int top = dp[i - 1][j] + GAP;
 				int left = dp[i][j - 1] + GAP;
-				int diagonal = dp[i - 1][j - 1]
-						+ H(s1[i - 1], s2[j - 1]);
+				int diagonal = dp[i - 1][j - 1];
+
+				if (s1[i - 1].top().equals(s2[j - 1].top())) {
+					diagonal += MATCH;
+				} else {
+					diagonal += MISMATCH;
+				}
 
 				dp[i][j] = Math.max(diagonal,
 						Math.max(top, left));
 			}
 		}
 
-		Set<List<Match1>> results = new LinkedHashSet<>(); // NEEDS TO BE
-																												// LINKEDHASHSET TO
-																												// PRESERVE ORDER
+		Set<List<Match>> results = new LinkedHashSet<>();
 
 		backtrack(dp, s1, s2, m, n, new ArrayList<>(), results,
 				max);
@@ -60,15 +68,15 @@ public class alNWh implements alI {
 	}
 
 	private void backtrack(int[][] dp, Term[] s1, Term[] s2,
-			int i, int j, List<Match1> current,
-			Set<List<Match1>> results, int max) {
+			int i, int j, List<Match> current,
+			Set<List<Match>> results, int max) {
 		if (results.size() >= max) {
 			return;
 		}
 
 		// Reached the beginning
 		if (i == 0 && j == 0) {
-			List<Match1> solution = new ArrayList<>(current);
+			List<Match> solution = new ArrayList<>(current);
 			Collections.reverse(solution);
 			results.add(solution);
 			return;
@@ -79,13 +87,18 @@ public class alNWh implements alI {
 			boolean matches = s1[i - 1].top()
 					.equals(s2[j - 1].top());
 
-			int diagonal = dp[i - 1][j - 1]
-					+ H(s1[i - 1], s2[j - 1]);
+			int diagonal = dp[i - 1][j - 1];
+
+			if (matches) {
+				diagonal += MATCH;
+			} else {
+				diagonal += MISMATCH;
+			}
 
 			if (dp[i][j] == diagonal) {
 
 				if (matches) {
-					current.add(new Match1(i - 1, j - 1));
+					current.add(new Match(i - 1, j - 1));
 				}
 
 				backtrack(dp, s1, s2, i - 1, j - 1, current,
@@ -110,27 +123,5 @@ public class alNWh implements alI {
 			backtrack(dp, s1, s2, i, j - 1, current, results,
 					max);
 		}
-	}
-
-	private int H(Term t1, Term t2) {
-		if (!t1.top().equals(t2.top())) {
-			return 0;
-		}
-
-		// For now just a set but not bags of tokens maybe better...
-		Set<Object> tops1 = new HashSet<>();
-		Set<Object> tops2 = new HashSet<>();
-
-		for (Term arg : t1.args()) {
-			tops1.add(arg.top());
-		}
-
-		for (Term arg : t2.args()) {
-			tops2.add(arg.top());
-		}
-
-		tops1.retainAll(tops2);
-
-		return 1 + tops1.size();
 	}
 }

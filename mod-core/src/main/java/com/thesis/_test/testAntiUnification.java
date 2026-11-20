@@ -2,22 +2,24 @@ package com.thesis._test;
 
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.body.CallableDeclaration;
-import com.thesis._model.term.Term;
-import com.thesis._util.TermPrinter;
-import com.thesis._util.auUtils;
-import com.thesis.alignment.*;
-import com.thesis.antiunification.Ranked1;
-import com.thesis.antiunification.Unranked1;
-import com.thesis.clonedetection.ParserTree;
 import com.github.javaparser.printer.YamlPrinter;
+import com.thesis.antiunification._models.Term;
+import com.thesis.antiunification._models.TermGenerator;
+import com.thesis.antiunification._models.TermPrinter;
+import com.thesis.antiunification._models.pGen;
+import com.thesis.antiunification.alignment.*;
+import com.thesis.antiunification.au1Ranked;
+import com.thesis.antiunification.au1Unranked;
+import com.thesis.clonedetection.ParserTree;
 
 /***************************************************************
  * ANTIUNIFICATION MANUAL TESTS
  **************************************************************/
 
-public class TestAntiunification {
+public class testAntiUnification {
+
   public static void main(String[] args) {
-    test13();
+    benchmark();
   }
 
   private static void runAntiUnification(
@@ -29,67 +31,128 @@ public class TestAntiunification {
     CallableDeclaration<?> method2 =
       StaticJavaParser.parseMethodDeclaration(code2);
 
-    YamlPrinter printer = new YamlPrinter(false);
+    //     YamlPrinter printer = new YamlPrinter(false);
+    //
+    //     System.out.println("METHOD 1:");
+    //     System.out.println(printer.output(method1));
 
-    System.out.println("METHOD 1:");
-    System.out.println(printer.output(method1));
-
-    int maxdepth = 100;
-    Term term1 = ParserTree.parse(method1);
+    boolean hashCons = false;
+    TermGenerator prod = new TermGenerator(hashCons);
+    int maxdepth = Integer.MAX_VALUE;
+    Term term1 = ParserTree.parse(method1, prod);
     TermPrinter.print(term1, maxdepth);
 
-    Term term2 = ParserTree.parse(method2);
+    Term term2 = ParserTree.parse(method2, prod);
     TermPrinter.print(term2, maxdepth);
 
-    Ranked1 ranked = new Ranked1();
-
-    Unranked1 a1 = new Unranked1(new alLCSS());
-    Unranked1 a2 = new Unranked1(new alSTM());
+    au1Ranked ranked = new au1Ranked(hashCons);
+    au1Unranked unranked = new au1Unranked(hashCons, new alLCSQ());
 
     // System.out.println("Ranked");
     // ranked.antiunify(term1, term2);
+    // ranked.printStore();
+    // ranked.printSubst();
 
-    System.out.println("LCSubstring");
-    a1.antiunify(term1, term2, 1);
-    auUtils.print2(a1.getSubst(), a1.getStore());
-
-    System.out.println("STM");
-    a2.antiunify(term1, term2, 1);
-    auUtils.print2(a2.getSubst(), a2.getStore());
-
-    // ranked.antiunify(term1, term2);
+    System.out.println();
+    System.out.println("Unranked LCSubsequence");
+    unranked.antiunify(term1, term2, 2);
+    unranked.printStore();
+    unranked.printSubst();
   }
 
-/***************************************************************
- *	TESTCASES
- **************************************************************/
+  /***************************************************************
+   *	TESTCASES
+   **************************************************************/
 
- private static void test13() {
-   // THE ISSUE IS THE REUSE OF THE SIMPLENAME
-   // RETURNVAL AND SETTER
-   String code1 = """
-   protected void UploadFile() {
-         int returnVal = chooserSave.showOpenDialog(this);
-         if (returnVal != JFileChooser.APPROVE_OPTION) {
-             return;
-         }
-         if (FTPConnection.GetStatus() != 4) {
-             FTPConnection.SetStatus(2);
-         }
-     }
-   """;
+  private static void benchmark() {
+    StringBuilder code1 = new StringBuilder("void test() {");
+    StringBuilder code2 = new StringBuilder("void test() {");
 
-   String code2 = """
-   private void loadProperty(){
-         final Method setter = propDescr.getWriteMethod();
-         if (setter != null) {
-             final Class parmType = setter.getParameterTypes()[0];
-         }
-     }
-   """;
+    for (int i = 1; i <= 1000; i++) {
+      code1.append("int a").append(" = ")
+      .append(i).append(";");
+      code2.append("int a").append(" = ")
+      .append(i + 1).append(";");
+    }
 
-   runAntiUnification(code1, code2);
- }
+    code1.append("}");
+    code2.append("}");
+
+    CallableDeclaration<?> method1 =
+      StaticJavaParser.parseMethodDeclaration(code1.toString());
+
+    CallableDeclaration<?> method2 =
+      StaticJavaParser.parseMethodDeclaration(code2.toString());
+
+    boolean hashCons = true;
+    int WARMUP = 100;
+    double RUNS = 100;
+
+    TermGenerator gen = new TermGenerator(hashCons);
+    Term t1 = ParserTree.parse(method1, gen);
+    Term t2 = ParserTree.parse(method2, gen);
+    au1Unranked auU1 = new au1Unranked(hashCons, new alSTM());
+
+    for (int i = 0; i < WARMUP; i++) {
+      auU1.antiunify(t1, t2, 1);
+    }
+
+    long start = System.nanoTime();
+    for (int i = 0; i < RUNS; i++) {
+      auU1.antiunify(t1, t2, 1);
+    }
+    double avg = (System.nanoTime() - start) / RUNS / 1000000000.0;
+    System.out.println(
+      "hashCons=" + hashCons + " avg=" + avg + " s"
+    );
+
+    hashCons = false;
+
+    TermGenerator gen2 = new TermGenerator(hashCons);
+    t1 = ParserTree.parse(method1, gen2);
+    t2 = ParserTree.parse(method2, gen2);
+    auU1 = new au1Unranked(hashCons, new alSTM());
+
+    for (int i = 0; i < WARMUP; i++) {
+      auU1.antiunify(t1, t2, 10);
+    }
+
+    start = System.nanoTime();
+    for (int i = 0; i < RUNS; i++) {
+      auU1.antiunify(t1, t2, 10);
+    }
+    avg = (System.nanoTime() - start) / RUNS / 1000000000.0;
+    System.out.println(
+      "hashCons=" + hashCons + " avg=" + avg + " s"
+    );
+  }
+
+  private static void test13() {
+    // THE ISSUE IS THE REUSE OF THE SIMPLENAME
+    // RETURNVAL AND SETTER
+    String code1 = """
+    protected void UploadFile() {
+          int returnVal = chooserSave.showOpenDialog(this);
+          if (returnVal != JFileChooser.APPROVE_OPTION) {
+              return;
+          }
+          if (FTPConnection.GetStatus() != 4) {
+              FTPConnection.SetStatus(2);
+          }
+      }
+    """;
+
+    String code2 = """
+    private void loadProperty(){
+          final Method setter = propDescr.getWriteMethod();
+          if (setter != null) {
+              final Class parmType = setter.getParameterTypes()[0];
+          }
+      }
+    """;
+
+    runAntiUnification(code1, code2);
+  }
 
   private static void test12() {
     // THE ISSUE IS THE REUSE OF THE SIMPLENAME

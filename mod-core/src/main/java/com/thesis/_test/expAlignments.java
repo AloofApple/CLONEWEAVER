@@ -1,10 +1,11 @@
 package com.thesis._test;
 
 import com.thesis._enum.eALIGN;
-import com.thesis._model.clone.ClonePair;
-import com.thesis._model.cwConfig;
 import com.thesis.clonedetection.CloneWeaver;
 import com.thesis.clonedetection.CloneWriter;
+import com.thesis.clonedetection._models.ClonePair;
+import com.thesis.clonedetection._models.cwConfig;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -37,7 +38,7 @@ public class expAlignments {
       }
 
       for (eALIGN strategy : eALIGN.values()) {
-        for (int maxBranch = 1; maxBranch <= 1; maxBranch++) {
+        for (int maxBranch = 2; maxBranch <= 2; maxBranch++) {
           System.out.println(
             "Running " + strategy + " , a=" + maxBranch
           );
@@ -52,7 +53,8 @@ public class expAlignments {
           for (Path repository : repositories) {
             List<ClonePair> clones = cloneWeaver.detect(
               repository,
-              config
+              config,
+              true
             );
             allClones.addAll(clones);
           }

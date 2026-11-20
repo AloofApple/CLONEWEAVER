@@ -66,7 +66,13 @@
 	</build>
 
 	<dependencies>
-
+	
+  	<dependency>
+      <groupId>org.fusesource.jansi</groupId>
+      <artifactId>jansi</artifactId>
+      <version>2.4.2</version>
+  	</dependency>
+  	
 		<dependency>
 			<groupId>org.duckdb</groupId>
 			<artifactId>duckdb_jdbc</artifactId>

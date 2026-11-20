@@ -1,19 +1,20 @@
 package com.thesis.clonedetection;
 
-import com.thesis._model.cwConfig;
-import com.thesis._model.clone.Candidate;
-import com.thesis._model.clone.ClonePair;
-
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 
+import com.thesis.clonedetection._models.Candidate;
+import com.thesis.clonedetection._models.ClonePair;
+import com.thesis.clonedetection._models.cwConfig;
+
 public final class CloneWeaver {
 
-  public List<ClonePair> detect(Path source, cwConfig config)
+  public List<ClonePair> detect(Path source, cwConfig config
+    , boolean hashCons)
   throws IOException {
 
-    List<Candidate> methods = ParserRepo.parse(source);
+    List<Candidate> methods = ParserRepo.parse(source, hashCons);
     dtA detector = createDetector(config);
     List<ClonePair> clones = detector.findClones(methods);
 

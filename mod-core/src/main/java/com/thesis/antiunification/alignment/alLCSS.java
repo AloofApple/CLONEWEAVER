@@ -1,18 +1,18 @@
-package com.thesis.alignment;
+package com.thesis.antiunification.alignment;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-import com.thesis._model.term.Match1;
-
-import com.thesis._model.term.Term;
+import com.thesis.antiunification._models.Term;
+import com.thesis.antiunification._models.Match;
 
 public class alLCSS implements alI {
-
+  static final boolean DEBUG = false;
+  
 	// 0 based index
-	public Set<List<Match1>> align(Term[] s1, Term[] s2,
+	public Set<List<Match>> align(Term[] s1, Term[] s2,
 			int max) {
 		int m = s1.length;
 		int n = s2.length;
@@ -31,16 +31,16 @@ public class alLCSS implements alI {
 			}
 		}
 
-		Set<List<Match1>> results = new LinkedHashSet<>();
+		Set<List<Match>> results = new LinkedHashSet<>();
 
 		if (longest > 0) {
 			for (int i = 1; i <= m; i++) {
 				for (int j = 1; j <= n; j++) {
 					if (dp[i][j] == longest) {
-						List<Match1> alignment = new ArrayList<>();
+						List<Match> alignment = new ArrayList<>();
 
 						for (int k = longest - 1; k >= 0; k--) {
-							alignment.add(new Match1(i - 1 - k,
+							alignment.add(new Match(i - 1 - k,
 									j - 1 - k));
 						}
 

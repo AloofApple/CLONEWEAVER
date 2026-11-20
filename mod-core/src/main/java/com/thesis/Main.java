@@ -1,12 +1,12 @@
 package com.thesis;
 
 import com.thesis._enum.*;
-import com.thesis._model.clone.Candidate;
-import com.thesis._model.clone.ClonePair;
 import com.thesis.clonedetection.CloneWriter;
 import com.thesis.clonedetection.dtA;
 import com.thesis.clonedetection.dtRanked1;
 import com.thesis.clonedetection.dtUnranked1;
+import com.thesis.clonedetection._models.Candidate;
+import com.thesis.clonedetection._models.ClonePair;
 import com.thesis.clonedetection.ParserRepo;
 
 import java.io.IOException;
@@ -88,7 +88,7 @@ public class Main implements Callable<Integer> {
 		if (phase == ePHASE.BOTH || phase == ePHASE.PREPROCESS ) {
 			System.out.println("[I] process: " + inP);
 
-			List<Candidate> methods = ParserRepo.parse(inP);
+			List<Candidate> methods = ParserRepo.parse(inP, true);
 
 			try {
 				ParserRepo.saveCache(methods, repoName);

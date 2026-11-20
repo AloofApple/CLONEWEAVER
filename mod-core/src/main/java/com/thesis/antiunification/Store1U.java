@@ -1,0 +1,70 @@
+package com.thesis.antiunification;
+
+import com.thesis.antiunification._models.HedgePair;
+import com.thesis.antiunification._models.Term;
+import com.thesis.antiunification._models.Variable;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.ArrayList;
+
+public final class Store1U {
+
+  private final Map<HedgePair, Variable> store =
+    new HashMap<>();
+  private int varCounter = 0;
+
+  public Variable get(HedgePair pair) {
+    return store.get(pair);
+  }
+
+  public Variable getOrCreate(HedgePair pair) {
+    return store.computeIfAbsent(pair, p ->
+      new Variable(varCounter++, p.size())
+    );
+  }
+
+  public Variable freshVariable() {
+    return new Variable(varCounter++);
+  }
+
+  public void clear() {
+    store.clear();
+    varCounter = 0;
+  }
+
+  public Map<HedgePair, Variable> getStore() {
+    return store;
+  }
+
+  public void print() {
+    System.out.println("\n STORE");
+
+    var entries = new ArrayList<>(store.entrySet());
+    entries.sort(
+      Map.Entry.comparingByValue(
+        Comparator.comparingInt(Variable::id)
+      )
+    );
+
+    for (Map.Entry<HedgePair, Variable> entry : entries) {
+      Variable var = entry.getValue();
+      HedgePair pair = entry.getKey();
+
+      if (pair.sameTops()) {
+        continue;
+      }
+
+      System.out.println(var.top());
+      System.out.println(
+        " [L] " +
+          pair.summarizeLeft() +
+          "\n" +
+          " [R] " +
+          pair.summarizeRight()
+      );
+    }
+  }
+}
