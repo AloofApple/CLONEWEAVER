@@ -71,6 +71,7 @@ public final class au1Unranked {
    * RULES
    **************************************************************/
 
+  //TODO: Maybe reverse alignments so no collection reverse is needed.
   private void decompose(
     Variable var,
     Term[] left,
@@ -182,26 +183,6 @@ public final class au1Unranked {
    * CREATE GENERALIZATION
    **************************************************************/
 
-  public static List<pGen> createGens(
-    Map<Variable, List<List<Term>>> subs
-  ) {
-    return createGens(subs, Integer.MAX_VALUE);
-  }
-
-  public static List<pGen> createGens(
-    Map<Variable, List<List<Term>>> subs,
-    int max
-  ) {
-    List<pGen> pGens = new ArrayList<>();
-    Variable X0 = new Variable(0);
-
-    for (pGen gen : processTerm(X0, subs, max)) {
-      pGens.add(gen);
-    }
-
-    return pGens;
-  }
-
   public static pGen pickBest(List<pGen> gens) {
     pGen best = null;
     int bestDiff = Integer.MAX_VALUE;
@@ -216,90 +197,6 @@ public final class au1Unranked {
     }
 
     return best;
-  }
-
-  // X0 -> [[Root(X1)]] <-- Start here
-  // X1 -> [[Modifier:public, SimpleName:add, VoidType:void, BlockStmt(X3)]]
-  // X3 -> [[X4, ExpressionStmt(X5)], [X6, ExpressionStmt(X7), X8],
-  // [ExpressionStmt(X9), X10]]
-  private static List<pGen> processTerm(
-    Term term,
-    Map<Variable, List<List<Term>>> subs,
-    int max
-  ) {
-    // Process Variable
-    if (term instanceof Variable v) {
-      List<List<Term>> alternatives = subs.get(v);
-
-      if (alternatives == null) {
-        return List.of(pGen.placeholder(v)); // unsubstituted =
-        // placeholder
-      }
-
-      List<pGen> result = new ArrayList<>();
-
-      for (List<Term> alt : alternatives) {
-        result.addAll(processHedge(alt, subs, max));
-      }
-
-      return result;
-
-      // Process Term
-    } else {
-      return processHedge(term.args(), subs, max);
-    }
-  }
-
-  private static List<pGen> processHedge(
-    List<Term> terms,
-    Map<Variable, List<List<Term>>> subs,
-    int max
-  ) {
-    List<pGen> gens = List.of(pGen.EMPTY);
-
-    for (Term t : terms) {
-      gens = product(gens, processTerm(t, subs, max), max);
-    }
-
-    return gens;
-  }
-
-  private static List<pGen> processHedge(
-    Term[] terms,
-    Map<Variable, List<List<Term>>> subs,
-    int max
-  ) {
-    List<pGen> gens = List.of(pGen.EMPTY);
-
-    for (Term t : terms) {
-      gens = product(gens, processTerm(t, subs, max), max);
-    }
-
-    return gens;
-  }
-
-  private static List<pGen> product(
-    List<pGen> left,
-    List<pGen> right,
-    int max
-  ) {
-    long full = (long) left.size() * right.size();
-    List<pGen> result = new ArrayList<>(
-      (int) Math.min(full, max)
-    );
-
-    outer: for (pGen a : left) {
-      for (pGen b : right) {
-        if (result.size() >= max) {
-          System.out.println("Too much combinations" + full);
-          break outer;
-        }
-        pGen combined = a.combine(b);
-        result.add(combined);
-      }
-    }
-
-    return result;
   }
 
   /***************************************************************

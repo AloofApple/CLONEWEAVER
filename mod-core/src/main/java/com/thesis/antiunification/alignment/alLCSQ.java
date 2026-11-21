@@ -33,7 +33,7 @@ public class alLCSQ implements alI {
 		}
 
 		Set<List<Match>> results = new LinkedHashSet<>();
-
+		List<List<Match>>[][] sCache = new List[m + 1][n + 1];
 		backtrack(dp, s1, s2, m, n, new ArrayList<>(), results,
 				max);
 

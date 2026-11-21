@@ -22,7 +22,7 @@ public class dtUnranked1 extends dtA {
   ) {
     this(maxBranch, theta, strategy, true);
   }
-  
+
   public dtUnranked1(
     int maxBranch,
     double theta,
@@ -44,7 +44,7 @@ public class dtUnranked1 extends dtA {
       this.hashCons,
       getStrategy(this.rigidity)
     );
-//     au.antiunify(ast1, ast2, maxBranch);
+    au.antiunify(ast1, ast2, maxBranch);
 //
 //     pGen gen = au.getGen();
 //     int diffs = gen.differences();

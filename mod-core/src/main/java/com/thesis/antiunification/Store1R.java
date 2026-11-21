@@ -49,6 +49,7 @@ public final class Store1R {
       TermPair pair = entry.getKey();
       Variable var = entry.getValue();
 
+      //TODO: print if children are not equal
       if (pair.left().top().equals(pair.right().top())) {
         continue;
       }
