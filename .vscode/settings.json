@@ -1,0 +1,17 @@
+{
+    "java.project.resourceFilters": [
+        "node_modules",
+        "\\.git",
+        "data",
+        "myfolder"
+    ],
+    "java.import.exclusions": [
+        "**/node_modules/**",
+        "**/.metadata/**",
+        "**/archetype-resources/**",
+        "**/META-INF/maven/**",
+        "**/data/**",
+        "**/_tmp/**",
+        "**/_tools/**"
+    ]
+}

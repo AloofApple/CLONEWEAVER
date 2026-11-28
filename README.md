@@ -2,6 +2,10 @@
 
 ## Commands
 ```
+cd mod-core
+MAVEN_OPTS="-Xmx4g -XX:+HeapDumpOnOutOfMemoryError" mvn compile exec:java -Dexec.mainClass="com.thesis.test.expAccuracy"
+```
+```
 mvn wrapper:wrapper
 ```
 

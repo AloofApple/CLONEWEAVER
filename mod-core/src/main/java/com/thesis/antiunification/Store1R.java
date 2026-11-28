@@ -1,9 +1,11 @@
 package com.thesis.antiunification;
 
-import com.thesis.antiunification._models.TermPair;
-import com.thesis.antiunification._models.Variable;
 import java.util.HashMap;
 import java.util.Map;
+
+import com.thesis.antiunification.term.TermPair;
+import com.thesis.antiunification.term.Variable;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 

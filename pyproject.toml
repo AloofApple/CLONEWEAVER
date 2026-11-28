@@ -4,3 +4,21 @@ indent-style = "space"
 [tool.ruff]
 indent-width = 2
 line-length = 64
+extend-exclude = [
+  "data",
+  "_tools",
+  "_tmp",
+]
+
+[tool.basedpyright]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+exclude = [
+  "**/node_modules",
+  "**/__pycache__",
+  "**/.*",
+  "data",
+  "_tools",
+  "_tmp",
+]

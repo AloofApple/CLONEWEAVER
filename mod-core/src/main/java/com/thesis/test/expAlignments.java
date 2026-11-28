@@ -1,0 +1,72 @@
+package com.thesis.test;
+
+import com.thesis.antiunification.clonedetection.ClonePair;
+import com.thesis.antiunification.clonedetection.CloneWeaver;
+import com.thesis.antiunification.clonedetection.cwConfig;
+import com.thesis.enums.*;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import me.tongfei.progressbar.ProgressBar;
+
+public class expAlignments {
+
+  private static final Path REPOS = Path.of(
+    "../data/input/runtimetree.txt"
+  );
+  private static final Path OUTPUT = Path.of(
+    "../data/output/alignments"
+  );
+
+  private static final int MAX = 1000;
+  private static final int[] BEAMWIDTHS = {
+    1, 2, 4, 8, 16, 32, 64,
+  };
+
+  public static void main(String[] args) throws IOException {
+    Files.createDirectories(OUTPUT);
+
+    List<Path> repositories = Files.readAllLines(REPOS)
+      .stream()
+      .map(String::trim)
+      .filter(line -> !line.isEmpty())
+      .map(Path::of)
+      .toList();
+
+    for (eALIGN strategy : eALIGN.values()) {
+      for (eBEAMMODE beamMode : eBEAMMODE.values()) {
+        for (int beamWidth : BEAMWIDTHS) {
+          cwConfig config = new cwConfig()
+            .setAUtype(eAUT.U1)
+            .setTheta(0.0)
+            .setAlignment(strategy)
+            .setMaxBranch(MAX)
+            .setBeamWidth(beamWidth)
+            .setBeamMode(beamMode);
+
+          CloneWeaver cw = new CloneWeaver(config);
+
+          List<ClonePair> allClones = new ArrayList<>();
+          String label =
+            strategy + " " + beamMode + " k=" + beamWidth;
+          for (Path repo : ProgressBar.wrap(
+            repositories,
+            label
+          )) {
+            allClones.addAll(cw.detect(repo, config));
+          }
+
+          String name = "%s_%s_a%d_k%d.csv".formatted(
+            strategy,
+            beamMode,
+            MAX,
+            beamWidth
+          );
+          cw.writeCsv(allClones, OUTPUT.resolve(name));
+        }
+      }
+    }
+  }
+}

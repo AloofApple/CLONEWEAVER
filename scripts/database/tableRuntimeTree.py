@@ -28,8 +28,8 @@ if __name__ == "__main__":
     second = functions.iloc[i + 1]
 
     pairs.append({
-      "FUNCTIONIDONE": int(first["ID"]),
-      "FUNCTIONIDTWO": int(second["ID"]),
+      "FUNCTION_ID_ONE": int(first["ID"]),
+      "FUNCTION_ID_TWO": int(second["ID"]),
       "TREESIZE": first["TREESIZE"] + second["TREESIZE"]
     })
 

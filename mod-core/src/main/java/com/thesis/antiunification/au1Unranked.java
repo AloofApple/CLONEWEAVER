@@ -1,26 +1,33 @@
 package com.thesis.antiunification;
 
-import com.thesis.antiunification._models.AUPH;
-import com.thesis.antiunification._models.HedgePair;
-import com.thesis.antiunification._models.Match;
-import com.thesis.antiunification._models.Term;
-import com.thesis.antiunification._models.Variable;
-import com.thesis.antiunification._models.pGen;
-import com.thesis.antiunification.alignment.alI;
-import com.thesis.antiunification.alignment.alLCSQ;
+import com.thesis.enums.eBEAMMODE;
+import com.thesis.antiunification.alignment.*;
+import com.thesis.antiunification.term.AUPH;
+import com.thesis.antiunification.term.HedgePair;
+import com.thesis.antiunification.term.Match;
+import com.thesis.antiunification.term.Term;
+import com.thesis.antiunification.term.Variable;
+import com.thesis.antiunification.term.pGen;
+
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Deque;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
-import java.util.Comparator;
+import java.util.TreeMap;
 
 public final class au1Unranked {
 
+  private static final boolean DEBUG = false;
+
+  private final eBEAMMODE beamMode;
+  private final Random random = new Random(4L);
   private final boolean hashCons;
   private final alI strategy;
   private final Deque<AUPH> worklist = new ArrayDeque<>();
@@ -30,22 +37,29 @@ public final class au1Unranked {
   private Variable X0;
 
   public au1Unranked() {
-    this(true, new alLCSQ());
+    this(true, new alSTM(), eBEAMMODE.BEST);
   }
 
   public au1Unranked(boolean hashCons, alI strategy) {
+    this(hashCons, strategy, eBEAMMODE.BEST);
+  }
+
+  public au1Unranked(
+    boolean hashCons,
+    alI strategy,
+    eBEAMMODE beamMode
+  ) {
     this.hashCons = hashCons;
     this.strategy = strategy;
+    this.beamMode = beamMode;
   }
 
   public void antiunify(Term left, Term right, int maxbranch) {
     resetState();
-    X0 = store.freshVariable();
-    Variable X1 = store.freshVariable();
-    subst.put(X0, List.of(List.of(new Term("Root", X1))));
-    worklist.add(
-      new AUPH(X1, left.args(), right.args(), hashCons)
-    );
+    Term[] leftH = new Term[] { left };
+    Term[] rightH = new Term[] { right };
+    X0 = store.getOrCreate(new HedgePair(leftH, rightH));
+    worklist.add(new AUPH(X0, leftH, rightH, hashCons));
 
     while (!worklist.isEmpty()) {
       AUPH aup = worklist.poll();
@@ -55,7 +69,7 @@ public final class au1Unranked {
       Term[] hedge2 = termPair.right();
       Variable var = aup.variable();
 
-      Set<List<Match>> alignment = strategy.align(
+      List<List<Match>> alignment = strategy.align(
         hedge1,
         hedge2,
         maxbranch
@@ -71,12 +85,11 @@ public final class au1Unranked {
    * RULES
    **************************************************************/
 
-  //TODO: Maybe reverse alignments so no collection reverse is needed.
   private void decompose(
     Variable var,
     Term[] left,
     Term[] right,
-    Set<List<Match>> alignments
+    List<List<Match>> alignments
   ) {
     List<List<Term>> alternatives = new ArrayList<>();
 
@@ -102,7 +115,11 @@ public final class au1Unranked {
         if (lArgs.length == 0 && rArgs.length == 0) {
           gen.add(new Term(left[i].top()));
         } else {
-          HedgePair pair = new HedgePair(lArgs, rArgs, hashCons);
+          HedgePair pair = new HedgePair(
+            lArgs,
+            rArgs,
+            hashCons
+          );
           Variable newVar = store.get(pair);
 
           if (newVar != null) {
@@ -183,20 +200,79 @@ public final class au1Unranked {
    * CREATE GENERALIZATION
    **************************************************************/
 
-  public static pGen pickBest(List<pGen> gens) {
-    pGen best = null;
-    int bestDiff = Integer.MAX_VALUE;
+  public pGen getGen(Term left, Term right, int max, int k) {
+    antiunify(left, right, max);
 
-    for (pGen g : gens) {
-      int diff = g.differences();
+    List<pGen> beam = List.of(pGen.empty(X0));
+    List<pGen> gens = new ArrayList<>();
 
-      if (diff < bestDiff) {
-        best = g;
-        bestDiff = diff;
+    while (!beam.isEmpty()) {
+      List<pGen> next = new ArrayList<>();
+
+      for (pGen g : beam) {
+        Variable v = g.todoVars().iterator().next();
+
+        List<List<Term>> alts = subst.get(v);
+
+        if (alts == null) {
+          addGen(g.addVariable(v), next, gens);
+        } else {
+          for (List<Term> alt : alts) {
+            addGen(g.addAlt(v, alt), next, gens);
+          }
+        }
       }
+
+      if (DEBUG) {
+        System.out.println(
+          "\nCandidates (%d)".formatted(beam.size())
+        );
+        for (var candidate : beam) {
+          System.out.println(" " + candidate);
+        }
+      }
+
+      beam = pickBest(next, k);
     }
 
-    return best;
+    return pickBest(gens, 1).get(0);
+  }
+
+  private List<pGen> pickBest(List<pGen> candidates, int k) {
+    if (candidates.size() <= k) {
+      return candidates;
+    }
+
+    switch (beamMode) {
+      case RANDOM -> {
+        List<pGen> shuffled = new ArrayList<>(candidates);
+        Collections.shuffle(shuffled, random);
+        return new ArrayList<>(shuffled.subList(0, k));
+      }
+      default -> {
+        candidates.sort(
+          Comparator.comparingInt(pGen::differences)
+        );
+
+        return new ArrayList<>(candidates.subList(0, k));
+      }
+    }
+  }
+
+  private void addGen(
+    pGen g,
+    List<pGen> next,
+    List<pGen> gens
+  ) {
+    if (g.isDone()) {
+      gens.add(g);
+    } else {
+      next.add(g);
+    }
+  }
+
+  public Map<String, Integer> getTypes(pGen gen) {
+    return store.getTypes(gen);
   }
 
   /***************************************************************

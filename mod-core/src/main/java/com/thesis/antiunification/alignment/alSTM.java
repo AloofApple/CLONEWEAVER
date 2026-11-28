@@ -1,15 +1,16 @@
 package com.thesis.antiunification.alignment;
 
-import com.thesis.antiunification._models.Match;
-import com.thesis.antiunification._models.Term;
-import com.thesis.antiunification._models.TermPair;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.checkerframework.checker.units.qual.C;
+
+import com.thesis.antiunification.term.Match;
+import com.thesis.antiunification.term.Term;
+import com.thesis.antiunification.term.TermPair;
 
 /***************************************************************
  * SIMPLE TREE MATCHING ALGORITHM
@@ -18,14 +19,16 @@ import java.util.Set;
 public class alSTM implements alI {
 
   static final boolean DEBUG = false;
-  private static int alignCalls = 0;
-  private static int backtrackCalls = 0;
+  private static int A = 0;
+  private static int B = 0;
 
   @Override
-  public Set<List<Match>> align(Term[] s1, Term[] s2, int max) {
-    if (DEBUG) alignCalls++;
-
-    Map<TermPair, Integer> wCache = new HashMap<>();
+  public List<List<Match>> align(
+    Term[] s1,
+    Term[] s2,
+    int max
+  ) {
+    if (DEBUG) A++;
 
     int m = s1.length;
     int n = s2.length;
@@ -33,9 +36,11 @@ public class alSTM implements alI {
     int[][] w = new int[m + 1][n + 1];
     int[][] dp = new int[m + 1][n + 1];
 
+    Map<TermPair, Integer> cache = new HashMap<>();
+
     for (int i = 1; i <= m; i++) {
       for (int j = 1; j <= n; j++) {
-        w[i][j] = STM(s1[i - 1], s2[j - 1], wCache);
+        w[i][j] = STM(s1[i - 1], s2[j - 1], cache);
         dp[i][j] = Math.max(
           Math.max(dp[i][j - 1], dp[i - 1][j]),
           dp[i - 1][j - 1] + w[i][j]
@@ -43,25 +48,18 @@ public class alSTM implements alI {
       }
     }
 
-    List<List<Match>>[][] sCache = new List[m + 1][n + 1];
-    Set<List<Match>> results = new LinkedHashSet<>();
-    List<List<Match>> paths = backtrack(
+    List<List<Match>> result = new Track(
       dp,
       w,
-      m,
-      n,
       max,
-      sCache
-    );
+      new List[m + 1][n + 1]
+    ).back(m, n);
 
-    for (List<Match> path : paths) {
-      List<Match> solution = new ArrayList<>(path);
-      Collections.reverse(solution);
-      results.add(solution);
-      if (results.size() >= max) break;
+    if (DEBUG) {
+      System.out.println(result);
     }
 
-    return results;
+    return result;
   }
 
   public int STM(Term a, Term b, Map<TermPair, Integer> cache) {
@@ -99,92 +97,71 @@ public class alSTM implements alI {
 
     result = prev[n] + 1;
     cache.put(key, result);
+
     return result;
   }
 
-  private static List<List<Match>> backtrack(
+  private record Track(
     int[][] dp,
     int[][] w,
-    int i,
-    int j,
     int max,
     List<List<Match>>[][] cache
   ) {
-    if (DEBUG) {
-      backtrackCalls++;
-
-      if (backtrackCalls % 1000000 == 0) {
-        System.out.println(
+    List<List<Match>> back(int i, int j) {
+      if (DEBUG && B++ % 1000 == 0) {
+        System.out.printf(
           """
-            align=%s backtrack=%s dp=[%d][%d]
-          """.formatted(
-            alignCalls,
-            backtrackCalls,
-            dp.length,
-            dp[0].length
-          )
+            align=%s backtrack=%s dp=[%d][%d]%n
+          """.formatted(A, B, dp.length, dp[0].length)
         );
       }
-    }
 
-    if (cache[i][j] != null) return cache[i][j];
-
-    if (i == 0 || j == 0) {
-      List<List<Match>> base = new ArrayList<>(1);
-      base.add(Collections.emptyList());
-      cache[i][j] = base;
-      return base;
-    }
-
-    Set<List<Match>> cell = new LinkedHashSet<>();
-
-    if (w[i][j] > 0 && dp[i][j] == dp[i - 1][j - 1] + w[i][j]) {
-      for (List<Match> suffix : backtrack(
-        dp,
-        w,
-        i - 1,
-        j - 1,
-        max,
-        cache
-      )) {
-        List<Match> path = new ArrayList<>(suffix.size() + 1);
-        path.add(new Match(i - 1, j - 1));
-        path.addAll(suffix);
-        cell.add(path);
-        if (cell.size() >= max) break;
+      if (cache[i][j] != null) {
+        return cache[i][j];
       }
-    }
 
-    if (dp[i - 1][j] == dp[i][j]) {
-      for (List<Match> suffix : backtrack(
-        dp,
-        w,
-        i - 1,
-        j,
-        max,
-        cache
-      )) {
-        cell.add(suffix);
-        if (cell.size() >= max) break;
+      if (i == 0 || j == 0) {
+        return (cache[i][j] = List.of(List.of()));
       }
-    }
 
-    if (dp[i][j - 1] == dp[i][j]) {
-      for (List<Match> suffix : backtrack(
-        dp,
-        w,
-        i,
-        j - 1,
-        max,
-        cache
-      )) {
-        cell.add(suffix);
-        if (cell.size() >= max) break;
+      Set<List<Match>> cell = new LinkedHashSet<>();
+
+      if (
+        w[i][j] > 0 && dp[i][j] == dp[i - 1][j - 1] + w[i][j]
+      ) {
+        for (List<Match> suffix : back(i - 1, j - 1)) {
+          if (cell.size() >= max) break;
+          List<Match> path = new ArrayList<>(suffix);
+          path.add(new Match(i - 1, j - 1));
+          cell.add(path);
+        }
       }
-    }
 
-    List<List<Match>> result = new ArrayList<>(cell);
-    cache[i][j] = result;
-    return result;
+      if (cell.size() < max && dp[i - 1][j] == dp[i][j]) {
+        for (List<Match> suffix : back(i - 1, j)) {
+          if (cell.size() >= max) break;
+          cell.add(suffix);
+        }
+      }
+
+      if (cell.size() < max && dp[i][j - 1] == dp[i][j]) {
+        for (List<Match> suffix : back(i, j - 1)) {
+          if (cell.size() >= max) break;
+          cell.add(suffix);
+        }
+      }
+
+      if (DEBUG && cell.size() > 100000) {
+        System.out.printf(
+          "CELL: (%d,%d) | paths=%d | dp=%d%n",
+          i,
+          j,
+          cell.size(),
+          dp[i][j]
+        );
+      }
+
+      return (cache[i][j] = new ArrayList<>(cell));
+    }
   }
 }

@@ -18,7 +18,7 @@
 
 	<modules>
 		<module>mod-core</module>
-		<module>mod-evalruntime</module>
+		<module>mod-benchmark</module>
 	</modules>
 
 	<build>

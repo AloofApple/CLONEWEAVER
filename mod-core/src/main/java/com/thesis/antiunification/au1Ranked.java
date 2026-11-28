@@ -1,10 +1,5 @@
 package com.thesis.antiunification;
 
-import com.thesis.antiunification._models.AUPT;
-import com.thesis.antiunification._models.Term;
-import com.thesis.antiunification._models.TermPair;
-import com.thesis.antiunification._models.Variable;
-import com.thesis.antiunification._models.pGen;
 import java.util.ArrayDeque;
 import java.util.Comparator;
 import java.util.Deque;
@@ -12,6 +7,13 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
+
+import com.thesis.antiunification.term.AUPT;
+import com.thesis.antiunification.term.Term;
+import com.thesis.antiunification.term.TermPair;
+import com.thesis.antiunification.term.Variable;
+import com.thesis.antiunification.term.pGen;
+
 import java.util.ArrayList;
 
 // Always add a AUP to the store.
@@ -32,7 +34,7 @@ public final class au1Ranked {
 
   public void antiunify(Term left, Term right) {
     resetState();
-    X0 = store.freshVariable();
+    X0 = store.put(new TermPair(left, right, hashCons));
     worklist.add(new AUPT(X0, left, right, hashCons));
 
     while (!worklist.isEmpty()) {
@@ -93,6 +95,11 @@ public final class au1Ranked {
 
   public pGen getGen(Term t1, Term t2) {
     antiunify(t1, t2);
+
+    Term root = subst.get(X0);
+    if (root == null) {
+      return new pGen(Set.of(X0));
+    }
 
     Set<Variable> vars = new HashSet<>();
     Deque<Term> worklist = new ArrayDeque<>();
