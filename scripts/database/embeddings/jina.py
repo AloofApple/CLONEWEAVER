@@ -10,8 +10,8 @@ from tqdm import tqdm
 # CONFIG
 ################################################################
 
-DB_PATH = Path("../data/_dbs/hpc.duckdb")
-FUNCTIONS_DIR = Path("../data/_functions")
+DB_PATH = Path("data/_dbs/hpc.duckdb")
+FUNCTIONS_DIR = Path("data/_functions")
 BATCH_SIZE = 4
 TABLE = "hpc.main.EMBEDDINGS"
 
