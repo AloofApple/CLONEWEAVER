@@ -1,9 +1,5 @@
 package com.thesis.antiunification.term;
 
-import java.util.Arrays;
-import java.util.Objects;
-import java.util.StringJoiner;
-
 public class TermPair {
   private final Term left;
   private final Term right;

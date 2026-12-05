@@ -1,7 +1,6 @@
 package com.thesis.antiunification.term;
 
 import java.util.Arrays;
-import java.util.Objects;
 import java.util.StringJoiner;
 
 public class HedgePair {

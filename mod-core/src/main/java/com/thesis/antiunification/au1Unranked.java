@@ -1,6 +1,5 @@
 package com.thesis.antiunification;
 
-import com.thesis.enums.eBEAMMODE;
 import com.thesis.antiunification.alignment.*;
 import com.thesis.antiunification.term.AUPH;
 import com.thesis.antiunification.term.HedgePair;
@@ -8,7 +7,7 @@ import com.thesis.antiunification.term.Match;
 import com.thesis.antiunification.term.Term;
 import com.thesis.antiunification.term.Variable;
 import com.thesis.antiunification.term.pGen;
-
+import com.thesis.enums.eBEAMMODE;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -19,8 +18,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-import java.util.Set;
-import java.util.TreeMap;
 
 public final class au1Unranked {
 
@@ -209,16 +206,16 @@ public final class au1Unranked {
     while (!beam.isEmpty()) {
       List<pGen> next = new ArrayList<>();
 
-      for (pGen g : beam) {
-        Variable v = g.todoVars().iterator().next();
+      for (pGen gen : beam) {
+        Variable v = gen.todoVars().iterator().next();
 
         List<List<Term>> alts = subst.get(v);
 
         if (alts == null) {
-          addGen(g.addVariable(v), next, gens);
+          addStep(gen.addVariable(v), next, gens);
         } else {
           for (List<Term> alt : alts) {
-            addGen(g.addAlt(v, alt), next, gens);
+            addStep(gen.addAlt(v, alt), next, gens);
           }
         }
       }
@@ -227,8 +224,8 @@ public final class au1Unranked {
         System.out.println(
           "\nCandidates (%d)".formatted(beam.size())
         );
-        for (var candidate : beam) {
-          System.out.println(" " + candidate);
+        for (pGen gen : beam) {
+          System.out.println(" " + gen);
         }
       }
 
@@ -259,7 +256,7 @@ public final class au1Unranked {
     }
   }
 
-  private void addGen(
+  private void addStep(
     pGen g,
     List<pGen> next,
     List<pGen> gens

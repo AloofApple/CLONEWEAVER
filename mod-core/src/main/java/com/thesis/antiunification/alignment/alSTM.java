@@ -6,7 +6,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import org.checkerframework.checker.units.qual.C;
 
 import com.thesis.antiunification.term.Match;
 import com.thesis.antiunification.term.Term;

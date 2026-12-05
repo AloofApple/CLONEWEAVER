@@ -1,6 +1,6 @@
 package com.thesis.antiunification.term;
 
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -21,8 +21,8 @@ public record pGen(Set<Variable> vars, Set<Variable> todoVars) {
     Variable expanded,
     List<Term> alternative
   ) {
-    Set<Variable> newVars = new HashSet<>(vars);
-    Set<Variable> newTodo = new HashSet<>(todoVars);
+    Set<Variable> newVars = new LinkedHashSet<>(vars);
+    Set<Variable> newTodo = new LinkedHashSet<>(todoVars);
 
     newTodo.remove(expanded);
 
@@ -51,10 +51,10 @@ public record pGen(Set<Variable> vars, Set<Variable> todoVars) {
   }
 
   public pGen addVariable(Variable v) {
-    Set<Variable> newVars = new HashSet<>(vars);
+    Set<Variable> newVars = new LinkedHashSet<>(vars);
     newVars.add(v);
 
-    Set<Variable> newTodo = new HashSet<>(todoVars);
+    Set<Variable> newTodo = new LinkedHashSet<>(todoVars);
     newTodo.remove(v);
 
     return new pGen(newVars, newTodo);
@@ -71,8 +71,10 @@ public record pGen(Set<Variable> vars, Set<Variable> todoVars) {
 
   @Override
   public String toString() {
-    return """
-    pGen(cost = %d, vars = %s, todoVars = %s)
-    """.formatted(differences(), vars, todoVars);
+    return "pGen(cost = %d, vars = %s, todoVars = %s)".formatted(
+      differences(),
+      vars,
+      todoVars
+    );
   }
 }

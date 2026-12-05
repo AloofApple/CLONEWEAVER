@@ -6,79 +6,105 @@ set -euo pipefail
 ################################################################
 
 NAME="${1:-clones}"
-NICAD_CONFIG="${2:-0.50}" # 0 is 100% similar, difference threshold.
-PROJECT_INPUT="${3:-}"
-STAGE="${4:-both}"     		# preprocess or compare or both
+CONFIG="${2:-0.50}" # 0 is 100% similar, difference threshold.
+INPUT="${3:-}"
+STAGE="${4:-both}" # preprocess or compare or both
 
-RR="$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )/.." &> /dev/null && pwd )"
-NICAD_DIR="${RR}/tools/Nicad"
-PROJECTSDIR="${RR}/tools/input.txt"
-OUTDIR="${RR}/data/clones/nicad"
+ROOT="$(
+  cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." \
+    &>/dev/null && pwd
+)"
+DIR_NICAD="${ROOT}/_tools/Nicad"
+FILE_CONV="${ROOT}/scripts/conversion/cnvNICAD.py"
+DIR_OUT="${ROOT}/data/output/accuracy/nicad"
 
-TEMPDIR="$OUTDIR/tmp"
-OUTPUT="$OUTDIR/$NAME.xml"
-
-################################################################
-#	Script
-################################################################
-
-if [[ -n "$PROJECT_INPUT" ]]; then
-    FOLDERS=("$PROJECT_INPUT")
+if [[ -n "${TMPDIR:-}" ]]; then
+  DIR_TMP="${TMPDIR}/tmp_${NAME}_$$"
 else
-    mapfile -t FOLDERS < "$PROJECTSDIR"
+  DIR_TMP="${ROOT}/scratch/tmp_${NAME}_$$"
+  if [[ "$STAGE" == "both" ]]; then
+    trap 'rm -rf "$DIR_TMP"' EXIT
+  fi
 fi
 
-mkdir -p "$OUTDIR" "$TEMPDIR"
+DIR_NICADCLONES="${DIR_TMP}/nicadclones"
+FILE_OUT="${DIR_OUT}/${NAME}.xml"
+
+################################################################
+# Script
+################################################################
+
+FOLDERS=()
+if [[ -d "$INPUT" ]]; then
+  FOLDERS=("$(realpath "$INPUT")")
+elif [[ -f "$INPUT" ]]; then
+  mapfile -t FOLDERS <"$INPUT"
+  for i in "${!FOLDERS[@]}"; do
+    FOLDERS[$i]="${ROOT}/${FOLDERS[$i]}"
+  done
+fi
+
+mkdir -p "$DIR_OUT" "$DIR_NICADCLONES"
 
 for i in "${!FOLDERS[@]}"; do
-    if [[ "$STAGE" == "preprocess" || "$STAGE" == "both" ]]; then
-        folder="${FOLDERS[$i]}"
-        folder_name="$(basename "$folder")"
+  folder="${FOLDERS[$i]}"
+  name="$(basename "$folder")"
+  dirNicadClones="${DIR_NICADCLONES}/${name}"
+  chunk="${DIR_TMP}/chunk_${i}.xml"
 
-        nicadclones="$NICAD_DIR/nicadclones/${folder_name}"
-        mkdir -p "${nicadclones}"
+  echo "Processing: $folder"
 
-        # Extract functions
-        (cd "${NICAD_DIR}" && ./src/scripts/extract.sh functions java "$folder" "" "")
-        mv "${folder}_functions.xml" "${nicadclones}/${folder_name}_functions.xml"
+  if [[ "$STAGE" == "preprocess" || "$STAGE" == "both" ]]; then
+    mkdir -p "$dirNicadClones"
 
-        # Rename
-        (cd "${nicadclones}" && "${NICAD_DIR}/src/scripts/rename.sh" functions java "${folder_name}_functions.xml" blind)
-    fi
+    (
+      cd "$DIR_NICAD" &&
+        ./src/scripts/extract.sh \
+          functions java "$folder" "" ""
+    ) &>/dev/null
 
-    if [[ "$STAGE" == "compare" || "$STAGE" == "both" ]]; then
+    mv "${folder}_functions.xml" \
+      "${dirNicadClones}/${name}_functions.xml"
 
-        folder="${FOLDERS[$i]}"
-        chunk="$TEMPDIR/chunk_$i.xml"
-        folder_name="$(basename "$folder")"
+    (
+      cd "$dirNicadClones" &&
+        "${DIR_NICAD}/src/scripts/rename.sh" \
+          functions java "${name}_functions.xml" blind
+    ) &>/dev/null
+  fi
 
-        extracted_xml="${NICAD_DIR}/nicadclones/${folder_name}/${folder_name}_functions-blind.xml"
+  if [[ "$STAGE" == "compare" || "$STAGE" == "both" ]]; then
+    blind_xml="${dirNicadClones}/${name}_functions-blind.xml"
 
-        (cd "${NICAD_DIR}" && ./src/scripts/findclonepairs.sh "$extracted_xml" "$NICAD_CONFIG" 1 5000)
-    fi
+    (
+      cd "$DIR_NICAD" &&
+        ./src/scripts/findclonepairs.sh \
+          "$blind_xml" "$CONFIG" 1 5000
+    ) &>/dev/null
+  fi
 
-    if [[ "$STAGE" == "both" ]]; then
-        xml="${NICAD_DIR}/nicadclones/${folder_name}/${folder_name}_functions-blind-clones/${folder_name}_functions-blind-clones-${NICAD_CONFIG}.xml"
+  if [[ "$STAGE" == "both" ]]; then
+    dir_xml="${dirNicadClones}/${name}_functions-blind-clones"
+    xml="${dir_xml}/${name}_functions-blind-clones"
+    xml="${xml}-${CONFIG}.xml"
 
-        # skip first 4 lines and remove last line to remove head
-        tail -n +5 "$xml" | head -n -1 > "$chunk"
-        rm -rf "${NICAD_DIR}/nicadclones"
-        trap 'rm -rf "$TEMPDIR" "${NICAD_DIR}/nicadclones"' EXIT
-    fi
-
+    # Skip first 4 lines and remove last line
+    tail -n +5 "$xml" | head -n -1 >"$chunk"
+    rm -rf "$dirNicadClones"
+  fi
 done
 
 if [[ "$STAGE" == "both" ]]; then
-    {
-        echo '<?xml version="1.0" encoding="UTF-8"?>'
-        echo '<clones>'
-        cat "$TEMPDIR"/chunk_*.xml
-        echo '</clones>'
-    } > "$OUTPUT"
+  {
+    echo '<?xml version="1.0" encoding="UTF-8"?>'
+    echo '<clones>'
+    find "$DIR_TMP" -maxdepth 1 -name 'chunk_*.xml' \
+      -print0 | sort -zV | xargs -0 cat
+    echo '</clones>'
+  } >"$FILE_OUT"
 
-    rm -rf "$TEMPDIR"
-    python3 ${RR}/mod-evaluation/conversion/cnvNICAD.py "$OUTPUT"
-    rm "$OUTPUT"
+  python3 "$FILE_CONV" "$FILE_OUT"
+  rm -f "$FILE_OUT"
 fi
 
 echo "Finished"

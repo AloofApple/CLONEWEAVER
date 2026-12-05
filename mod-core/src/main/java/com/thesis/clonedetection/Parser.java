@@ -1,4 +1,4 @@
-package com.thesis.antiunification.clonedetection;
+package com.thesis.clonedetection;
 
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
@@ -21,15 +21,14 @@ import java.util.*;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import me.tongfei.progressbar.ProgressBar;
 import org.objenesis.strategy.StdInstantiatorStrategy;
 
 public final class Parser {
 
   private static final JavaParser PARSER = new JavaParser(
-    new ParserConfiguration().setLanguageLevel(
-      LanguageLevel.JAVA_8
-    )
+    new ParserConfiguration()
+      .setLanguageLevel(LanguageLevel.JAVA_8)
+      .setAttributeComments(false)
   );
 
   private static final Path CACHEDIR = Path.of("target/cache");
@@ -88,8 +87,6 @@ public final class Parser {
         if (rangeOpt.isEmpty()) continue;
 
         var range = rangeOpt.get();
-        int lineCount = range.end.line - range.begin.line + 1;
-        // if (lineCount < minLine) continue;
 
         Path relative = folder.relativize(file);
         String parent = file

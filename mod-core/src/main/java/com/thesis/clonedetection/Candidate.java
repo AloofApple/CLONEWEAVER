@@ -1,4 +1,4 @@
-package com.thesis.antiunification.clonedetection;
+package com.thesis.clonedetection;
 
 import com.thesis.antiunification.term.Term;
 

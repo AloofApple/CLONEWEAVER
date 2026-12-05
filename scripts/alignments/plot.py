@@ -1,97 +1,77 @@
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
-from natsort import natsorted
+from matplotlib.lines import Line2D
 
 ################################################################
 # CONFIG
 ################################################################
 
+DATA_PATH = Path("data/plots/alignments.csv")
 OUTPUT_DIR = Path("data/plots")
-INPUT_DIR = Path("data/output/alignments")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-PAIR_COLS = [
-  "folder1",
-  "id1",
-  "start1",
-  "end1",
-  "folder2",
-  "id2",
-  "start2",
-  "end2",
-]
-
-################################################################
-# HELPERS
-################################################################
-
-
-def save_boxplot(
-  frame: pd.DataFrame,
-  value_col: str,
-  title: str,
-  filename: str,
-) -> None:
-  plot_data = frame.melt(
-    var_name="Strategy",
-    value_name=value_col,
-  )
-  plot_data["Family"] = plot_data["Strategy"].str.extract(
-    r"([a-zA-Z]+)"
-  )
-
-  plt.figure(figsize=(10, 16))
-  sns.boxplot(
-    data=plot_data,
-    x=value_col,
-    y="Strategy",
-    hue="Family",
-    dodge=False,
-    showfliers=False,
-  )
-  plt.title(title)
-  plt.xlabel(value_col)
-  plt.ylabel("Alignment strategy")
-  plt.legend(title="Alignment strategy")
-  plt.tight_layout()
-  plt.savefig(OUTPUT_DIR / filename)
-  plt.close()
-
+sns.set_theme(style="whitegrid")
 
 ################################################################
 # SCRIPT
 ################################################################
 
-data = {}
+if __name__ == "__main__":
+  df = pd.read_csv(DATA_PATH)
+  df["beam_width_str"] = df["beam_width"].astype(str)
 
-for file in natsorted(INPUT_DIR.glob("*.csv")):
-  data[file.stem] = (
-    pd.read_csv(file)
-    .rename(columns=str.strip)
-    .set_index(PAIR_COLS)["differences"]
+  strategies = ["LCSS", "LCSQ", "NWnogap", "NWnomis", "STM"]
+  marker_sizes = {
+    "LCSS": 8,
+    "LCSQ": 8,
+    "NWnogap": 8,
+    "NWnomis": 16,
+    "STM": 8,
+  }
+
+  grid = sns.relplot(
+    data=df,
+    x="beam_width_str",
+    y="differences",
+    hue="strategy",
+    hue_order=strategies,
+    col="beam_mode",
+    kind="line",
+    estimator="mean",
+    errorbar=None,
+    marker="o",
   )
 
-df = pd.DataFrame(data)
+  for ax in grid.axes.flat:
+    for i, (line, strategy) in enumerate(
+      zip(ax.lines, strategies)
+    ):
+      line.set_markersize(marker_sizes[strategy])
+      line.set_markerfacecolor("none")
+      line.set_markeredgecolor(line.get_color())
+      line.set_markeredgewidth(1.5)
+      line.set_zorder(2 + i)
 
-means = df.mean()
-best = means.idxmin()
+  if "RANDOM" in grid.axes_dict:
+    for line in grid.axes_dict["RANDOM"].lines:
+      line.set_linestyle(":")
 
-print(f"{best} (mean={means[best]:.4f})")
+  assert grid.legend is not None
+  for handle, strategy in zip(
+    grid.legend.legend_handles, strategies
+  ):
+    if isinstance(handle, Line2D):
+      handle.set_marker("o")
+      handle.set_markersize(marker_sizes[strategy] * 0.7)
+      handle.set_markerfacecolor("none")
+      handle.set_markeredgecolor(handle.get_color())
+      handle.set_markeredgewidth(1.5)
 
-save_boxplot(
-  frame=df,
-  value_col="Substitution size",
-  title="Substitution size across alignment strategies",
-  filename="boxplot_raw.png",
-)
-
-differences = df.subtract(df[best], axis=0)
-save_boxplot(
-  frame=differences,
-  value_col="Difference in substitution size",
-  title=f"Substitution size difference relative to {best}",
-  filename="boxplot_diff.png",
-)
+  grid.set(
+    xlabel="Beam width",
+    ylabel="Substitution size",
+  )
+  grid.set_titles("{col_name}")
+  grid.savefig(OUTPUT_DIR / "alignments.png")

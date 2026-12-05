@@ -1,33 +1,51 @@
 package com.thesis.test;
 
-import com.thesis.antiunification.clonedetection.Candidate;
-import com.thesis.antiunification.clonedetection.ClonePair;
-import com.thesis.antiunification.clonedetection.CloneWeaver;
-import com.thesis.antiunification.clonedetection.Parser;
-import com.thesis.antiunification.clonedetection.cwConfig;
 import com.thesis.antiunification.term.TermGenerator;
+import com.thesis.clonedetection.Candidate;
+import com.thesis.clonedetection.ClonePair;
+import com.thesis.clonedetection.CloneWeaver;
+import com.thesis.clonedetection.Parser;
+import com.thesis.clonedetection.cwConfig;
 import com.thesis.enums.eALIGN;
 import com.thesis.enums.eAUT;
 import java.io.BufferedWriter;
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.LinkedHashSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import me.tongfei.progressbar.ProgressBar;
 
 public class expAccuracy {
 
-  private static final Path REPOS = Path.of(
-    "../data/input/accuracy.txt"
+  /*************************************************************
+   * CONFIG
+   ************************************************************/
+
+  private static final Path ROOT = Path.of("..")
+    .toAbsolutePath()
+    .normalize();
+
+  private static final Path DIR_FUNS = ROOT.resolve(
+    "data/_functions"
   );
-  private static final Path OUTPUT = Path.of(
-    "../data/output/accuracy/CWU1.csv"
+
+  private static final Path DIR_DB = ROOT.resolve(
+    "data/_dbs/hpc.duckdb"
+  );
+
+  private static final String TABLE = "hpc.main.CLONESTRUE";
+  private static final Path FILE_OUT = ROOT.resolve(
+    "data/output/accuracy/cloneweaver/U1true.csv"
   );
 
   private static final cwConfig CONFIG = new cwConfig()
@@ -38,36 +56,63 @@ public class expAccuracy {
     .setRichOutput(true)
     .setBeamWidth(1);
 
-  public static void main(String[] args) throws IOException {
-    Files.deleteIfExists(OUTPUT);
-    Files.createDirectories(OUTPUT.getParent());
+  /*************************************************************
+   * SCRIPT
+   ************************************************************/
 
-    List<String> folders = Files.readAllLines(REPOS);
-    List<Path> pathsFlat = new ArrayList<>();
+  public static void main(String[] args)
+    throws IOException, SQLException
+  {
+    Files.deleteIfExists(FILE_OUT);
+    Files.createDirectories(FILE_OUT.getParent());
+
+    List<Integer[]> pairs = new ArrayList<>();
+    Set<Integer> uniqueFunctionIds = new HashSet<>();
+
+    String query = """
+      SELECT
+          FUNCTION_ID_ONE,
+          FUNCTION_ID_TWO
+      FROM %s
+      WHERE NOT REDUNDANT
+    """.formatted(TABLE);
+
     try (
-      ProgressBar pb = new ProgressBar("Loading", folders.size())
+      Connection conn = DriverManager.getConnection(
+        "jdbc:duckdb:" + DIR_DB
+      );
+      Statement stmt = conn.createStatement();
+      ResultSet rs = stmt.executeQuery(query)
     ) {
-      for (String folder : folders) {
-        File[] file = new File(folder).listFiles();
-        Arrays.sort(file);
-        pathsFlat.add(file[0].toPath().toRealPath());
-        pathsFlat.add(file[1].toPath().toRealPath());
-        pb.step();
+      while (rs.next()) {
+        int id1 = rs.getInt("FUNCTION_ID_ONE");
+        int id2 = rs.getInt("FUNCTION_ID_TWO");
+        pairs.add(new Integer[] { id1, id2 });
+        uniqueFunctionIds.add(id1);
+        uniqueFunctionIds.add(id2);
       }
     }
 
+    System.out.printf(
+      "[I] Loaded %d pairs, %d unique functions from %s%n",
+      pairs.size(),
+      uniqueFunctionIds.size(),
+      TABLE
+    );
+
     TermGenerator prod = new TermGenerator(true);
-    Map<Path, Candidate> paths = new HashMap<>();
-    var pathsUnique = new LinkedHashSet<>(pathsFlat);
+    Map<Integer, Candidate> uniqueFiles = new HashMap<>();
+
     try (
       ProgressBar pb = new ProgressBar(
         "Parsing",
-        pathsUnique.size()
+        uniqueFunctionIds.size()
       )
     ) {
-      for (Path p : pathsUnique) {
-        paths.put(
-          p,
+      for (Integer funcId : uniqueFunctionIds) {
+        Path p = DIR_FUNS.resolve(funcId + ".txt");
+        uniqueFiles.put(
+          funcId,
           Parser.parseFile(p, p.getParent(), prod).get(0)
         );
         pb.step();
@@ -76,24 +121,34 @@ public class expAccuracy {
     prod.clear();
 
     CloneWeaver cw = new CloneWeaver(CONFIG);
-    try (BufferedWriter w = Files.newBufferedWriter(OUTPUT)) {
-      w.write(cw.header());
+    String is_clone = TABLE.toLowerCase().contains("true")
+      ? "1"
+      : "0";
+
+    try (BufferedWriter w = Files.newBufferedWriter(FILE_OUT)) {
+      w.write(cw.header() + ",is_clone");
       w.newLine();
+
       try (
         ProgressBar pb = new ProgressBar(
           "Comparing",
-          pathsFlat.size() / 2
+          pairs.size()
         )
       ) {
-        for (int i = 0; i < pathsFlat.size(); i += 2) {
+        for (int i = 0; i < pairs.size(); i++) {
+          Integer[] pair = pairs.get(i);
+
           ClonePair cp = cw.compare(
-            paths.get(pathsFlat.get(i)),
-            paths.get(pathsFlat.get(i + 1))
+            uniqueFiles.get(pair[0]),
+            uniqueFiles.get(pair[1])
           );
 
-          w.write(cw.row(cp));
+          String row = cw.row(cp) + "," + is_clone;
+          w.write(row);
           w.newLine();
-          w.flush();
+          if (i < 5) {
+            System.out.println(row);
+          }
           pb.step();
         }
       }
@@ -101,8 +156,8 @@ public class expAccuracy {
 
     System.out.printf(
       "[I] Saved %d clone pairs to %s%n",
-      pathsFlat.size() / 2,
-      OUTPUT.toAbsolutePath().normalize()
+      pairs.size(),
+      FILE_OUT.toAbsolutePath().normalize()
     );
   }
 }

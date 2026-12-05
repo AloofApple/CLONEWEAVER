@@ -1,4 +1,4 @@
-package com.thesis.antiunification.clonedetection;
+package com.thesis.clonedetection;
 
 import com.thesis.antiunification.alignment.*;
 import com.thesis.antiunification.au1Ranked;
@@ -11,7 +11,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.StringJoiner;
 
 public final class CloneWeaver {
@@ -87,8 +86,8 @@ public final class CloneWeaver {
     return switch (a) {
       case LCSQ -> new alLCSQ();
       case LCSS -> new alLCSS();
-      case NWnomis -> new alNW(1, -1, 1);
-      case NWnogap -> new alNW(1, 1, -1);
+      case NWnomis -> new alNW(1, -1, 0);
+      case NWnogap -> new alNW(1, 0, -1);
       case STM -> new alSTM();
     };
   }

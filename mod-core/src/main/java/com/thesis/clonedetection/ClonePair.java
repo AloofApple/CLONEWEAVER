@@ -1,7 +1,6 @@
-package com.thesis.antiunification.clonedetection;
+package com.thesis.clonedetection;
 
 import java.util.Map;
-import java.util.Set;
 
 public record ClonePair(
   Candidate m1,

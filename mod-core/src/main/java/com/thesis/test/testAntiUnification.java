@@ -4,13 +4,13 @@ import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.body.CallableDeclaration;
 import com.github.javaparser.printer.YamlPrinter;
 import com.thesis.antiunification.alignment.*;
-import com.thesis.antiunification.clonedetection.Parser;
 import com.thesis.antiunification.au1Ranked;
 import com.thesis.antiunification.au1Unranked;
 import com.thesis.antiunification.term.Term;
 import com.thesis.antiunification.term.TermGenerator;
 import com.thesis.antiunification.term.TermPrinter;
 import com.thesis.antiunification.term.pGen;
+import com.thesis.clonedetection.Parser;
 
 /***************************************************************
  * ANTIUNIFICATION MANUAL TESTS
@@ -19,7 +19,7 @@ import com.thesis.antiunification.term.pGen;
 public class testAntiUnification {
 
   public static void main(String[] args) {
-    test4();
+    test15();
   }
 
   private static void runAntiUnification(
@@ -48,8 +48,18 @@ public class testAntiUnification {
     au1Ranked ranked = new au1Ranked(hashCons);
     au1Unranked unranked = new au1Unranked(
       hashCons,
-      new alLCSQ()
+      new alNW(1, 0, -1)
     );
+    System.out.println("Unranked LCSQ");
+    pGen gen = unranked.getGen(
+      term1,
+      term2,
+      1000,
+      128
+    );
+    System.out.println(gen);
+    unranked.printSubst();
+    unranked.printStore();
 
     // System.out.println("Ranked");
     // pGen gen = ranked.getGen(term1, term2);
@@ -57,17 +67,17 @@ public class testAntiUnification {
     // ranked.printStore();
     // ranked.printSubst();
 
-    System.out.println();
-    System.out.println("Unranked STM");
-    pGen gen = unranked.getGen(
-      term1,
-      term2,
-      Integer.MAX_VALUE,
-      1
-    );
-    System.out.println(gen);
-    unranked.printSubst();
-    unranked.printStore();
+    // System.out.println();
+    // System.out.println("Unranked STM");
+    // pGen gen = unranked.getGen(
+    //   term1,
+    //   term2,
+    //   Integer.MAX_VALUE,
+    //   1
+    // );
+    // System.out.println(gen);
+    // unranked.printSubst();
+    // unranked.printStore();
   }
 
   /***************************************************************
@@ -138,6 +148,47 @@ public class testAntiUnification {
     System.out.println(
       "hashCons=" + hashCons + " avg=" + avg + " s"
     );
+  }
+
+  private static void test15() {
+    String code1 = """
+    private static void compress(String eName, byte[] data, ZipOutputStream out, String basedir) throws IOException {
+        ZipEntry entry = new ZipEntry(basedir + new String(eName.getBytes(), "utf-8"));
+        out.putNextEntry(entry);
+        IOUtils.write(data, out);
+    }
+    """;
+
+    String code2 = """
+    private static int gcd(int a, int b) {
+        while (b != 0) {
+            int tmp = a % b;
+            a = b;
+            b = tmp;
+        }
+        return a;
+    }
+    """;
+
+    runAntiUnification(code1, code2);
+  }
+
+  private static void test14() {
+    String code1 = """
+    private void backupDiskFile() {
+        int pos = -1;
+        int max = file.getReadCount();
+    }
+    """;
+
+    String code2 = """
+    private void backupPageStore(){
+        int max = store.getPageCount();
+        int pos = 0;
+    }
+    """;
+
+    runAntiUnification(code1, code2);
   }
 
   // number of alignments explodes...

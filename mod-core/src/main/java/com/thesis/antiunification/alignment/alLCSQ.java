@@ -1,13 +1,12 @@
 package com.thesis.antiunification.alignment;
 
+import com.thesis.antiunification.term.Match;
+import com.thesis.antiunification.term.Term;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-
-import com.thesis.antiunification.term.Match;
-import com.thesis.antiunification.term.Term;
 
 /***************************************************************
  * LONGEST COMMON SUBSEQUENCE
@@ -36,13 +35,21 @@ public class alLCSQ implements alI {
       }
     }
 
-    return new Track(
+    List<List<Match>> result = new Track(
       dp,
       s1,
       s2,
       max,
       new List[m + 1][n + 1]
     ).back(m, n);
+
+    if (DEBUG) {
+      System.out.println("\nL" + Arrays.toString(s1));
+      System.out.println("R" + Arrays.toString(s2));
+      System.out.println("MATCHES" + result);
+    }
+
+    return result;
   }
 
   private record Track(
@@ -63,7 +70,7 @@ public class alLCSQ implements alI {
 
       Set<List<Match>> cell = new LinkedHashSet<>();
 
-      if (dp[i][j] == dp[i - 1][j - 1] + 1) {
+      if (s1[i - 1].top().equals(s2[j - 1].top())) {
         for (List<Match> suffix : back(i - 1, j - 1)) {
           if (cell.size() >= max) break;
           List<Match> path = new ArrayList<>(suffix);
@@ -78,7 +85,7 @@ public class alLCSQ implements alI {
           cell.add(suffix);
         }
       }
-      
+
       if (dp[i][j - 1] == dp[i][j]) {
         for (List<Match> suffix : back(i, j - 1)) {
           if (cell.size() >= max) break;

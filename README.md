@@ -1,39 +1,51 @@
 # CLONE WEAVER
 
-## Commands
-```
+## CW
+
+<!--```bash
 cd mod-core
-MAVEN_OPTS="-Xmx4g -XX:+HeapDumpOnOutOfMemoryError" mvn compile exec:java -Dexec.mainClass="com.thesis.test.expAccuracy"
-```
-```
+MAVEN_OPTS="-Xmx4g -XX:+HeapDumpOnOutOfMemoryError" \
+  mvn compile exec:java \
+  -Dexec.mainClass="com.thesis.test.expAccuracy"
+```-->
+
+```bash
 mvn wrapper:wrapper
 ```
 
-```
+```bash
 mvn package clean
 ```
 
-```
+## DB
+
+```bash
 duckdb -ui data/_dbs/hpc.duckdb
 ```
 
-```
+```bash
 duckdb -ui data/_dbs/bcb.duckdb
 ```
 
-### Ranked
+### Tools
 
-
-
-### Unranked
-
-
+```bash
+./scripts/tools/NICAD.sh \
+  clonesfalse \
+  1.00 \
+  data/input/accuracy/test.txt
 ```
-tools/CLONEWEAVER.sh 
-LCsubsequence1 
-Unranked1 
-0.0 
-LCSubsequence 
-1 
-"/data/benchmark/True/2"
+
+```bash
+./scripts/tools/NICAD.sh \
+  clonesfalse \
+  1.00 \
+  data/input/accuracy/inputfalse.txt
+```
+
+```bash
+./scripts/tools/NICAD.sh \
+  clonestrue \
+  1.00 \
+  data/input/accuracy/inputfalse.txt
 ```

@@ -1,8 +1,8 @@
 package com.thesis.test;
 
-import com.thesis.antiunification.clonedetection.ClonePair;
-import com.thesis.antiunification.clonedetection.CloneWeaver;
-import com.thesis.antiunification.clonedetection.cwConfig;
+import com.thesis.clonedetection.ClonePair;
+import com.thesis.clonedetection.CloneWeaver;
+import com.thesis.clonedetection.cwConfig;
 import com.thesis.enums.*;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -14,7 +14,7 @@ import me.tongfei.progressbar.ProgressBar;
 public class expAlignments {
 
   private static final Path REPOS = Path.of(
-    "../data/input/runtimetree.txt"
+    "../data/input/benchRuntime/input.txt"
   );
   private static final Path OUTPUT = Path.of(
     "../data/output/alignments"
@@ -22,20 +22,25 @@ public class expAlignments {
 
   private static final int MAX = 1000;
   private static final int[] BEAMWIDTHS = {
-    1, 2, 4, 8, 16, 32, 64,
+    1, //, 2, 4, 8, 16, 32, 64, 128,
   };
 
+  // TODO maybe output format differntly already concatenated.
   public static void main(String[] args) throws IOException {
     Files.createDirectories(OUTPUT);
 
+    Path root = Path.of("..");
     List<Path> repositories = Files.readAllLines(REPOS)
       .stream()
       .map(String::trim)
       .filter(line -> !line.isEmpty())
-      .map(Path::of)
+      .map(root::resolve)
       .toList();
 
     for (eALIGN strategy : eALIGN.values()) {
+      // if (strategy != eALIGN.LCSQ) {
+      //   continue;
+      // }
       for (eBEAMMODE beamMode : eBEAMMODE.values()) {
         for (int beamWidth : BEAMWIDTHS) {
           cwConfig config = new cwConfig()

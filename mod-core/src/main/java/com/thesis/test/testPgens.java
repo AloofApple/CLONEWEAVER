@@ -1,9 +1,6 @@
 package com.thesis.test;
-
-import com.thesis.antiunification.term.HedgePair;
 import com.thesis.antiunification.term.Term;
 import com.thesis.antiunification.term.Variable;
-import com.thesis.antiunification.term.pGen;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;

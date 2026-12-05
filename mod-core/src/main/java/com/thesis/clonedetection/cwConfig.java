@@ -1,4 +1,4 @@
-package com.thesis.antiunification.clonedetection;
+package com.thesis.clonedetection;
 
 import com.thesis.enums.eALIGN;
 import com.thesis.enums.eAUT;

@@ -1,19 +1,19 @@
 package com.thesis.antiunification.alignment;
 
+import com.thesis.antiunification.term.Match;
+import com.thesis.antiunification.term.Term;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-
-import com.thesis.antiunification.term.Match;
-import com.thesis.antiunification.term.Term;
 
 public class alNW implements alI {
 
   static final boolean DEBUG = false;
 
   private int MATCH = 1;
-  private int MISMATCH = -1;
+  private int MISMATCH = 1;
   private int GAP = -1;
 
   public alNW() {
@@ -61,7 +61,7 @@ public class alNW implements alI {
       }
     }
 
-    return new Track(
+    List<List<Match>> result = new Track(
       dp,
       s1,
       s2,
@@ -71,6 +71,17 @@ public class alNW implements alI {
       max,
       new List[m + 1][n + 1]
     ).back(m, n);
+
+    if (DEBUG) {
+      System.out.println("\nL" + Arrays.toString(s1));
+      System.out.println("R" + Arrays.toString(s2));
+      System.out.println("SCORE: " + dp[m][n]);
+      System.out.println(
+        "MATCHES(" + result.size() + ")" + result
+      );
+    }
+
+    return result;
   }
 
   private record Track(
