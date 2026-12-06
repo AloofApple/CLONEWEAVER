@@ -1,0 +1,6 @@
+public class SimpleTcpCluster {
+    public int getChannelSendOptions() {
+        return channelSendOptions;
+    }
+
+}

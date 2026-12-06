@@ -1,0 +1,7 @@
+public class BbcStreamsDirectoryEntry {
+    @Override
+    public int getChannels() {
+        return -1;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class EnterChannelResponse {
+    public int getChannelId() {
+        return channelId;
+    }
+
+}

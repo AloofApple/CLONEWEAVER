@@ -1,0 +1,6 @@
+public class SessionChannelClient {
+    public byte[] getChannelOpenData() {
+        return null;
+    }
+
+}

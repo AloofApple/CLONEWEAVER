@@ -1,0 +1,6 @@
+public class IRCPanel {
+    String getChannelName() {
+        return channel;
+    }
+
+}

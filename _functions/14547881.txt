@@ -1,0 +1,6 @@
+public class ChannelManagerImpl {
+    public ChannelDAO getChannelDAO() {
+        return channelDAO;
+    }
+
+}

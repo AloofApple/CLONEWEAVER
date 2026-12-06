@@ -1,0 +1,6 @@
+public class RegistryEvent {
+    public String getChannelType() {
+        return channelType;
+    }
+
+}

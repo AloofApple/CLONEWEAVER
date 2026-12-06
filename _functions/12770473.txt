@@ -1,0 +1,6 @@
+public class JoinCompleteEventImpl {
+    public final Channel getChannel() {
+        return channel;
+    }
+
+}

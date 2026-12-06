@@ -1,0 +1,6 @@
+public class FlapHeader {
+    public final int getChannel() {
+        return channel;
+    }
+
+}

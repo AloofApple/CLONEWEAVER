@@ -1,0 +1,6 @@
+public class CTModuleParameterConfig {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class AudioData {
+    public int getChannels() {
+        return channels;
+    }
+
+}

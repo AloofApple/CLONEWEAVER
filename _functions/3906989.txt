@@ -1,0 +1,6 @@
+public class ChannelWrapper {
+    public Iterator<ClientSession> getSessions() {
+        return getChannel().getSessions();
+    }
+
+}

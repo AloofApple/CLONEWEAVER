@@ -1,0 +1,6 @@
+public class GMChannelRoute {
+    public int getChannelId() {
+        return this.channelId;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Trigger {
+    public String getChannelName() {
+        return (channel != null) ? channel.channelName() : "";
+    }
+
+}

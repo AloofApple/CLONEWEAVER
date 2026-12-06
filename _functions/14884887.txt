@@ -1,0 +1,6 @@
+public class Note {
+    public int getChannel() {
+        return channel;
+    }
+
+}

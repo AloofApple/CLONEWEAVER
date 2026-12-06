@@ -1,0 +1,6 @@
+public class SiteChannels {
+    public java.lang.String getChannelsNotes() {
+        return this.channelsNotes;
+    }
+
+}

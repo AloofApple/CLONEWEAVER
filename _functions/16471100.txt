@@ -1,0 +1,6 @@
+public class SPIManagedConnection {
+    String getChannelId() {
+        return this.channelId;
+    }
+
+}

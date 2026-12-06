@@ -1,0 +1,6 @@
+public class IRCPartMessage {
+    public String getChannel() {
+        return channel;
+    }
+
+}

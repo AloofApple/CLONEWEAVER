@@ -1,0 +1,6 @@
+public class NettyConnector {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

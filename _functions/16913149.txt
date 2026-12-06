@@ -1,0 +1,6 @@
+public class AgiRequestImpl {
+    public String getChannel() {
+        return request.get("channel");
+    }
+
+}

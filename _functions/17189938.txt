@@ -1,0 +1,6 @@
+public class HhDatum {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

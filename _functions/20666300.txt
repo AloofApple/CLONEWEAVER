@@ -1,0 +1,6 @@
+public class MemoryAttribute {
+    public String getValue() {
+        return getChannelBuffer().toString(charset);
+    }
+
+}

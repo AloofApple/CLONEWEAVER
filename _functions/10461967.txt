@@ -1,0 +1,6 @@
+public class MonitoredPV {
+    public String getChannelName() {
+        return chName;
+    }
+
+}

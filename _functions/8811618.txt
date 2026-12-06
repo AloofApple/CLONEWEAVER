@@ -1,0 +1,6 @@
+public class t_channel_sale {
+    public String getChannel_code() {
+        return channel_code;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Download {
+    public String getCtgName() {
+        return getChannel().getName();
+    }
+
+}

@@ -1,0 +1,7 @@
+public class GraphEditor {
+    @Override
+    public GraphicalViewer getGraphicalViewer() {
+        return super.getGraphicalViewer();
+    }
+
+}

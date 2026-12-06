@@ -1,0 +1,6 @@
+public class ChannelList {
+    public List<String> getChannelList() {
+        return channelList;
+    }
+
+}

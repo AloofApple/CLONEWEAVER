@@ -1,0 +1,6 @@
+public class MicaZRadio {
+    public int getChannel() {
+        return 0;
+    }
+
+}

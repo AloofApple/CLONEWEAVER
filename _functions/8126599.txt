@@ -1,0 +1,7 @@
+public class StartpointEffect {
+    @Override
+    public int getChannelCount() {
+        return wrapped.getChannelCount();
+    }
+
+}

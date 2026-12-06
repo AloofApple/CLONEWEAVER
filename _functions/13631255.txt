@@ -1,0 +1,6 @@
+public class NodeGroupChannelWindow {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

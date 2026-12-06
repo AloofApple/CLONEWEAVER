@@ -1,0 +1,6 @@
+public class DataStore {
+    public HashMap<String, Channel> getChannels() {
+        return channels;
+    }
+
+}

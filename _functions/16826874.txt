@@ -1,0 +1,6 @@
+public class ViewerFrame {
+    public JPanelChannel getChannelNamePanel() {
+        return channelNamePanel;
+    }
+
+}

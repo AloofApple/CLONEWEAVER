@@ -1,0 +1,6 @@
+public class TaggedDevice {
+    public String getChannelAsString() {
+        return channel.toString();
+    }
+
+}

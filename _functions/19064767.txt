@@ -1,0 +1,6 @@
+public class MonitorController {
+    public Channel getChannel() {
+        return _channel;
+    }
+
+}

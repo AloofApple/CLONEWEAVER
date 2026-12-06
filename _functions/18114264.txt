@@ -1,0 +1,6 @@
+public class SourceView {
+    private Set<ChannelView> getChannels() {
+        return channels;
+    }
+
+}

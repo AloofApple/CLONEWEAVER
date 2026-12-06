@@ -1,0 +1,6 @@
+public class ForwardingClient {
+    public List getChannelType() {
+        return channelTypes;
+    }
+
+}

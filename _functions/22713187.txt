@@ -1,0 +1,6 @@
+public class WHAudioFormat {
+    public int getChannelCount() {
+        return iChannelCount;
+    }
+
+}

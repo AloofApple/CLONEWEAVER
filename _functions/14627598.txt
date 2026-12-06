@@ -1,0 +1,6 @@
+public class IrcChannel {
+    public String getChannel() {
+        return channel;
+    }
+
+}

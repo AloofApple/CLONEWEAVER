@@ -1,0 +1,7 @@
+public class ProtocolImpl {
+    @Override
+    public int getChannelID() {
+        return ChannelID;
+    }
+
+}

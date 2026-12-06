@@ -1,0 +1,6 @@
+public class Feed {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

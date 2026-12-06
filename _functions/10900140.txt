@@ -1,0 +1,6 @@
+public class CommonGetPatch {
+    public int[] getChannelIds() {
+        return channelIds;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Widget {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

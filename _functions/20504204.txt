@@ -1,0 +1,6 @@
+public class TrackerServer {
+    public ChannelGroup getChannelGroup() {
+        return allChannels;
+    }
+
+}

@@ -1,0 +1,7 @@
+public class Event2ChannelList {
+    @Override
+    public String get(int idx) {
+        return source.get(idx).getChannel().getName();
+    }
+
+}

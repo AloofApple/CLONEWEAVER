@@ -1,0 +1,6 @@
+public class PushApp {
+    public Set<String> getChannels() {
+        return channels;
+    }
+
+}

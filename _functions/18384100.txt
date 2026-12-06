@@ -1,0 +1,6 @@
+public class MessageImpl {
+    public Channel getChannel() {
+        return this.channel;
+    }
+
+}

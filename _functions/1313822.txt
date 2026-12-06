@@ -1,0 +1,6 @@
+public class ClassDiagramEditor {
+    public GraphicalViewer getViewer() {
+        return getGraphicalViewer();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class DecimatedTrail {
+    public final int getChannelNum() {
+        return decimChannels;
+    }
+
+}

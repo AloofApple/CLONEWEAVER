@@ -1,0 +1,6 @@
+public class NBChannel {
+    public ReadableByteChannel getChannel() {
+        return channel;
+    }
+
+}

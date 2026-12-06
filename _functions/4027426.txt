@@ -1,0 +1,6 @@
+public class FederationService {
+    public FederationChannel getChannel() {
+        return channel;
+    }
+
+}

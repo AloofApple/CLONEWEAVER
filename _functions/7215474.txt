@@ -1,0 +1,6 @@
+public class ChannelLineDataManager {
+    public ChannelClickHandler getChannelClickHandler() {
+        return channelClickHandler;
+    }
+
+}

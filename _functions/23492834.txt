@@ -1,0 +1,6 @@
+public class MessageChannel {
+    public URI getChannelIdentifier() {
+        return null;
+    }
+
+}

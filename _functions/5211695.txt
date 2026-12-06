@@ -1,0 +1,6 @@
+public class ServerGame {
+    public IChannelMessenger getChannelMessenger() {
+        return m_channelMessenger;
+    }
+
+}

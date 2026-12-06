@@ -1,0 +1,6 @@
+public class Broadcaster {
+        public ChannelStastics getChannelStastics() {
+            return channelStastics;
+        }
+
+}

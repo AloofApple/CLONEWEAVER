@@ -1,0 +1,6 @@
+public class HTMLTransformer {
+    public RandomAccessFile getRandomAccessFile() {
+        return tail.readwrite;
+    }
+
+}

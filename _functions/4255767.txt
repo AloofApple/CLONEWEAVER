@@ -1,0 +1,6 @@
+public class ThdProxyAcceptCb {
+            public RegisterableChannel getChannel() {
+                return svrChannel;
+            }
+
+}

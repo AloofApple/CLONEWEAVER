@@ -1,0 +1,6 @@
+public class DefaultGravity {
+    public long getChannelIdleTimeoutMillis() {
+        return gravityConfig.getChannelIdleTimeoutMillis();
+    }
+
+}

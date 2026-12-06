@@ -1,0 +1,6 @@
+public class BroadcastInfo {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

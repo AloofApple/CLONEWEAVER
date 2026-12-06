@@ -1,0 +1,7 @@
+public class GraphicalResourceEditor {
+    @Override
+    public void createPartControl(Composite parent) {
+        initializeGraphicalViewer(parent);
+    }
+
+}

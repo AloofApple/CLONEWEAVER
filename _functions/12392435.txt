@@ -1,0 +1,6 @@
+public class GraphicalResourceEditor {
+    public ScrollingGraphicalViewer getGraphicalViewer() {
+        return graphicalViewer;
+    }
+
+}

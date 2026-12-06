@@ -1,0 +1,6 @@
+public class LoopbackChannel {
+    public long getChannelId() {
+        return this.channelId;
+    }
+
+}

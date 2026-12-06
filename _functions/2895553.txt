@@ -1,0 +1,6 @@
+public class ConcreteSingleThreadOverwriteConflictsIterativeFileManagerGoOnOnIOException {
+    private ConcreteSingleThreadOverwriteConflictsIterativeFileManagerGoOnOnIOException() {
+        this.setAlgorithm("overwriteConflictsIterativeFileManager");
+    }
+
+}

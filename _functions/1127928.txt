@@ -1,0 +1,6 @@
+public class Section {
+    public Channel[] getChannel() {
+        return channel;
+    }
+
+}

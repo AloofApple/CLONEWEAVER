@@ -1,0 +1,6 @@
+public class InputDeviceConnector {
+    public Channel[] getChannels() {
+        return model.getChannels();
+    }
+
+}

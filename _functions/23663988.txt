@@ -1,0 +1,6 @@
+public class MaplePartyCharacter {
+    public int getChannel() {
+        return channel;
+    }
+
+}

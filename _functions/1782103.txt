@@ -1,0 +1,6 @@
+public class DahdiLink {
+    public int getChannelID() {
+        return channelID;
+    }
+
+}

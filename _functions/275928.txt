@@ -1,0 +1,6 @@
+public class OPT_CompilationState {
+    boolean isInvokeInterface() {
+        return Call.getMethod(call).isInterface();
+    }
+
+}

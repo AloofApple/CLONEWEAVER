@@ -1,0 +1,7 @@
+public class AsyncFragmentLoader {
+        public int peek() {
+            assert read < write;
+            return array[read];
+        }
+
+}

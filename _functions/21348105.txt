@@ -1,0 +1,6 @@
+public class GraphicalViewerCreator {
+    public GraphicalViewer getViewer() {
+        return viewer;
+    }
+
+}

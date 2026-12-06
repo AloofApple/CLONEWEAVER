@@ -1,0 +1,6 @@
+public class Buffer {
+    public int remaining() {
+        return writePos - readPos;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class SoundPlayer {
+    protected int getChannelCount() {
+        return 16;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class IButtonAnimalProxy {
+    public SlotChannel getChannel() {
+        return channel;
+    }
+
+}

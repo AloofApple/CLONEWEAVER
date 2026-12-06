@@ -1,0 +1,7 @@
+public class DatagramSocketIO {
+    @Override
+    public Channel getChannel() {
+        return socketChannel;
+    }
+
+}

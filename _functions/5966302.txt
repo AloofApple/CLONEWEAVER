@@ -1,0 +1,6 @@
+public class DataPacket {
+    public String[] getChannels() {
+        return m_channels;
+    }
+
+}

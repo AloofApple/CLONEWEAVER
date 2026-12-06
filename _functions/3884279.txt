@@ -1,0 +1,6 @@
+public class BufferedFile {
+    public java.nio.channels.FileChannel getChannel() {
+        return raf.getChannel();
+    }
+
+}

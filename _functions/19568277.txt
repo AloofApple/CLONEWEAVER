@@ -1,0 +1,6 @@
+public class GEFWorkbenchUtilities {
+    public static RootEditPart getRootEditPart(GraphicalViewer viewer) {
+        return viewer.getRootEditPart();
+    }
+
+}

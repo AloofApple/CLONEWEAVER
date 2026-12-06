@@ -1,0 +1,6 @@
+public class MapPanel {
+    public ChannelLineDataManager getChannelManager() {
+        return channelManager;
+    }
+
+}

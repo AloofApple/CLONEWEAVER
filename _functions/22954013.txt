@@ -1,0 +1,6 @@
+public class ChannelTreeModel {
+    public ChannelTree getChannelTree() {
+        return ctree;
+    }
+
+}

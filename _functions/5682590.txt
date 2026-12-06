@@ -1,0 +1,7 @@
+public class RemoteWaveViewService {
+        @Override
+        public String getChannelId() {
+            return update.getChannelId();
+        }
+
+}

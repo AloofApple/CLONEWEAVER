@@ -1,0 +1,6 @@
+public class ChannelID {
+    public int getChannelNumber() {
+        return _channelNumber;
+    }
+
+}

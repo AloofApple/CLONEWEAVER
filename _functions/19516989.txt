@@ -1,0 +1,6 @@
+public class OutputChannels {
+    public int getChannelsOutputCode() {
+        return outputChannels;
+    }
+
+}

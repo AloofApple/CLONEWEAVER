@@ -1,0 +1,6 @@
+public class ScanVariable {
+    public Channel getChannel() {
+        return mpv.getChannel();
+    }
+
+}

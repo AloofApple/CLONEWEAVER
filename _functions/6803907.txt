@@ -1,0 +1,6 @@
+public class CoreShowChannelEvent {
+    public String getChannel() {
+        return channel;
+    }
+
+}

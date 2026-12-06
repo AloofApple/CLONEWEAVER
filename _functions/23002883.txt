@@ -1,0 +1,6 @@
+public class Mixer {
+    public ChannelList getChannels() {
+        return channels;
+    }
+
+}

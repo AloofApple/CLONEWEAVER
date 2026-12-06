@@ -1,0 +1,6 @@
+public class JoinCompleteEventRunnable {
+            public void run() {
+                sessionContainer.findWindowByChannel(je.getChannel());
+            }
+
+}

@@ -1,0 +1,6 @@
+public class ChannelGuide {
+    public List getChannels() {
+        return channels;
+    }
+
+}

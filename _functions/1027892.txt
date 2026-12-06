@@ -1,0 +1,6 @@
+public class Channel {
+    ChannelStream createSource() throws IOException {
+        return info.srcProtocol.getChannelStream(this);
+    }
+
+}

@@ -1,0 +1,6 @@
+public class DataContext {
+    public DataChannel getChannel() {
+        return channel;
+    }
+
+}

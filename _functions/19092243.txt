@@ -1,0 +1,6 @@
+public class MidiOutputLocation {
+    public int getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ChannelImpl {
+    public ChannelListener getChannelListener() {
+        return Listener;
+    }
+
+}

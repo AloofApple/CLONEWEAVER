@@ -1,0 +1,6 @@
+public class PresetValue {
+    public FixtureChannel getChannel() {
+        return channel;
+    }
+
+}

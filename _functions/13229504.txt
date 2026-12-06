@@ -1,0 +1,6 @@
+public class PlayerInfo {
+    public String getChannel() {
+        return channel;
+    }
+
+}

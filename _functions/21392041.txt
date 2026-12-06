@@ -1,0 +1,6 @@
+public class LookAheadQueue {
+        public RegisterableChannel getChannel() {
+            return runnable.getChannel();
+        }
+
+}

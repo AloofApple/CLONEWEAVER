@@ -1,0 +1,6 @@
+public class SimulationManager {
+    public String getChannelSource() {
+        return dataSource;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class NickListEventImpl {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

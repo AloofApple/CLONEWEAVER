@@ -1,0 +1,6 @@
+public class MonitoredPVEvent {
+    public ChannelRecord getChannelRecord() {
+        return record;
+    }
+
+}

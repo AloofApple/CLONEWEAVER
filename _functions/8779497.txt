@@ -1,0 +1,6 @@
+public class CommandConfigAnalogCfm {
+    public ECGChannels getChannels() {
+        return m_Channels;
+    }
+
+}

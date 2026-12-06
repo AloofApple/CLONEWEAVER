@@ -1,0 +1,6 @@
+public class PatchPair {
+    public int getChannelId() {
+        return channelId;
+    }
+
+}

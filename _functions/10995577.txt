@@ -1,0 +1,6 @@
+public class Image5DWindow {
+    public ChannelControl getChannelControl() {
+        return channelControl;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class KickEvent {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

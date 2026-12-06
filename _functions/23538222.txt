@@ -1,0 +1,6 @@
+public class IrcBot {
+    public String getChannel() {
+        return channel;
+    }
+
+}

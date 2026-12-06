@@ -1,0 +1,6 @@
+public class ChannelUseDescription {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

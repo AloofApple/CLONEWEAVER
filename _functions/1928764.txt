@@ -1,0 +1,6 @@
+public class Session {
+    public String getChannel() {
+        return this.getDataSource(false);
+    }
+
+}

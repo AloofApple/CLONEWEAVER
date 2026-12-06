@@ -1,0 +1,6 @@
+public class FirstLineFilter {
+    public char[][] getChannelModes() {
+        return _globalModes;
+    }
+
+}

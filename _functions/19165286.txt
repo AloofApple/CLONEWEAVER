@@ -1,0 +1,6 @@
+public class ForwardingIOChannel {
+    public byte[] getChannelConfirmationData() {
+        return channel.getChannelConfirmationData();
+    }
+
+}

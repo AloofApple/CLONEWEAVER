@@ -1,0 +1,6 @@
+public class WireSignalData {
+    public int getChannelsNumber() {
+        return nChannels;
+    }
+
+}

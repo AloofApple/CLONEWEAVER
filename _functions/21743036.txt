@@ -1,0 +1,6 @@
+public class ITunesRssHandler {
+    public ITunesChannel getITunesChannel() {
+        return (ITunesChannel) super.getChannel();
+    }
+
+}

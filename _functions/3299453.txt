@@ -1,0 +1,7 @@
+public class AmplitudeEffect {
+    @Override
+    public int getChannelCount() {
+        return wrapped.getChannelCount();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class NetworkClient {
+    public SocketChannel getChannel() {
+        return hisSocket;
+    }
+
+}

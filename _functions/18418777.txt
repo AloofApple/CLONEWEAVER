@@ -1,0 +1,6 @@
+public class WAVEDataChunk {
+    public long[][] getChannels() {
+        return _channels;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class RawSample {
+    public int[] getChannelNumbers() {
+        return channelNumbers;
+    }
+
+}

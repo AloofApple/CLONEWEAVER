@@ -1,0 +1,6 @@
+public class ChannelListVisitor {
+    public boolean[] getChannelList() {
+        return list;
+    }
+
+}

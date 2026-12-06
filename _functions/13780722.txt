@@ -1,0 +1,6 @@
+public class Transaction {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Backyard {
+    public static Channel getMetaChannel() {
+        return channelhandler.getChannel(0);
+    }
+
+}

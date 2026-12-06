@@ -1,0 +1,6 @@
+public class GphotoOriginalVideo {
+    public Integer getChannels() {
+        return channels;
+    }
+
+}

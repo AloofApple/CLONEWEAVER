@@ -1,0 +1,6 @@
+public class AbstractImapResponder {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

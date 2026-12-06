@@ -1,0 +1,6 @@
+public class MessageSenderImpl {
+    public ChannelManager getChannelManager() {
+        return channelManager;
+    }
+
+}

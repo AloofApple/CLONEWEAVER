@@ -1,0 +1,6 @@
+public class MultiMappedAudioStake {
+    public int getChannelNum() {
+        return numChannels;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class TestSensorManager {
+        public ChannelInfo[] getChannelInfos() {
+            return null;
+        }
+
+}

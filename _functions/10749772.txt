@@ -1,0 +1,6 @@
+public class CalendarsSyncBPHandlerBean {
+    public DeliveryChannel getChannel() {
+        return channel;
+    }
+
+}

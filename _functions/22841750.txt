@@ -1,0 +1,6 @@
+public class Article {
+    public Long getChannelId() {
+        return this.channelId;
+    }
+
+}

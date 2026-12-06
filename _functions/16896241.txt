@@ -1,0 +1,6 @@
+public class Problem36 {
+    private static boolean isDecimalPalindrome(Integer i) {
+        return PalindromeChecker.test(i.toString());
+    }
+
+}

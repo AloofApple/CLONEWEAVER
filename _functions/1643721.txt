@@ -1,0 +1,8 @@
+public class DraftHexagonView {
+    @Override
+    protected void initializeGraphicalViewer() {
+        GraphicalViewer viewer = getGraphicalViewer();
+        viewer.setContents(getContents());
+    }
+
+}

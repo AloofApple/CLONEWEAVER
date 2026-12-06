@@ -1,0 +1,6 @@
+public class PanMessage {
+    public int getChannel() {
+        return channel;
+    }
+
+}

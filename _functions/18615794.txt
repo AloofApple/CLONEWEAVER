@@ -1,0 +1,6 @@
+public class ChannelController {
+    public IChannelDAO getChannelDAO() {
+        return channelDAO;
+    }
+
+}

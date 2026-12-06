@@ -1,0 +1,6 @@
+public class TbLoginResource {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ChannelReadyEvent {
+    public IChannel getChannel() {
+        return channel;
+    }
+
+}

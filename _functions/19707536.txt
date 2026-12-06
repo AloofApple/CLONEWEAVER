@@ -1,0 +1,6 @@
+public class ValueSourceQuery {
+    public Query rewrite(IndexReader reader) throws IOException {
+        return this;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class AbstractNioBasedEndpoint {
+        public SelectableChannel getChannel() {
+            return channel;
+        }
+
+}

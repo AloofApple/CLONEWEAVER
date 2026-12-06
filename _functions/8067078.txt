@@ -1,0 +1,6 @@
+public class EEGAcquisitionController {
+    public IRawSampleGenerator getChannelSampleGenerator() {
+        return demultiplexer;
+    }
+
+}

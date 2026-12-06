@@ -1,0 +1,6 @@
+public class ScanDocument2D {
+        protected Channel getChannelRB() {
+            return scanVariableParameter.getChannelRB();
+        }
+
+}

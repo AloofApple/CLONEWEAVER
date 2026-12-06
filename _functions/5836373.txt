@@ -1,0 +1,6 @@
+public class BpmViewerPV {
+    public Channel getChannel() {
+        return arrayDataPV.getChannel();
+    }
+
+}

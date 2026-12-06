@@ -1,0 +1,10 @@
+public class T6350124 {
+    static void clean(File file) {
+        if (!file.exists()) return;
+        if (file.isDirectory()) {
+            for (File f : file.listFiles()) clean(f);
+        }
+        file.delete();
+    }
+
+}

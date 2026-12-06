@@ -1,0 +1,6 @@
+public class AbstractAssayBiomaterial {
+    public Channel getChannel() {
+        return this.channel;
+    }
+
+}

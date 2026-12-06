@@ -1,0 +1,6 @@
+public class TestConnector {
+        protected Class getChannelClass() {
+            return TestChannel.class;
+        }
+
+}

@@ -1,0 +1,6 @@
+public class SAWGraphicsModeClientSession {
+    public boolean isStopped() {
+        return reader.isStopped() || writer.isStopped();
+    }
+
+}

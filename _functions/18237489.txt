@@ -1,0 +1,6 @@
+public class NonBlockingServer {
+        public SocketChannel getChannel() {
+            return this.channel;
+        }
+
+}

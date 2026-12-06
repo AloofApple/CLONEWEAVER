@@ -1,0 +1,6 @@
+public class SOCLeave {
+    public String getChannel() {
+        return channel;
+    }
+
+}

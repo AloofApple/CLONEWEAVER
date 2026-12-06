@@ -1,0 +1,6 @@
+public class AbstractCamelEndpoint {
+    public String getChannelRef() {
+        return channelRef;
+    }
+
+}

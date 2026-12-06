@@ -1,0 +1,6 @@
+public class FluxShaderBuilder {
+    public FluxChannelMapBuilder getChannelBuilder() {
+        return channelMapBuilder;
+    }
+
+}

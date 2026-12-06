@@ -1,0 +1,6 @@
+public class ChannelDelete {
+    public int getChannelId() {
+        return channelId;
+    }
+
+}

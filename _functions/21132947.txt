@@ -1,0 +1,6 @@
+public class TestProtos {
+            public com.google.protobuf.RpcChannel getChannel() {
+                return channel;
+            }
+
+}

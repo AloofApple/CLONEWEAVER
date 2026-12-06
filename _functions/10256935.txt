@@ -1,0 +1,6 @@
+public class SAWFileTransferServerTransfer {
+    private boolean getFileSizes() {
+        return (writeLocalFileSize() && readRemoteFileSize());
+    }
+
+}

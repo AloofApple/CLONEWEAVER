@@ -1,0 +1,6 @@
+public class TVListService {
+    public IChannelDAO getChannelDAO() {
+        return channelDAO;
+    }
+
+}

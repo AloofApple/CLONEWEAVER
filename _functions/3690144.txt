@@ -1,0 +1,6 @@
+public class Feed {
+    public String getChannelLanguage() {
+        return m_channelLanguage;
+    }
+
+}

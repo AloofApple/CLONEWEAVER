@@ -1,0 +1,6 @@
+public class SitepropForm {
+    public String getChanneltemplate() {
+        return channeltemplate;
+    }
+
+}

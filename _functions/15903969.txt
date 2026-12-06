@@ -1,0 +1,6 @@
+public class ArticleTableModel {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

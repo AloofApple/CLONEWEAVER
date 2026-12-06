@@ -1,0 +1,6 @@
+public class MuxChannel {
+    public JChannel getChannel() {
+        return mux.getChannel();
+    }
+
+}

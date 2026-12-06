@@ -1,0 +1,6 @@
+public class SslServerEndpointImpl {
+        public SocketChannel getChannel() {
+            return null;
+        }
+
+}

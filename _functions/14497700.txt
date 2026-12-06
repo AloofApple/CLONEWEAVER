@@ -1,0 +1,6 @@
+public class EntityCollector {
+    public Channel getChannel() {
+        return builder.getChannel();
+    }
+
+}

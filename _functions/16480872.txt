@@ -1,0 +1,6 @@
+public class ForwardingChannelImpl {
+    public byte[] getChannelConfirmationData() {
+        return null;
+    }
+
+}

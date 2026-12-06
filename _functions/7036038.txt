@@ -1,0 +1,6 @@
+public class Header {
+    public byte getChannelId() {
+        return channelId;
+    }
+
+}

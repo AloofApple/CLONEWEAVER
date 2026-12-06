@@ -1,0 +1,6 @@
+public class IRCServer {
+    public String getChannel() {
+        return channels[0];
+    }
+
+}

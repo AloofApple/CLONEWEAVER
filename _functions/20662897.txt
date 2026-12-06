@@ -1,0 +1,6 @@
+public class ChannelManagerImpl {
+    public Iterator<Channel> getChannels() {
+        return Channels.values().iterator();
+    }
+
+}

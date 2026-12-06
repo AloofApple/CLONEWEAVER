@@ -1,0 +1,6 @@
+public class FileChannelBitReader {
+    public FileChannel getChannel() {
+        return channel;
+    }
+
+}

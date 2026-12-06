@@ -1,0 +1,6 @@
+public class CSSUtilities {
+    public static String writeDefaultStylesheet() {
+        return writeStylesheet(readBuiltinInlineCSSProperties());
+    }
+
+}

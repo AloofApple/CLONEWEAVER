@@ -1,0 +1,6 @@
+public class EmptyGraphicalEditor {
+    public ScrollingGraphicalViewer getViewer() {
+        return this.viewer;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class UPBMessage {
+    public int getChannel() {
+        return theChannel;
+    }
+
+}

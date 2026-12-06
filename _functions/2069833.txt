@@ -1,0 +1,7 @@
+public class ChannelImpl {
+    public int getChannelNumber() {
+        checkClosed();
+        return channel;
+    }
+
+}

@@ -1,0 +1,7 @@
+public class TCPTransport {
+        public void stop() {
+            running = false;
+            writerThread.interrupt();
+        }
+
+}

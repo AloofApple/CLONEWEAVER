@@ -1,0 +1,7 @@
+public class AbstractSSLChannelHandler {
+    @Override
+    public ChannelReader getChannelReader() {
+        return channelReader;
+    }
+
+}

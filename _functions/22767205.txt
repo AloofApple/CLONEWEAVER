@@ -1,0 +1,6 @@
+public class WhoisChannelsReply {
+    public String getChannels() {
+        return channels;
+    }
+
+}

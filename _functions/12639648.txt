@@ -1,0 +1,26 @@
+public class LoginTest {
+    public void testLoginWithNoResource() {
+        try {
+            XMPPConnection conn = createConnection();
+            conn.connect();
+            try {
+                conn.getAccountManager().createAccount("user_1", "user_1");
+            } catch (XMPPException e) {
+                if (e.getXMPPError().getCode() != 409) {
+                    throw e;
+                }
+            }
+            conn.login("user_1", "user_1", null);
+            if (conn.getSASLAuthentication().isAuthenticated()) {
+                assertNotNull("JID assigned by server is missing", conn.getUser());
+                assertNotNull("JID assigned by server does not have a resource", StringUtils.parseResource(conn.getUser()));
+                conn.disconnect();
+            } else {
+                fail("User with no resource was able to log into the server");
+            }
+        } catch (XMPPException e) {
+            assertEquals("Wrong error code returned", 406, e.getXMPPError().getCode());
+        }
+    }
+
+}

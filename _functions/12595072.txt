@@ -1,0 +1,6 @@
+public class SevenUp4LiveMidiClient {
+    public int getChannel() {
+        return channel;
+    }
+
+}

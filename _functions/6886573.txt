@@ -1,0 +1,6 @@
+public class SSHConnection {
+    public SocketChannel getChannel() {
+        return channel;
+    }
+
+}

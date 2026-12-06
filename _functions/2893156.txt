@@ -1,0 +1,6 @@
+public class CCalendar {
+    public GraphicalViewer getActivitiesViewer() {
+        return this.acViewer;
+    }
+
+}

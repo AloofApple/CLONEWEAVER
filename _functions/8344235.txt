@@ -1,0 +1,6 @@
+public class RSSParser {
+    public RSSItem getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class MultiModeSelection {
+        public Integer getChannel() {
+            return channel;
+        }
+
+}

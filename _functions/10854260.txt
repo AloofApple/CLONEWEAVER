@@ -1,0 +1,6 @@
+public class BridgeAction {
+    public String getChannel2() {
+        return channel2;
+    }
+
+}

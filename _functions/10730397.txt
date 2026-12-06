@@ -1,0 +1,6 @@
+public class Request {
+    public SocketChannel getChannel() {
+        return sc;
+    }
+
+}

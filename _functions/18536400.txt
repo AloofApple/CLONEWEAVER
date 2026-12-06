@@ -1,0 +1,6 @@
+public class RssChannelDialog {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

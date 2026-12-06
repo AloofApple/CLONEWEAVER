@@ -1,0 +1,6 @@
+public class Header {
+    public int getChannelsCount() {
+        return channelsCount;
+    }
+
+}

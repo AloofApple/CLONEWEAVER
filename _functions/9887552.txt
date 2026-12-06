@@ -1,0 +1,6 @@
+public class ECGRequest {
+    public int getChannels() {
+        return channels;
+    }
+
+}

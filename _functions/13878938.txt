@@ -1,0 +1,6 @@
+public class JLabelChannel {
+    public TVChannel getChannel() {
+        return channel;
+    }
+
+}

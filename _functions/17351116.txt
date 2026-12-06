@@ -1,0 +1,6 @@
+public class EntityConsumer {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

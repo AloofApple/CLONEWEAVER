@@ -1,0 +1,6 @@
+public class Link {
+    Channel getChannel() {
+        return channel;
+    }
+
+}

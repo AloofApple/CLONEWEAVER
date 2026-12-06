@@ -1,0 +1,6 @@
+public class LCDTarget {
+    public void setTargetChannel(RGBBase.Channel ch) {
+        this.targetChannel = ch;
+    }
+
+}

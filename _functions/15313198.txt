@@ -1,0 +1,6 @@
+public class NettyServerCnxn {
+        public Channel getChannel() {
+            return channel;
+        }
+
+}

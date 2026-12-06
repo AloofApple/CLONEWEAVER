@@ -1,0 +1,6 @@
+public class ChannelConfig {
+    public ChannelOpener getChannelOpener() {
+        return channelOpener;
+    }
+
+}

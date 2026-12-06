@@ -1,0 +1,6 @@
+public class GravityConfig {
+    public ChannelFactory getChannelFactory() {
+        return channelFactory;
+    }
+
+}

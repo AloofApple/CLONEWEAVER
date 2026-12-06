@@ -1,0 +1,6 @@
+public class DocumentPublish {
+    public String getChannelAsciiName() {
+        return channelAsciiName;
+    }
+
+}

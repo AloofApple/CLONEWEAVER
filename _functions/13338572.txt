@@ -1,0 +1,6 @@
+public class DisconnectMessage {
+    public java.lang.String getTransferFrom() {
+        return transferFrom;
+    }
+
+}

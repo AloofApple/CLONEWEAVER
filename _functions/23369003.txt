@@ -1,0 +1,6 @@
+public class IoSocketDispatcher {
+    String printSelectionKey(IoSocketHandler socketHandler) {
+        return ConnectionUtils.printSelectionKey(socketHandler.getChannel().keyFor(selector));
+    }
+
+}

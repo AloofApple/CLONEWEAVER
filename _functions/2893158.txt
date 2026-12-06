@@ -1,0 +1,6 @@
+public class CCalendar {
+    public GraphicalViewer getTasksViewer() {
+        return this.tcViewer;
+    }
+
+}

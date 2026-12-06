@@ -1,0 +1,6 @@
+public class XMLTVGrabberTask {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,7 @@
+public class ThinwireGEFEditor {
+    @Override
+    protected void configureGraphicalViewer() {
+        super.configureGraphicalViewer();
+    }
+
+}

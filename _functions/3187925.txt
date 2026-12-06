@@ -1,0 +1,6 @@
+public class WebConnection {
+    protected SocketChannel getChannel() {
+        return sc;
+    }
+
+}

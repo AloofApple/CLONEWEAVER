@@ -1,0 +1,6 @@
+public class ChannelOutTriggerPanel {
+    public int getChannelID() {
+        return channelID;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ResultSearch {
+    public String getChannels() {
+        return channels;
+    }
+
+}

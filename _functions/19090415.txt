@@ -1,0 +1,6 @@
+public class AbsoluteTimeoutAction {
+    public String getChannel() {
+        return channel;
+    }
+
+}

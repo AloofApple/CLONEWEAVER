@@ -1,0 +1,6 @@
+public class DummyMetadata {
+    public Float getChannelNDFilter(Integer pixels, Integer channel) {
+        return null;
+    }
+
+}

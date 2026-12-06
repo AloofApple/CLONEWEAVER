@@ -1,0 +1,6 @@
+public class Connection {
+    public final FileChannel getChannel() {
+        return this.channel;
+    }
+
+}

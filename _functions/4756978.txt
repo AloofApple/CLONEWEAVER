@@ -1,0 +1,6 @@
+public class ChannelDaemon {
+    public ChannelRegistration getChannelRegistration() {
+        return this.channelRegistration;
+    }
+
+}

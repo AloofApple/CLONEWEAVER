@@ -1,0 +1,6 @@
+public class Feed {
+    public String getChannelTitle() {
+        return m_channelTitle;
+    }
+
+}

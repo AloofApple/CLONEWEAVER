@@ -1,0 +1,6 @@
+public class BusfmApplication {
+    public ChannelList getChannelList() {
+        return mChannelList;
+    }
+
+}

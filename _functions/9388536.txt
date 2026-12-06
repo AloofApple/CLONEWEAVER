@@ -1,0 +1,6 @@
+public class EEGChannelValue {
+    public EEGChannelState getChannelState() {
+        return channelState;
+    }
+
+}

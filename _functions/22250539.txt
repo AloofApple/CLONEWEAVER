@@ -1,0 +1,6 @@
+public class Item {
+    public Long getChannelID() {
+        return channelID;
+    }
+
+}

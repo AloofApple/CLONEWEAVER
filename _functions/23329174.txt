@@ -1,0 +1,6 @@
+public class AnalysedChannel {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ERDesignerEditor {
+    public GraphicalViewer getGraphicalViewer() {
+        return super.getGraphicalViewer();
+    }
+
+}

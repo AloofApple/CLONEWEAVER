@@ -1,0 +1,6 @@
+public class GelMLImageAcquisitionImageType {
+    public GelMLImageAcquisitionImageType.Channel getChannel() {
+        return channel;
+    }
+
+}

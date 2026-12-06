@@ -1,0 +1,6 @@
+public class PreHeating {
+    public BooleanHolder getChannelEnabled(final int channelIndex) {
+        return channelEnabled[channelIndex];
+    }
+
+}

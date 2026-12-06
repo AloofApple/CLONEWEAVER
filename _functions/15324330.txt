@@ -1,0 +1,6 @@
+public class GameUniverse {
+    public static Channel getGeneralChat() {
+        return AppContext.getChannelManager().getChannel(generalChatName);
+    }
+
+}

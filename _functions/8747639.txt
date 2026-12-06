@@ -1,0 +1,6 @@
+public class WSRPWindowChannelURL {
+    public ChannelMode getChannelMode() {
+        return PortletAppEngineUtils.getChannelMode(_portletURLImpl.getPortletMode());
+    }
+
+}

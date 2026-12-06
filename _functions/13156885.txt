@@ -1,0 +1,6 @@
+public class MidiConvertibleMessage {
+    public int getChannel() {
+        return channel;
+    }
+
+}

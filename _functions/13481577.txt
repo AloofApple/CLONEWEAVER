@@ -1,0 +1,6 @@
+public class NDbmRandomAccessFile {
+    public FileChannel getChannel() {
+        return _raf.getChannel();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Strip {
+    public ArrayList<StripChannel> getChannelList() {
+        return channelList;
+    }
+
+}

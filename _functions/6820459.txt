@@ -1,0 +1,6 @@
+public class Program {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

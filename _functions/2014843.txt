@@ -1,0 +1,6 @@
+public class RssFeed {
+    public RssChannelBean getChannel() {
+        return channel;
+    }
+
+}

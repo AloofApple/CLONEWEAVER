@@ -1,0 +1,6 @@
+public class ChanList {
+    public int getChannelCount() {
+        return _channels.size();
+    }
+
+}

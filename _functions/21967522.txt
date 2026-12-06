@@ -1,0 +1,6 @@
+public class AbstractConnectionManager {
+        public AgiChannel getChannel() {
+            return channel;
+        }
+
+}

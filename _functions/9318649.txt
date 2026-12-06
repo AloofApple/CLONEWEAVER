@@ -1,0 +1,6 @@
+public class DSM2Model {
+    public Channels getChannels() {
+        return channels;
+    }
+
+}

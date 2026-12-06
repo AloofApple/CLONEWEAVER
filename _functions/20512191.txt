@@ -1,0 +1,6 @@
+public class StereoOutConnection {
+    public ChannelFormat getChannelFormat() {
+        return ChannelFormat.MONO;
+    }
+
+}

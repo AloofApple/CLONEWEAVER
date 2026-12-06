@@ -1,0 +1,6 @@
+public class IntRasterLayer {
+    public int getChannelsCount() {
+        return 1;
+    }
+
+}

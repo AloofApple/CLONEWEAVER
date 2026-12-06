@@ -1,0 +1,6 @@
+public class ChannelWatcher {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

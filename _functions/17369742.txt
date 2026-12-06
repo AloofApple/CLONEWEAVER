@@ -1,0 +1,6 @@
+public class NettyRpcClient {
+    public NettyRpcChannel blockingConnect(SocketAddress sa) {
+        return new NettyRpcChannel(bootstrap.connect(sa).awaitUninterruptibly().getChannel());
+    }
+
+}

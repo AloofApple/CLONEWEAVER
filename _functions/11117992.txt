@@ -1,0 +1,6 @@
+public class Subscription {
+    public SocketChannel getChannel() {
+        return channel;
+    }
+
+}

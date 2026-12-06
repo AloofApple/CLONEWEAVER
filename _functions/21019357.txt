@@ -1,0 +1,6 @@
+public class NXTChannel {
+    public String getChannelUrl() {
+        return channelInfo.getName();
+    }
+
+}

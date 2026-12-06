@@ -1,0 +1,6 @@
+public class XMLConfiguration {
+    public ChannelManager getChannelManager() {
+        return channelManager;
+    }
+
+}

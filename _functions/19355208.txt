@@ -1,0 +1,6 @@
+public class SnapshotAttributeDeltaValue {
+    public SnapshotAttributeDeltaValue(SnapshotAttributeWriteValue writeValue, SnapshotAttributeReadValue readValue) {
+        this(writeValue, readValue, false);
+    }
+
+}

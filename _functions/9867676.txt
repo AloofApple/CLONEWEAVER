@@ -1,0 +1,6 @@
+public class ChannelStamp {
+    public JLabel getChannelTitleLabel() {
+        return channelTitleLabel;
+    }
+
+}

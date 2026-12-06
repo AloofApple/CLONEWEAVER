@@ -1,0 +1,6 @@
+public class Simulator {
+    public ChannelBehaviorFactory getChannelBehaviorFactory() {
+        return channelBehaviorFactory;
+    }
+
+}

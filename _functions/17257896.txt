@@ -1,0 +1,6 @@
+public class CamelMediationEndpoint {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

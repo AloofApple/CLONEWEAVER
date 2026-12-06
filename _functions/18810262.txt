@@ -1,0 +1,6 @@
+public class TestDatagramChannel {
+        public DatagramChannel getChannel() {
+            return _channel;
+        }
+
+}

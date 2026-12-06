@@ -1,0 +1,6 @@
+public class FeedComponent {
+    public ChannelInfo getChannelInfo() {
+        return channelInfo;
+    }
+
+}

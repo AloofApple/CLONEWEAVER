@@ -1,0 +1,6 @@
+public class ChannelWrapper {
+    public boolean hasSessions() {
+        return getChannel().hasSessions();
+    }
+
+}

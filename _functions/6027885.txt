@@ -1,0 +1,6 @@
+public class DeviceButton {
+    public DeviceButton getChannelPT() {
+        return channelPT;
+    }
+
+}

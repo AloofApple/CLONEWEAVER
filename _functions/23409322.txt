@@ -1,0 +1,6 @@
+public class Candidate {
+    public ChannelSource getChannelSource() {
+        return this.channelSource;
+    }
+
+}

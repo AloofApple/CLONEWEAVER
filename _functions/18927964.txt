@@ -1,0 +1,6 @@
+public class Article {
+    public String getCtgUrl() {
+        return getChannel().getUrl();
+    }
+
+}

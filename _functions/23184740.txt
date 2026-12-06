@@ -1,0 +1,6 @@
+public class SynthWrapper {
+    public MidiChannel[] getChannels() {
+        return midiChannels;
+    }
+
+}

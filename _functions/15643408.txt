@@ -1,0 +1,6 @@
+public class Seismometer_Gain {
+    public BigInteger getChannel() {
+        return channel;
+    }
+
+}

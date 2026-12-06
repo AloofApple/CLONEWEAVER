@@ -1,0 +1,6 @@
+public class ChannelImpl {
+    public ChannelId getChannelId() {
+        return _id;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Port {
+        public final String getChannel() {
+            return channel;
+        }
+
+}

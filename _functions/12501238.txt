@@ -1,0 +1,6 @@
+public class Show {
+    public Channels getChannels() {
+        return channels;
+    }
+
+}

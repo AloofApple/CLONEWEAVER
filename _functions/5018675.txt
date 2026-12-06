@@ -1,0 +1,141 @@
+public class SWRDataBean {
+    public static String exportGeomagDataKrm(Vector subRecords, String fileName) throws Exception {
+        if (subRecords == null || subRecords.size() == 0 || fileName == null) return null;
+        WDCDay day = null;
+        String sectionName = null;
+        String exportPath = Settings.get("locations.localExportDir");
+        String importPath = Settings.get("locations.httpExportDir");
+        DateInterval dateInt = findDateInterval(subRecords);
+        log.debug("SWRDataBean.exportGeomagDataKrm(): dateIntervalDescr=\"" + dateInt.toNiceString() + "\";");
+        int sampling = 0;
+        int numData = 0;
+        HashMap stnHash = new HashMap();
+        HashMap xyzHash = new HashMap();
+        Enumeration enumer = subRecords.elements();
+        while (enumer.hasMoreElements()) {
+            DailyData dailyd = (DailyData) enumer.nextElement();
+            if (dailyd != null) {
+                SwrStation stn = (SwrStation) dailyd.getStation();
+                String stnCode = null;
+                String stnType = null;
+                if (stn != null) {
+                    stnCode = stn.getStn();
+                    if (stnCode != null) {
+                        String element = dailyd.getDescription().getElement();
+                        if ("Z".equalsIgnoreCase(element)) {
+                            log.debug("SWRDataBean.exportGeomagDataKrm(): got z component for station " + stnCode + " type " + stnType);
+                            DailyData dz = dailyd;
+                            DailyData dx = null;
+                            DailyData dy = null;
+                            int sampTmp = dz.getSampling();
+                            if (sampling == 0) {
+                                log.debug("SWRDataBean.exportGeomagDataKrm(): data sampling is " + sampTmp);
+                                sampling = sampTmp;
+                            } else if (sampling != sampTmp) {
+                                log.info("SWRDataBean.exportGeomagDataKrm(): z component has different sampling " + sampTmp);
+                                continue;
+                            }
+                            Enumeration enumxyz = subRecords.elements();
+                            while (enumxyz.hasMoreElements()) {
+                                DailyData dtmp = (DailyData) enumxyz.nextElement();
+                                Station stnTmp = dtmp.getStation();
+                                String stnCodeTmp = null;
+                                if (stnTmp != null && stnCode.equals(stnTmp.getStn())) {
+                                    String elementTmp = dtmp.getDescription().getElement();
+                                    log.debug("SWRDataBean.exportGeomagDataKrm(): found component " + elementTmp);
+                                    if ("X".equalsIgnoreCase(elementTmp)) dx = dtmp; else if ("Y".equalsIgnoreCase(elementTmp)) dy = dtmp;
+                                }
+                            }
+                            boolean xyz = (dx != null && dy != null && dz != null);
+                            if (xyz) {
+                                float[] data1 = dx.getData();
+                                float[] data2 = dy.getData();
+                                float[] data3 = dz.getData();
+                                int numDataTmp = data3.length;
+                                if (numData == 0) {
+                                    log.info("SWRDataBean.exportGeomagDataKrm(): data length is " + numDataTmp);
+                                    numData = numDataTmp;
+                                } else if (data1.length != numData) {
+                                    log.info("SWRDataBean.exportGeomagDataKrm(): x component has different length " + data1.length);
+                                    continue;
+                                } else if (data2.length != numData) {
+                                    log.info("SWRDataBean.exportGeomagDataKrm(): y component has different length " + data2.length);
+                                    continue;
+                                } else if (data3.length != numData) {
+                                    log.info("SWRDataBean.exportGeomagDataKrm(): z component has different length " + data3.length);
+                                    continue;
+                                }
+                                log.info("SWRDataBean.exportGeomagDataKrm(): add station " + stnCode);
+                                stnHash.put(stnCode, stn);
+                                xyzHash.put(stnCode + ".x", dx);
+                                xyzHash.put(stnCode + ".y", dy);
+                                xyzHash.put(stnCode + ".z", dz);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        FileOutputStream fos = new FileOutputStream(exportPath + fileName);
+        ZipOutputStream zos = new ZipOutputStream(fos);
+        PrintWriter plt = null;
+        TimeZone tz = new SimpleTimeZone(0, "GMT");
+        Calendar utc = new GregorianCalendar(tz);
+        SimpleDateFormat df = new SimpleDateFormat("yyyyMMddHHmm");
+        df.setTimeZone(tz);
+        df.setCalendar(utc);
+        day = dateInt.getDateFrom();
+        utc.set(day.getYear(), day.getMonth() - 1, day.getDay(), 0, 0, 0);
+        utc.set(Calendar.MILLISECOND, 0);
+        Set stnKeys = stnHash.keySet();
+        spidr.swr.Format dataFormat = new spidr.swr.Format("%7.2f");
+        spidr.swr.Format numberFormat = new spidr.swr.Format("%3d");
+        spidr.swr.Format latlonFormat = new spidr.swr.Format("%7.2f");
+        for (int k = 0; k < numData; k++) {
+            String dstr = df.format(utc.getTime());
+            sectionName = "N" + dstr;
+            zos.putNextEntry(new ZipEntry(sectionName));
+            plt = new PrintWriter(zos);
+            plt.println(dstr);
+            Iterator iter1 = stnKeys.iterator();
+            while (iter1.hasNext()) {
+                String stnCode = (String) iter1.next();
+                DailyData dx = (DailyData) xyzHash.get(stnCode + ".x");
+                DailyData dy = (DailyData) xyzHash.get(stnCode + ".y");
+                DailyData dz = (DailyData) xyzHash.get(stnCode + ".z");
+                float missval = dz.getDescription().getMissingValue();
+                float[] data1 = dx.getData();
+                float[] data2 = dy.getData();
+                float datax = (Float.isNaN(data1[k]) || data1[k] == missval) ? 9999 : data1[k];
+                float datay = (Float.isNaN(data2[k]) || data2[k] == missval) ? 9999 : data2[k];
+                plt.println(" " + dataFormat.form(datax) + " " + dataFormat.form(datay));
+            }
+            plt.flush();
+            zos.closeEntry();
+            sectionName = "S" + dstr;
+            zos.putNextEntry(new ZipEntry(sectionName));
+            plt = new PrintWriter(zos);
+            Iterator iter2 = stnKeys.iterator();
+            int stnNo = 1;
+            while (iter2.hasNext()) {
+                String stnCode = (String) iter2.next();
+                SwrStation stn = (SwrStation) stnHash.get(stnCode);
+                float lat = stn.getLat();
+                float colat = (lat != Station.BADVALUE) ? 90 - lat : lat;
+                float lon = stn.getLon();
+                if (lon < 0) lon = lon + 360;
+                float mlat = stn.getMaglat();
+                float comlat = (mlat != Station.BADVALUE) ? 90 - mlat : mlat;
+                float mlon = stn.getMaglon();
+                if (mlon < 0) mlon = mlon + 360;
+                plt.println("" + numberFormat.form(stnNo++) + "  " + stnCode + "                    " + latlonFormat.form(lon) + "     " + latlonFormat.form(colat) + "     " + latlonFormat.form(mlon) + "     " + latlonFormat.form(comlat));
+            }
+            plt.flush();
+            zos.closeEntry();
+            utc.add(Calendar.MINUTE, sampling);
+        }
+        zos.finish();
+        return importPath + fileName;
+    }
+
+}

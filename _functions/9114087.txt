@@ -1,0 +1,6 @@
+public class VMidiTrack {
+    public int getChannelNum() {
+        return channelNum;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ServiceRequest {
+    public final short getChannelID() {
+        return channelid;
+    }
+
+}

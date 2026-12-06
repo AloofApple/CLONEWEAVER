@@ -1,0 +1,6 @@
+public class MPEGFrameHeader {
+    public String getChannelModeAsString() {
+        return channelModeAsString;
+    }
+
+}

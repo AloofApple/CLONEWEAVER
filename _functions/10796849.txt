@@ -1,0 +1,6 @@
+public class UPBDevice {
+    public int getChannelCount() {
+        return channelCount;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Weather {
+    public String getChannelTitle() {
+        return Objects.toString(channelTitle, "");
+    }
+
+}

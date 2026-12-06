@@ -1,0 +1,6 @@
+public class GraphicalViewerKeyHandler {
+    protected GraphicalViewer getViewer() {
+        return viewer;
+    }
+
+}

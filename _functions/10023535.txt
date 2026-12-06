@@ -1,0 +1,6 @@
+public class MessageUserInGame {
+    public int getChannelId() {
+        return gameId;
+    }
+
+}

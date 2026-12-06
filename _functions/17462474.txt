@@ -1,0 +1,6 @@
+public class AlsaMidiChannel {
+    public int getChannelPressure() {
+        return -1;
+    }
+
+}

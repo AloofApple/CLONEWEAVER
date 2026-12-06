@@ -1,0 +1,6 @@
+public class PeerStatusEvent {
+    public String getChannelType() {
+        return channelType;
+    }
+
+}

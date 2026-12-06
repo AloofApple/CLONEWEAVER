@@ -1,0 +1,6 @@
+public class ThinwireGEFEditor {
+    public GraphicalViewer getViewer() {
+        return getGraphicalViewer();
+    }
+
+}

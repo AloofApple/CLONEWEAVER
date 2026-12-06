@@ -1,0 +1,6 @@
+public class SipShowPeerResponse {
+    public String getChannelType() {
+        return channelType;
+    }
+
+}

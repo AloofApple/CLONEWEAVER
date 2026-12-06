@@ -1,0 +1,6 @@
+public class IpTunnelingAck {
+    public int getChannelId() {
+        return channelId;
+    }
+
+}

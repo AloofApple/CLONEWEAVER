@@ -1,0 +1,6 @@
+public class ChatMessage {
+    public short getChannel() {
+        return channel;
+    }
+
+}

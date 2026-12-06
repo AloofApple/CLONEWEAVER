@@ -1,0 +1,6 @@
+public class DirectConnection {
+    public SocketChannel getChannel() {
+        return channel;
+    }
+
+}

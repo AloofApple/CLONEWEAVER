@@ -1,0 +1,6 @@
+public class PVTableCell {
+    protected Channel getChannel() {
+        return theChannel.getChannel();
+    }
+
+}

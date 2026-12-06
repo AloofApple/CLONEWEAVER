@@ -1,0 +1,6 @@
+public class ServicesDependencies {
+    public List getChannelClasses() {
+        return channelClasses;
+    }
+
+}

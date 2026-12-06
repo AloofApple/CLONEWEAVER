@@ -1,0 +1,6 @@
+public class Context {
+    public ChannelManager getChannelManager() {
+        return channelManager;
+    }
+
+}

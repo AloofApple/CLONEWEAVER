@@ -1,0 +1,6 @@
+public class ChannelDto {
+    public String getChannelTemplate() {
+        return channelTemplate;
+    }
+
+}

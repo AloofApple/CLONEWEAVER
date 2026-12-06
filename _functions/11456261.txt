@@ -1,0 +1,6 @@
+public class ChannelLink {
+    public Channel<T> getChannel() {
+        return channel;
+    }
+
+}

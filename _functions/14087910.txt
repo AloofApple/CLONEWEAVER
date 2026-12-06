@@ -1,0 +1,6 @@
+public class NativeImageFormat {
+    Object getChannelData() {
+        return imageData;
+    }
+
+}

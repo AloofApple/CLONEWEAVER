@@ -1,0 +1,6 @@
+public class MPDStatus {
+    public int getChannels() {
+        return channels;
+    }
+
+}

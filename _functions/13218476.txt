@@ -1,0 +1,6 @@
+public class IoSessionImpl {
+	protected SocketChannel getChannel() {
+		return channel;
+	}
+
+}

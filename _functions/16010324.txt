@@ -1,0 +1,6 @@
+public class GlobalModel {
+    public ChannelGuideSet getChannelGuideSet() {
+        return channelGuideSet;
+    }
+
+}

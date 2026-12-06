@@ -1,0 +1,6 @@
+public class Commands40 {
+    public Channel getChannel(int channelid) throws SQLException {
+        return getDbCon().getChannel(channelid);
+    }
+
+}

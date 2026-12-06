@@ -1,0 +1,6 @@
+public class XDGraphicalEditor {
+    protected Control getGraphicalControl() {
+        return getGraphicalViewer().getControl();
+    }
+
+}

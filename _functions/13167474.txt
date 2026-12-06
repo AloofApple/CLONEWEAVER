@@ -1,0 +1,6 @@
+public class EventManager {
+    public ChannelServer getChannelServer() {
+        return cserv;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class HumanDiagramGraphicalEditor {
+    public void setContent(HumanContainer container) {
+        getGraphicalViewer().setContents(container);
+    }
+
+}

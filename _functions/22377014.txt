@@ -1,0 +1,6 @@
+public class FeedAttributes {
+    public String getChannel() {
+        return channel;
+    }
+
+}

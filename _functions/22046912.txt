@@ -1,0 +1,6 @@
+public class ChannelStatus {
+    public String getChannelName() {
+        return this.channelName;
+    }
+
+}

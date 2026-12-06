@@ -1,0 +1,6 @@
+public class RingQueue {
+    public boolean empty() {
+        return (read == write);
+    }
+
+}

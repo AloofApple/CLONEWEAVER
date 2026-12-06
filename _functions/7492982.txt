@@ -1,0 +1,6 @@
+public class IoSocketHandler {
+    public SocketChannel getChannel() {
+        return channel;
+    }
+
+}

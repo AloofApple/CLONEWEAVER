@@ -1,0 +1,6 @@
+public class DistributorMessage {
+    public long getChannel() {
+        return channel;
+    }
+
+}

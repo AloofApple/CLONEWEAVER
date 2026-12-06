@@ -1,0 +1,6 @@
+public class AbstractConnector {
+    protected boolean canConnect(Channel channel) {
+        return channel.getClass() == getChannelClass();
+    }
+
+}

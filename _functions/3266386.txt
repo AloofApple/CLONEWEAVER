@@ -1,0 +1,6 @@
+public class Communicator {
+    protected JChannel getChannel() {
+        return channel;
+    }
+
+}

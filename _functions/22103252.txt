@@ -1,0 +1,6 @@
+public class PosterAppointedpostersGetRequest {
+    public String getChannelIds() {
+        return this.channelIds;
+    }
+
+}

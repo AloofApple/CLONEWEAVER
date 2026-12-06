@@ -1,0 +1,6 @@
+public class AbstractMemoryHttpData {
+    public ChannelBuffer getChannelBuffer() {
+        return channelBuffer;
+    }
+
+}

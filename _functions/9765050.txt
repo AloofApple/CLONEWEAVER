@@ -1,0 +1,6 @@
+public class SOCJoinAuth {
+    public String getChannel() {
+        return channel;
+    }
+
+}

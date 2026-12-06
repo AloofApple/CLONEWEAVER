@@ -1,0 +1,6 @@
+public class GoServer {
+    private static ChannelService getChannelService() {
+        return ChannelServiceFactory.getChannelService();
+    }
+
+}

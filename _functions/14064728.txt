@@ -1,0 +1,7 @@
+public class IRCChannelBean {
+    @Id
+    public String getChannelname() {
+        return channelname;
+    }
+
+}

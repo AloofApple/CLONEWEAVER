@@ -1,0 +1,6 @@
+public class ChannelTreeNode {
+    public DataChannel<T> getChannel() {
+        return channel;
+    }
+
+}

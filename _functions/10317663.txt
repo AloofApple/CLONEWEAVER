@@ -1,0 +1,6 @@
+public class SequenceView {
+    public ScrollingGraphicalViewer getGraphicalViewer() {
+        return this.sequenceViewer;
+    }
+
+}

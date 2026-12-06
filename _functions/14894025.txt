@@ -1,0 +1,7 @@
+public class SkyByteRadio {
+    public int getChannel() {
+        cc2420.updateActiveFrequency();
+        return cc2420.getActiveChannel();
+    }
+
+}

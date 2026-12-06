@@ -1,0 +1,6 @@
+public class IcsConnector {
+    public String getChannelTabPrefix(String channel) {
+        return "tell " + channel + " ";
+    }
+
+}

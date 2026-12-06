@@ -1,0 +1,6 @@
+public class AChannelSelection {
+    public AChannel getChannel() {
+        return (AChannel) model;
+    }
+
+}

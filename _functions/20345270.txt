@@ -1,0 +1,6 @@
+public class ResponseTimeMonitorThread {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,7 @@
+public class BenchmarkClient {
+    @Override
+    public ChannelWriter getChannelWriter() {
+        return writer;
+    }
+
+}

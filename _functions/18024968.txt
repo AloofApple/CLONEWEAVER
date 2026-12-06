@@ -1,0 +1,6 @@
+public class Session {
+    public SocketChannel getChannel() {
+        return channel;
+    }
+
+}

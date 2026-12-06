@@ -1,0 +1,6 @@
+public class Page {
+        public List<Map.Entry<ContentManager.ChannelSpecification<?>, FutureTask<Channel.ViewResponse>>> getChannelViewTasks() {
+            return channelViewTasks;
+        }
+
+}

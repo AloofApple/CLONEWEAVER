@@ -1,0 +1,6 @@
+public class AKSpeak {
+    public int getChannel() {
+        return channel.getValue();
+    }
+
+}

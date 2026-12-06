@@ -1,0 +1,6 @@
+public class Command {
+    public byte getChannel() {
+        return flapHdr.getChannelId();
+    }
+
+}

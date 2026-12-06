@@ -1,0 +1,6 @@
+public class CallParameters {
+    public IChannelAddress getChannelAddress() {
+        return channelAddress;
+    }
+
+}

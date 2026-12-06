@@ -1,0 +1,6 @@
+public class CEMI_Connection_Request {
+    public short getChannelid() {
+        return channelid;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ResponseBuilder {
+    public Channel getChannel() {
+        return null;
+    }
+
+}

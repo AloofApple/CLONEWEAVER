@@ -1,0 +1,6 @@
+public class ColourControl {
+    public int getChannel() {
+        return channel;
+    }
+
+}

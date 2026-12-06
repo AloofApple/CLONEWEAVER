@@ -1,0 +1,6 @@
+public class Intermud {
+    public ChannelList getChannelList() {
+        return channels;
+    }
+
+}

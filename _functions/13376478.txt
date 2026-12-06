@@ -1,0 +1,6 @@
+public class TransZdhAutomonthreportDto {
+    public int getChannelinterrupthours() {
+        return channelinterrupthours;
+    }
+
+}

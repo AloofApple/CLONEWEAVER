@@ -1,0 +1,7 @@
+public class AbstractChannelHandler {
+    @Override
+    public ChannelReader getChannelReader() {
+        return channelReader;
+    }
+
+}

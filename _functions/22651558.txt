@@ -1,0 +1,6 @@
+public class WavReader {
+    public int getChannels() {
+        return channels;
+    }
+
+}

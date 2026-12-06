@@ -1,0 +1,6 @@
+public class MainController {
+    public List getChannelsSetsList() {
+        return config.channelsSetsList;
+    }
+
+}

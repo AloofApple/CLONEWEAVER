@@ -1,0 +1,6 @@
+public class AbstractUMLEditorAction {
+    protected GraphicalViewer getViewer() {
+        return viewer;
+    }
+
+}

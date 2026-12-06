@@ -1,0 +1,6 @@
+public class FeederDaemonConfig {
+    public String getChannelLink() {
+        return channelLink;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class StripChannel {
+    public String getChannelID() {
+        return channelID;
+    }
+
+}

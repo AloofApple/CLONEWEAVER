@@ -1,0 +1,6 @@
+public class NoticeEventImpl {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

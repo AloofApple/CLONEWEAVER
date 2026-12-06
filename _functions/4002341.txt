@@ -1,0 +1,6 @@
+public class Batch {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

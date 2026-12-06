@@ -1,0 +1,6 @@
+public class ByteBuffer {
+    public int length() {
+        return writer - reader;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class TestAbstractEEGDevice {
+            public void readEventPerformed(EEGReadEvent e) {
+                setValues(e.getChannels());
+            }
+
+}

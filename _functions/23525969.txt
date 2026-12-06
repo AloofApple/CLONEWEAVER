@@ -1,0 +1,6 @@
+public class ThdProxyDataHandler {
+            public RegisterableChannel getChannel() {
+                return channel;
+            }
+
+}

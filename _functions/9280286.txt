@@ -1,0 +1,6 @@
+public class CandidateAction {
+    public ChannelManager getChannelManager() {
+        return channelManager;
+    }
+
+}

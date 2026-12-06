@@ -1,0 +1,6 @@
+public class DialogChannelStatusBean {
+    public synchronized int getChannelCount() {
+        return channelIndexStatusHash.size();
+    }
+
+}

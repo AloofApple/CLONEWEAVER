@@ -1,0 +1,6 @@
+public class SyncSet {
+    public SyncSet(Set set, ReadWriteLock rwl) {
+        super(set, rwl.readLock(), rwl.writeLock());
+    }
+
+}

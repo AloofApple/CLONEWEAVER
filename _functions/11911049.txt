@@ -1,0 +1,6 @@
+public class SimpleLogPolicy {
+    public Iterator getChannels() {
+        return channels.keySet().iterator();
+    }
+
+}

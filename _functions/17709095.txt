@@ -1,0 +1,6 @@
+public class DefaultOpenSearchRss {
+    public OpenSearchRssChannel getChannel() {
+        return m_channel;
+    }
+
+}

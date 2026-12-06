@@ -1,0 +1,6 @@
+public class GraphicalEditor {
+    public void setFocus() {
+        getGraphicalViewer().getControl().setFocus();
+    }
+
+}

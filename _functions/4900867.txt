@@ -1,0 +1,6 @@
+public class ChannelReloadEvent {
+    public String getChannelType() {
+        return channelType;
+    }
+
+}

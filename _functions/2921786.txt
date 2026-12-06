@@ -1,0 +1,6 @@
+public class DataEvent {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ServiceCall {
+    public String getChannelType() {
+        return channelType;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class EXIBodyDecoderInOrder {
+    public DecoderChannel getChannel() {
+        return this.channel;
+    }
+
+}

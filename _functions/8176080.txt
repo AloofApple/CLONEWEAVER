@@ -1,0 +1,6 @@
+public class DataPacket {
+    public Vector<Integer> getChannelVec() {
+        return channelVec;
+    }
+
+}

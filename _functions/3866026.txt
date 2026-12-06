@@ -1,0 +1,6 @@
+public class OutgoingBatch {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

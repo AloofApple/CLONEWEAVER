@@ -1,0 +1,6 @@
+public class ChannelSinkUnit {
+    public WritableByteChannel getChannel() {
+        return channel;
+    }
+
+}

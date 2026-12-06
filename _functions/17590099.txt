@@ -1,0 +1,6 @@
+public class PatchPresentationModel {
+    public ListSelectionModel getChannelSelectionModel() {
+        return channelSelectionModel;
+    }
+
+}

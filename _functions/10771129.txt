@@ -1,0 +1,7 @@
+public class SFSChannel {
+    @Override
+    public void dispose() {
+        server.getChannelManager().removeChannel(getID());
+    }
+
+}

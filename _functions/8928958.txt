@@ -1,0 +1,6 @@
+public class PickupChanImpl {
+    public DynamicValue getChannels() {
+        return channels;
+    }
+
+}

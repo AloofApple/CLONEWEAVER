@@ -1,0 +1,6 @@
+public class ChatApplet {
+    public Vector getChannels() {
+        return _channels;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class StreamInfo {
+    public int getChannels() {
+        return channels;
+    }
+
+}

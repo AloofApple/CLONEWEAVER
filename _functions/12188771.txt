@@ -1,0 +1,7 @@
+public class ServerBaseHandler {
+    public void onFinished() {
+        logger.debug("#finished.cid:" + getChannelId());
+        super.onFinished();
+    }
+
+}

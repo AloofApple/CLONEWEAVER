@@ -1,0 +1,7 @@
+public class TestDynamicJMESound {
+        @Override
+        public int getChannelCount() {
+            return 1;
+        }
+
+}

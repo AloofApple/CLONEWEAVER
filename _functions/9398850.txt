@@ -1,0 +1,6 @@
+public class FTPDestination {
+        public FileChannel getChannel() {
+            return output.getChannel();
+        }
+
+}

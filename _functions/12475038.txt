@@ -1,0 +1,6 @@
+public class GlobalController {
+    public ChannelItemListModel getChannelItemListModel() {
+        return channelItemListModel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ChisioMain {
+    public ScrollingGraphicalViewer getViewer() {
+        return this.viewer;
+    }
+
+}

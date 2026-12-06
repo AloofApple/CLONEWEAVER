@@ -1,0 +1,6 @@
+public class CommonForm {
+    public String getChannelPath() {
+        return channelPath;
+    }
+
+}

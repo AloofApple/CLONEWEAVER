@@ -1,0 +1,6 @@
+public class WaitingPacketEvent {
+    public DatagramChannel getChannel() {
+        return _channel;
+    }
+
+}

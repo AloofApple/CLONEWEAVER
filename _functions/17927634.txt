@@ -1,0 +1,6 @@
+public class ByteQueue {
+    public int availableForGet() {
+        return writePosition - readPosition;
+    }
+
+}

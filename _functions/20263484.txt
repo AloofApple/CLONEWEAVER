@@ -1,0 +1,6 @@
+public class ClientHub {
+    public BufferedWriter getChannelWrite() {
+        return bWrite;
+    }
+
+}

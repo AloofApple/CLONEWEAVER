@@ -1,0 +1,6 @@
+public class WhoEvent {
+    public String getChannel() {
+        return channel.equals("*") ? "" : channel;
+    }
+
+}

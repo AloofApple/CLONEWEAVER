@@ -1,0 +1,6 @@
+public class IRCDocument {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class XMLParser {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

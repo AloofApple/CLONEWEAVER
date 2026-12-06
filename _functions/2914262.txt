@@ -1,0 +1,6 @@
+public class ChannelRecord {
+    public final ChannelIF getChannel() {
+        return channel;
+    }
+
+}

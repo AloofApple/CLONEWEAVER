@@ -1,0 +1,6 @@
+public class SocketConnector {
+    public SelectableChannel getChannel() {
+        return channel;
+    }
+
+}

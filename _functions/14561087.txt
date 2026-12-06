@@ -1,0 +1,6 @@
+public class GetAvailableChannelImpl {
+    public DynamicValue getChannels() {
+        return channels;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class DataTurbine {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

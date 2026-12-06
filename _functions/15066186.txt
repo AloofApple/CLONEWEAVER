@@ -1,0 +1,6 @@
+public class RenameEvent {
+    public String getChannel() {
+        return channel;
+    }
+
+}

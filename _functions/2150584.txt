@@ -1,0 +1,6 @@
+public class AudioSynthetic {
+    public int getChannelToUse() {
+        return this.channelToUse;
+    }
+
+}

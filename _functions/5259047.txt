@@ -1,0 +1,7 @@
+public class StarcraftColorScheme {
+    @Override
+    public Color getChannelColor() {
+        return SCGreen;
+    }
+
+}

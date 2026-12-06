@@ -1,0 +1,6 @@
+public class VorbisIdentificationHeader {
+    public int getChannelNumber() {
+        return audioChannels;
+    }
+
+}

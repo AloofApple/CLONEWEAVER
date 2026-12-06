@@ -1,0 +1,6 @@
+public class DSTempRefManageTag {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

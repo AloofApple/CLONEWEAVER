@@ -1,0 +1,6 @@
+public class MidiChannelPrefix {
+    public int getChannel() {
+        return mChannel;
+    }
+
+}

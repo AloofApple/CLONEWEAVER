@@ -1,0 +1,6 @@
+public class MultiIOAudioServer {
+        public ChannelFormat getChannelFormat() {
+            return process.getChannelFormat();
+        }
+
+}

@@ -1,0 +1,6 @@
+public class QServer {
+    public String getChannel() {
+        return channelString;
+    }
+
+}

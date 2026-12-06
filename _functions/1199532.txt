@@ -1,0 +1,6 @@
+public class SMASunnyNetPowerDatumDataSource {
+    public Set<String> getChannelNamesToMonitor() {
+        return channelNamesToMonitor;
+    }
+
+}

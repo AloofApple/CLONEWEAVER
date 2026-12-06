@@ -1,0 +1,6 @@
+public class InkTraceFormat {
+    public int getChannelCount() {
+        return this.channels.size();
+    }
+
+}

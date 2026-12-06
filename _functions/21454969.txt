@@ -1,0 +1,6 @@
+public class JarURIDereferencer {
+        public ReadableByteChannel getChannel() throws IOException {
+            return null;
+        }
+
+}

@@ -1,0 +1,6 @@
+public class AudioEngine {
+    public int getChannelsAvailable() {
+        return (channelsAvailable);
+    }
+
+}

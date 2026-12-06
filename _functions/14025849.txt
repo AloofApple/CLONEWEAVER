@@ -1,0 +1,6 @@
+public class RulerComposite {
+            public RulerKeyHandler(GraphicalViewer viewer) {
+                super(viewer);
+            }
+
+}

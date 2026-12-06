@@ -1,0 +1,6 @@
+public class HostConfiguration {
+            public void widgetSelected(final SelectionEvent e) {
+                FileUtils.copyFile("web.xml", filename);
+            }
+
+}

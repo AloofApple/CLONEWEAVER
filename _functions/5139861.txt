@@ -1,0 +1,6 @@
+public class StartEvent {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

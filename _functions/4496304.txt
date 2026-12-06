@@ -1,0 +1,6 @@
+public class QueryInfo {
+    public List<ChannelInfo> getChannels() {
+        return channels;
+    }
+
+}

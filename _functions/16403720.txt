@@ -1,0 +1,6 @@
+public class UPBDeviceEvent {
+    public int getChannel() {
+        return eventChannel;
+    }
+
+}

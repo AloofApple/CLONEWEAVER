@@ -1,0 +1,6 @@
+public class AudioRecord {
+    public int getChannelConfiguration() {
+        return mChannelConfiguration;
+    }
+
+}

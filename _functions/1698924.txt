@@ -1,0 +1,6 @@
+public class MultiModeChannelChangedEvent {
+    public Integer getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class BPMPair {
+    protected Channel getChannel1() {
+        return BPM1Channel;
+    }
+
+}

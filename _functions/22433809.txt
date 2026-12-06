@@ -1,0 +1,6 @@
+public class BitmapEncoder {
+    public BitmapEncoder(DisplayWriterThread writer) {
+        this.writer = writer;
+    }
+
+}

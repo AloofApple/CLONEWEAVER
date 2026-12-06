@@ -1,0 +1,6 @@
+public class DefaultFieldMetadata {
+    public boolean isReadOnly() {
+        return (!writeable) || readOnly;
+    }
+
+}

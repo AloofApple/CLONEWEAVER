@@ -1,0 +1,6 @@
+public class NotOnChannelError {
+    public String getChannel() {
+        return channel;
+    }
+
+}

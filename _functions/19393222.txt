@@ -1,0 +1,6 @@
+public class ArticleObject {
+    public String getChannelURL() {
+        return channelURL;
+    }
+
+}

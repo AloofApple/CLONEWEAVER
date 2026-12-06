@@ -1,0 +1,6 @@
+public class AppleLosslessBox {
+    public int getChannels() {
+        return channels;
+    }
+
+}

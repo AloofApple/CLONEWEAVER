@@ -1,0 +1,6 @@
+public class PortletWindowURL {
+    public ChannelState getWindowState() {
+        return PortletAppEngineUtils.getChannelState(_portletURLImpl.getWindowState());
+    }
+
+}

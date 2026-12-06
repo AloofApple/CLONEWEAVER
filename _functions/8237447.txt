@@ -1,0 +1,6 @@
+public class PipeBuffer {
+        public int readRemaining() {
+            return (_writePosition - _readPosition);
+        }
+
+}

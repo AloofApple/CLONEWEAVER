@@ -1,0 +1,6 @@
+public class XMLDriver {
+    public int getChannel() {
+        return device.getChannel();
+    }
+
+}

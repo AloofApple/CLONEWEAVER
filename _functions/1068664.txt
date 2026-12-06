@@ -1,0 +1,6 @@
+public class OperationImpl {
+        public void reset() {
+            readPos = writePos = 0;
+        }
+
+}

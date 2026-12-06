@@ -1,0 +1,6 @@
+public class APEInfo {
+    public int getChannels() {
+        return channels;
+    }
+
+}

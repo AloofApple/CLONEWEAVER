@@ -1,0 +1,6 @@
+public class Translator {
+    public Translator(Reader reader, PrintWriter writer) {
+        initialize(reader, writer);
+    }
+
+}

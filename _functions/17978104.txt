@@ -1,0 +1,6 @@
+public class ServerProps {
+    public int getChannelIdleTimeout() {
+        return channelIdleTimeout;
+    }
+
+}

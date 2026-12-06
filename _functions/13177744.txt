@@ -1,0 +1,6 @@
+public class Channel {
+    void doRetransmitAll() {
+        getChannel().retransmitAll();
+    }
+
+}

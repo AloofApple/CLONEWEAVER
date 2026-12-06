@@ -1,0 +1,6 @@
+public class FlapCommand {
+    public final int getChannel() {
+        return channel;
+    }
+
+}

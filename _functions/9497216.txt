@@ -1,0 +1,6 @@
+public class MetaLinkBclDongleOperations {
+    public int getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class AudioTrackDO {
+    public String getChannel_s() {
+        return channel_s_;
+    }
+
+}

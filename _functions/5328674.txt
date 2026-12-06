@@ -1,0 +1,6 @@
+public class MonitorAction {
+    public String getChannel() {
+        return channel;
+    }
+
+}

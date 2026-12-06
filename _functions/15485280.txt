@@ -1,0 +1,7 @@
+public class NioDatagramSession {
+    @Override
+    DatagramChannel getChannel() {
+        return ch;
+    }
+
+}

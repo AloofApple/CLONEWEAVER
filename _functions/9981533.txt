@@ -1,0 +1,6 @@
+public class GenericChannel {
+    public ChannelBeat getChannelBeat() {
+        return channelBeat;
+    }
+
+}

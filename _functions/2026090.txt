@@ -1,0 +1,6 @@
+public class Subscription {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

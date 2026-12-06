@@ -1,0 +1,6 @@
+public class BasicSettings {
+    public int getChannels() {
+        return _totalChannels;
+    }
+
+}

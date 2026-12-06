@@ -1,0 +1,6 @@
+public class MockChannelChangeProcessor {
+    public void assertChannelChangeCount(final int expectedCount) {
+        assertEquals(getChannelChangeCount(), expectedCount);
+    }
+
+}

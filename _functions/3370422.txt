@@ -1,0 +1,6 @@
+public class SpaceSearch {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

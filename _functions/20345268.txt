@@ -1,0 +1,7 @@
+public class ResponseTimeMonitorThread {
+    public ResponseTimeMonitorThread() {
+        channel = ChannelFactory.instance().getChannel();
+        monitors = new LinkedList();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class AbstractCommunicator {
+        SelectableChannel getChannel() {
+            return fChannel;
+        }
+
+}

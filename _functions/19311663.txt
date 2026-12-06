@@ -1,0 +1,6 @@
+public class Debug {
+    public int getChannelID() {
+        return channelID;
+    }
+
+}

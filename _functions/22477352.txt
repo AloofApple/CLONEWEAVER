@@ -1,0 +1,6 @@
+public class Bowed {
+            public int getChannels() {
+                return nChannels;
+            }
+
+}

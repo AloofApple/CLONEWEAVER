@@ -1,0 +1,6 @@
+public class CustomMarqueeDragTracker {
+    protected boolean isViewerImportant(EditPartViewer viewer) {
+        return viewer instanceof GraphicalViewer;
+    }
+
+}

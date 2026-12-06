@@ -1,0 +1,6 @@
+public class DVS320 {
+            String getChannelName(int i) {
+                return map.nameMap.get(i);
+            }
+
+}

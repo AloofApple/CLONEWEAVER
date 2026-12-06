@@ -1,0 +1,6 @@
+public class PowerSupplyCycler {
+    public String getChannelName() {
+        return setCurrentCh.getChannelName();
+    }
+
+}

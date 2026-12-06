@@ -1,0 +1,6 @@
+public class OriginateCallImpl {
+    public DynamicValue getChannel() {
+        return channel;
+    }
+
+}

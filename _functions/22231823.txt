@@ -1,0 +1,6 @@
+public class MockTransferredFile {
+    public FileChannel getChannel() {
+        throw new UnsupportedOperationException();
+    }
+
+}

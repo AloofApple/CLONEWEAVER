@@ -1,0 +1,6 @@
+public class PublicNoticeEvent {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ClusterClient {
+    public ClusterClient() throws ClusterException {
+        this(ClusterChannel.getChannel());
+    }
+
+}

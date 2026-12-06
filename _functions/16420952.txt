@@ -1,0 +1,6 @@
+public class VdrRecordInfo {
+    public String getChannel() {
+        return channel;
+    }
+
+}

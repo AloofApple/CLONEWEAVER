@@ -1,0 +1,6 @@
+public class XMLTVGrabber {
+    public final List<Channel> getChannels() {
+        return channels;
+    }
+
+}

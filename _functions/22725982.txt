@@ -1,0 +1,6 @@
+public class QueryContext {
+    public String getChannel() {
+        return channel;
+    }
+
+}

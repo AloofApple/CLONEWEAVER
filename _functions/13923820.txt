@@ -1,0 +1,7 @@
+public class ShapesEditor {
+    @Override
+    public GraphicalViewer getGraphicalViewer() {
+        return super.getGraphicalViewer();
+    }
+
+}

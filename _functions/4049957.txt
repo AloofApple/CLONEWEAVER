@@ -1,0 +1,6 @@
+public class PeerConnection {
+    public SocketChannel getChannel() {
+        return channel;
+    }
+
+}

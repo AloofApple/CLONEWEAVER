@@ -1,0 +1,6 @@
+public class Message {
+    public String getChannel() {
+        return channel;
+    }
+
+}

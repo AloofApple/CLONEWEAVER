@@ -1,0 +1,6 @@
+public class VocInputDialog {
+    public int getChannels() {
+        return channels;
+    }
+
+}

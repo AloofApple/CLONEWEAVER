@@ -1,0 +1,6 @@
+public class ErrorToken {
+    public int getChannel() {
+        throw new UnsupportedOperationException();
+    }
+
+}

@@ -1,0 +1,7 @@
+public class LoopEffect {
+    @Override
+    public int getChannelCount() {
+        return wrapped.getChannelCount();
+    }
+
+}

@@ -1,0 +1,7 @@
+public class SFSProtocol {
+    @Override
+    public int getChannelID() {
+        return ChannelID;
+    }
+
+}

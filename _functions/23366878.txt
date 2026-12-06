@@ -1,0 +1,6 @@
+public class CorporaEntry {
+    public Integer getChannels() {
+        return channels;
+    }
+
+}

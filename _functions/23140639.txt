@@ -1,0 +1,6 @@
+public class LeaseHandler {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

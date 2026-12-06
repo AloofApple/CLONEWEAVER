@@ -1,0 +1,6 @@
+public class IRCChatPanel {
+    public DefaultIRCChannel getChannel() {
+        return channel;
+    }
+
+}

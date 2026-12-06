@@ -1,0 +1,6 @@
+public class JabFavorite {
+    public String getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class L2CommandChannel {
+    public L2PcInstance getChannelLeader() {
+        return _commandLeader;
+    }
+
+}

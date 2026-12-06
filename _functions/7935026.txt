@@ -1,0 +1,6 @@
+public class Command {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

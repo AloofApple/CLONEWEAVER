@@ -1,0 +1,6 @@
+public class Info {
+    public int getChannels() {
+        return getChannels_native();
+    }
+
+}

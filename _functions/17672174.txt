@@ -1,0 +1,7 @@
+public class SheepOpenALStreamedAudioPlayer {
+    @Override
+    public int getChannels() {
+        return getStream().getChannelCount();
+    }
+
+}

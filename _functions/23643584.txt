@@ -1,0 +1,6 @@
+public class JWebSocketConfig {
+    public List<ChannelConfig> getChannels() {
+        return Collections.unmodifiableList(mChannels);
+    }
+
+}

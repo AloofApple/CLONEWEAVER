@@ -1,0 +1,6 @@
+public class BaseChannelExt {
+    public java.lang.String getChannelRule() {
+        return channelRule;
+    }
+
+}

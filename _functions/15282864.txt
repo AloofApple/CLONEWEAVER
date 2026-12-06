@@ -1,0 +1,6 @@
+public class JobMultiStartURL {
+    public ChannelMapper getChannelMapper() {
+        return channelMapper;
+    }
+
+}

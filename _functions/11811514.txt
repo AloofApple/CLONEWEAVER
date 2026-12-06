@@ -1,0 +1,6 @@
+public class SetBank {
+    public int getChannel() {
+        return localChannel;
+    }
+
+}

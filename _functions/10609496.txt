@@ -1,0 +1,6 @@
+public class Event {
+    public String getChannel() {
+        return channel;
+    }
+
+}

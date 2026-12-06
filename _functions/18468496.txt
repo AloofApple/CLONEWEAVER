@@ -1,0 +1,6 @@
+public class AbstractUser {
+    public Enumeration getChannels() {
+        return chanflags.keys();
+    }
+
+}

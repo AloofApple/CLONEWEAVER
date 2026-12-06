@@ -1,0 +1,6 @@
+public class AudioTrail {
+    public int getChannelNum() {
+        return numChannels;
+    }
+
+}

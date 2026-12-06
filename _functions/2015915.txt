@@ -1,0 +1,6 @@
+public class DMAController {
+    public int getChannelMode(int channelNumber) {
+        return dmaRegs[channelNumber].mode;
+    }
+
+}

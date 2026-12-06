@@ -1,0 +1,6 @@
+public class AEThreadMonitor {
+        public void generate(IndentWriter writer) {
+            dumpThreads(writer);
+        }
+
+}

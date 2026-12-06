@@ -1,0 +1,6 @@
+public class AudioDriver {
+    public int getChannels() {
+        return channels;
+    }
+
+}

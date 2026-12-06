@@ -1,0 +1,7 @@
+public class SwingClient {
+    @Override
+    public IChannelList getChannelList() {
+        return channelList;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class InviteCommand {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

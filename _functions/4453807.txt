@@ -1,0 +1,6 @@
+public class BaseChannelEvent {
+    public ChannelState getChannelState() {
+        return channelState;
+    }
+
+}

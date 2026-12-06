@@ -1,0 +1,6 @@
+public class KnobMagician {
+    public String getName() {
+        return KNOB_ELEMENT.getChannelString();
+    }
+
+}

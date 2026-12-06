@@ -1,0 +1,6 @@
+public class SnagChannel {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

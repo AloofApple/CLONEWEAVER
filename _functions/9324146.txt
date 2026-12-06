@@ -1,0 +1,6 @@
+public class ConditionListenerPair {
+    public java.lang.String getChannelUrl() {
+        return ChannelUrl.createUrl(this);
+    }
+
+}

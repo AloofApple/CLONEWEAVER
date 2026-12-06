@@ -1,0 +1,6 @@
+public class DecodeCache {
+        public FileChannel getCache() {
+            return this.file.getChannel();
+        }
+
+}

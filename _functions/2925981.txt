@@ -1,0 +1,6 @@
+public class SPIConnectionRequestInfo {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

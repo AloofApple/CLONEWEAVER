@@ -1,0 +1,6 @@
+public class ChangeRequest {
+    public synchronized SelectableChannel getChannel() {
+        return fChannel;
+    }
+
+}

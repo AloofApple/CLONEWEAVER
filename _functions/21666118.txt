@@ -1,0 +1,6 @@
+public class ChannelJni {
+    public String getChannelName() {
+        return getName();
+    }
+
+}

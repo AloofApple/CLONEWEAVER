@@ -1,0 +1,6 @@
+public class TopicCommand {
+    public String renderParams() {
+        return getChannel() + " :" + getTopic();
+    }
+
+}

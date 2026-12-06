@@ -1,0 +1,7 @@
+public class BenchmarkClient {
+    @Override
+    public ChannelReader getChannelReader() {
+        return reader;
+    }
+
+}

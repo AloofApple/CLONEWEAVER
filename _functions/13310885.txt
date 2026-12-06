@@ -1,0 +1,6 @@
+public class MediaStream {
+    public int getChannels() {
+        return getIntegerAttribute("channels");
+    }
+
+}

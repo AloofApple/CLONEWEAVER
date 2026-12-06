@@ -1,0 +1,6 @@
+public class WrapperAndListener {
+    public RegisterableChannel getChannel() {
+        return channel;
+    }
+
+}

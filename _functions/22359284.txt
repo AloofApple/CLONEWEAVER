@@ -1,0 +1,6 @@
+public class DecoderConfig {
+    public ChannelConfiguration getChannelConfiguration() {
+        return channelConfiguration;
+    }
+
+}

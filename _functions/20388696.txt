@@ -1,0 +1,7 @@
+public class NetworkClient {
+    private void networkThreads() {
+        readThread();
+        writeThread();
+    }
+
+}

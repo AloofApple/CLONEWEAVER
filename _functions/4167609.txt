@@ -1,0 +1,6 @@
+public class NotesBuilder {
+    public int getChannel() {
+        return channel;
+    }
+
+}

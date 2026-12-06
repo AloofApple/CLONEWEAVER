@@ -1,0 +1,6 @@
+public class RawText {
+    public byte getChannel() {
+        return this.raw.getByte(0);
+    }
+
+}

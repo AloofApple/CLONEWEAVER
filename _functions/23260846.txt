@@ -1,0 +1,6 @@
+public class EEGReadEvent {
+    public List<EEGChannelValue> getChannels() {
+        return channels;
+    }
+
+}

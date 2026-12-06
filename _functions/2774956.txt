@@ -1,0 +1,6 @@
+public class AsyncLogger {
+    public void flush() {
+        _writerThread.flush();
+    }
+
+}

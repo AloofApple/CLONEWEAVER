@@ -1,0 +1,6 @@
+public class TemplateHandler {
+    public Collection getChannels() {
+        return info.channelsList.getChannels();
+    }
+
+}

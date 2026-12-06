@@ -1,0 +1,6 @@
+public class ChannelWrapper {
+    public Delivery getDelivery() {
+        return getChannel().getDelivery();
+    }
+
+}

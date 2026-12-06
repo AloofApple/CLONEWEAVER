@@ -1,0 +1,6 @@
+public class Deployer {
+    public DeliveryChannel getChannel() {
+        return channel;
+    }
+
+}

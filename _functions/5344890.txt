@@ -1,0 +1,6 @@
+public class TGTrack {
+    public TGChannel getChannel() {
+        return this.channel;
+    }
+
+}

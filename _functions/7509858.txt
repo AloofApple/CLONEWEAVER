@@ -1,0 +1,7 @@
+public class OpenALStreamedAudioPlayer {
+    @Override
+    public int getChannels() {
+        return getStream().getChannelCount();
+    }
+
+}

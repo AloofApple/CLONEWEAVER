@@ -1,0 +1,7 @@
+public class NNJDataLayoutNull {
+    @Override
+    public int getChannelCount() {
+        return 2;
+    }
+
+}

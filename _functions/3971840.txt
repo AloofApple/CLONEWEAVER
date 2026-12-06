@@ -1,0 +1,6 @@
+public class ACR120CardTerminal {
+        public int getChannelNumber() {
+            return 0;
+        }
+
+}

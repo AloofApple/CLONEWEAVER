@@ -1,0 +1,6 @@
+public class Plucked2 {
+            public int getChannels() {
+                return 1;
+            }
+
+}

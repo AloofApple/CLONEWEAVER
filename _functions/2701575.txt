@@ -1,0 +1,6 @@
+public class DownloadBlock {
+    public FileChannel getChannel() {
+        return channel;
+    }
+
+}

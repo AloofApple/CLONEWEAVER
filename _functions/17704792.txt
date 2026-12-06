@@ -1,0 +1,6 @@
+public class NXTActiveCondition {
+    public NXTChannel getChannel() {
+        return channel;
+    }
+
+}

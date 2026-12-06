@@ -1,0 +1,6 @@
+public class AbstractChannelServiceTest {
+        Channel getChannel() {
+            return channel;
+        }
+
+}

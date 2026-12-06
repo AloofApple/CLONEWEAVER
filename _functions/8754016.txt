@@ -1,0 +1,6 @@
+public class SAWMultiplexingInputStream {
+    public int getChannelsNumber() {
+        return channels.length;
+    }
+
+}

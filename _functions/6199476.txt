@@ -1,0 +1,7 @@
+public class OggStreamSoundInfo {
+    @Override
+    public int getChannels() {
+        return channels;
+    }
+
+}

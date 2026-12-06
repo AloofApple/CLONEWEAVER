@@ -1,0 +1,6 @@
+public class SshMsgChannelOpen {
+    public String getChannelType() {
+        return channelType;
+    }
+
+}

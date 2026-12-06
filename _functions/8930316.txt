@@ -1,0 +1,6 @@
+public class SimpleAlertRule {
+    public Map<String, Set<String>> getChannelRules() {
+        return channelRules;
+    }
+
+}

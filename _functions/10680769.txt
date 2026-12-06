@@ -1,0 +1,6 @@
+public class JitterBuffer {
+    private boolean isSinglePacketPresent() {
+        return this.readCursor == this.writeCursor;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ImportOperationsManager {
+    public void setWriteThreads(int writeThreads) {
+        m_writeThreads = writeThreads;
+    }
+
+}

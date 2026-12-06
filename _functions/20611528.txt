@@ -1,0 +1,6 @@
+public class Map {
+    public final int getChannelMinor() {
+        return channelMinor;
+    }
+
+}

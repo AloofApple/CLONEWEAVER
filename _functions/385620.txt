@@ -1,0 +1,6 @@
+public class UserTicket {
+    public String getChannel() {
+        return channel;
+    }
+
+}

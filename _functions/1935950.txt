@@ -1,0 +1,6 @@
+public class ChannelValues {
+    public int getChannelSource(Channel channel) {
+        return getChannelSource(channel.address);
+    }
+
+}

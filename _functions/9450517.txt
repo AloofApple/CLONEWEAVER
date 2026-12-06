@@ -1,0 +1,6 @@
+public class XMLProgram {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

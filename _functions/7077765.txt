@@ -1,0 +1,6 @@
+public class OJIRCChannel {
+    public String getName() {
+        return getChannelName();
+    }
+
+}

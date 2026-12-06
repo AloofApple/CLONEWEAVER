@@ -1,0 +1,6 @@
+public class ExecuteAction {
+    public SelectableChannel getChannel() {
+        return task.getChannel();
+    }
+
+}

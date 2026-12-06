@@ -1,0 +1,6 @@
+public class HandledRuntimeException {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

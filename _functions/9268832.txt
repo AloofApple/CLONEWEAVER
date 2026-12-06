@@ -1,0 +1,6 @@
+public class CellPlan {
+    public int getChannelId() {
+        return channelId;
+    }
+
+}

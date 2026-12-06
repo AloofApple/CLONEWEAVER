@@ -1,0 +1,6 @@
+public class Negotiation {
+    public SocketChannel getChannel() {
+        return channel;
+    }
+
+}

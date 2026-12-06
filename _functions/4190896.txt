@@ -1,0 +1,6 @@
+public class AdvancedGraphicalEditor {
+    public ScalableFreeformRootEditPart getRootEditPart() {
+        return (ScalableFreeformRootEditPart) getGraphicalViewer().getRootEditPart();
+    }
+
+}

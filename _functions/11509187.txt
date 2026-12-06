@@ -1,0 +1,6 @@
+public class FluidSynthesizer {
+        public void programChange(int nProgram) {
+            FluidSynthesizer.this.programChange(getChannel(), nProgram);
+        }
+
+}

@@ -1,0 +1,6 @@
+public class EventConsumer {
+    static Hashtable<String, EventChannelStruct> getChannelMap() {
+        return channel_map;
+    }
+
+}

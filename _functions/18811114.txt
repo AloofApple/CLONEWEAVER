@@ -1,0 +1,6 @@
+public class ChannelMonitor {
+    public Channel getChannel() {
+        return CHANNEL;
+    }
+
+}

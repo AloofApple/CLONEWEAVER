@@ -1,0 +1,6 @@
+public class Rank {
+    public Command getChannel() {
+        return channel;
+    }
+
+}

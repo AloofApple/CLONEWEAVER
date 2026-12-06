@@ -1,0 +1,6 @@
+public class MessageImpl {
+    boolean isMetaMessage() {
+        return getChannel().startsWith(Bayeux.META);
+    }
+
+}

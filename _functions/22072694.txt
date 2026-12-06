@@ -1,0 +1,6 @@
+public class ScheduleResume {
+    public List<Channel> getChannels() {
+        return channels;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class StreamTransport {
+    public SocketChannel getChannel() {
+        return null;
+    }
+
+}

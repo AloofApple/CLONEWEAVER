@@ -1,0 +1,6 @@
+public class DefaultFileUpload {
+    public ChannelBuffer getChannelBuffer() {
+        return channelBuffer;
+    }
+
+}

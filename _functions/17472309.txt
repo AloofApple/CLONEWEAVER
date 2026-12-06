@@ -1,0 +1,6 @@
+public class PlaylistEntry {
+    public Integer getChannels() {
+        return channels;
+    }
+
+}

@@ -1,0 +1,7 @@
+public class UDPTransport {
+        public void stop() {
+            running = false;
+            writerThread.interrupt();
+        }
+
+}

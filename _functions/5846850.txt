@@ -1,0 +1,7 @@
+public class OPMLContentStore {
+        @Override
+        public RSAccessControl getChannelAccessControl() {
+            return null;
+        }
+
+}

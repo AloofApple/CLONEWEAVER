@@ -1,0 +1,6 @@
+public class SdlParser {
+    public String[] getChannels() {
+        return loggernetChannels;
+    }
+
+}

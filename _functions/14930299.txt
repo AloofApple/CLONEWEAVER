@@ -1,0 +1,6 @@
+public class ChatChannel {
+    public int getChannelId() {
+        return name.hashCode();
+    }
+
+}

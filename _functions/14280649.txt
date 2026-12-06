@@ -1,0 +1,6 @@
+public class AgiOperations {
+    public AgiReply getLastReply() {
+        return getChannel().getLastReply();
+    }
+
+}

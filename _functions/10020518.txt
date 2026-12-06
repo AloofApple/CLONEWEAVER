@@ -1,0 +1,6 @@
+public class Channel {
+        public Channel getChannel() {
+            return Channel.this;
+        }
+
+}

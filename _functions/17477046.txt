@@ -1,0 +1,6 @@
+public class Baike {
+    public String getChannelCode() {
+        return channelCode;
+    }
+
+}

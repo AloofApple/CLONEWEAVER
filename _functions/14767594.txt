@@ -1,0 +1,6 @@
+public class SetupRequestMessage {
+    public java.lang.String getTransferFrom() {
+        return transferFrom;
+    }
+
+}

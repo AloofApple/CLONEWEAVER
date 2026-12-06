@@ -1,0 +1,6 @@
+public class ServerClientSender {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class MessagingConfiguration {
+    public ChannelSettings getChannelSettings(String ref) {
+        return channelSettings.get(ref);
+    }
+
+}

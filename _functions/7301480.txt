@@ -1,0 +1,6 @@
+public class GraphicalEditor {
+    protected GraphicalViewer getGraphicalViewer() {
+        return graphicalViewer;
+    }
+
+}

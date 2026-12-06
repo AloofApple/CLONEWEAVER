@@ -1,0 +1,6 @@
+public class XRandomAccessFile {
+    public void flush() throws IOException {
+        getChannel().force(true);
+    }
+
+}

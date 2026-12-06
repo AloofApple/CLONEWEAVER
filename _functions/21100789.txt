@@ -1,0 +1,6 @@
+public class CloudFileInputStream {
+    public FileChannel getChannel() {
+        throw new UnsupportedOperationException();
+    }
+
+}

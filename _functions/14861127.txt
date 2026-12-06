@@ -1,0 +1,6 @@
+public class ModeCommand {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

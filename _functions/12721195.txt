@@ -1,0 +1,7 @@
+public class TestZFailureThreadedCM {
+    @Override
+    protected String getChannelImplName() {
+        return "biz.xsoftware.impl.nio.cm.threaded.ThdTCPChannel";
+    }
+
+}

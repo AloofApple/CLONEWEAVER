@@ -1,0 +1,6 @@
+public class GenericChannel {
+    public int getChannelDisplayBorderWidth() {
+        return borderWidth;
+    }
+
+}

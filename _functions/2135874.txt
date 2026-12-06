@@ -1,0 +1,7 @@
+public class SocketIO {
+    @Override
+    public Channel getChannel() {
+        return socketChannel;
+    }
+
+}

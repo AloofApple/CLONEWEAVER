@@ -1,0 +1,6 @@
+public class JSASEPlayer {
+    public int getChannels() {
+        return seData.length;
+    }
+
+}

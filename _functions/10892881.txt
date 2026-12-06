@@ -1,0 +1,6 @@
+public class AbstractAcquisition {
+    public Channel getChannel() {
+        return this.channel;
+    }
+
+}

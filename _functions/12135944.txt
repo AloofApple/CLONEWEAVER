@@ -1,0 +1,6 @@
+public class LocalChannelKey {
+    public Type getChannelKeyType() {
+        return TYPE;
+    }
+
+}

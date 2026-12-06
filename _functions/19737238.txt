@@ -1,0 +1,6 @@
+public class HttpFeed {
+    public ChannelFeed getChannel() {
+        return channel;
+    }
+
+}

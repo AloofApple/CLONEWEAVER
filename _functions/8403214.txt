@@ -1,0 +1,6 @@
+public class ServerImpl {
+    public ChannelManager getChannelManager() {
+        return channel_manager;
+    }
+
+}

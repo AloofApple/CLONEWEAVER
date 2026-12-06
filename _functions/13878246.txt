@@ -1,0 +1,6 @@
+public class ChannelService {
+    public ChannelManager getChannelManager() {
+        return channelManager;
+    }
+
+}

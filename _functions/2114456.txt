@@ -1,0 +1,6 @@
+public class SubsystemChannel {
+    public String getChannelType() {
+        return "session";
+    }
+
+}

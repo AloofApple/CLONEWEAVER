@@ -1,0 +1,6 @@
+public class ConfigurationHolder {
+    public byte getChannel() {
+        return channel;
+    }
+
+}

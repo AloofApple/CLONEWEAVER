@@ -1,0 +1,6 @@
+public class ControlPanel {
+    public int getChannelID() {
+        return channelID;
+    }
+
+}

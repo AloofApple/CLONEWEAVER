@@ -1,0 +1,6 @@
+public class ZapShowChannelsEvent {
+    public Integer getChannel() {
+        return channel;
+    }
+
+}

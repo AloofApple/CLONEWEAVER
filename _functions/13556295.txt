@@ -1,0 +1,6 @@
+public class RtmpHeader {
+    public int getChannelId() {
+        return channelId;
+    }
+
+}

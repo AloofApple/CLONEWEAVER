@@ -1,0 +1,6 @@
+public class BSBSubChannelDropdown {
+    public String getChannelOutput() {
+        return channelOutput;
+    }
+
+}

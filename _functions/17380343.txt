@@ -1,0 +1,6 @@
+public class RBNBController {
+        public String getChannelName() {
+            return channelName;
+        }
+
+}

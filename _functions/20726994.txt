@@ -1,0 +1,6 @@
+public class AbstractMeetMeEvent {
+    public String getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class SeabirdParser {
+    public String[] getChannels() {
+        return this.channelNames;
+    }
+
+}

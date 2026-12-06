@@ -1,0 +1,6 @@
+public class MonitoredPVEvent {
+    public Channel getChannel() {
+        return chan;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class NioMessageServer {
+        public SelectableChannel getChannel() {
+            return channel;
+        }
+
+}

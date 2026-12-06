@@ -1,0 +1,6 @@
+public class problem55 {
+    public static boolean isPalindrome(BigInteger number) {
+        return number.toString().equals(new StringBuffer(number.toString()).reverse().toString());
+    }
+
+}

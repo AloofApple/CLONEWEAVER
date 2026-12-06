@@ -1,0 +1,6 @@
+public class OctaveShiftMessage {
+    public int getChannel() {
+        return channel;
+    }
+
+}

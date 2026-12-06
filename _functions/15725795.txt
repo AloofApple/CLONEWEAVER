@@ -1,0 +1,6 @@
+public class PlayerInfo {
+    public int getChannelId() {
+        return channelId;
+    }
+
+}

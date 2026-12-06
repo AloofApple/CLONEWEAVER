@@ -1,0 +1,6 @@
+public class TChannel_vo {
+    public String getChannelType() {
+        return this.channelType;
+    }
+
+}

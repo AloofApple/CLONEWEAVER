@@ -1,0 +1,6 @@
+public class BattleNetUserPresence {
+    public BattleNetChannel getChannel() {
+        return channel;
+    }
+
+}

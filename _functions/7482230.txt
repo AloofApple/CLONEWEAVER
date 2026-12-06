@@ -1,0 +1,6 @@
+public class EmulatorRFCOMMService {
+    int getChannel() {
+        return channel;
+    }
+
+}

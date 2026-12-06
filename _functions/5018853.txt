@@ -1,0 +1,6 @@
+public class RecordedProgramPK {
+    public int getChannelId() {
+        return channelId;
+    }
+
+}

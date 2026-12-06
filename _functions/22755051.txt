@@ -1,0 +1,6 @@
+public class WebservicesChannelImpl {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

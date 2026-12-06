@@ -1,0 +1,6 @@
+public class DisconnectResponse {
+    public final short getChannelID() {
+        return channelid;
+    }
+
+}

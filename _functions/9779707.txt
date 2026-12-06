@@ -1,0 +1,6 @@
+public class GameServer {
+    public Queue getChannels() {
+        return clients;
+    }
+
+}

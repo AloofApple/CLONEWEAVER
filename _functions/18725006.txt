@@ -1,0 +1,6 @@
+public class LEDInfo {
+    public int getChannelB() {
+        return channelB;
+    }
+
+}

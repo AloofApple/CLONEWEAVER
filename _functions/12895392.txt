@@ -1,0 +1,6 @@
+public class ChannelValues {
+    public short getChannelValue(Channel channel) {
+        return getChannelValue(channel.address);
+    }
+
+}

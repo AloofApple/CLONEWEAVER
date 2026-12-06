@@ -1,0 +1,6 @@
+public class Server {
+    public String getChannel() {
+        return channel;
+    }
+
+}

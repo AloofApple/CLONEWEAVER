@@ -1,0 +1,6 @@
+public class ImagePlus {
+    public int getChannel() {
+        return position[0];
+    }
+
+}

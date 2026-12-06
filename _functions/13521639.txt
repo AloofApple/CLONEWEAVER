@@ -1,0 +1,6 @@
+public class RplNamReply {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

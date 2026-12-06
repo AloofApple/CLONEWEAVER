@@ -1,0 +1,6 @@
+public class Packet {
+    public String getChannel() {
+        return (channel);
+    }
+
+}

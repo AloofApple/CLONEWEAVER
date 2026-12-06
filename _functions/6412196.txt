@@ -1,0 +1,6 @@
+public class BeamTrigger {
+    public String getChannelName() {
+        return triggerNamePV;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class TGChannelHandle {
+    public List getChannels() {
+        return getManager().getChannels();
+    }
+
+}

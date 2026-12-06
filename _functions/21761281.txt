@@ -1,0 +1,6 @@
+public class RingQueue {
+    public void reset() {
+        read = write = 0;
+    }
+
+}

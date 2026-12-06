@@ -1,0 +1,6 @@
+public class ConfigImpl {
+    public String getChannelCommandPrefix() {
+        return _channelCommandPrefix;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class AbstractEditorPage {
+    public void setFocus() {
+        getGraphicalViewer().getControl().setFocus();
+    }
+
+}

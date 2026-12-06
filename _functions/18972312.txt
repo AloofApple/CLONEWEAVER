@@ -1,0 +1,6 @@
+public class MarqueeSelectionTool {
+    private boolean isGraphicalViewer() {
+        return getCurrentViewer() instanceof GraphicalViewer;
+    }
+
+}

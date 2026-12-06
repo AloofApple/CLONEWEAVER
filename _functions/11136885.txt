@@ -1,0 +1,6 @@
+public class TriviaPlugin {
+    public String getChannel() {
+        return channel;
+    }
+
+}

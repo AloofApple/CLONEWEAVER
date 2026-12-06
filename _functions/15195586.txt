@@ -1,0 +1,6 @@
+public class JProgDVBTimer {
+    public String getChannel() {
+        return channel.getText();
+    }
+
+}

@@ -1,0 +1,43 @@
+public class ValueGraphModel {
+    private boolean find(double x, int[] location) {
+        int last = nodes.size() - 1;
+        if (last < 0) {
+            location[0] = 0;
+            return false;
+        }
+        int first = 0;
+        int i = 0;
+        while (true) {
+            int position = (last + first) / 2;
+            Node current = (Node) nodes.elementAt(position);
+            switch(compareX(x, current.getXPos())) {
+                case 0:
+                    location[0] = position;
+                    return true;
+                case -1:
+                    if (first > last) {
+                        location[0] = last;
+                        return false;
+                    } else if (first == last) {
+                        location[0] = position - 1;
+                        return false;
+                    } else {
+                        last = position - 1;
+                    }
+                    break;
+                case 1:
+                    if (first == last) {
+                        location[0] = position;
+                        return false;
+                    } else if (first > last) {
+                        location[0] = position;
+                        return false;
+                    } else {
+                        first = position + 1;
+                    }
+                    break;
+            }
+        }
+    }
+
+}

@@ -1,0 +1,6 @@
+public class KickCommand {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

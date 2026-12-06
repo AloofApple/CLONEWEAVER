@@ -1,0 +1,6 @@
+public class ProxyChannelResponseAttributes {
+    protected ProxyChannel getProxyChannel() {
+        return (ProxyChannel) getChannel();
+    }
+
+}

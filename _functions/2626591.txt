@@ -1,0 +1,6 @@
+public class BoardCommunication {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

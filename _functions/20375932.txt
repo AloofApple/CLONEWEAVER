@@ -1,0 +1,7 @@
+public class MpegInfo {
+    @Override
+    public int getChannels() {
+        return channels;
+    }
+
+}

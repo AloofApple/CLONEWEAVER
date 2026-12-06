@@ -1,0 +1,6 @@
+public class MonitorLabel {
+    public String getChannelName() {
+        return ch;
+    }
+
+}

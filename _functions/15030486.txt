@@ -1,0 +1,6 @@
+public class MemoryImage {
+    public ChannelLayout getChannelLayout() {
+        return layout;
+    }
+
+}

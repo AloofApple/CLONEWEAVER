@@ -1,0 +1,6 @@
+public class CA210API {
+    public int getChannelNO() {
+        return memory.getChannelNO();
+    }
+
+}

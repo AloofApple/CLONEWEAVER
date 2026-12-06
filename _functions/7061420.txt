@@ -1,0 +1,6 @@
+public class NewAccountCodeEvent {
+    public String getChannel() {
+        return channel;
+    }
+
+}

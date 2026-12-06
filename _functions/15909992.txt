@@ -1,0 +1,6 @@
+public class TcpTransport {
+    public TcpSocketChannel getChannel() {
+        return channel;
+    }
+
+}

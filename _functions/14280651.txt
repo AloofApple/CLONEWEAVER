@@ -1,0 +1,6 @@
+public class AgiOperations {
+    public void answer() throws AgiException {
+        getChannel().answer();
+    }
+
+}

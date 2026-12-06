@@ -1,0 +1,6 @@
+public class ByteBuffer {
+    public void clear() {
+        reader = writer = 0;
+    }
+
+}

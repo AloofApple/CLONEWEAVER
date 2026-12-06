@@ -1,0 +1,6 @@
+public class HuabaoPostersGetRequest {
+    public Long getChannelId() {
+        return this.channelId;
+    }
+
+}

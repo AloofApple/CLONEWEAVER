@@ -1,0 +1,6 @@
+public class MainFrame {
+    public JComponent getChannelListPanel() {
+        return channelListPanel;
+    }
+
+}

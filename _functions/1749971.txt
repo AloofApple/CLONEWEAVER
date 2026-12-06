@@ -1,0 +1,6 @@
+public class ChatLogEntry {
+    public String getChannel() {
+        return channel;
+    }
+
+}

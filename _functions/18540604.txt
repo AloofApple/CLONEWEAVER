@@ -1,0 +1,6 @@
+public class RulerEditPart {
+    protected GraphicalViewer getDiagramViewer() {
+        return diagramViewer;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class FigurePanel {
+    public GraphicsViewer getGraphicalViewer() {
+        return this.gViewer;
+    }
+
+}

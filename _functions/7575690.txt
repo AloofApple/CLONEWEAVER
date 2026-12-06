@@ -1,0 +1,6 @@
+public class UserJoinedEvent {
+    public String getChannel() {
+        return channel;
+    }
+
+}

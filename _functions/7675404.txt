@@ -1,0 +1,6 @@
+public class AudioSampleEntry {
+    public int getChannelCount() {
+        return channelCount;
+    }
+
+}

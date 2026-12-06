@@ -1,0 +1,6 @@
+public class TCPSocket {
+    public final SocketChannel getChannel() {
+        return socketChannel;
+    }
+
+}

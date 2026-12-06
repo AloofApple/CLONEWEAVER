@@ -1,0 +1,6 @@
+public class AACDecoder {
+    public int getChannelCount() {
+        return mc_info.nch;
+    }
+
+}

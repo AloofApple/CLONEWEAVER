@@ -1,0 +1,6 @@
+public class MaskOutFilter {
+    public Channel getChannel() {
+        return mChannelOut;
+    }
+
+}

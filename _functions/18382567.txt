@@ -1,0 +1,6 @@
+public class CallParameters {
+    public IChannelApplet getChannelApplet() {
+        return channelApplet;
+    }
+
+}

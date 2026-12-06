@@ -1,0 +1,6 @@
+public class AbstractAgentEvent {
+    public String getChannel() {
+        return channel;
+    }
+
+}

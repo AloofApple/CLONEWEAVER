@@ -1,0 +1,7 @@
+public class Editor {
+    @Override
+    protected void initializeGraphicalViewer() {
+        getGraphicalViewer().setContents(model);
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ChannelViewContainer {
+    public ChannelPane getChannelPane() {
+        return channelPane;
+    }
+
+}

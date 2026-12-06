@@ -1,0 +1,6 @@
+public class NamesEvent {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

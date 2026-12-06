@@ -1,0 +1,6 @@
+public class FloatInputStream {
+    public int getChannels() {
+        return getFormat().getChannels();
+    }
+
+}

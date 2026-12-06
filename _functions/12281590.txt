@@ -1,0 +1,6 @@
+public class SplashActivity {
+    private void initData() {
+        NetWorkManager.getChannelList(this);
+    }
+
+}

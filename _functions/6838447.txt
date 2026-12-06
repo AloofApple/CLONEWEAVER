@@ -1,0 +1,6 @@
+public class ChatMsgStorage {
+    public ChatChannel getChannel() {
+        return channel;
+    }
+
+}

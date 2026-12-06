@@ -1,0 +1,6 @@
+public class ImaAdpcmFormatConversionProvider {
+        protected int getSampleSizeInBytes() {
+            return getFormat().getFrameSize() / getFormat().getChannels();
+        }
+
+}

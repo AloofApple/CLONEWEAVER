@@ -1,0 +1,6 @@
+public class ThinwireGEFEditor {
+    public EditPart getRootEditPart() {
+        return getGraphicalViewer().getRootEditPart();
+    }
+
+}

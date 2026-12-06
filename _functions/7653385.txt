@@ -1,0 +1,6 @@
+public class SockIOPool {
+        public SocketChannel getChannel() {
+            return sock.getChannel();
+        }
+
+}

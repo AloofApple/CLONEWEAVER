@@ -1,0 +1,6 @@
+public class TGChannelManagerDialog {
+    public TGChannelSettingsHandlerManager getChannelSettingsHandlerManager() {
+        return this.channelSettingsHandlerManager;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class MessageDispatcher {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

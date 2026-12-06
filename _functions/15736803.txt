@@ -1,0 +1,6 @@
+public class SAWGraphicsModeServerSession {
+    public boolean isStopped() {
+        return reader.isStopped() || writer.isStopped();
+    }
+
+}

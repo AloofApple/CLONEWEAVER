@@ -1,0 +1,6 @@
+public class ProjectEuler1Test {
+            public boolean evaluate(Integer object) {
+                return palindrome(object);
+            }
+
+}

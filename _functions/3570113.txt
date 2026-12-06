@@ -1,0 +1,6 @@
+public class SessionStub {
+    public SocketChannel getChannel() {
+        return channel;
+    }
+
+}

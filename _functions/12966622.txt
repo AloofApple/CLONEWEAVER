@@ -1,0 +1,6 @@
+public class ResubmissionInfo {
+    public String getChannelName() {
+        return this.channelName;
+    }
+
+}

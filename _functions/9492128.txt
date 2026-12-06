@@ -1,0 +1,6 @@
+public class SpringMediationUnit {
+    public Collection<Channel> getChannels() {
+        return channels;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class InvitationEvent {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

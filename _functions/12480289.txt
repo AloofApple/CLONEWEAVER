@@ -1,0 +1,6 @@
+public class BaseCmsModelItem {
+    public java.lang.Boolean getChannel() {
+        return channel;
+    }
+
+}

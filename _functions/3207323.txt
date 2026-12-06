@@ -1,0 +1,6 @@
+public class GetChannelResponse {
+    public SocketChannel getChannel() {
+        return channel;
+    }
+
+}

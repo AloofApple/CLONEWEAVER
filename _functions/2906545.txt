@@ -1,0 +1,6 @@
+public class Transceiver {
+        public void run() {
+            writer_thread();
+        }
+
+}

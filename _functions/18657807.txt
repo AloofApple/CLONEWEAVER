@@ -1,0 +1,6 @@
+public class Studio {
+    public ArrayList<String> getChannels() {
+        return channels;
+    }
+
+}

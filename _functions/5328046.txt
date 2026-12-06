@@ -1,0 +1,6 @@
+public class MasterChannels {
+    public ArrayList<String> getChannels() {
+        return channelNames;
+    }
+
+}

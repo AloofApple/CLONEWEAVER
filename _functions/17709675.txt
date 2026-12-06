@@ -1,0 +1,6 @@
+public class FixedWindowPublisher {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

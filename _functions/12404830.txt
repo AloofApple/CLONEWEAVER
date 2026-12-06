@@ -1,0 +1,6 @@
+public class ChanOPrivsNeededError {
+    public String getChannel() {
+        return channel;
+    }
+
+}

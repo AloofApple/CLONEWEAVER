@@ -1,0 +1,6 @@
+public class ChannelEPG {
+    public int getChannel() {
+        return this.channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Browse {
+    public String getChannelPath() {
+        return channelPath;
+    }
+
+}

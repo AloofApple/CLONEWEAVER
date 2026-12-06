@@ -1,0 +1,6 @@
+public class ConceptForm {
+    public boolean isReadwrite() {
+        return readwrite;
+    }
+
+}

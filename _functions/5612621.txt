@@ -1,0 +1,6 @@
+public class BasicMagicSheet {
+    public Enumeration<Position> getChannels() {
+        return _chans.elements();
+    }
+
+}

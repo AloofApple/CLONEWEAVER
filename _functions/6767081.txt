@@ -1,0 +1,6 @@
+public class RSSHandler {
+    public RSSChannel getChannel() {
+        return channel;
+    }
+
+}

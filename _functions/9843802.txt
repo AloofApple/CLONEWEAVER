@@ -1,0 +1,6 @@
+public class MainChannel {
+    public static SocketChannel getChannel() {
+        return sc;
+    }
+
+}

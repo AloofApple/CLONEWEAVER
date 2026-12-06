@@ -1,0 +1,6 @@
+public class OWDevice {
+    public byte getChannelMask() {
+        return ChannelMask;
+    }
+
+}

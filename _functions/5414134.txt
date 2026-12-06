@@ -1,0 +1,6 @@
+public class Channel {
+    public String getChannel() {
+        return channel;
+    }
+
+}

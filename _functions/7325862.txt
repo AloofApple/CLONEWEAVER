@@ -1,0 +1,6 @@
+public class SpectatorListMessage {
+    public String getChannel() {
+        return channel;
+    }
+
+}

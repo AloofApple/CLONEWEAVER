@@ -1,0 +1,6 @@
+public class ChannelSupport {
+    public final Object getChannelValue(String channelName) {
+        return getChannel(channelName).getValue();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class CometAuWriter {
+    public String getChannel() {
+        return "cm";
+    }
+
+}

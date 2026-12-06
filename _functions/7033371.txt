@@ -1,0 +1,6 @@
+public class GetCallInfoImpl {
+    public DynamicValue getChannelNameVar() {
+        return channelNameVar;
+    }
+
+}

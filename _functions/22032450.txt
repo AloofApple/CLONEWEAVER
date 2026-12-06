@@ -1,0 +1,6 @@
+public class DiagramVisualizer {
+    public GraphicalViewer getViewer() {
+        return myViewer;
+    }
+
+}

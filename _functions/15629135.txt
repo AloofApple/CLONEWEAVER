@@ -1,0 +1,6 @@
+public class GraphicalMultiPartEditor {
+    protected GraphicalViewer getGraphicalViewer() {
+        return graphicalViewer;
+    }
+
+}

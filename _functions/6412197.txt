@@ -1,0 +1,6 @@
+public class BeamTrigger {
+    public Channel getChannel() {
+        return ch;
+    }
+
+}

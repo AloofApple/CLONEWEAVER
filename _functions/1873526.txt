@@ -1,0 +1,6 @@
+public class DynamicTreeTableTest {
+        public String getChannel() {
+            return this.channel;
+        }
+
+}

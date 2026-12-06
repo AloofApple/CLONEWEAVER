@@ -1,0 +1,21 @@
+public class LoginTest {
+    public void testInvalidLogin() {
+        try {
+            XMPPConnection connection = createConnection();
+            connection.connect();
+            try {
+                connection.login("invaliduser", "invalidpass");
+                connection.disconnect();
+                fail("Invalid user was able to log into the server");
+            } catch (XMPPException e) {
+                if (e.getXMPPError() != null) {
+                    assertEquals("Incorrect error code while login with an invalid user", 401, e.getXMPPError().getCode());
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            fail(e.getMessage());
+        }
+    }
+
+}

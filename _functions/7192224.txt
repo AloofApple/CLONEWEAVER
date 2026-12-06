@@ -1,0 +1,6 @@
+public class NIOSocket {
+    public SocketChannel getChannel() {
+        return socket.getChannel();
+    }
+
+}

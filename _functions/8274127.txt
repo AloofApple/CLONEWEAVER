@@ -1,0 +1,6 @@
+public class StartupKernelContext {
+    ChannelManager getChannelManager() {
+        return getManager(ChannelManager.class);
+    }
+
+}

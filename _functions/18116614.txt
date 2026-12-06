@@ -1,0 +1,7 @@
+public class BaseChannelStore {
+    @Override
+    public int getChannelStoreSize() {
+        return size();
+    }
+
+}

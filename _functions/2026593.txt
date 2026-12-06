@@ -1,0 +1,6 @@
+public class BaseGraphicalEditor {
+    protected void configureGraphicalViewer() {
+        getGraphicalViewer().getControl().setBackground(ColorConstants.listBackground);
+    }
+
+}

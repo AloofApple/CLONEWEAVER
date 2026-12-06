@@ -1,0 +1,6 @@
+public class CommunicationType {
+    public ChannelType getChannel() {
+        return channel;
+    }
+
+}

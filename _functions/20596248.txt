@@ -1,0 +1,6 @@
+public class MeterControls {
+    public ChannelFormat getChannelFormat() {
+        return channelFormat;
+    }
+
+}

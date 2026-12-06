@@ -1,0 +1,6 @@
+public class FlacInfo {
+    public int getChannels() {
+        return channels;
+    }
+
+}

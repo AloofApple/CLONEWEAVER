@@ -1,0 +1,6 @@
+public class WorkloadGenerator {
+    public static String getChannel() {
+        return channel;
+    }
+
+}

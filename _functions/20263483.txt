@@ -1,0 +1,6 @@
+public class ClientHub {
+    public BufferedReader getChannelRead() {
+        return bRead;
+    }
+
+}

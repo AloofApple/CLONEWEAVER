@@ -1,0 +1,6 @@
+public class ChannelUser {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

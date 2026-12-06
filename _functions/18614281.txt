@@ -1,0 +1,6 @@
+public class ChannelUpdateData {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class MachineControlMsg {
+    public static int getDeviceId(MidiMessage msg) {
+        return getChannel(msg);
+    }
+
+}

@@ -1,0 +1,6 @@
+public class TChannelSale_vo {
+    public String getChannelName() {
+        return this.channelName;
+    }
+
+}

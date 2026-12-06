@@ -1,0 +1,6 @@
+public class ConnectionInfo {
+    public TYPE getChannel() {
+        return channel;
+    }
+
+}

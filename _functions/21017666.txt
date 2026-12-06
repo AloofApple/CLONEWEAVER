@@ -1,0 +1,6 @@
+public class FeedComponent {
+        public AbstractChannel<?> getChannel() {
+            return channel;
+        }
+
+}

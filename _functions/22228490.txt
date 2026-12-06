@@ -1,0 +1,6 @@
+public class BuddylistEntry {
+    public int getChannel() {
+        return channel;
+    }
+
+}

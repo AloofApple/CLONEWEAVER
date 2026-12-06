@@ -1,0 +1,6 @@
+public class SMASerialGenerationDataSource {
+    public Set<String> getChannelNamesToMonitor() {
+        return channelNamesToMonitor;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Channel {
+    public String getChannelDesc() {
+        return this.channelDesc;
+    }
+
+}

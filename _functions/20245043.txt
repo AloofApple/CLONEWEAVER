@@ -1,0 +1,7 @@
+public class CompleteView_A_In {
+            @Override
+            public K8055Channel getChannel() {
+                return null;
+            }
+
+}

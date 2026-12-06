@@ -1,0 +1,6 @@
+public class FilesystemTimeSeries {
+    public Lock writeLock() {
+        return readWriteLock.writeLock();
+    }
+
+}

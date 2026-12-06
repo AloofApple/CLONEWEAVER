@@ -1,0 +1,6 @@
+public class GameSetup {
+    public Set<Channel> getChannels() {
+        return this.channels;
+    }
+
+}

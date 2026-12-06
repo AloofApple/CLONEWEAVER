@@ -1,0 +1,6 @@
+public class CaMonitorIntArray {
+    public String getChannelName() {
+        return ch;
+    }
+
+}

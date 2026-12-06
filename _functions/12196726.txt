@@ -1,0 +1,6 @@
+public class ConcreteSingleThreadOverwriteConflictsIterativeFileManager {
+    private ConcreteSingleThreadOverwriteConflictsIterativeFileManager() {
+        this.setAlgorithm("overwriteConflictsIterativeFileManager");
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ModelAbstractChannelMixer {
+    public int getChannelPressure() {
+        return 0;
+    }
+
+}

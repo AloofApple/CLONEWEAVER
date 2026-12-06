@@ -1,0 +1,6 @@
+public class ChannelCacheController {
+    public static boolean isKeyInCache(String channelName) {
+        return getChannelCache().isKeyInCache(channelName);
+    }
+
+}

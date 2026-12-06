@@ -1,0 +1,6 @@
+public class AudioSpec {
+    public byte getChannels() {
+        return n_getChannels(pointer);
+    }
+
+}

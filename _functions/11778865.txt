@@ -1,0 +1,6 @@
+public class ChannelPanel {
+    public int getChannelVerticalposition() {
+        return sp_vertical.getDividerLocation();
+    }
+
+}

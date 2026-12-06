@@ -1,0 +1,6 @@
+public class UDPConnection {
+    public SocketChannel getChannel() {
+        return channel;
+    }
+
+}
