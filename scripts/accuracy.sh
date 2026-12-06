@@ -18,7 +18,7 @@ source .venv/bin/activate
 
 ./mvnw clean package
 
-# python scripts/database/transfer/accuracy.py
+python scripts/database/transfer/accuracy.py
 
 # (
 #   cd mod-core &&
@@ -27,9 +27,9 @@ source .venv/bin/activate
 # )
 
 ./scripts/tools/NICAD.sh \
-  clonesfalse \
+  clonestrue \
   1.00 \
-  data/input/accuracy/test.txt &
+  data/input/accuracy/inputtrue.txt &
 
 ./scripts/tools/NICAD.sh \
   clonesfalse \

@@ -9,8 +9,8 @@ from sklearn.linear_model import LinearRegression
 ################################################################
 
 INPUTS = [
-  Path("data/output/accuracy/U1false.csv"),
-  Path("data/output/accuracy/U1true.csv"),
+  Path("data/output/accuracy/cloneweaver/U1false.csv"),
+  Path("data/output/accuracy/cloneweaver/U1true.csv"),
 ]
 ADT = Path("scripts/accuracy/ADT.txt")
 FILE_COEF = Path("data/output/accuracy/coefficients.csv")
