@@ -118,6 +118,7 @@ public class expAccuracy {
       //     uniqueFunctionIds.size()
       //   )
       // ) {
+      System.out.println("[I] Parsing");
       for (Integer funcId : uniqueFunctionIds) {
         Path p = DIR_FUNS.resolve(funcId + ".txt");
         uniqueFiles.put(
@@ -139,13 +140,14 @@ public class expAccuracy {
       ) {
         w.write(cw.header() + ",is_clone");
         w.newLine();
-
+        
         // try (
         //   ProgressBar pb = new ProgressBar(
         //     "Comparing",
         //     pairs.size()
         //   )
         // ) {
+        System.out.println("[I] Copmaring");
         for (int i = 0; i < pairs.size(); i++) {
           Integer[] pair = pairs.get(i);
 
