@@ -1,0 +1,6 @@
+public class Log {
+    public int getChannel() {
+        return channel;
+    }
+
+}

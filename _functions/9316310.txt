@@ -1,0 +1,6 @@
+public class Source {
+    public Set<String> getChannelNames() {
+        return channelNames;
+    }
+
+}

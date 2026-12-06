@@ -1,0 +1,6 @@
+public class JavaSoundAudioLine {
+    public ChannelFormat getChannelFormat() {
+        return channelFormat;
+    }
+
+}

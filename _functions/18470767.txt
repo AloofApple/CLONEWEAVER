@@ -1,0 +1,6 @@
+public class OWPathElement {
+    public int getChannel() {
+        return channel;
+    }
+
+}

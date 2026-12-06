@@ -1,0 +1,6 @@
+public class SOCChannels {
+    public Vector getChannels() {
+        return channels;
+    }
+
+}

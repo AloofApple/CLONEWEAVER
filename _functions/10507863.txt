@@ -1,0 +1,6 @@
+public class AgentLoginEvent {
+    public String getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class TotalTokenDemo {
+    public JChannel getChannel() {
+        return channel;
+    }
+
+}

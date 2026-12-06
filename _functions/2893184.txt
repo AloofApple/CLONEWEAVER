@@ -1,0 +1,6 @@
+public class CCalendar {
+    public CreateAction getCreateAction() {
+        return new CreateAction(new GraphicalViewer[] { getTasksViewer(), getActivitiesViewer() });
+    }
+
+}

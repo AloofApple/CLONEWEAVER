@@ -1,0 +1,6 @@
+public class Exchange {
+    public SocketChannel getChannel() {
+        return transport.getSocket();
+    }
+
+}

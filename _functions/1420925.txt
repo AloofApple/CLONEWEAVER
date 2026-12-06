@@ -1,0 +1,6 @@
+public class HuabaoChannelGetResponse {
+    public PosterChannel getChannel() {
+        return this.channel;
+    }
+
+}

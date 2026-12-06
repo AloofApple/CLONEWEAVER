@@ -1,0 +1,6 @@
+public class GenericDataSource {
+    public Set<String> getChannels() {
+        return chRecorder.keySet();
+    }
+
+}

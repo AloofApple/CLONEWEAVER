@@ -1,0 +1,6 @@
+public class DonkeyConnectionSkeleton {
+    public SocketChannel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class NetworkPackage {
+    public EClass getChannel() {
+        return channelEClass;
+    }
+
+}

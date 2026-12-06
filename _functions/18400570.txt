@@ -1,0 +1,6 @@
+public class ChannelServiceImpl {
+    public ChannelDao getChannelDao() {
+        return this.channelDao;
+    }
+
+}

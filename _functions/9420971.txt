@@ -1,0 +1,6 @@
+public class ChannelManagerImpl {
+    public Collection<Channel> getChannels() {
+        return channels.values();
+    }
+
+}

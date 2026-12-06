@@ -1,0 +1,6 @@
+public class AsteriskQueueEntryImpl {
+    public AsteriskChannelImpl getChannel() {
+        return channel;
+    }
+
+}

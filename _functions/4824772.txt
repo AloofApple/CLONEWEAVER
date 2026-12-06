@@ -1,0 +1,6 @@
+public class BaseDownload {
+    public com.jeecms.cms.entity.CmsChannel getChannel() {
+        return channel;
+    }
+
+}

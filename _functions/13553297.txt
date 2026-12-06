@@ -1,0 +1,6 @@
+public class WifiNetwork {
+    public Integer getChannel() {
+        return channel;
+    }
+
+}

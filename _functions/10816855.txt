@@ -1,0 +1,6 @@
+public class FlagManagerV4l {
+    public int getChannel() {
+        return channel;
+    }
+
+}

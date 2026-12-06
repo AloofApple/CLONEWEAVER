@@ -1,0 +1,7 @@
+public class WicketCometdChat {
+    @Override
+    protected IChannelService getChannelService() {
+        return getCometdService();
+    }
+
+}

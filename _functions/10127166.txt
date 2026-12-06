@@ -1,0 +1,6 @@
+public class ChannelsEvent {
+    public int getChannelNumber() {
+        return channelNumber;
+    }
+
+}

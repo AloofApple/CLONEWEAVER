@@ -1,0 +1,6 @@
+public class Interaction {
+    public Channel getChannel() {
+        return (m_channel);
+    }
+
+}

@@ -1,0 +1,6 @@
+public class DataImpl {
+    public ChannelInfo getChannelInfo() {
+        return channelInfo;
+    }
+
+}

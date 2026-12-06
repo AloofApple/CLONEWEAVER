@@ -1,0 +1,6 @@
+public class Hangup {
+    public String getChannelName() {
+        return this.channelName;
+    }
+
+}

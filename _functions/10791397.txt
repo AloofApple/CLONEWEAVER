@@ -1,0 +1,6 @@
+public class PCMAudioFile {
+    public int getChannelCount() {
+        return channelCount;
+    }
+
+}

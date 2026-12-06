@@ -1,0 +1,6 @@
+public class t_channel {
+    public String getChannel_type() {
+        return channel_type;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class FxSurfaceFormatHintCommon {
+    public FxSurfaceFormatHintChannelsEnum getChannels() {
+        return channels;
+    }
+
+}

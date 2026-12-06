@@ -1,0 +1,6 @@
+public class Channel {
+    public ChannelIF getChannelif() {
+        return channelif;
+    }
+
+}

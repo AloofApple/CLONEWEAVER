@@ -1,0 +1,6 @@
+public class RSSFeedImpl {
+    public RSSChannel[] getChannels() {
+        return (channels);
+    }
+
+}

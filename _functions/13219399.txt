@@ -1,0 +1,6 @@
+public class AttributeDefinition {
+    public String getChannels() {
+        return channels;
+    }
+
+}

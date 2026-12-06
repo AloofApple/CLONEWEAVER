@@ -1,0 +1,6 @@
+public class WrappedChannel {
+    public Channel getChannel() {
+        return ch;
+    }
+
+}

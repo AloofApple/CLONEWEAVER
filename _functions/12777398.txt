@@ -1,0 +1,6 @@
+public class ChannelBuilder {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

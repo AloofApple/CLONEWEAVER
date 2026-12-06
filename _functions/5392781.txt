@@ -1,0 +1,6 @@
+public class JGroupsDistributionEngine {
+    protected JChannel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,7 @@
+public class MemorySample {
+    @Override
+    public int getChannelCount() {
+        return fsb.getChannelCount();
+    }
+
+}

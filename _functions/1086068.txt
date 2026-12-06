@@ -1,0 +1,6 @@
+public class JavaSeisIO {
+    public boolean isReadWrite() {
+        return _read_write;
+    }
+
+}

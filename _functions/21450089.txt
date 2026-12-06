@@ -1,0 +1,6 @@
+public class PacketWriter {
+    public void startup() {
+        writerThread.start();
+    }
+
+}

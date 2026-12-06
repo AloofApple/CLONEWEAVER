@@ -1,0 +1,6 @@
+public class ActiveChannelWrapper {
+    public ForwardingChannel getChannel() {
+        return channel;
+    }
+
+}

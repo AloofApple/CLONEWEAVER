@@ -1,0 +1,7 @@
+public class DummyTrafficGUIClient {
+    @Override
+    public ChannelWriter getChannelWriter() {
+        return writer;
+    }
+
+}

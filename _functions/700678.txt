@@ -1,0 +1,6 @@
+public class InALine {
+    public final int getChannel() {
+        return (channel);
+    }
+
+}

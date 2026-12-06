@@ -1,0 +1,6 @@
+public class Abort {
+    public int getChannelId() {
+        return channelId;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class GLMMainFrame {
+    public GraphicalViewer getGraphicalViewer() {
+        return prolixWorkspace.getGraphicalViewer();
+    }
+
+}

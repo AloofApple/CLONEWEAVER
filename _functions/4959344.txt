@@ -1,0 +1,6 @@
+public class UserUtterance {
+    public CommunicationChannel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class SmfPvMonitor {
+    public Channel getChannel() {
+        return this.chanDevice;
+    }
+
+}

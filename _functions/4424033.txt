@@ -1,0 +1,7 @@
+public class DiagramEditor {
+    @Override
+    public GraphicalViewer getGraphicalViewer() {
+        return graphicalViewer;
+    }
+
+}

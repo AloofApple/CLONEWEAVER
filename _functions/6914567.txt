@@ -1,0 +1,6 @@
+public class Bouquet {
+    public List<Channel> getChannels() {
+        return channels;
+    }
+
+}

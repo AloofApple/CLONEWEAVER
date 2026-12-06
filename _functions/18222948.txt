@@ -1,0 +1,6 @@
+public class RecordFormat {
+    public int getChannels() {
+        return channels;
+    }
+
+}

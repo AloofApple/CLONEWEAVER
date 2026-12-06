@@ -1,0 +1,6 @@
+public class GenericChannel {
+    public DisplayPanel getChannelDisplay() {
+        return channelDisplay;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class PsEPRLease {
+    public String getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class NativeNIOHelper {
+    public final FileChannel getChannel() {
+        return channel_;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class SetVarAction {
+    public String getChannel() {
+        return channel;
+    }
+
+}

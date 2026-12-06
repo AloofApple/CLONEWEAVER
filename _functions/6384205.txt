@@ -1,0 +1,6 @@
+public class EncryptedMessage {
+    public AlgorithmParameters getChannelCryptoParams() {
+        return channelCryptoParams;
+    }
+
+}

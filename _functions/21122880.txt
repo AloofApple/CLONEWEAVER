@@ -1,0 +1,6 @@
+public class SageShow {
+    public String getChannel() {
+        return channel;
+    }
+
+}

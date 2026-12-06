@@ -1,0 +1,6 @@
+public class ServerLocalSpace {
+    public Channel getChatChannel() {
+        return AppContext.getChannelManager().getChannel(chatPrefix + localSpaceName);
+    }
+
+}

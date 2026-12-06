@@ -1,0 +1,7 @@
+public class DomBigraphSession {
+    @Override
+    public synchronized void begin() {
+        begin(Mode.readwrite);
+    }
+
+}

@@ -1,0 +1,7 @@
+public class UpdateTag {
+    @Override
+    public DataChannel<?> getChannel() {
+        return UpdatesDataChannel.getTagChannel(tag_name);
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ChannelJoinPart {
+    public String getChannel() {
+        return channel;
+    }
+
+}

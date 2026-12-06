@@ -1,0 +1,6 @@
+public class SetCdrUserFieldAction {
+    public String getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class VideoVideoAudio {
+    public String getChannels() {
+        return this.channels;
+    }
+
+}

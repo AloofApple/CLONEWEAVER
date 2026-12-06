@@ -1,0 +1,6 @@
+public class JSASoftMixer {
+    public int getChannels() {
+        return 1;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class LevelHistoryImpl {
+    public int getChannel() {
+        return channel;
+    }
+
+}

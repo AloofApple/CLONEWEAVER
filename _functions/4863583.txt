@@ -1,0 +1,6 @@
+public class StoredPortConnection {
+    public String getChannel() {
+        return channel;
+    }
+
+}

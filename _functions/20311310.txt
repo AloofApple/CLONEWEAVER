@@ -1,0 +1,6 @@
+public class TestBasicUDP {
+    private String getChannelImplName() {
+        return "biz.xsoftware.impl.nio.util.UtilUDPChannel";
+    }
+
+}

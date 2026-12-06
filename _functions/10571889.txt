@@ -1,0 +1,7 @@
+public class MessageBrokerTest {
+    public void testGetChannelIdsNull() {
+        List channelIds = broker.getChannelIds();
+        Assert.assertNull(channelIds);
+    }
+
+}

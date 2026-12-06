@@ -1,0 +1,6 @@
+public class GEFEditor {
+    public GraphicalViewer getGraphicalViewer() {
+        return graphicalViewer;
+    }
+
+}

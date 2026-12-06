@@ -1,0 +1,6 @@
+public class TaskChannelSender {
+    public final String getChannelType() {
+        return channelType;
+    }
+
+}

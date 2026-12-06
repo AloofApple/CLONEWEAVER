@@ -1,0 +1,6 @@
+public class PatchChannelTableModel {
+    public void preShowChange() {
+        context.getShow().getChannels().removeNameListener(this);
+    }
+
+}

@@ -1,0 +1,6 @@
+public class RoomData {
+    public String getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class MockRequest {
+    public String getChannel() {
+        return null;
+    }
+
+}

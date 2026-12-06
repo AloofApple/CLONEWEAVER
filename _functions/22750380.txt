@@ -1,0 +1,6 @@
+public class Destination {
+    public List<String> getChannels() {
+        return channelIds;
+    }
+
+}

@@ -1,0 +1,7 @@
+public class MSG_PORT_OPEN {
+    int getChannelNumber() {
+        int offset = 1;
+        return SSHInputStream.getInteger(offset, super._data);
+    }
+
+}

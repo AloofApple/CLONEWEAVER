@@ -1,0 +1,6 @@
+public class JoinCommand {
+    public String getChannel() {
+        return channel;
+    }
+
+}

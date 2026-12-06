@@ -1,0 +1,6 @@
+public class JavaRemoteDestination {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

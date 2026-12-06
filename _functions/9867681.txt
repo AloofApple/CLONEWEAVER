@@ -1,0 +1,6 @@
+public class ChannelStamp {
+    public javax.swing.JLabel getChannelPublisherLabel() {
+        return channelPublisherLabel;
+    }
+
+}

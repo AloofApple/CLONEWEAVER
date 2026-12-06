@@ -1,0 +1,6 @@
+public class NodeChannel {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

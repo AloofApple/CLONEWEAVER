@@ -1,0 +1,6 @@
+public class Queue {
+    public Queue(QueueAdmissionsController anAdmissionsController) {
+        this(anAdmissionsController, ChannelFactory.instance().getChannel());
+    }
+
+}

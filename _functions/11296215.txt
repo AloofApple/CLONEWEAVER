@@ -1,0 +1,6 @@
+public class ModeEvent {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

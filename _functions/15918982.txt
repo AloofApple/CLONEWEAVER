@@ -1,0 +1,6 @@
+public class SSLCompressionSocket {
+    public SocketChannel getChannel() {
+        return delegateSocket.getChannel();
+    }
+
+}

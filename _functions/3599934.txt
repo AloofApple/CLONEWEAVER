@@ -1,0 +1,6 @@
+public class OriginateCallbackData {
+    AsteriskChannelImpl getChannel() {
+        return channel;
+    }
+
+}

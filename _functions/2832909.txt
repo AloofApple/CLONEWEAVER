@@ -1,0 +1,6 @@
+public class CueSceneRead {
+    public ChannelChanges getChannelChanges() {
+        return channelChanges;
+    }
+
+}

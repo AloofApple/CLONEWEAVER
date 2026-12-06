@@ -1,0 +1,6 @@
+public class Instrument {
+    public int getChannelNumber() {
+        return channelNumber;
+    }
+
+}

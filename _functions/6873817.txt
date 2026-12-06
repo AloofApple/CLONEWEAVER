@@ -1,0 +1,7 @@
+public class MixedFileUpload {
+    @Override
+    public ChannelBuffer getChannelBuffer() throws IOException {
+        return fileUpload.getChannelBuffer();
+    }
+
+}

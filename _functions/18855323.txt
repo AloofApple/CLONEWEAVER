@@ -1,0 +1,6 @@
+public class GraphicalWidgetWithFlyoutPalette {
+    protected Control getGraphicalControl() {
+        return getGraphicalViewer().getControl();
+    }
+
+}

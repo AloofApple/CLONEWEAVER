@@ -1,0 +1,6 @@
+public class TextureGraphNode {
+    public Channel getChannel() {
+        return texChannel;
+    }
+
+}

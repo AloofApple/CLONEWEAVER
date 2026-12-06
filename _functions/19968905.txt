@@ -1,0 +1,6 @@
+public class Download {
+    public String getCtgUrl() {
+        return getChannel().getUrl();
+    }
+
+}

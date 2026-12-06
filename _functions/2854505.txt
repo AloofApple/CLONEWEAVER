@@ -1,0 +1,6 @@
+public class ChannelGroup {
+    public Collection getChannels() {
+        return channels;
+    }
+
+}

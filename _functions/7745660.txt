@@ -1,0 +1,6 @@
+public class ChannelViewContainer {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

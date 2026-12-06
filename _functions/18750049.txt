@@ -1,0 +1,6 @@
+public class HttpPostInputStreamBuffer {
+    public int bytesAvailable() {
+        return writeCursor - readCursor;
+    }
+
+}

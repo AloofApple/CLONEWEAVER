@@ -1,0 +1,6 @@
+public class Preview {
+    public String getChannelTitle() {
+        return channelTitle;
+    }
+
+}

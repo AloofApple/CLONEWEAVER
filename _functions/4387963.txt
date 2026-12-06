@@ -1,0 +1,6 @@
+public class GWTAiringDetails {
+    public String getChannel() {
+        return channel;
+    }
+
+}

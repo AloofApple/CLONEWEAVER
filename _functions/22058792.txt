@@ -1,0 +1,6 @@
+public class Outputs {
+    public List<ChannelOutput> getChannelOutputs() {
+        return channelOutput;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class DataFlow {
+    public int getChannelInformation() {
+        return channelInformation;
+    }
+
+}

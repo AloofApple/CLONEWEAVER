@@ -1,0 +1,6 @@
+public class Configurator {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

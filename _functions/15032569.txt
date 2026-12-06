@@ -1,0 +1,6 @@
+public class TbUser {
+    public String getChannels() {
+        return this.channels;
+    }
+
+}

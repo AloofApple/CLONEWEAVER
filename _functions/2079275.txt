@@ -1,0 +1,6 @@
+public class ChannelGroupSP {
+    public int getChannelCountSP() {
+        return _channelWrappersSP.length;
+    }
+
+}

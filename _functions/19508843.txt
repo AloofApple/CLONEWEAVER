@@ -1,0 +1,6 @@
+public class CommandDispatcherImpl {
+    private void onToggleReadyToPlay() {
+        this.writeNetworkMessageln("toggle ready");
+    }
+
+}

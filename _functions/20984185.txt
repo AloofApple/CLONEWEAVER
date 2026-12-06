@@ -1,0 +1,6 @@
+public class GroupMember {
+    public URL getChannelUrlProps() {
+        return channelUrlProps;
+    }
+
+}

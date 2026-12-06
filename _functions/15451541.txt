@@ -1,0 +1,6 @@
+public class ChatChannelFrame {
+    public String getChannelName() {
+        return this.channelName;
+    }
+
+}

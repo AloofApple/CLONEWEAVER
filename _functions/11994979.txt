@@ -1,0 +1,6 @@
+public class Osc {
+            public int getChannels() {
+                return 1;
+            }
+
+}

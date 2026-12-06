@@ -1,0 +1,6 @@
+public class Performative {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

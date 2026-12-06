@@ -1,0 +1,6 @@
+public class KAHear {
+    public byte getChannel() {
+        return channel;
+    }
+
+}

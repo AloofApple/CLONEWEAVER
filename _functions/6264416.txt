@@ -1,0 +1,6 @@
+public class LocalConnection {
+    public DataChannel getChannel() {
+        return channel;
+    }
+
+}

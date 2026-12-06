@@ -1,0 +1,6 @@
+public class Id3v2Tag {
+    public Id3v2Tag(FileInputStream input) throws InstantiationException {
+        this(input.getChannel());
+    }
+
+}

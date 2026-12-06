@@ -1,0 +1,6 @@
+public class RedirectAction {
+    public String getChannel() {
+        return channel;
+    }
+
+}

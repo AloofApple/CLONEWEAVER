@@ -1,0 +1,6 @@
+public class Writer {
+        public SocketChannel getChannel() {
+            return sChannel;
+        }
+
+}

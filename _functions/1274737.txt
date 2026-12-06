@@ -1,0 +1,6 @@
+public class Dispatcher {
+    public SocketChannel getChannel() {
+        return transport.getSocket();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class HelloBot {
+    public Channel[] getChannels() {
+        return channels;
+    }
+
+}

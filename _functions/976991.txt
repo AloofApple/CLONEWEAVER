@@ -1,0 +1,6 @@
+public class KerberosEndpoint {
+        public SocketChannel getChannel() {
+            return null;
+        }
+
+}

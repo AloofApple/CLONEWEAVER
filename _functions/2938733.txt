@@ -1,0 +1,6 @@
+public class BnetChannelMessage {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

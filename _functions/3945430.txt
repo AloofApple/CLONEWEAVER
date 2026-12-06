@@ -1,0 +1,6 @@
+public class ChaineGraphicalEditor {
+    public ISelection getSelection() {
+        return getGraphicalViewer().getSelection();
+    }
+
+}

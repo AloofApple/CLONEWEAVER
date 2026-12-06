@@ -1,0 +1,6 @@
+public class AbstractMessage {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class SampleBuffer {
+    public int getChannelCount() {
+        return this.channels;
+    }
+
+}

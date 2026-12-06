@@ -1,0 +1,6 @@
+public class SessionChannelClient {
+    public String getChannelType() {
+        return "session";
+    }
+
+}

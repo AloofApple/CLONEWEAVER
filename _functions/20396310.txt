@@ -1,0 +1,6 @@
+public class MyIrcdConfiguration {
+    public NameNormalizer getChannelNormalizer() {
+        return channelNormalizer;
+    }
+
+}

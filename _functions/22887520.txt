@@ -1,0 +1,6 @@
+public class Transmitter {
+        public void run() {
+            writer_thread();
+        }
+
+}

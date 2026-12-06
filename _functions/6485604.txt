@@ -1,0 +1,6 @@
+public class TeamspeakReader {
+    public final Vector<Channel> getChannel() {
+        return channel;
+    }
+
+}

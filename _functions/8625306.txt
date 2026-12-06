@@ -1,0 +1,6 @@
+public class QuitEventImpl {
+    public final List<Channel> getChannelList() {
+        return chanList;
+    }
+
+}

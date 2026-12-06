@@ -1,0 +1,6 @@
+public class ItemWebController {
+    public IChannelController getChannelController() {
+        return channelController;
+    }
+
+}

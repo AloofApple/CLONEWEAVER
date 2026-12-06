@@ -1,0 +1,6 @@
+public class ModelAbstractOscillator {
+    public int getChannels() {
+        return 1;
+    }
+
+}

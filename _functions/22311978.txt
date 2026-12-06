@@ -1,0 +1,6 @@
+public class TimeChannel {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class TurbineClientWrapper {
+    public Vector<String> getChannelNames() {
+        return channelNamesVec;
+    }
+
+}

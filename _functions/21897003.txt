@@ -1,0 +1,6 @@
+public class MidiDeviceVoiceInfo {
+    public int getChannel() {
+        return channel;
+    }
+
+}

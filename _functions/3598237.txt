@@ -1,0 +1,6 @@
+public class ConnectionHandler {
+    protected SocketChannel getChannel() {
+        return channel;
+    }
+
+}

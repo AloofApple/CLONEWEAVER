@@ -1,0 +1,6 @@
+public class ChannelPreferenceBean {
+    public boolean getChannelSequenceTextOnly() {
+        return channelSequenceTextOnly;
+    }
+
+}

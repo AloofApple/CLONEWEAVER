@@ -1,0 +1,6 @@
+public class MixerAudioDeviceHandle {
+    public int getChannels() {
+        return af.getChannels();
+    }
+
+}

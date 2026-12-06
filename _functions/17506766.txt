@@ -1,0 +1,6 @@
+public class RSSPluginUI {
+    public String getChannelLanguage() {
+        return channelLanguageField.getText();
+    }
+
+}

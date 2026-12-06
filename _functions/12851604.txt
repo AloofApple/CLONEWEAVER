@@ -1,0 +1,6 @@
+public class PlatoBuffer {
+    public int getChannelCount() {
+        return channels.size();
+    }
+
+}

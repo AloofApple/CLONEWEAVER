@@ -1,0 +1,6 @@
+public class LightController {
+            public Channel[] getChannels() {
+                return model.getChannels();
+            }
+
+}

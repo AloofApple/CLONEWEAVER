@@ -1,0 +1,6 @@
+public class ImportPerformanceSlowTest {
+        public List getChannelsSetsList() {
+            return null;
+        }
+
+}

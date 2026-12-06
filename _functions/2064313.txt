@@ -1,0 +1,6 @@
+public class CallImpl {
+    public AgiChannel getChannel() {
+        return channel;
+    }
+
+}

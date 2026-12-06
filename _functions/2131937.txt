@@ -1,0 +1,6 @@
+public class NPCConversationManager {
+    public ChannelServer getChannelServer() {
+        return cserv;
+    }
+
+}

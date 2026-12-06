@@ -1,0 +1,6 @@
+public class PortConnections {
+    public List<String> getChannels() {
+        return this.channels;
+    }
+
+}

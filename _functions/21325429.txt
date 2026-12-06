@@ -1,0 +1,6 @@
+public class ELisp {
+    public AbstractFormat getFormat(boolean readable) {
+        return readable ? writeFormat : displayFormat;
+    }
+
+}

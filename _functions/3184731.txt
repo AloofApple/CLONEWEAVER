@@ -1,0 +1,6 @@
+public class Run {
+    public String getChannel() {
+        return channel;
+    }
+
+}

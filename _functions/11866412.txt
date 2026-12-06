@@ -1,0 +1,7 @@
+public class NioSocketSession {
+    @Override
+    SocketChannel getChannel() {
+        return ch;
+    }
+
+}

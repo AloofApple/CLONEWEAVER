@@ -1,0 +1,6 @@
+public class MockPbxService {
+        private IChannelAddress getAddress() {
+            return callParameters.getChannelAddress();
+        }
+
+}

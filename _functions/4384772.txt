@@ -1,0 +1,6 @@
+public class Connection {
+    public SocketChannel getChannel() {
+        return _channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class FileFeed {
+    public ChannelFeed getChannel() {
+        return channel;
+    }
+
+}

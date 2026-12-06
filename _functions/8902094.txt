@@ -1,0 +1,6 @@
+public class ServiceFactory {
+    public static ChannelService getChannelService() {
+        return theChannelService;
+    }
+
+}

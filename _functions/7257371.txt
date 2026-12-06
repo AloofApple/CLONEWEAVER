@@ -1,0 +1,6 @@
+public class DistributionManager {
+    public final IChannelFactory getChannelFactory() {
+        return this.channelFactory;
+    }
+
+}

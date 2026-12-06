@@ -1,0 +1,6 @@
+public class WhoEvent {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

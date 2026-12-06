@@ -1,0 +1,6 @@
+public class NXTSensorInfo {
+    public NXTChannelInfo[] getChannelInfos() {
+        return infos;
+    }
+
+}

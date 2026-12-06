@@ -1,0 +1,7 @@
+public class UpdatesChannelNode {
+    @Override
+    public UpdatesDataChannel getChannel() {
+        return (UpdatesDataChannel) super.getChannel();
+    }
+
+}

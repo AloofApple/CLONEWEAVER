@@ -1,0 +1,6 @@
+public class NetPackageProtocol {
+    public int getChannelID() {
+        return ChannelID;
+    }
+
+}

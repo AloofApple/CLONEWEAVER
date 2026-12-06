@@ -1,0 +1,6 @@
+public class ServerSession {
+    public DataChannel getChannel() {
+        return channel;
+    }
+
+}

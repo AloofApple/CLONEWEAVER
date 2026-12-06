@@ -1,0 +1,6 @@
+public class AbstractZoomAction {
+    private GraphicalViewer getViewer() {
+        return myViewer;
+    }
+
+}

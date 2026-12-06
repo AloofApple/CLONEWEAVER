@@ -1,0 +1,6 @@
+public class ConflictEntry {
+    public String getChannel() {
+        return channel;
+    }
+
+}

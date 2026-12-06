@@ -1,0 +1,7 @@
+public class HttpClientCall {
+                @Override
+                public ReadableByteChannel getChannel() throws IOException {
+                    return null;
+                }
+
+}

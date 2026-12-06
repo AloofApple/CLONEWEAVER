@@ -1,0 +1,6 @@
+public class EventManager {
+    public void setStreamBlockReader(StreamBlockReader streamblockwriter) {
+        this.streamblockreader = streamblockwriter;
+    }
+
+}

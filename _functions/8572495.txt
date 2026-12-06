@@ -1,0 +1,6 @@
+public class SessionModel {
+    public String getChannelGroupType() {
+        return GROUP_TYPE;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Group {
+    public ArrayList<String> getChannels() {
+        return channel;
+    }
+
+}

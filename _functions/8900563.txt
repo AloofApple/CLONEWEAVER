@@ -1,0 +1,6 @@
+public class HandlerProgrammeInfo {
+    public String getProgrammeChannelName() {
+        return programme.getChannel().getDisplayName();
+    }
+
+}

@@ -1,0 +1,8 @@
+public class MsnServer {
+    protected void shutdown() {
+        reader.stopThread();
+        writer.stopThread();
+        this.interrupt();
+    }
+
+}

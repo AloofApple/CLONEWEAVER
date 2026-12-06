@@ -1,0 +1,6 @@
+public class ChannelException {
+    public int getChannelError() {
+        return mChannelError;
+    }
+
+}

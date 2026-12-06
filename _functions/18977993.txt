@@ -1,0 +1,6 @@
+public class BlockingServerSocketAdapter {
+    public ServerSocketChannel getChannel() {
+        return delegate.getChannel();
+    }
+
+}

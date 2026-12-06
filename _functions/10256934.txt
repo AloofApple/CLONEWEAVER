@@ -1,0 +1,6 @@
+public class SAWFileTransferServerTransfer {
+    private boolean getFileAccess() {
+        return (writeLocalFileAccess() && readRemoteFileAccess());
+    }
+
+}

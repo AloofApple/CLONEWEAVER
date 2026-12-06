@@ -1,0 +1,6 @@
+public class DistributedQueue {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

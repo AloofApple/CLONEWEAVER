@@ -49,3 +49,9 @@ duckdb -ui data/_dbs/bcb.duckdb
   1.00 \
   data/input/accuracy/inputfalse.txt
 ```
+
+## HPC
+
+```bash
+sbatch scripts/accuracy.sh
+```

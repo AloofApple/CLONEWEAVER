@@ -1,0 +1,6 @@
+public class TestWireScannerMonitoring {
+        public Channel getChannel() {
+            return this.chanDevice;
+        }
+
+}

@@ -1,0 +1,6 @@
+public class AudioNode {
+    public int getChannel() {
+        return channel;
+    }
+
+}

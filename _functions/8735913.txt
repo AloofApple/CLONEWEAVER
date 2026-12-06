@@ -1,0 +1,7 @@
+public class BasicChromatogramFile {
+    @Override
+    public ChannelGroup getChannelGroup() {
+        return delegate.getChannelGroup();
+    }
+
+}

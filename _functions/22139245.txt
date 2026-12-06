@@ -1,0 +1,6 @@
+public class ListReply {
+    public String getChannel() {
+        return channel;
+    }
+
+}

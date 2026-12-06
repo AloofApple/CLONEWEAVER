@@ -1,0 +1,6 @@
+public class Channel {
+    public Integer getChannelId() {
+        return this.channelId;
+    }
+
+}

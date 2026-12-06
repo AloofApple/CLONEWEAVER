@@ -1,0 +1,6 @@
+public class SOCJoin {
+    public String getChannel() {
+        return channel;
+    }
+
+}

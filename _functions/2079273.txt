@@ -1,0 +1,6 @@
+public class ChannelGroupSP {
+    public ChannelWrapper[] getChannelWrappersSP() {
+        return _channelWrappersSP;
+    }
+
+}

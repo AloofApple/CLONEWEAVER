@@ -1,0 +1,6 @@
+public class SiteChannelsPartReal {
+    public java.lang.Integer getChannelsId() {
+        return this.channelsId;
+    }
+
+}

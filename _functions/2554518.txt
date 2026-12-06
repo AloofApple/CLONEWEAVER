@@ -1,0 +1,6 @@
+public class MessageRef {
+    public String getChannel() {
+        return this.channel.getName();
+    }
+
+}

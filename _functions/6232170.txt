@@ -1,0 +1,6 @@
+public class MQQueueManagerData {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

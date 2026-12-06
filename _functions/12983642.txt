@@ -1,0 +1,6 @@
+public class Supply {
+    public Channels getChannelsInstance() {
+        return new Channels(this);
+    }
+
+}

@@ -1,0 +1,6 @@
+public class GlobalController {
+    public ChannelStampView getChannelStampView() {
+        return channelStampView;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class SMAPParsedEnvelope {
+    public SMAPChannel getChannel() {
+        return (this.channel);
+    }
+
+}

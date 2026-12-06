@@ -1,0 +1,6 @@
+public class WirelessPhy {
+    public Port getChannelPort() {
+        return channelPort;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class vcgtTag {
+    public int getChannels() {
+        return channels;
+    }
+
+}

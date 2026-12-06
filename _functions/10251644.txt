@@ -1,0 +1,6 @@
+public class ChannelEpgBean {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

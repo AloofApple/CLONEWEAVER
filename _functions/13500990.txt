@@ -1,0 +1,6 @@
+public class TurbineSrcConfig {
+    public Vector<Integer> getChannelDataTypes() {
+        return channelDataTypes;
+    }
+
+}

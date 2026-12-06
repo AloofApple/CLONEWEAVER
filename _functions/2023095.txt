@@ -1,0 +1,7 @@
+public class FakeWaveViewServiceUpdate {
+    @Override
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ChannelTopicChange {
+    public int getChannelId() {
+        return channelId;
+    }
+
+}

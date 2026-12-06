@@ -1,0 +1,6 @@
+public class SocketFlusher {
+        public SocketChannel getChannel() {
+            return coalescer.getSocket();
+        }
+
+}

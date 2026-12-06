@@ -1,0 +1,6 @@
+public class MonoInConnection {
+    public ChannelFormat getChannelFormat() {
+        return ChannelFormat.MONO;
+    }
+
+}

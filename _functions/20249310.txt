@@ -1,0 +1,6 @@
+public class JoinEvent {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

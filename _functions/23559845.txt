@@ -1,0 +1,6 @@
+public class FilterBlur {
+    public OutputType getChannelInputType(int idx) {
+        return OutputType.RGBA;
+    }
+
+}

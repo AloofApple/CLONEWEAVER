@@ -1,0 +1,6 @@
+public class NotInGroupTableModel {
+    public int getRowCount() {
+        return frame.getChannelsNotInGroupCount();
+    }
+
+}

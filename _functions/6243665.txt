@@ -1,0 +1,6 @@
+public class MuxInputStream {
+    public int getChannel() {
+        return channel;
+    }
+
+}

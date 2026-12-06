@@ -1,0 +1,6 @@
+public class Filter {
+    public Set<Key> getChannelKeys() {
+        return channelKeys;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class SequenceHandler {
+    public Map<Integer, ChannelMetaData> getChannelData() {
+        return channelData;
+    }
+
+}

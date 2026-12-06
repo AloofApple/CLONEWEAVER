@@ -1,0 +1,6 @@
+public class ChannelList {
+    public Object getElementAt(int index) {
+        return getChannel(index);
+    }
+
+}

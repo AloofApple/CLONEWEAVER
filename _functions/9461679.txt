@@ -1,0 +1,6 @@
+public class ServerRoom {
+    public Channel getChannel() {
+        return roomChannelRef.get();
+    }
+
+}

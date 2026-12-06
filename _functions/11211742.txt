@@ -1,0 +1,6 @@
+public class ServerSocketHandler {
+    public TcpChannel getChannel() throws InterruptedException {
+        return channelQueue.take();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class HumanDiagramGraphicalEditor {
+    protected void initializeGraphicalViewer() {
+        super.initializeGraphicalViewer();
+    }
+
+}

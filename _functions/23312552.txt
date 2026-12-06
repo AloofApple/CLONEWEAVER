@@ -1,0 +1,6 @@
+public class DataFileReader {
+    public List<DataChannel> getChannels() {
+        return channels;
+    }
+
+}

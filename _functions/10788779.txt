@@ -1,0 +1,6 @@
+public class ChannelWrapper {
+    public ChannelWrapper(String pv) {
+        this(ChannelFactory.defaultFactory().getChannel(pv));
+    }
+
+}

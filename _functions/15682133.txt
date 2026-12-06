@@ -1,0 +1,6 @@
+public class SimpleEndpoint {
+    public DeliveryChannel getChannel() {
+        return channel;
+    }
+
+}

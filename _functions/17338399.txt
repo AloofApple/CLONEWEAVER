@@ -1,0 +1,6 @@
+public class SysRoleDto {
+    public List<AccessItemDto> getChannelAccesses() {
+        return channelAccesses;
+    }
+
+}

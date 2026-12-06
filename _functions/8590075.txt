@@ -1,0 +1,6 @@
+public class CircularBuffer {
+    public int availableRead() {
+        return (int) (writePos - readPos);
+    }
+
+}

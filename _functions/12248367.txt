@@ -1,0 +1,6 @@
+public class ClientChannelHouse {
+        protected ChannelMsgListener getChannelMsgListener() {
+            return channelMsgListener;
+        }
+
+}

@@ -1,0 +1,7 @@
+public class MonitoringOutputPort {
+    @Override
+    public Channel<V> getChannel() {
+        return wrapped.getChannel();
+    }
+
+}

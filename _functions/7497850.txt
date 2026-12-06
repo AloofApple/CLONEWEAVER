@@ -1,0 +1,6 @@
+public class MTPEvent {
+    public Channel getChannel() {
+        return chan;
+    }
+
+}

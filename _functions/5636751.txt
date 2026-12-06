@@ -1,0 +1,6 @@
+public class Message {
+    public Key<Channel> getChannel() {
+        return channel;
+    }
+
+}

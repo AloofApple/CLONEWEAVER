@@ -1,0 +1,6 @@
+public class DefineSound {
+    public int getChannelCount() {
+        return channelCount;
+    }
+
+}

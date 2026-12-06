@@ -1,0 +1,6 @@
+public class JavaSoundDevice {
+    public int getChannels() {
+        return af.getChannels();
+    }
+
+}

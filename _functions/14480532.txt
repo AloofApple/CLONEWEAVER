@@ -1,0 +1,6 @@
+public class AbstractReplicatedMap {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

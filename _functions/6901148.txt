@@ -1,0 +1,6 @@
+public class BSC {
+    public Probability getChannelBitError() {
+        return channelBitError;
+    }
+
+}

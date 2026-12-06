@@ -1,0 +1,6 @@
+public class SocketAdaptor {
+    public SocketChannel getChannel() {
+        return sc;
+    }
+
+}

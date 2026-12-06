@@ -1,0 +1,6 @@
+public class XmlParserVideoSearchResults {
+        public String getChannels() {
+            return XmlParser.getString(result, "/Channels/value");
+        }
+
+}

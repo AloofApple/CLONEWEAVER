@@ -1,0 +1,6 @@
+public class N464ii {
+    public static int getChannelCount() {
+        return layout.getChannelCount();
+    }
+
+}

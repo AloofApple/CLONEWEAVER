@@ -1,0 +1,6 @@
+public class AbstractHardwareData {
+    public int getChannel() {
+        return channel;
+    }
+
+}

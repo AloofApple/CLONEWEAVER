@@ -1,0 +1,6 @@
+public class MachineSnapshot {
+    public ChannelSnapshot[] getChannelSnapshots() {
+        return _channelSnapshots;
+    }
+
+}

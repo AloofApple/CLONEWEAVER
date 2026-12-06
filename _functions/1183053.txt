@@ -1,0 +1,6 @@
+public class HttpAuWriter {
+    public String getChannel() {
+        return "au";
+    }
+
+}

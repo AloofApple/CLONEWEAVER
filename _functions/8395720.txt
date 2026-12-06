@@ -1,0 +1,6 @@
+public class ConsoleClient {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ChannelRegistry {
+    public ChannelGroupIF getChannelGroup() {
+        return channels;
+    }
+
+}

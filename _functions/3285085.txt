@@ -1,0 +1,6 @@
+public class ScratchPanel {
+    public int getChannelID() {
+        return channelID;
+    }
+
+}

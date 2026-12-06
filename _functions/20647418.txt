@@ -1,0 +1,6 @@
+public class ForwardingUNIXSocketChannel {
+    public String getChannelType() {
+        return channel.getChannelType();
+    }
+
+}

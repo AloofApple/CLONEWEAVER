@@ -1,0 +1,6 @@
+public class NonstrictReadWriteCache {
+    public String toString() {
+        return cache + "(nonstrict-read-write)";
+    }
+
+}

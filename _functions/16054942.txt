@@ -1,0 +1,6 @@
+public class SensorMetaData {
+    public Vector<String> getChannels() {
+        return dataIdVec;
+    }
+
+}

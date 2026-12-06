@@ -1,0 +1,6 @@
+public class EncryptedMessage {
+    public SecretKey getChannelSecretKey() {
+        return channelSecretKey;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class DisconnectMessage {
+    public void setTransferFrom(java.lang.String transferFrom) {
+        this.transferFrom = transferFrom;
+    }
+
+}

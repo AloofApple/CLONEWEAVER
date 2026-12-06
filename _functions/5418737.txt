@@ -1,0 +1,6 @@
+public class MPSChannelAudit {
+    public MPSChannel getChannel() {
+        return channel;
+    }
+
+}

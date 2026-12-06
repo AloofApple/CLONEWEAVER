@@ -1,0 +1,6 @@
+public class Activation {
+        public ServerSocketChannel getChannel() {
+            return serverSocket.getChannel();
+        }
+
+}

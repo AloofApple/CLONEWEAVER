@@ -1,0 +1,6 @@
+public class RSSPluginUI {
+    public String getChannelTitle() {
+        return channelTitleField.getText();
+    }
+
+}

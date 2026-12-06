@@ -1,0 +1,6 @@
+public class IRCChannelImpl {
+    public String getChannelNameCanonical() {
+        return channelNameCanonical;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class AudioArray {
+    public int getChannelLength() {
+        return channelLength;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ChannelEndPoint {
+    public ByteChannel getChannel() {
+        return _channel;
+    }
+
+}

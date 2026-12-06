@@ -1,0 +1,6 @@
+public class HuabaoSpecialpostersGetRequest {
+    public String getChannelIds() {
+        return this.channelIds;
+    }
+
+}

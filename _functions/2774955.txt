@@ -1,0 +1,6 @@
+public class AsyncLogger {
+    public void shutdown() {
+        _writerThread.shutdown();
+    }
+
+}

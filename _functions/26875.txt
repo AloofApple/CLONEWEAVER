@@ -1,0 +1,6 @@
+public class DBControl {
+    public String[] getChannelUsers(String chan) {
+        return dbc.getChannelUsers(chan);
+    }
+
+}

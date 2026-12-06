@@ -1,0 +1,6 @@
+public class SOCChannelList {
+    public Enumeration getChannels() {
+        return channelMembers.keys();
+    }
+
+}

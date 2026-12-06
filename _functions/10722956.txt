@@ -1,0 +1,6 @@
+public class DummyIrc {
+    public int getChannelId(String channelName) {
+        return 0;
+    }
+
+}

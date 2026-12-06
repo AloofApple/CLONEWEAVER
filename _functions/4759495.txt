@@ -1,0 +1,6 @@
+public class AudioTools {
+    byte getChannels() {
+        return channels;
+    }
+
+}

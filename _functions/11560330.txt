@@ -1,0 +1,6 @@
+public class CutSite {
+    public boolean isPalindrome() {
+        return palindrome;
+    }
+
+}

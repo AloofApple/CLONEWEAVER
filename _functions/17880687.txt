@@ -1,0 +1,6 @@
+public class Mp4AlacBox {
+    public int getChannels() {
+        return channels;
+    }
+
+}

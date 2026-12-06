@@ -1,0 +1,6 @@
+public class ChannelListEvent {
+    public ChannelMode getChannelMode() {
+        return this.channelMode;
+    }
+
+}

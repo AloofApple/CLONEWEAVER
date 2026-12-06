@@ -1,0 +1,6 @@
+public class BTDataPacket {
+    public String[] getChannels() {
+        return m_channels;
+    }
+
+}

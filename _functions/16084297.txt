@@ -1,0 +1,6 @@
+public class GgConstraintLimitHandler {
+    public int getChannelLimit() {
+        return channelLimit;
+    }
+
+}

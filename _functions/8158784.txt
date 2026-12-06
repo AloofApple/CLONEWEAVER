@@ -1,0 +1,6 @@
+public class HomeActivity {
+        public List<ChannelEntity> getChannelEntity() {
+            return mChannelList;
+        }
+
+}

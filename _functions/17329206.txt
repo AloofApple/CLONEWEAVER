@@ -1,0 +1,6 @@
+public class ModuleInfo {
+    public int getChannel() {
+        return channel;
+    }
+
+}

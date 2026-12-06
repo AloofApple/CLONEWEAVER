@@ -1,0 +1,6 @@
+public class UserInfo {
+    public String getChannelsOn() {
+        return channelsOn;
+    }
+
+}

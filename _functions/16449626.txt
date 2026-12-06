@@ -1,0 +1,6 @@
+public class AbstractInputChannelGroup {
+    public List<InputChannelInterface> getChannelList() {
+        return channels;
+    }
+
+}

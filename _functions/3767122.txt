@@ -1,0 +1,6 @@
+public class InternalEndpointWrapper {
+    public InternalChannel getChannel() {
+        return channel;
+    }
+
+}

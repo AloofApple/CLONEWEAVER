@@ -1,0 +1,7 @@
+public class AgentEditor {
+    @Override
+    protected void initializeGraphicalViewer() {
+        getGraphicalViewer().setContents(getFlowDiagram());
+    }
+
+}

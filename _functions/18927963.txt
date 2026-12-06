@@ -1,0 +1,6 @@
+public class Article {
+    public String getCtgName() {
+        return getChannel().getName();
+    }
+
+}

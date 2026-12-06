@@ -1,0 +1,6 @@
+public class StoredPerformative {
+    public String getChannel() {
+        return channel;
+    }
+
+}

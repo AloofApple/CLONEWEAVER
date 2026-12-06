@@ -1,0 +1,6 @@
+public class ScratchPanel {
+    public void recButtonPressed() {
+        channel.getChannelBeat().recButtonPressed();
+    }
+
+}

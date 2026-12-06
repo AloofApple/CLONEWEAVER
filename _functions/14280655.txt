@@ -1,0 +1,6 @@
+public class AgiOperations {
+    public void playMusicOnHold() throws AgiException {
+        getChannel().playMusicOnHold();
+    }
+
+}

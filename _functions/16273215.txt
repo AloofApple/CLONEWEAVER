@@ -1,0 +1,6 @@
+public class ScheduleByChannel {
+    public String getChannelName() {
+        return c.getDisplayName();
+    }
+
+}

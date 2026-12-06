@@ -1,0 +1,6 @@
+public class BloglinesEntryList {
+    public List<BloglinesSite> getSiteList() {
+        return getChannelList();
+    }
+
+}

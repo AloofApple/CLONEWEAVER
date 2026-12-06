@@ -1,0 +1,6 @@
+public class YUV {
+    public int getChannelsNumber() {
+        return 3;
+    }
+
+}

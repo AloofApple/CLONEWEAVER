@@ -1,0 +1,6 @@
+public class LoggerSessionHandler {
+    public List getChannelRefs() {
+        return _channelRefs;
+    }
+
+}

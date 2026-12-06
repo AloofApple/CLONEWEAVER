@@ -1,0 +1,6 @@
+public class ChannelTextPrefsPanel {
+        public String getChannel() {
+            return channelNumberField.getText();
+        }
+
+}

@@ -1,0 +1,6 @@
+public class ModelProxy {
+    public String getChannelSource() {
+        return paramSrc;
+    }
+
+}

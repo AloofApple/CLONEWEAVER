@@ -1,0 +1,6 @@
+public class MessageAutoReply__4_11 {
+    public int getChannel() {
+        return messageChannel.getValue();
+    }
+
+}

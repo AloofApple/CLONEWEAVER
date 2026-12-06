@@ -1,0 +1,6 @@
+public class BatchGetRequest {
+    public Collection<Channel> getChannels() {
+        return copyChannels();
+    }
+
+}

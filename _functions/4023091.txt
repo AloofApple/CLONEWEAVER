@@ -1,0 +1,7 @@
+public class SocketSessionHandler {
+    @Override
+    boolean isConnected() {
+        return getChannel().isConnected();
+    }
+
+}

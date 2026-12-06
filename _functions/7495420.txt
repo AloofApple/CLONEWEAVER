@@ -1,0 +1,6 @@
+public class CommonForm {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

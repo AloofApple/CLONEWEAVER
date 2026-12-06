@@ -1,0 +1,6 @@
+public class Sensor {
+    public ChannelInfo[] getChannelInfos() {
+        return channels;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class StartElement {
+    public int getChannelNumber() {
+        return channelNumber;
+    }
+
+}

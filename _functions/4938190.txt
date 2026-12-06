@@ -1,0 +1,6 @@
+public class UPBIODevice {
+    public int getChannelCount() {
+        return getOutputCount() + getSensorCount();
+    }
+
+}

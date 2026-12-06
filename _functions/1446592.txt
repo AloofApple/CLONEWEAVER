@@ -1,0 +1,6 @@
+public class CommonController {
+    public ChannelService getChannelService() {
+        return this.channelService;
+    }
+
+}

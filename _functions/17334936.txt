@@ -1,0 +1,6 @@
+public class t_town_base {
+    public String getChannel_num() {
+        return channel_num;
+    }
+
+}

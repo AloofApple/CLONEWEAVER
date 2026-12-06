@@ -1,0 +1,6 @@
+public class ProcessRenderer {
+    public int getChannels() {
+        return channels;
+    }
+
+}

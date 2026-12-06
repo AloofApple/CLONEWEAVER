@@ -1,0 +1,7 @@
+public class ChannelService {
+    @Autowired
+    public ChannelDao getChannelDao() {
+        return ChannelDao;
+    }
+
+}

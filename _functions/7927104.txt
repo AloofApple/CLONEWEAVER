@@ -1,0 +1,7 @@
+public class CVCTDefaultImpl {
+    @Override
+    public Iterator<CVCTChannel> getChannels() {
+        return channels.iterator();
+    }
+
+}

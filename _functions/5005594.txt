@@ -1,0 +1,6 @@
+public class AudioInterface {
+    public PlayerAudioMixerChannelList getChannelsData() {
+        return this.paMclData;
+    }
+
+}

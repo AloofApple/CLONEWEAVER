@@ -1,0 +1,6 @@
+public class AixmInstrumentApproachProcedureTimeSlice {
+    public String getChannelGNSS() {
+        return channelGNSS;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class JSndInfo {
+    public int getChannels() {
+        return channels;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ExpressionDataPanel {
+        public Channel getChannel() {
+            return channel;
+        }
+
+}

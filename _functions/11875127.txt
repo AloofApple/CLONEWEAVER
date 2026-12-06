@@ -1,0 +1,6 @@
+public class FirstLineFilter {
+    public Enumeration getChannels() {
+        return _channels.elements();
+    }
+
+}

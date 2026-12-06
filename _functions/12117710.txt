@@ -1,0 +1,6 @@
+public class SocketIOWithTimeout {
+    SelectableChannel getChannel() {
+        return channel;
+    }
+
+}

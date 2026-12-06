@@ -1,0 +1,6 @@
+public class SoftChannelProxy {
+    public MidiChannel getChannel() {
+        return channel;
+    }
+
+}

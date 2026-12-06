@@ -1,0 +1,6 @@
+public class FileSearch {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

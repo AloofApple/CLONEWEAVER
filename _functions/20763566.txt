@@ -1,0 +1,6 @@
+public class PlayerMcomConfig {
+    public synchronized int[] getChannel() {
+        return this.channel;
+    }
+
+}

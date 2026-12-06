@@ -1,0 +1,6 @@
+public class CreateChannelDialog {
+    public Channel getChannel() {
+        return getChannelPropertyPanel().getChannel();
+    }
+
+}

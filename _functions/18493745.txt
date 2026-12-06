@@ -1,0 +1,6 @@
+public class RssView {
+    public RssChannelList getChannelList() {
+        return channelList;
+    }
+
+}

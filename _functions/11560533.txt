@@ -1,0 +1,6 @@
+public class WaveViewSubscription {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

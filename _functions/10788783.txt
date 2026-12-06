@@ -1,0 +1,6 @@
+public class ChannelWrapper {
+    public Channel getChannel() {
+        return _channel;
+    }
+
+}

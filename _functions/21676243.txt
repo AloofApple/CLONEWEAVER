@@ -1,0 +1,6 @@
+public class VME_Channel {
+    public int getChannel() {
+        return channel;
+    }
+
+}

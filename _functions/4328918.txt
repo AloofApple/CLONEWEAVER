@@ -1,0 +1,6 @@
+public class HttpURLFWGetSource {
+        public SocketChannel getChannel() {
+            return this.channel;
+        }
+
+}

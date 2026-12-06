@@ -1,0 +1,6 @@
+public class JdkChannelRegistry {
+    public Queue<Message> getChannel(String queueName) {
+        return queues.get(queueName);
+    }
+
+}

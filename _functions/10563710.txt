@@ -1,0 +1,6 @@
+public class NIOServerSocket {
+    public ServerSocketChannel getChannel() {
+        return channel;
+    }
+
+}

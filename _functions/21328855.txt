@@ -1,0 +1,6 @@
+public class BaseTegsoftIVR {
+    public void playBack(String announce) throws Exception {
+        TegsoftPBX.playBack(getChannel(), announce);
+    }
+
+}

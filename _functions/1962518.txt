@@ -1,0 +1,6 @@
+public class Message {
+    public Integer getChannelID() {
+        return channelID;
+    }
+
+}

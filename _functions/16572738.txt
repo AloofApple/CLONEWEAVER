@@ -1,0 +1,6 @@
+public class AudioTrack {
+    public int getChannelCount() {
+        return mChannelCount;
+    }
+
+}

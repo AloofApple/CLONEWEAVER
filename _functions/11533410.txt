@@ -1,0 +1,6 @@
+public class TVChannelsSet {
+    public Collection getChannels() {
+        return channels;
+    }
+
+}

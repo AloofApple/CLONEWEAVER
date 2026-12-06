@@ -1,0 +1,6 @@
+public class ExtensionSpyImpl {
+    public DynamicValue getChannelName() {
+        return channelName;
+    }
+
+}

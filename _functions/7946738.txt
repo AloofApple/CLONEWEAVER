@@ -1,0 +1,6 @@
+public class IrcBotWithMultipleChannelSupport {
+    public String getChannel() {
+        return lastChannel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class RpcChannel {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

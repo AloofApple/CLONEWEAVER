@@ -1,0 +1,7 @@
+public class BaseGraphicalEditor {
+    @Override
+    public void setFocus() {
+        getGraphicalViewer().getControl().setFocus();
+    }
+
+}

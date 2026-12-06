@@ -1,0 +1,6 @@
+public class AbstractParkedCallEvent {
+    public String getChannel() {
+        return channel;
+    }
+
+}

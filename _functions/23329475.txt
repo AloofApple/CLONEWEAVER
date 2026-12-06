@@ -1,0 +1,7 @@
+public class Diablo2ColorScheme {
+    @Override
+    public Color getChannelColor() {
+        return D2Green;
+    }
+
+}

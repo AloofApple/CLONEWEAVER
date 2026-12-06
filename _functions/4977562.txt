@@ -1,0 +1,6 @@
+public class NioMessageClient {
+        public SocketChannel getChannel() {
+            return channel;
+        }
+
+}

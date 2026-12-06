@@ -1,0 +1,6 @@
+public class OJIRC {
+            public int getChannelCount() {
+                return getChannelsCount();
+            }
+
+}

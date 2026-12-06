@@ -1,0 +1,6 @@
+public class ADTSFrame {
+    int getChannelCount() {
+        return ChannelConfiguration.forInt(channelConfiguration).getChannelCount();
+    }
+
+}

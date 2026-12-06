@@ -1,0 +1,6 @@
+public class BridgeEvent {
+    public String getChannel1() {
+        return channel1;
+    }
+
+}

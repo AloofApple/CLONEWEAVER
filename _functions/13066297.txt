@@ -1,0 +1,7 @@
+public class ERDiagramEditor {
+    @Override
+    public GraphicalViewer getGraphicalViewer() {
+        return super.getGraphicalViewer();
+    }
+
+}

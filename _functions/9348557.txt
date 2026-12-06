@@ -1,0 +1,6 @@
+public class RssUpdator {
+    public ChannelDao getChannelDao() {
+        return channelDao;
+    }
+
+}

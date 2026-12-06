@@ -1,0 +1,6 @@
+public class AbstractBaseSelectionAction {
+    protected GraphicalViewer getGraphicalViewer() {
+        return this.editor.getGraphicalViewer();
+    }
+
+}

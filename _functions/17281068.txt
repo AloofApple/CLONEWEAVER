@@ -1,0 +1,8 @@
+public class NIA {
+    private void setChannels() {
+        for (EEGChannelState state : getChannelStates()) {
+            setChannelValue(state);
+        }
+    }
+
+}

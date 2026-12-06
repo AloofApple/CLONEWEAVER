@@ -1,0 +1,6 @@
+public class DefaultQueue {
+        public String getChannelName() {
+            return channelName;
+        }
+
+}

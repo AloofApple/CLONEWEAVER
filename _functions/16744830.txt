@@ -1,0 +1,6 @@
+public class UPBLinkDevice {
+    public int getChannel() {
+        return theChannel;
+    }
+
+}

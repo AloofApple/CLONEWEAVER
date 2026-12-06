@@ -1,0 +1,6 @@
+public class PitchBend {
+    public int getChannel() {
+        return channel;
+    }
+
+}

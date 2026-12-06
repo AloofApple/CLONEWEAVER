@@ -1,0 +1,6 @@
+public class AsyncHandler {
+    public SelectableChannel getChannel() {
+        return channel;
+    }
+
+}

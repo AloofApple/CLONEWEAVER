@@ -1,0 +1,6 @@
+public class RSController {
+    public int getChannelCount() {
+        return channels.length;
+    }
+
+}

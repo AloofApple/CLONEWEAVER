@@ -1,0 +1,6 @@
+public class FlapHeader {
+    public byte getChannelId() {
+        return channelId;
+    }
+
+}

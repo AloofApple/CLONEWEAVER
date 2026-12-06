@@ -1,0 +1,6 @@
+public class HeaderPropertyFilter {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

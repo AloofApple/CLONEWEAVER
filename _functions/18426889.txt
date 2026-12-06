@@ -1,0 +1,7 @@
+public class PlaybackSpeedEffect {
+    @Override
+    public int getChannelCount() {
+        return wrapped.getChannelCount();
+    }
+
+}

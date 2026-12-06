@@ -1,0 +1,6 @@
+public class AudioFile {
+    public int getChannelNumber() {
+        return info.getChannelNumber();
+    }
+
+}

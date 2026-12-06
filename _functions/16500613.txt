@@ -1,0 +1,6 @@
+public class XSectionProfile {
+    public int getChannelId() {
+        return channelId;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class InfoKeyHandler {
+    protected GraphicalViewer getViewer() {
+        return viewer;
+    }
+
+}

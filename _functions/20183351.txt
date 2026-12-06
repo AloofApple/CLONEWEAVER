@@ -1,0 +1,8 @@
+public class BufferedGridValueLayer {
+    public void swap() {
+        GridValueLayer tmp = read;
+        read = write;
+        write = tmp;
+    }
+
+}

@@ -1,0 +1,7 @@
+public class IntegrationConnectionManager {
+    @Override
+    public ChannelManager getChannelManager() {
+        return channelMng;
+    }
+
+}

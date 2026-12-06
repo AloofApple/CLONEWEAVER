@@ -1,0 +1,6 @@
+public class Viewer {
+    public String getChannels() {
+        return channels;
+    }
+
+}

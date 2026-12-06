@@ -1,0 +1,6 @@
+public class JndiChannelKey {
+    public String getChannelFactoryName() {
+        return this.channelFactoryName;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class DelayPanel {
+    public int getChannelID() {
+        return channelID;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ChannelSessionImpl {
+    public RegisterableChannel getChannel() {
+        return channel;
+    }
+
+}

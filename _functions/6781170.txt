@@ -1,0 +1,6 @@
+public class ConsoleDocument {
+    public boolean isEmpty() {
+        return writeIndex == readIndex;
+    }
+
+}

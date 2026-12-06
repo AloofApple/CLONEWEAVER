@@ -1,0 +1,6 @@
+public class RepNode {
+    public ChannelTimeoutTask getChannelTimeoutTask() {
+        return channelTimeoutTask;
+    }
+
+}

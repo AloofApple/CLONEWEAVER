@@ -1,0 +1,6 @@
+public class ChannelData {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

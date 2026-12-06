@@ -1,0 +1,6 @@
+public class SpNegoContext {
+    final ChannelBinding getChannelBinding() {
+        return channelBinding;
+    }
+
+}

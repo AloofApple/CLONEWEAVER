@@ -1,0 +1,6 @@
+public class ServerStats {
+    public int getChannelCount() {
+        return channelCount;
+    }
+
+}

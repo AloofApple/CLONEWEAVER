@@ -1,0 +1,6 @@
+public class SDLAudioSpec {
+    public byte getChannels() {
+        return m_Channels;
+    }
+
+}

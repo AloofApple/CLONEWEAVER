@@ -1,0 +1,6 @@
+public class IntFifo {
+    public String toString() {
+        return write + "/" + read;
+    }
+
+}

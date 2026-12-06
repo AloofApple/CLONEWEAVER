@@ -1,0 +1,6 @@
+public class Loader {
+    public LoaderThread writeObject(Object obj, String filename) {
+        return writeObject(obj, filename, null);
+    }
+
+}

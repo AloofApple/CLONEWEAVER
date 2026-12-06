@@ -1,0 +1,6 @@
+public class DestinationSettings {
+    public List getChannelSettings() {
+        return channelSettings;
+    }
+
+}

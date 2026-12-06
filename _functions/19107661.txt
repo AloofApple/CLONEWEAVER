@@ -1,0 +1,6 @@
+public class MixteFileUpload {
+    public ChannelBuffer getChannelBuffer() throws IOException {
+        return fileUpload.getChannelBuffer();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class SoftShortMessage {
+    public int getChannel() {
+        return channel;
+    }
+
+}

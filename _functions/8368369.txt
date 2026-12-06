@@ -1,0 +1,6 @@
+public class Packet {
+    int getChannelCount() {
+        return channelCount;
+    }
+
+}

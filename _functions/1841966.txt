@@ -1,0 +1,6 @@
+public class CometdAbstractBehavior {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

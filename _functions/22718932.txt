@@ -1,0 +1,6 @@
+public class PermissibleObject {
+    public String getCachePolicy() {
+        return "nonstrict-read-write";
+    }
+
+}

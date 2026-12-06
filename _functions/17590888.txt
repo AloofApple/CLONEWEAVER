@@ -1,0 +1,6 @@
+public class RssArticle {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

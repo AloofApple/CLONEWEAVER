@@ -1,0 +1,6 @@
+public class PreferredChannels {
+    public Set<String> getChannels() {
+        return channels;
+    }
+
+}

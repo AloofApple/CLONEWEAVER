@@ -1,0 +1,6 @@
+public class GraphicalEditorWithPaletteAndTray {
+    public GraphicalViewer getTrayViewer() {
+        return trayViewer;
+    }
+
+}

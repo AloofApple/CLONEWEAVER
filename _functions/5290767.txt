@@ -1,0 +1,6 @@
+public class JettyServerHandler {
+    public SelectChannelConnector getChannelConnector() {
+        return connector;
+    }
+
+}

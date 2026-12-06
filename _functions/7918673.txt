@@ -1,0 +1,6 @@
+public class NewMessageEvent {
+    public String getChannel() {
+        return channel;
+    }
+
+}

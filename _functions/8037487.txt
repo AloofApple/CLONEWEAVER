@@ -1,0 +1,6 @@
+public class DynamicWindowPublisher {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

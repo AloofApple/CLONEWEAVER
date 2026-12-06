@@ -1,0 +1,6 @@
+public class PlayerAudioMixerChannelList {
+    public synchronized PlayerAudioMixerChannel[] getChannels() {
+        return this.channels;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ServerEvent {
+    public Channel getChannel() {
+        return _channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class XSection {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

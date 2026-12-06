@@ -1,0 +1,6 @@
+public class DialedChannelHistoryEntry {
+    public AsteriskChannel getChannel() {
+        return channel;
+    }
+
+}

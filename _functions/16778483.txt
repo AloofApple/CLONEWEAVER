@@ -1,0 +1,6 @@
+public class SpectralAreaLight {
+    public SunshineChannel getChannel() {
+        return channel;
+    }
+
+}

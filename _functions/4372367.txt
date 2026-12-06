@@ -1,0 +1,6 @@
+public class ConnectionTableNIO {
+        SocketChannel getChannel() {
+            return m_channel;
+        }
+
+}

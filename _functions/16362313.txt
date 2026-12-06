@@ -1,0 +1,6 @@
+public class ChannelRepository {
+    public SortedMap<Feed, ChannelIF> getDefaultChannelMap() {
+        return getChannelMap(getDefaultCategory());
+    }
+
+}

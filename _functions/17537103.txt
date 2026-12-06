@@ -1,0 +1,6 @@
+public class FTPChannelSpecification {
+    public Object getChannelObject() throws XAwareException {
+        return this;
+    }
+
+}

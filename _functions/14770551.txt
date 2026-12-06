@@ -1,0 +1,6 @@
+public class EpgEvent {
+    public final ChannelInfo getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class HSBDialogColorChooser {
+    public int getChannel() {
+        return channel;
+    }
+
+}

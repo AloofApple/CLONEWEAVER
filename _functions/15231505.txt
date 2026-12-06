@@ -1,0 +1,6 @@
+public class FileInputStream {
+    public boolean isOpen() {
+        return this.getChannel().isOpen();
+    }
+
+}

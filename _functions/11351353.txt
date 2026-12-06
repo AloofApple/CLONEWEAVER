@@ -1,0 +1,6 @@
+public class DefaultRecipient {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

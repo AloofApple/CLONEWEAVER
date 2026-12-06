@@ -1,0 +1,6 @@
+public class IpConnectionStateResp {
+    public int getChannelId() {
+        return this.channelId;
+    }
+
+}

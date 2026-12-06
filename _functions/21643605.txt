@@ -1,0 +1,6 @@
+public class ListEvent {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

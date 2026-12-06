@@ -1,0 +1,6 @@
+public class MockPbxService {
+        private IChannelApplet getChannelApplet() {
+            return callParameters.getChannelApplet();
+        }
+
+}

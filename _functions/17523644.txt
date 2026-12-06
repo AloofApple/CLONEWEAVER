@@ -1,0 +1,6 @@
+public class XplorePanel {
+    public GraphicsViewer getGraphicalViewer() {
+        return this.gViewer;
+    }
+
+}

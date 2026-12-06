@@ -1,0 +1,6 @@
+public class RSSPluginUI {
+    public String getChannelLink() {
+        return channelLinkField.getText();
+    }
+
+}

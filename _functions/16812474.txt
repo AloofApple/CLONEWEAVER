@@ -1,0 +1,6 @@
+public class Frame {
+    public Channel getChannel() {
+        return this.channel;
+    }
+
+}

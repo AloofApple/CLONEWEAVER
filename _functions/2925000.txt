@@ -1,0 +1,6 @@
+public class WrappedChannel {
+        public ChannelRecord getChannelRecord() {
+            return record;
+        }
+
+}

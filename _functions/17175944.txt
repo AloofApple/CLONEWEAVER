@@ -1,0 +1,6 @@
+public class TurbineClientWrapper {
+    public Vector<Integer> getChannelDataTypesVec() {
+        return channelDatatypesVec;
+    }
+
+}

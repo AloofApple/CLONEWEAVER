@@ -1,0 +1,6 @@
+public class FLACEncoder {
+    public int getChannels() {
+        return channels;
+    }
+
+}

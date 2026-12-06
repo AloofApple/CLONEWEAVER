@@ -1,0 +1,6 @@
+public class Endpoint {
+    public SocketChannel getChannel() {
+        return mChannel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class PluginCommunicationRuntime {
+    public ICommunicationChannel getChannel() {
+        return null;
+    }
+
+}

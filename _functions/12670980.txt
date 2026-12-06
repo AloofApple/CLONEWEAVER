@@ -1,0 +1,6 @@
+public class AbstractNetworkOperator {
+    public SocketChannel getChannel() {
+        return _channel;
+    }
+
+}

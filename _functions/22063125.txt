@@ -1,0 +1,6 @@
+public class MP_POST {
+    public java.lang.String getChannelName() {
+        return channelName;
+    }
+
+}

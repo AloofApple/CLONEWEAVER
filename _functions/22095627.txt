@@ -1,0 +1,6 @@
+public class TimeRelativeChannel {
+    public final String getChannelName() {
+        return (channelName);
+    }
+
+}

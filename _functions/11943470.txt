@@ -1,0 +1,6 @@
+public class WhoEvent {
+    public List getChannelUsers() {
+        return Collections.unmodifiableList(channelUsers);
+    }
+
+}

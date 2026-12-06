@@ -1,0 +1,6 @@
+public class ChannelFrame {
+    public ChannelPanel getChannelPanel() {
+        return _chatPanel;
+    }
+
+}

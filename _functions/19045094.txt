@@ -1,0 +1,6 @@
+public class ChannelPacket {
+    Channel getChannel() {
+        return channel;
+    }
+
+}

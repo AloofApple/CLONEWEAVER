@@ -1,0 +1,6 @@
+public class EndpointImpl {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

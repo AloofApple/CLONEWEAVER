@@ -1,0 +1,6 @@
+public class GraphicalView {
+    protected GraphicalViewer getGraphicalViewer() {
+        return graphicalViewer;
+    }
+
+}

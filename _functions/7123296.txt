@@ -1,0 +1,6 @@
+public class RSSNews {
+    public String getChannelImage() {
+        return myFeed.getImage().getDescription();
+    }
+
+}

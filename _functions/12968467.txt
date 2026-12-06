@@ -1,0 +1,6 @@
+public class PauseMonitorAction {
+    public String getChannel() {
+        return channel;
+    }
+
+}

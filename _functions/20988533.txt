@@ -1,0 +1,6 @@
+public class MessageParameters {
+    public String getChannelID() {
+        return channelID;
+    }
+
+}

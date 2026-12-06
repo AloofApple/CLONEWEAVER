@@ -1,0 +1,6 @@
+public class MapleMessengerCharacter {
+    public int getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class FlapPacket {
+    public final int getChannel() {
+        return channel;
+    }
+
+}

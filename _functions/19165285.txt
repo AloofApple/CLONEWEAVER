@@ -1,0 +1,6 @@
+public class ForwardingIOChannel {
+    public byte[] getChannelOpenData() {
+        return channel.getChannelOpenData();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ChatRuConnectedChannel {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Client {
+    public Channel getChannel(String channel) {
+        return getChannel(channel, false);
+    }
+
+}

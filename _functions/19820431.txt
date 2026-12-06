@@ -1,0 +1,6 @@
+public class CancelAction {
+    public SelectableChannel getChannel() {
+        return action.getChannel();
+    }
+
+}

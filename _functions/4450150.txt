@@ -1,0 +1,6 @@
+public class Content {
+    public String getCtgUrl() {
+        return getChannel().getUrl();
+    }
+
+}

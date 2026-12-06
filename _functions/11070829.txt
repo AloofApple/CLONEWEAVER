@@ -1,0 +1,7 @@
+public class TVCTDefaultImpl {
+    @Override
+    public Iterator<TVCTChannel> getChannels() {
+        return channels.iterator();
+    }
+
+}

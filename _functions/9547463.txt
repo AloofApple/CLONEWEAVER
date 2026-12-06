@@ -1,0 +1,6 @@
+public class Property {
+    public Integer getChannelID() {
+        return channelID;
+    }
+
+}

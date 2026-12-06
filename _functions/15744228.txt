@@ -1,0 +1,6 @@
+public class CayenneContext {
+    public DataChannel getChannel() {
+        return channel;
+    }
+
+}

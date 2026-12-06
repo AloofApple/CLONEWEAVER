@@ -1,0 +1,7 @@
+public class DatagramChannelImpl {
+        @Override
+        public DatagramChannel getChannel() {
+            return channelImpl;
+        }
+
+}

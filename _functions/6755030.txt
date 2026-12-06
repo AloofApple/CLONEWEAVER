@@ -1,0 +1,6 @@
+public class GetCurrentChannelResponse {
+    public ChannelSelection getChannel() {
+        return this.channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ForwardingBindingChannel {
+    public byte[] getChannelConfirmationData() {
+        return channel.getChannelConfirmationData();
+    }
+
+}

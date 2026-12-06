@@ -1,0 +1,6 @@
+public class FeedParser {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Editor {
+    public GraphicalViewer getViewer() {
+        return this.getGraphicalViewer();
+    }
+
+}

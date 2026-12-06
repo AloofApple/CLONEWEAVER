@@ -1,0 +1,6 @@
+public class AgentCalledEvent {
+    public String getChannelCalling() {
+        return channelCalling;
+    }
+
+}

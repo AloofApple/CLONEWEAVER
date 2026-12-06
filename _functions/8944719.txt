@@ -1,0 +1,6 @@
+public class MapleClient {
+    public ChannelServer getChannelServer() {
+        return ChannelServer.getInstance(getChannel());
+    }
+
+}

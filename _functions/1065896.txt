@@ -1,0 +1,6 @@
+public class LSBDataHeader {
+    public int getChannelBitsUsed() {
+        return this.channelBitsUsed;
+    }
+
+}

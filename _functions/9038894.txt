@@ -1,0 +1,6 @@
+public class ChannelController {
+    public String getChannelName() {
+        return channel.getChannelName();
+    }
+
+}

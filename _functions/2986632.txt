@@ -1,0 +1,6 @@
+public class ConferenceEvent {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

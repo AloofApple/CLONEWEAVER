@@ -1,0 +1,6 @@
+public class SgsTestNode {
+    public ChannelManager getChannelService() {
+        return channelService;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class MailHelper {
+    public MessageChannel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class MessageBrokerController {
+    public Set<String> getChannelSet() {
+        return channels.keySet();
+    }
+
+}

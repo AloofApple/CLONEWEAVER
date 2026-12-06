@@ -1,0 +1,6 @@
+public class CMSegmentGenerator {
+    public ValuesGenerator getChannelGenerator() {
+        return channelGenerator;
+    }
+
+}

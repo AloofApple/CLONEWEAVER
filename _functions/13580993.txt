@@ -1,0 +1,6 @@
+public class NameReplyEvent {
+    public String[] getChannelMembers() {
+        return channel.getMembers();
+    }
+
+}

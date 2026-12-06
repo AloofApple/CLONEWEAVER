@@ -1,0 +1,6 @@
+public class PosterPostersSearchRequest {
+    public String getChannelIds() {
+        return this.channelIds;
+    }
+
+}

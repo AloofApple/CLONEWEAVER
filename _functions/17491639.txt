@@ -1,0 +1,6 @@
+public class ChannelRegistry {
+    public Collection getChannels() {
+        return channels.getAll();
+    }
+
+}

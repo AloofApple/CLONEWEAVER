@@ -1,0 +1,6 @@
+public class AxiomRawData {
+        public int getChannelPressure() {
+            return _channelPressure;
+        }
+
+}

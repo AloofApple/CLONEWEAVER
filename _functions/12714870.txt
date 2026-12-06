@@ -1,0 +1,6 @@
+public class MyDiagramDocumentEditor {
+    protected void handleElementContentReplaced() {
+        initializeGraphicalViewerContents();
+    }
+
+}

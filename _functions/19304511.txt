@@ -1,0 +1,6 @@
+public class RplTopic {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

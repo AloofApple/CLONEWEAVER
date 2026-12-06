@@ -1,0 +1,6 @@
+public class Trigger {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

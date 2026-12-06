@@ -1,0 +1,6 @@
+public class Component {
+    public BigInteger getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class RssView {
+    public ChannelModel getChannelModel() {
+        return channelModel;
+    }
+
+}

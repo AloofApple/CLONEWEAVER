@@ -1,0 +1,6 @@
+public class CDSAudioBroadcast {
+    public String getChannelNr() {
+        return channelNr;
+    }
+
+}

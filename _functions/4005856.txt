@@ -1,0 +1,6 @@
+public class Replica {
+    SocketChannel getReplicaFeederChannel() {
+        return replicaFeederChannel.getChannel();
+    }
+
+}

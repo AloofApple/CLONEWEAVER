@@ -1,0 +1,6 @@
+public class Synth {
+    public int getChannelPressure() {
+        return 0;
+    }
+
+}

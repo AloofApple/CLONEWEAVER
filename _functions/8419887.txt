@@ -1,0 +1,6 @@
+public class PCMUCodec4 {
+    public int getChannels() {
+        return 1;
+    }
+
+}

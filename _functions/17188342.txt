@@ -1,0 +1,6 @@
+public class ChatPartner {
+    public DatagramChannel getChannel() {
+        return channel;
+    }
+
+}

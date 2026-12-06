@@ -1,0 +1,6 @@
+public class AddItemAttributes {
+    public String getChannel() {
+        return channel;
+    }
+
+}

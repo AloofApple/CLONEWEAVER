@@ -1,0 +1,6 @@
+public class XRandomAccessFile {
+    public final boolean isOpen() {
+        return getChannel().isOpen();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class UserPraise {
+    public CommunicationChannel getChannel() {
+        return channel;
+    }
+
+}

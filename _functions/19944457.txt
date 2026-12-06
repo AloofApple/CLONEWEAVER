@@ -1,0 +1,6 @@
+public class PartCommand {
+    public Collection getChannels() {
+        return channels;
+    }
+
+}

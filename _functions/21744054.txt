@@ -1,0 +1,6 @@
+public class dsPIC33F_COM_OpticalFlowHardwareInterface {
+    public int getChannel() {
+        return channel;
+    }
+
+}

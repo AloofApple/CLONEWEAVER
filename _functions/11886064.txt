@@ -1,0 +1,6 @@
+public class NewsDto {
+    public String getChannelNameExt() {
+        return channelNameExt;
+    }
+
+}

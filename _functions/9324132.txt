@@ -1,0 +1,6 @@
+public class ConditionListenerPair {
+    ChannelDevice getChannelDevice() {
+        return channelDevice;
+    }
+
+}

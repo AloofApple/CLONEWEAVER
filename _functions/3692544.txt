@@ -1,0 +1,6 @@
+public class ChannelPanel {
+    public Channel getChannel() {
+        return this.channel;
+    }
+
+}

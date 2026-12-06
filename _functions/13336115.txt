@@ -1,0 +1,6 @@
+public class MockSocket {
+    public SocketChannel getChannel() {
+        return socket;
+    }
+
+}

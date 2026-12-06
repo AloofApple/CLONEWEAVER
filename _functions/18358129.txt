@@ -1,0 +1,6 @@
+public class ArrayDataPV {
+    public Channel getChannel() {
+        return mpv.getChannel();
+    }
+
+}

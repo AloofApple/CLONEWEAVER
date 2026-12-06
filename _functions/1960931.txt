@@ -1,0 +1,6 @@
+public class UnreliableSocketFactory {
+        public SocketChannel getChannel() {
+            return underlyingSocket.getChannel();
+        }
+
+}

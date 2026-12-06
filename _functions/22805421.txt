@@ -1,0 +1,6 @@
+public class SKJQueryAllChannelGroupsAck {
+    public String[] getChannelGroups() {
+        return m_ChannelGroups;
+    }
+
+}

@@ -1,0 +1,7 @@
+public class BaseNetOperation {
+    @Override
+    public AbstractBaseEntity getChannel(String addr) {
+        return null;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class RemoteFile {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class AnimationSystem {
+    public AnimChannel getChannel() {
+        return channel;
+    }
+
+}

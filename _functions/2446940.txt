@@ -1,0 +1,6 @@
+public class ConnectionHandler {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

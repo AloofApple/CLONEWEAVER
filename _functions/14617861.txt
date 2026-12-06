@@ -1,0 +1,6 @@
+public class NOTICE {
+    public String getChannel() {
+        return channel;
+    }
+
+}

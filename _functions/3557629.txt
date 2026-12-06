@@ -1,0 +1,6 @@
+public class AChannelPlotterSpectrogram {
+    public double getAutoscaleXLength() {
+        return getChannelModel().getSampleLength();
+    }
+
+}

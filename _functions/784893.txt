@@ -1,0 +1,6 @@
+public class GuideStore {
+    public Vector getChannelMap() {
+        return channelMap;
+    }
+
+}

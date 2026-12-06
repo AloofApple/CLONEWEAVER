@@ -1,0 +1,6 @@
+public class StreamObjectInputStream {
+    public ReadableByteChannel getChannel() {
+        return channel;
+    }
+
+}

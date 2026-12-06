@@ -1,0 +1,6 @@
+public class ChannelProcessingFilter {
+    public ChannelDecisionManager getChannelDecisionManager() {
+        return channelDecisionManager;
+    }
+
+}

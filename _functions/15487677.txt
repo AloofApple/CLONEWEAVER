@@ -1,0 +1,6 @@
+public class RssReader {
+    public ChannelIF getChannel() {
+        return channel;
+    }
+
+}

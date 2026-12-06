@@ -1,0 +1,6 @@
+public class ActionQueueEntry {
+    public String getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class AKChannel {
+    public byte[] getChannels() {
+        return channels;
+    }
+
+}

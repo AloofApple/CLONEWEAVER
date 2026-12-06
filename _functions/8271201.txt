@@ -1,0 +1,6 @@
+public class Dimmer {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

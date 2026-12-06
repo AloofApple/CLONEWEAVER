@@ -1,0 +1,6 @@
+public class TVControls {
+    public ChannelSelector getChannelSelector() {
+        return this.chSelector;
+    }
+
+}

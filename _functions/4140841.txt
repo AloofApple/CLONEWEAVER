@@ -1,0 +1,6 @@
+public class NamesEvent {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

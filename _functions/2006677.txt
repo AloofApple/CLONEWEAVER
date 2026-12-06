@@ -1,0 +1,6 @@
+public class AbstractChannel {
+    public String getChannelIdentifier() {
+        return myChannelIdentifier;
+    }
+
+}

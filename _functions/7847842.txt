@@ -1,0 +1,6 @@
+public class ManagerConnection {
+    public ArrayList<StatusEvent> getChannels() {
+        return channels;
+    }
+
+}

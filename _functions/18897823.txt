@@ -1,0 +1,7 @@
+public class IRCDataWriteHandler {
+    @Override
+    public void run() {
+        writeThread();
+    }
+
+}

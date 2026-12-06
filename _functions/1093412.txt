@@ -1,0 +1,6 @@
+public class AudioDatabaseOld {
+    public int getChannelCount() {
+        return channelCount;
+    }
+
+}

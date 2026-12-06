@@ -1,0 +1,6 @@
+public class EndpointServiceStatsFilter {
+    public Enumeration getChannelNames() {
+        return channelTrafficTable.keys();
+    }
+
+}

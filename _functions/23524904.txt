@@ -1,0 +1,6 @@
+public class SoftHangupImpl {
+    public DynamicValue getChannelName() {
+        return channelName;
+    }
+
+}

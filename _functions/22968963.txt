@@ -1,0 +1,6 @@
+public class Connection {
+    public String getChannel() {
+        return channelName;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class BaseChannelEvent {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

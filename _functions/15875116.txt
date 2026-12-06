@@ -1,0 +1,6 @@
+public class LightModel {
+    public Channel[] getChannelsForCue() {
+        return channelValues.getChannelsForCue();
+    }
+
+}

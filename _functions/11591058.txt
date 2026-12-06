@@ -1,0 +1,6 @@
+public class WhoisEvent {
+    public List<String> getChannelNames() {
+        return channelNames;
+    }
+
+}

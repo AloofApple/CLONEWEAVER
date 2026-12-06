@@ -1,0 +1,6 @@
+public class GrayScale {
+    public int getChannelOffset(int channel) {
+        return 0;
+    }
+
+}

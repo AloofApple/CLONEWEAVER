@@ -18,6 +18,6 @@ source .venv/bin/activate
 
 ./mvnw clean package
 
-python scripts/database/makeBenchmark.py
+python scripts/database/transfer/accuracy.py
 
-scripts/tools/CLONEWEAVER.sh accuracy unranked U1 0.0
+# scripts/tools/CLONEWEAVER.sh accuracy unranked U1 0.0

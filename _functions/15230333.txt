@@ -1,0 +1,6 @@
+public class WSRPPortlet {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

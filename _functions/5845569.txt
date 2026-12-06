@@ -1,0 +1,6 @@
+public class ArrayViewerPV {
+    public String getChannelName() {
+        return arrayDataPV.getChannelName();
+    }
+
+}

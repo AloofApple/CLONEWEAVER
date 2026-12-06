@@ -1,0 +1,6 @@
+public class TMidiChannelTestCase {
+        public int getChannelPressure() {
+            return 0;
+        }
+
+}

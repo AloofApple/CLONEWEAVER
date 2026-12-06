@@ -1,0 +1,6 @@
+public class BaseContentDto {
+    public Long getChannelId() {
+        return channelId;
+    }
+
+}

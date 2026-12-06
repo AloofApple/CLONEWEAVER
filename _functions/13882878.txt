@@ -1,0 +1,6 @@
+public class Dialog {
+    public ArrayList<DialogChannel> getChannels() {
+        return channels;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class PVLoggerDataSource {
+    public ChannelSnapshot[] getChannelSnapshots() {
+        return css;
+    }
+
+}

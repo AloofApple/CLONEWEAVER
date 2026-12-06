@@ -1,0 +1,6 @@
+public class QueueEntryEvent {
+    public String getChannel() {
+        return channel;
+    }
+
+}

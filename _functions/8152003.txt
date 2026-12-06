@@ -1,0 +1,7 @@
+public class StubSocket {
+    @Override
+    public SocketChannel getChannel() {
+        return channel;
+    }
+
+}

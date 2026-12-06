@@ -1,0 +1,6 @@
+public class BotSimpleGUI {
+        public String getChannel() {
+            return "none";
+        }
+
+}

@@ -1,0 +1,6 @@
+public class Call {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

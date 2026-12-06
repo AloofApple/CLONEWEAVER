@@ -1,0 +1,6 @@
+public class MidiChange {
+    public int getChannel() {
+        return channel;
+    }
+
+}

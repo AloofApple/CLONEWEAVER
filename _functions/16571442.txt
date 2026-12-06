@@ -1,0 +1,6 @@
+public class Pipeline {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

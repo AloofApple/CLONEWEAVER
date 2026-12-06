@@ -1,0 +1,6 @@
+public class SoundDataFormat {
+    public int getChannels() {
+        return channels;
+    }
+
+}

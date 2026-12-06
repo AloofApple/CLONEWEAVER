@@ -1,0 +1,6 @@
+public class TraceAccessor {
+    public boolean isReadWrite() {
+        return _read_write;
+    }
+
+}

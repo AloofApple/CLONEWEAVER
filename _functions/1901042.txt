@@ -1,0 +1,6 @@
+public class ServerSocketContext {
+    public SelectableChannel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ChannelGroup {
+    public Set<ChannelIF> getChannels() {
+        return channels;
+    }
+
+}

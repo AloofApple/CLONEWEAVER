@@ -1,0 +1,6 @@
+public class ReplicatedTree {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

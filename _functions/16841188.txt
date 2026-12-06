@@ -1,0 +1,6 @@
+public class DetailInfo {
+    public int getChannel() {
+        return channel;
+    }
+
+}

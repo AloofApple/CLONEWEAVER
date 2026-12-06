@@ -1,0 +1,6 @@
+public class LocalSocket {
+    public SocketChannel getChannel() {
+        return null;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ThdProxyConnectCb {
+            public RegisterableChannel getChannel() {
+                return channel;
+            }
+
+}

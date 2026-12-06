@@ -1,0 +1,6 @@
+public class DiskLog {
+    public boolean isWritable() {
+        return (!readOnly && writeLock.isLocked());
+    }
+
+}

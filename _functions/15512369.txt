@@ -1,0 +1,6 @@
+public class TcpConnectionContext {
+    public final SocketChannel getChannel() {
+        return mChannel;
+    }
+
+}

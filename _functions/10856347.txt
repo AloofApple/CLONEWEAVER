@@ -1,0 +1,6 @@
+public class SynthChannel {
+    public int getChannelPressure() {
+        return pressure;
+    }
+
+}

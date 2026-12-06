@@ -1,0 +1,6 @@
+public class PlayDtmfAction {
+    public String getChannel() {
+        return channel;
+    }
+
+}

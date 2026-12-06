@@ -1,0 +1,6 @@
+public class DTSSpecificBox {
+    public int getChannelLayout() {
+        return channelLayout;
+    }
+
+}

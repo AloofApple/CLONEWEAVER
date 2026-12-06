@@ -1,0 +1,6 @@
+public class ChannelDestroyedEvent {
+    public IChannel getChannel() {
+        return this.channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ITDEvent {
+    public int getChannel() {
+        return channel;
+    }
+
+}

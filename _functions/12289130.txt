@@ -1,0 +1,6 @@
+public class WhoisInfo {
+    public String[] getChannels() {
+        return this.channels;
+    }
+
+}

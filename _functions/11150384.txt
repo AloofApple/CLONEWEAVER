@@ -1,0 +1,6 @@
+public class SocketReadData {
+    public SocketChannel getChannel() {
+        return m_channel;
+    }
+
+}

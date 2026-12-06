@@ -1,0 +1,7 @@
+public class TVCTChannelDefaultImpl {
+    @Override
+    public int getChannelTSID() {
+        return channel_TSID;
+    }
+
+}

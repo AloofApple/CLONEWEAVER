@@ -1,0 +1,6 @@
+public class GenericDataSourceLight {
+    public Set<String> getChannels() {
+        return chRecorder.keySet();
+    }
+
+}

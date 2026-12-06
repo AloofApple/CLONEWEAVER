@@ -1,0 +1,6 @@
+public class PartEventImpl {
+    public final String getChannelName() {
+        return channelName;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class PosterChannelGetRequest {
+    public Long getChannelId() {
+        return this.channelId;
+    }
+
+}

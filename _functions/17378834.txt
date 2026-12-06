@@ -1,0 +1,6 @@
+public class SocketContextServer {
+    public String getChannelName() {
+        return serverSocket.getSocketName();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class MeasurementGroup {
+    public List<ExperimentChannel> getChannels() {
+        return channels;
+    }
+
+}

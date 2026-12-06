@@ -1,0 +1,6 @@
+public class TransferEvent {
+    public String getChannel() {
+        return channel;
+    }
+
+}

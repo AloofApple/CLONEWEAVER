@@ -1,0 +1,6 @@
+public class ChatManager {
+    public String getChannelName(String key) {
+        return channelNames.get(key);
+    }
+
+}

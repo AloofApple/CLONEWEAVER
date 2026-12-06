@@ -1,0 +1,6 @@
+public class TopicEvent {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

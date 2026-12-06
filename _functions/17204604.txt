@@ -1,0 +1,6 @@
+public class XMLParser {
+    public String getChannelAttributeName() {
+        return "channel";
+    }
+
+}

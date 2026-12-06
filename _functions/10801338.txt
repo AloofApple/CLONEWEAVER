@@ -1,0 +1,6 @@
+public class EasyUITreeNodeAttributes {
+    public String getChannelType() {
+        return channelType;
+    }
+
+}

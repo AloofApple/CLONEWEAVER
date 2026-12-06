@@ -1,0 +1,6 @@
+public class Server {
+    public List<Channel> getChannels() {
+        return channels;
+    }
+
+}

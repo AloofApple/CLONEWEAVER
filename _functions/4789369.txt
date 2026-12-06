@@ -1,0 +1,6 @@
+public class TimeStampedData {
+    public Enumeration<String> getChannels() {
+        return channelData.keys();
+    }
+
+}

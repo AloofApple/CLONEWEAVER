@@ -1,0 +1,6 @@
+public class ChannelInputSource {
+    public ReadableByteChannel getChannel() {
+        return channel;
+    }
+
+}

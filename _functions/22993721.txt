@@ -1,0 +1,6 @@
+public class MessageEvent {
+    public String getChannelName() {
+        return (String) getSource();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Leg {
+    public int getChannel() {
+        return channel;
+    }
+
+}

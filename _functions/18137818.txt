@@ -1,0 +1,6 @@
+public class RSSDigester {
+    public String getChannelClass() {
+        return (this.channelClass);
+    }
+
+}

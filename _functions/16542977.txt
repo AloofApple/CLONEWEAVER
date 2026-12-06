@@ -1,0 +1,6 @@
+public class BandwidthThrottlingSocket {
+    public SocketChannel getChannel() {
+        return wrapped.getChannel();
+    }
+
+}

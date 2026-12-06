@@ -1,0 +1,6 @@
+public class ChannelValueSet {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

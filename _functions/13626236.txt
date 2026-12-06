@@ -1,0 +1,6 @@
+public class FluxScene {
+    public Vector<FluxChannelMap> getChannels() {
+        return channels;
+    }
+
+}

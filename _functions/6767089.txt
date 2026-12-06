@@ -1,0 +1,6 @@
+public class RSSHandler {
+    public Boolean getChannelTag() {
+        return channelTag;
+    }
+
+}

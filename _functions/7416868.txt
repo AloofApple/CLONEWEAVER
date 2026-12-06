@@ -1,0 +1,6 @@
+public class DswSource {
+    public Vector<String> getChannelNames() {
+        return src.srcChannelNames;
+    }
+
+}

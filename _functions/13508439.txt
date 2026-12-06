@@ -1,0 +1,6 @@
+public class MockEntity {
+    public Channel getChannel() {
+        return null;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class BzDiagramEditor {
+    public ShowInContext getShowInContext() {
+        return new ShowInContext(getEditorInput(), getGraphicalViewer().getSelection());
+    }
+
+}

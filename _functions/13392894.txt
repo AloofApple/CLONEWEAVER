@@ -1,0 +1,6 @@
+public class DLSRegion {
+    public long getChannel() {
+        return channel;
+    }
+
+}

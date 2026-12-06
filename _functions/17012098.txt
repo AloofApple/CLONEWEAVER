@@ -1,0 +1,6 @@
+public class ConfexDiagramEditor {
+    public GraphicalViewer getGraphicalViewer() {
+        return graphicalViewer;
+    }
+
+}

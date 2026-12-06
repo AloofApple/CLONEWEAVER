@@ -1,0 +1,6 @@
+public class AKTell {
+    public byte getChannel() {
+        return channel;
+    }
+
+}

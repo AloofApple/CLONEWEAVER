@@ -1,0 +1,6 @@
+public class CallDetailRecordImpl {
+    public AsteriskChannel getChannel() {
+        return channel;
+    }
+
+}

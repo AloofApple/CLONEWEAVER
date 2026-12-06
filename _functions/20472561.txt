@@ -1,0 +1,6 @@
+public class Recording {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

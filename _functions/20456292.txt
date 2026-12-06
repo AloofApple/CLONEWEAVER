@@ -1,0 +1,6 @@
+public class JCOPEmulatorTerminal {
+        public int getChannelNumber() {
+            return 0;
+        }
+
+}

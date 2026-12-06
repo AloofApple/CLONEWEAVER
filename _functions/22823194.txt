@@ -1,0 +1,6 @@
+public class IllegalMultimodeChannelException {
+    public Integer getChannel() {
+        return channel;
+    }
+
+}

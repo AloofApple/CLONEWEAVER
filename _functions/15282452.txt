@@ -1,0 +1,6 @@
+public class MetadataBlockDataStreamInfo {
+    public int getChannelNumber() {
+        return channelNumber;
+    }
+
+}

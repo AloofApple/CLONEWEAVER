@@ -1,0 +1,6 @@
+public class SimulatedChannelFactory {
+    public SimulatedChannel getChannel(Address add) {
+        return m_Channels.get(add);
+    }
+
+}

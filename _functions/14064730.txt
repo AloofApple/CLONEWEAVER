@@ -1,0 +1,6 @@
+public class IRCChannelBean {
+    public Object _getID() {
+        return getChannelname();
+    }
+
+}

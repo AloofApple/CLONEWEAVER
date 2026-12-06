@@ -1,0 +1,6 @@
+public class Image {
+    public Channels_list getChannels() {
+        return channels;
+    }
+
+}

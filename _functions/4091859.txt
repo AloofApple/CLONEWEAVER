@@ -1,0 +1,6 @@
+public class AChannel2DSelection {
+    public AChannel getChannel() {
+        return channel;
+    }
+
+}

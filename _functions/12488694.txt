@@ -1,0 +1,7 @@
+public class MusicRadioDirectoryEntry {
+    @Override
+    public int getChannels() {
+        return -1;
+    }
+
+}

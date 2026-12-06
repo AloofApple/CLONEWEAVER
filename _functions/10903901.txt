@@ -1,0 +1,6 @@
+public class RSSFeed {
+    public RSSChannel getChannel() {
+        return channel;
+    }
+
+}

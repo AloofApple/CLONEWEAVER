@@ -1,0 +1,6 @@
+public class Item {
+    public ChannelIF getChannel() {
+        return channel;
+    }
+
+}

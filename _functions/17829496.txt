@@ -1,0 +1,6 @@
+public class ChannelHandler {
+    protected Channel getChannel() {
+        return channel;
+    }
+
+}

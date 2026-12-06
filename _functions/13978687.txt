@@ -1,0 +1,6 @@
+public class GenericSink {
+    public void subscribeTo() throws SAPIException {
+        subscribeTo(getChannelsMap());
+    }
+
+}

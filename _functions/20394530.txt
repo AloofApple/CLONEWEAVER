@@ -1,0 +1,6 @@
+public class CommFacade {
+    public IChannelManager getChannelManager() {
+        return this;
+    }
+
+}

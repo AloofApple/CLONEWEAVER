@@ -1,0 +1,6 @@
+public class ScanController1D {
+    public String getBeamTriggerChannelName() {
+        return beamTrigger.getChannelName();
+    }
+
+}

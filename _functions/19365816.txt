@@ -1,0 +1,6 @@
+public class PubSubManager {
+        public String getChannel() {
+            return channel;
+        }
+
+}

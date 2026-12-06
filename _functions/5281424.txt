@@ -1,0 +1,6 @@
+public class PlayerList {
+    public ChannelList getChannelList() {
+        return channelList;
+    }
+
+}

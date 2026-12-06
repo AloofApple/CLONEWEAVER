@@ -1,0 +1,6 @@
+public class EditorGraphView {
+    public GraphicalViewer getGraphicalViewer() {
+        return graphicalViewer;
+    }
+
+}

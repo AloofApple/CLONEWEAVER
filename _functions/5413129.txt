@@ -1,0 +1,6 @@
+public class StatusEvent {
+    public String getChannelStateDesc() {
+        return channelStateDesc;
+    }
+
+}

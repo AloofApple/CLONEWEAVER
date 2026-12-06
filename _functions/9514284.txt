@@ -1,0 +1,6 @@
+public class ChannelManagerProps {
+    public int getChannelByteBufferSize() {
+        return channelByteBufferSize;
+    }
+
+}

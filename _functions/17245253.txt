@@ -1,0 +1,6 @@
+public class ProxyChannelCASClient {
+    protected ProxyChannel getProxyChannel() {
+        return (ProxyChannel) getChannel();
+    }
+
+}

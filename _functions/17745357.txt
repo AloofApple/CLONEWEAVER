@@ -1,0 +1,6 @@
+public class OggInputStream {
+    public int getChannels() {
+        return oggInfo.channels;
+    }
+
+}

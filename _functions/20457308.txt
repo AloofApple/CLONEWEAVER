@@ -1,0 +1,6 @@
+public class ServerConfig {
+    public List<ChannelConfig> getChannels() {
+        return channels;
+    }
+
+}

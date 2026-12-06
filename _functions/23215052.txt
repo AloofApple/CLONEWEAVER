@@ -1,0 +1,6 @@
+public class ChannelProgramEntry {
+    public ChannelProgram getChannelProgram() {
+        return channelProgram;
+    }
+
+}

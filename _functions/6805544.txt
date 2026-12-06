@@ -1,0 +1,6 @@
+public class FLACDecoder {
+    public ChannelData[] getChannelData() {
+        return channelData;
+    }
+
+}

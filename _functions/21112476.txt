@@ -1,0 +1,6 @@
+public class HttpConnection {
+    SocketChannel getChannel() {
+        return chan;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class SessionChannelServer {
+    public byte[] getChannelConfirmationData() {
+        return null;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class MidiSongImporter {
+        public int getChannel() {
+            return this.channel;
+        }
+
+}

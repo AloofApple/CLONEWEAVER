@@ -1,0 +1,6 @@
+public class PusherRequest {
+    public String getChannelName() {
+        return channelName;
+    }
+
+}

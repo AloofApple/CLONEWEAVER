@@ -1,0 +1,6 @@
+public class Channel {
+    final ChannelState getChannelState() {
+        return channelState;
+    }
+
+}

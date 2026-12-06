@@ -1,0 +1,6 @@
+public class Channel {
+    public String getName() {
+        return getChannelAttributeValue("channelname");
+    }
+
+}

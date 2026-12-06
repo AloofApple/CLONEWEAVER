@@ -1,0 +1,6 @@
+public class GraphicalViewerKeyHandler {
+    public GraphicalViewerKeyHandler(GraphicalViewer viewer) {
+        this.viewer = viewer;
+    }
+
+}

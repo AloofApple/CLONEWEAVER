@@ -1,0 +1,7 @@
+public class TCPTransport {
+        Writer() {
+            writerThread = new Thread(this);
+            writerThread.start();
+        }
+
+}

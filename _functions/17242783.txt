@@ -1,0 +1,6 @@
+public class DefaultAsteriskServer {
+    public Collection<AsteriskChannel> getChannels() throws ManagerCommunicationException {
+        return impl.getChannels();
+    }
+
+}

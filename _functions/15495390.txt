@@ -1,0 +1,7 @@
+public class DummyTrafficGUIClient {
+    @Override
+    public ChannelReader getChannelReader() {
+        return reader;
+    }
+
+}

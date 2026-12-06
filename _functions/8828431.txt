@@ -1,0 +1,6 @@
+public class MMGTool {
+        public CommunicationChannel getChannel() {
+            return channel;
+        }
+
+}

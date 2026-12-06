@@ -1,0 +1,7 @@
+public class WritableRepresentation {
+    @Override
+    public ReadableByteChannel getChannel() throws IOException {
+        return NioUtils.getChannel(this);
+    }
+
+}

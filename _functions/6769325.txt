@@ -1,0 +1,6 @@
+public class ChatClient {
+    public ClientChannelHandler getChannelHandler() {
+        return channelHandler;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ServerConfig {
+    public String getChannelsFile() {
+        return channelsFile;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ChannelDialog {
+    public static ChannelDialog getChannelDialog() {
+        return channelDialog;
+    }
+
+}

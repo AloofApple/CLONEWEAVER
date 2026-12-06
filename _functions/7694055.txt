@@ -1,0 +1,6 @@
+public class ProtocolStack {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

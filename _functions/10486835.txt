@@ -1,0 +1,6 @@
+public class ChannelTouchEvent {
+    public ChannelPressure getChannelTouch() {
+        return channelTouch;
+    }
+
+}

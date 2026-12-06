@@ -1,0 +1,6 @@
+public class PPI8255 {
+    protected String readWrite(int port, int mask) {
+        return (ports[port].getPortMode() & mask) == IOPort.READ ? "read" : "write";
+    }
+
+}

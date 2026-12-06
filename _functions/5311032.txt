@@ -1,0 +1,6 @@
+public class SmtpTemplate {
+    public SmtpChannelSpecification getChannelObject() {
+        return channelObject;
+    }
+
+}

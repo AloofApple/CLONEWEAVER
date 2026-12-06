@@ -1,0 +1,6 @@
+public class TR1001Radio {
+    public int getChannel() {
+        return -1;
+    }
+
+}

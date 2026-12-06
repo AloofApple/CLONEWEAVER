@@ -1,0 +1,6 @@
+public class ClientSessionServiceImpl {
+    ChannelServiceImpl getChannelService() {
+        return channelService;
+    }
+
+}

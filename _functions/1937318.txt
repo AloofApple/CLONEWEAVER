@@ -1,0 +1,6 @@
+public class LastScanTimestamp {
+    public String getChannel() {
+        return channel;
+    }
+
+}

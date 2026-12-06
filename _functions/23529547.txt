@@ -1,0 +1,6 @@
+public class MaintPersonalHomePreferenceForm {
+    public String getChannelConfigStr() {
+        return channelConfigStr;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class GroupChannel {
+    public ChannelSender getChannelSender() {
+        return coordinator.getClusterSender();
+    }
+
+}

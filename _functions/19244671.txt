@@ -1,0 +1,6 @@
+public class Broadcaster {
+        public JSONObject getChannelContext() {
+            return channelContext;
+        }
+
+}

@@ -1,0 +1,6 @@
+public class VarList {
+    public VarList() {
+        decl = write = read = new VarAST[0];
+    }
+
+}

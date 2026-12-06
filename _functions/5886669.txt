@@ -1,0 +1,6 @@
+public class VGChannel {
+        public int getChannelConnRightYPos() {
+            return fChannelConnRightYPos;
+        }
+
+}

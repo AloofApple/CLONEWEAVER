@@ -1,0 +1,7 @@
+public class IndymediaDirectoryEntry {
+    @Override
+    public int getChannels() {
+        return -1;
+    }
+
+}

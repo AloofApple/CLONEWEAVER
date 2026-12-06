@@ -1,0 +1,6 @@
+public class Mailstore {
+    public boolean hasChannel(String contactPublicSSKKey) {
+        return (getChannel(contactPublicSSKKey) != null);
+    }
+
+}

@@ -1,0 +1,6 @@
+public class TestShow {
+    public TestMemory getChannels() {
+        return channels;
+    }
+
+}

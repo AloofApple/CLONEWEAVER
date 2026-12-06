@@ -1,0 +1,6 @@
+public class ChannelList {
+    public List<ChannelInformation> getChannels() {
+        return this.channels;
+    }
+
+}

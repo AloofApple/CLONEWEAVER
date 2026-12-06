@@ -1,0 +1,6 @@
+public class DmxMessage {
+    public int getChannelOffset() {
+        return channelOffset;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class MpsPluginConfiguration {
+    public Iterator getChannelsIterator() {
+        return channels.iterator();
+    }
+
+}

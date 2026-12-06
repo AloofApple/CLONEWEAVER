@@ -1,0 +1,6 @@
+public class AbstractDataTableRow {
+    public final Integer getChannel() {
+        return data.getChannel();
+    }
+
+}

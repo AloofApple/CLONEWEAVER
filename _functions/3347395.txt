@@ -1,0 +1,6 @@
+public class AgentEditor {
+    public GraphicalViewer getGraphicalViewer() {
+        return super.getGraphicalViewer();
+    }
+
+}

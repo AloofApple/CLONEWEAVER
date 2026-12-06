@@ -1,0 +1,6 @@
+public class AtxferAction {
+    public String getChannel() {
+        return channel;
+    }
+
+}

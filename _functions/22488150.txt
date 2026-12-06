@@ -1,0 +1,6 @@
+public class Program {
+    public Channel getChannel() {
+        return mChannel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ConnectorRequest {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

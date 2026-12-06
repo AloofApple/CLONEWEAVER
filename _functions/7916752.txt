@@ -1,0 +1,6 @@
+public class DefaultMidiChannelReader {
+    public int getChannelPressure() {
+        return channelPressure;
+    }
+
+}

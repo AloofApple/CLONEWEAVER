@@ -1,0 +1,6 @@
+public class Sound {
+        int getChannels() {
+            return 1;
+        }
+
+}

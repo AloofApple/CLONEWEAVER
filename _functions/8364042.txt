@@ -1,0 +1,6 @@
+public class UserRating {
+    public String getCachePolicy() {
+        return "nonstrict-read-write";
+    }
+
+}

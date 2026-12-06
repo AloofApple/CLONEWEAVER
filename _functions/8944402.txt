@@ -1,0 +1,6 @@
+public class SensorCondition {
+    public Integer getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class AbstractJPatchObject {
+    public Iterable<ScalarAttribute> getChannels() {
+        return channels;
+    }
+
+}

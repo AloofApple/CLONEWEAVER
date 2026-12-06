@@ -1,0 +1,6 @@
+public class GameState {
+    public static Map<String, MovableObject> getChannelList() {
+        return channelList;
+    }
+
+}

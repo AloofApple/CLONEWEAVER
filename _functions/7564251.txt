@@ -1,0 +1,6 @@
+public class MergeInput {
+    public int getChannel() {
+        return channel;
+    }
+
+}

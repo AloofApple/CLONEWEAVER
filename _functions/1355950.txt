@@ -1,0 +1,6 @@
+public class TVProgramme {
+    public TVChannel getChannel() {
+        return channel;
+    }
+
+}

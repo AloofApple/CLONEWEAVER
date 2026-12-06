@@ -1,0 +1,6 @@
+public class ReentrantReadWriteLock {
+        synchronized int getWriteHoldCount() {
+            return isWriteLockedByCurrentThread() ? writeHolds_ : 0;
+        }
+
+}

@@ -1,0 +1,7 @@
+public class IRCChannelBean {
+    @Override
+    public int hashCode() {
+        return getChannelname().hashCode();
+    }
+
+}

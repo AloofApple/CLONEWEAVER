@@ -1,0 +1,6 @@
+public class MeasuredValue {
+    public Channel getChannel() {
+        return mpv.getChannel();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Configuration {
+    public ChannelManagerProps getChannelManagerProps() {
+        return channelManagerProps;
+    }
+
+}

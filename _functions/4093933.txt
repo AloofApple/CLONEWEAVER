@@ -1,0 +1,8 @@
+public class OSCTransmitter {
+        protected SelectableChannel getChannel() {
+            synchronized (sync) {
+                return sch;
+            }
+        }
+
+}

@@ -1,0 +1,6 @@
+public class GraphCell {
+    public int getChannelNumber() {
+        return _channelNumber;
+    }
+
+}

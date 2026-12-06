@@ -1,0 +1,6 @@
+public class PartEvent {
+    public String getChannel() {
+        return this.channel;
+    }
+
+}

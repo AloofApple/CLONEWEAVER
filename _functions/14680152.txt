@@ -1,0 +1,6 @@
+public class StubAcceptChannelObserver {
+    public List getChannels() {
+        return channels;
+    }
+
+}

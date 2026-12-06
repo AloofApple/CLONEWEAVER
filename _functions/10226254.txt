@@ -1,0 +1,6 @@
+public class ChannelManager {
+    public int getChannelCount() {
+        return channels.size();
+    }
+
+}

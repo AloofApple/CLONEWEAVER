@@ -1,0 +1,6 @@
+public class SiteBotConfig {
+    public ArrayList<ChannelConfig> getChannels() {
+        return _channels;
+    }
+
+}

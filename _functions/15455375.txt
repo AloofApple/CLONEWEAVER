@@ -1,0 +1,6 @@
+public class COOS {
+    public RouterChannel getChannel(String name) {
+        return channels.get(name);
+    }
+
+}

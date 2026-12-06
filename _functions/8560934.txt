@@ -1,0 +1,6 @@
+public class Server {
+    public Map<String, Channel> getChannels() {
+        return channels;
+    }
+
+}

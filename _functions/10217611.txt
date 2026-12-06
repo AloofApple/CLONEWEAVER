@@ -1,0 +1,6 @@
+public class TagReader {
+    public int getChannelNumber() {
+        return f.getChannelNumber();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class DefaultChannelPlugin {
+    public String getChannel() {
+        return channel;
+    }
+
+}

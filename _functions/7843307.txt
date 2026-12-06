@@ -1,0 +1,6 @@
+public class DataTurbine {
+    public ChannelMap getChannelMap() {
+        return this.cmap;
+    }
+
+}

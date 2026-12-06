@@ -1,0 +1,6 @@
+public class ChannelChangeMessage {
+    public int getChannel() {
+        return channel;
+    }
+
+}

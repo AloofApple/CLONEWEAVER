@@ -1,0 +1,41 @@
+public class NativePackedOutputStream {
+    @Override
+    public void putNextEntry(ZipEntry e) throws IOException {
+        checkValid();
+        if (null != entry) {
+            closeEntry();
+        }
+        if (null == e || e.toString().isEmpty()) {
+            return;
+        }
+        String en = e.getName();
+        if (File.separatorChar != '/') {
+            en.replace(File.separatorChar, '/');
+        }
+        if (names.containsKey(en)) {
+            throw new ZipException("duplicate entry: " + en);
+        }
+        entry = e;
+        ZipEntryAccessor.setName(entry, en);
+        if (-1 == entry.getTime()) {
+            entry.setTime(System.currentTimeMillis());
+        }
+        int emethod = entry.getMethod();
+        if (-1 == emethod || DEFLATED == emethod) {
+            setMethod(entry, method);
+        }
+        switch(entry.getMethod()) {
+            case METHOD_NONE:
+            case METHOD_MSZIP:
+            case METHOD_QUANTUM:
+            case METHOD_LZX:
+            case DEFLATED:
+                break;
+            default:
+                throw new ZipException("unsupported compression method");
+        }
+        names.put(en, entry);
+        putNextEntryNative(osNative, entry, level);
+    }
+
+}

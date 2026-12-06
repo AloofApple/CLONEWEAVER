@@ -1,0 +1,6 @@
+public class ChannelpropForm {
+    public String getChanneltemplate() {
+        return channeltemplate;
+    }
+
+}

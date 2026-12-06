@@ -1,0 +1,6 @@
+public class WICProcessor {
+    public int getChannelsNumber() {
+        return m;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class SAWFileTransferServerTransfer {
+    private boolean getFileStatus() {
+        return (writeLocalFileStatus() && readRemoteFileStatus());
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Activator {
+        private ImageCreator(GraphicalViewer viewer) {
+            this.viewer = viewer;
+        }
+
+}

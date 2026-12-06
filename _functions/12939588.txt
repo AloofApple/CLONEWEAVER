@@ -1,0 +1,6 @@
+public class ConfigInfo {
+    public String getChannelAuthority() {
+        return channelAuthority;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class Lock {
+    public boolean isEmpty() {
+        return write == null && reads.isEmpty();
+    }
+
+}

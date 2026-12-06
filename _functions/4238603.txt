@@ -1,0 +1,6 @@
+public class DistributorTest {
+        public SocketChannel getChannel() {
+            return channel;
+        }
+
+}

@@ -1,0 +1,6 @@
+public class AbstractConnection {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class FeedObj {
+    public int getChannel() {
+        return channel;
+    }
+
+}

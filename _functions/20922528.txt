@@ -1,0 +1,23 @@
+public class Loader {
+    public ObjectOutputStream openOut(String filename) {
+        ObjectOutputStream out = null;
+        try {
+            URL url = new URL(base_url, getCacheFilename(filename));
+            ZipOutputStream zout = null;
+            String fullfilename = makeLocalFilenameFromURL(url);
+            File file = new File(fullfilename);
+            new File(file.getParent()).mkdirs();
+            zout = new ZipOutputStream(new FileOutputStream(file));
+            zout.putNextEntry(new ZipEntry(filename));
+            out = new ObjectOutputStream(zout);
+        } catch (Exception e) {
+            System.out.println("Cannot open (out) " + filename);
+            System.out.println(e);
+            e.printStackTrace();
+            closeOut(out);
+            out = null;
+        }
+        return out;
+    }
+
+}

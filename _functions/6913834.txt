@@ -1,0 +1,6 @@
+public class DataHeader {
+    public int getChannelBitsUsed() {
+        return channelBitsUsed;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class WavBuffer {
+    public int getChannels() {
+        return twoByte(fmtOffset + 10);
+    }
+
+}

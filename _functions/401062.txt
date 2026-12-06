@@ -1,0 +1,6 @@
+public class Plei {
+    public int getChannelLength() {
+        return audioArray.getChannelLength();
+    }
+
+}

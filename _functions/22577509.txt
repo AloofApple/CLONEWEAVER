@@ -1,0 +1,6 @@
+public class KarmaListener {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

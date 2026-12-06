@@ -1,0 +1,6 @@
+public class MultiReadReentrantLock {
+    public Thread getWriteLockedThread() {
+        return writeLockedThread;
+    }
+
+}

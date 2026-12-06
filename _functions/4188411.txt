@@ -1,0 +1,6 @@
+public class SubChannelOutComboBoxModel {
+    public ChannelList getChannels() {
+        return channels;
+    }
+
+}

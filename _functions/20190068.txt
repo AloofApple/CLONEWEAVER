@@ -1,0 +1,6 @@
+public class AsyncAgiEvent {
+    public String getChannel() {
+        return channel;
+    }
+
+}

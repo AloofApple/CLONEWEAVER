@@ -1,0 +1,10 @@
+public class AbstractNBSocket {
+    private void shutdownSocketAndChannels() {
+        shutdownImpl();
+        try {
+            getChannel().close();
+        } catch (IOException ignored) {
+        }
+    }
+
+}

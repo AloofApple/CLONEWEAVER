@@ -1,0 +1,6 @@
+public class TopicCommand {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

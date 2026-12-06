@@ -1,0 +1,6 @@
+public class ImageBitDataHeader {
+    public int getChannelBitsUsed() {
+        return channelBitsUsed;
+    }
+
+}

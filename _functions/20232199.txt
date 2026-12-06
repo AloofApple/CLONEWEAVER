@@ -1,0 +1,6 @@
+public class ExpressionMessage {
+    public int getChannel() {
+        return channel;
+    }
+
+}

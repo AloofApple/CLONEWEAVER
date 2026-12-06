@@ -1,0 +1,6 @@
+public class SSHTransport {
+    public InputStream getInputStream() throws IOException {
+        return getChannel().getInputStream();
+    }
+
+}

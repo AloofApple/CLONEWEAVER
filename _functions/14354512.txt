@@ -1,0 +1,6 @@
+public class EventcalendarSettings {
+    public String getChannelid() {
+        return channelid;
+    }
+
+}

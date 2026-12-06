@@ -1,0 +1,6 @@
+public class SilentAudioStake {
+    public int getChannelNum() {
+        return numChannels;
+    }
+
+}

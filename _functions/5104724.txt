@@ -1,0 +1,6 @@
+public class SecurityPrincipal {
+    public String getCachePolicy() {
+        return "nonstrict-read-write";
+    }
+
+}

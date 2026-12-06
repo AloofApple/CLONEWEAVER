@@ -1,0 +1,6 @@
+public class MeetMeUserConverter {
+    public String getCallerIdName() {
+        return user.getChannel().getCallerId().getName();
+    }
+
+}

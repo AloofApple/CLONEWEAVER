@@ -1,0 +1,7 @@
+public class ChannelServiceProvider {
+    @Override
+    public ChannelService get() {
+        return ChannelServiceFactory.getChannelService();
+    }
+
+}

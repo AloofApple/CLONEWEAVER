@@ -1,0 +1,6 @@
+public class AudioInfo {
+    public int getChannels() {
+        return channels;
+    }
+
+}

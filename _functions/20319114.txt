@@ -1,0 +1,6 @@
+public class ChunkHolder {
+    public String getChannelId() {
+        return channelId;
+    }
+
+}

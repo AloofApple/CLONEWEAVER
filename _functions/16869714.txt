@@ -1,0 +1,6 @@
+public class LDAPReadWriteConnectionPool {
+    public boolean isClosed() {
+        return readPool.isClosed() || writePool.isClosed();
+    }
+
+}

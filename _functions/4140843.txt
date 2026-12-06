@@ -1,0 +1,6 @@
+public class NamesEvent {
+    public List getChannelUsers() {
+        return Collections.unmodifiableList(channelUsers);
+    }
+
+}

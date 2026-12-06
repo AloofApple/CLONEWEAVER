@@ -1,0 +1,6 @@
+public class HttpProxyEvent {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class JWrapperK8055 {
+        public ChannelDir getChannelDir() {
+            return ChannelDir.INPUT;
+        }
+
+}

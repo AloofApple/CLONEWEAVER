@@ -1,0 +1,6 @@
+public class MuxChannel {
+    public String getChannelName() {
+        return mux.getChannel().getClusterName();
+    }
+
+}

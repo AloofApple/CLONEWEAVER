@@ -1,0 +1,6 @@
+public class SDTReader {
+    public int getChannelCount() {
+        return channels;
+    }
+
+}

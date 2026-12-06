@@ -1,0 +1,6 @@
+public class Connection {
+    public Collection getChannels() {
+        return Collections.unmodifiableCollection(channels.values());
+    }
+
+}

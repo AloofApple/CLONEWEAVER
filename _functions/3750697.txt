@@ -1,0 +1,6 @@
+public class TransferMoneyModel {
+    public String getTransferFrom() {
+        return transferFrom;
+    }
+
+}

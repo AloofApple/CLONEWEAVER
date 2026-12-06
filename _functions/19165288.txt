@@ -1,0 +1,6 @@
+public class ForwardingIOChannel {
+    public String getChannelType() {
+        return channel.getChannelType();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class PartEventImpl {
+    public final Channel getChannel() {
+        return channel;
+    }
+
+}

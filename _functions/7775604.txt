@@ -1,0 +1,6 @@
+public class MappingEditor {
+    public GraphicalViewer getGraphicalViewer() {
+        return graphicalViewer;
+    }
+
+}

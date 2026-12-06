@@ -1,0 +1,6 @@
+public class ModelAbstractOscillator {
+    public MidiChannel getChannel() {
+        return channel;
+    }
+
+}

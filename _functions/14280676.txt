@@ -1,0 +1,6 @@
+public class AgiOperations {
+    public void sayPhonetic(String text) throws AgiException {
+        getChannel().sayPhonetic(text);
+    }
+
+}

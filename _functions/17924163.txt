@@ -1,0 +1,6 @@
+public class DefaultDataTableRow {
+    protected Integer getChannel() {
+        return data.getChannel();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class PanelNetConnection {
+    public JPanel getChannelList() {
+        return jPanelChannels;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ChannelList {
+    public Hashtable getChannels() {
+        return list;
+    }
+
+}

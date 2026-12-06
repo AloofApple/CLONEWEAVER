@@ -1,0 +1,6 @@
+public class Connect_Response {
+    public short getChannelID() {
+        return channelid;
+    }
+
+}

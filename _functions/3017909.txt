@@ -1,0 +1,6 @@
+public class AbstractProvisioningServiceProvider {
+    public ProvisioningChannel getChannel() {
+        return channel;
+    }
+
+}

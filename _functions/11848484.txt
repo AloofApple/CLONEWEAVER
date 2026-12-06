@@ -1,0 +1,6 @@
+public class SshMsgChannelSuccess {
+    public long getChannelId() {
+        return channelId;
+    }
+
+}

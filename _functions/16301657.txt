@@ -1,0 +1,6 @@
+public class ACTChanSelection {
+    ChannelSet getChannels() {
+        return _channels;
+    }
+
+}

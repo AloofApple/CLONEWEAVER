@@ -1,0 +1,6 @@
+public class DccFileInfo {
+    protected FileChannel getChannel() {
+        return this.channel;
+    }
+
+}

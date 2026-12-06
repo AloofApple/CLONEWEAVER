@@ -1,0 +1,7 @@
+public class TextSocket {
+    @Override
+    public SocketChannel getChannel() {
+        return _channel;
+    }
+
+}

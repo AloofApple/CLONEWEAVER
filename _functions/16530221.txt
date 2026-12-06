@@ -1,0 +1,6 @@
+public class GetFullVariable {
+    public String getChannelName() {
+        return this.channelName;
+    }
+
+}

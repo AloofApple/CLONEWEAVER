@@ -1,0 +1,6 @@
+public class BufferedLogger {
+    public LogChannel getChannel() {
+        return logChannel;
+    }
+
+}

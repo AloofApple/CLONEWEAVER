@@ -1,0 +1,6 @@
+public class UpdateChatEvent {
+    public String getChannel() {
+        return channel;
+    }
+
+}

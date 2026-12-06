@@ -1,0 +1,6 @@
+public class JavaSoundAudioServer {
+        public ChannelFormat getChannelFormat() {
+            return channelFormat;
+        }
+
+}

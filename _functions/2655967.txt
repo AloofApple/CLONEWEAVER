@@ -1,0 +1,6 @@
+public class LambertShader {
+    public SunshineChannel getChannel() {
+        return channel;
+    }
+
+}

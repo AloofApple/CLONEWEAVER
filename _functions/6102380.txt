@@ -1,0 +1,6 @@
+public class GameResult {
+    public Channel getChannel() {
+        return channel;
+    }
+
+}

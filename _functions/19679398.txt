@@ -1,0 +1,6 @@
+public class AbstractPlayer {
+    public int getChannel() {
+        return channel;
+    }
+
+}

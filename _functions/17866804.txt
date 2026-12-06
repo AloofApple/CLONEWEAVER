@@ -1,0 +1,6 @@
+public class Link {
+    public String getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class LCDTargetBase {
+        public RGBBase.Channel[] getChannels() {
+            return channels;
+        }
+
+}

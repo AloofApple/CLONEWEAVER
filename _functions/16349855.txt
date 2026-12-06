@@ -1,0 +1,6 @@
+public class Match {
+    public String getChannel() {
+        return channel;
+    }
+
+}

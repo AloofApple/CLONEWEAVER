@@ -1,0 +1,6 @@
+public class PatchChange {
+    public int getChannel() {
+        return channel;
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ServerInformation {
+    public String[] getChannelPrefixes() {
+        return channelPrefixes;
+    }
+
+}

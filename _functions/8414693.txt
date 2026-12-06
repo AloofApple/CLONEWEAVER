@@ -1,0 +1,6 @@
+public class DrumMapper {
+    public MidiChannel[] getChannels() {
+        return null;
+    }
+
+}
