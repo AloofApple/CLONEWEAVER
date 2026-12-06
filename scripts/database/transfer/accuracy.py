@@ -41,9 +41,9 @@ if __name__ == "__main__":
   with db.connect(DIR_DB) as con:
     rowsTrue = con.execute(  # SQL
       """
-        SELECT 
-          FUNCTION_ID_ONE, 
-          FUNCTION_ID_TWO, 
+        SELECT
+          FUNCTION_ID_ONE,
+          FUNCTION_ID_TWO,
           FUNCTIONALITY_ID
         FROM main.CLONESTRUE
         WHERE REDUNDANT == false
@@ -52,8 +52,8 @@ if __name__ == "__main__":
 
     rowsFalse = con.execute(  # SQL
       """
-        SELECT 
-          FUNCTION_ID_ONE, 
+        SELECT
+          FUNCTION_ID_ONE,
           FUNCTION_ID_TWO
         FROM main.CLONESFALSE
       """
@@ -65,7 +65,9 @@ if __name__ == "__main__":
     shutil.rmtree(dirTrue)
 
   dirsTrue = set()
-  for f1, f2, funcId in tqdm(rowsTrue, desc="clonestrue"):
+  # for f1, f2, funcId in tqdm(rowsTrue, desc="clonestrue"):
+  print("CLONESTRUE")
+  for f1, f2, funcId in rowsTrue:
     dirCluster = dirTrue / str(funcId)
     dirCluster.mkdir(parents=True, exist_ok=True)
 
@@ -83,11 +85,14 @@ if __name__ == "__main__":
     shutil.rmtree(dirFalse)
 
   dirsFalse = []
-  for idx, (f1, f2) in tqdm(
-    enumerate(rowsFalse, start=1),
-    total=len(rowsFalse),
-    desc="clonesfalse",
-  ):
+  print("CLONESTRUE")
+  # for idx, (f1, f2) in tqdm(
+  #   enumerate(rowsFalse, start=1),
+  #   total=len(rowsFalse),
+  #   desc="clonesfalse",
+  # ):
+
+  for idx, (f1, f2) in enumerate(rowsFalse, start=1):
     dirPair = dirFalse / str(idx)
     dirPair.mkdir(parents=True, exist_ok=True)
 

@@ -27,11 +27,14 @@ def features(df, ids):
   for row_idx, (differences, size) in enumerate(
     zip(df["differenceTypes"].fillna(""), sizes)
   ):
+    if not differences:
+      continue
+
     for nodeType in differences.strip(";").split(";"):
       node_str, count_str = nodeType.split(":")
       X[row_idx, ids.get(node_str)] = int(count_str) / size
 
-  return X
+  return X 
 
 
 ################################################################
