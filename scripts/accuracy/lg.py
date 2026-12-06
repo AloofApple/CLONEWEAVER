@@ -3,17 +3,22 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures
 
 ################################################################
 # CONFIG
 ################################################################
 
+DIR_RESULTS = Path("data/output/accuracy")
 INPUTS = [
-  Path("data/output/accuracy/cloneweaver/U1false.csv"),
-  Path("data/output/accuracy/cloneweaver/U1true.csv"),
+  DIR_RESULTS / "U1false.csv",
+  DIR_RESULTS / "U1true.csv",
 ]
 ADT = Path("scripts/accuracy/ADT.txt")
 FILE_COEF = Path("data/output/accuracy/coefficients.csv")
+INTERACTIONS = True
+PREFIX = "W2"
 
 ################################################################
 # HELPERS
@@ -34,7 +39,7 @@ def features(df, ids):
       node_str, count_str = nodeType.split(":")
       X[row_idx, ids.get(node_str)] = int(count_str) / size
 
-  return X 
+  return X
 
 
 ################################################################
@@ -54,25 +59,44 @@ if __name__ == "__main__":
   y = 1.0 - df["is_clone"].to_numpy(dtype=np.float64)
   X = features(df, node_to_idx)
 
-  model = LinearRegression(fit_intercept=False, positive=True)
+  steps = []
+  if INTERACTIONS:
+    steps.append(
+      PolynomialFeatures(
+        degree=2, interaction_only=True, include_bias=False
+      )
+    )
+  steps.append(
+    LinearRegression(fit_intercept=False, positive=True)
+  )
+
+  model = make_pipeline(*steps)
   model.fit(X, y)
-  coeffs = model.coef_
+
+  reg = model.named_steps["linearregression"]
+  if INTERACTIONS:
+    feature_names = model.named_steps[
+      "polynomialfeatures"
+    ].get_feature_names_out(node_types)
+  else:
+    feature_names = node_types
 
   importance = pd.DataFrame(
     {
-      "node_type": node_types,
-      "coefficient": coeffs,
+      "node_type": feature_names,
+      "coefficient": reg.coef_,
     }
   ).sort_values("coefficient", ascending=False)
 
-  print(importance.to_string(index=False))
   importance.to_csv(FILE_COEF, index=False)
 
   # Save
   for dirInp, df in zip(INPUTS, dfs):
     X = features(df, node_to_idx)
     dfOut = df.drop(columns=["differenceTypes"]).copy()
-    dfOut["similarity"] = np.clip(1.0 - (X @ coeffs), 0.0, 1.0)
-    dirOut = dirInp.with_name(f"W1{dirInp.name}")
+    dfOut["similarity"] = np.clip(
+      1.0 - model.predict(X), 0.0, 1.0
+    )
+    dirOut = dirInp.with_name(f"{PREFIX}{dirInp.name}")
     dfOut.to_csv(dirOut, index=False)
     print(f"Saved {dirOut}")

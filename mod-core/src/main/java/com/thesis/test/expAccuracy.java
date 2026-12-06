@@ -49,8 +49,8 @@ public class expAccuracy {
   );
 
   private static final List<Path> FILES_OUT = List.of(
-    ROOT.resolve("data/output/accuracy/cloneweaver/U1true.csv"),
-    ROOT.resolve("data/output/accuracy/cloneweaver/U1false.csv")
+    ROOT.resolve("data/output/accuracy/U1true.csv"),
+    ROOT.resolve("data/output/accuracy/U1false.csv")
   );
 
   private static final cwConfig CONFIG = new cwConfig()
@@ -140,7 +140,7 @@ public class expAccuracy {
       ) {
         w.write(cw.header() + ",is_clone");
         w.newLine();
-        
+
         // try (
         //   ProgressBar pb = new ProgressBar(
         //     "Comparing",

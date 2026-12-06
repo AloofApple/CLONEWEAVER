@@ -47,8 +47,9 @@ duckdb -ui data/_dbs/bcb.duckdb
 ./scripts/tools/NICAD.sh \
   clonestrue \
   1.00 \
-  data/input/accuracy/inputfalse.txt
+  data/input/accuracy/inputtrue.txt
 ```
+
 
 ## HPC
 

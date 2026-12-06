@@ -30,12 +30,18 @@ source .venv/bin/activate
 #   clonestrue \
 #   1.00 \
 #   data/input/accuracy/inputtrue.txt &
-# 
+#
 # ./scripts/tools/NICAD.sh \
 #   clonesfalse \
 #   1.00 \
 #   data/input/accuracy/inputfalse.txt &
-# 
+#
 # wait
 
 python scripts/accuracy/lg.py
+
+# python scripts/accuracy/eval.py W1CWU1
+# python scripts/accuracy/eval.py CWU1
+# python scripts/accuracy/eval.py NICAD
+
+python scripts/accuracy/plotpr.py 0.90 W1CWU1 W2CWU1 CWU1 NICAD
