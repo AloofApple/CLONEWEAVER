@@ -6,7 +6,7 @@
 #SBATCH --time=20:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --cpus-per-task=1
+#SBATCH --cpus-per-task=2
 #SBATCH --mem-per-cpu=16G
 
 module load Umbrella/2024
@@ -20,12 +20,22 @@ source .venv/bin/activate
 
 # python scripts/database/transfer/accuracy.py
 
-(
-  cd mod-core &&
-    java -cp target/core-1.0-SNAPSHOT.jar \
-      com.thesis.test.expAccuracy
-)
+# (
+#   cd mod-core &&
+#     java -cp target/core-1.0-SNAPSHOT.jar \
+#       com.thesis.test.expAccuracy
+# )
 
-# python scripts/accuracy/lg.py
+./scripts/tools/NICAD.sh \
+  clonesfalse \
+  1.00 \
+  data/input/accuracy/test.txt &
 
-# scripts/tools/CLONEWEAVER.sh accuracy unranked U1 0.0
+./scripts/tools/NICAD.sh \
+  clonesfalse \
+  1.00 \
+  data/input/accuracy/inputfalse.txt &
+
+wait
+
+python scripts/accuracy/lg.py
