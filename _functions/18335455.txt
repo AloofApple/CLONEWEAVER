@@ -1,6 +1,0 @@
-public class ChannelNotificationInfo {
-    public final ChannelMedia getChannelMedia() {
-        return this.media;
-    }
-
-}

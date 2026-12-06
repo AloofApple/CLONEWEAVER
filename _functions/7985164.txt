@@ -1,6 +1,0 @@
-public class HFSPlusVolumeHeader {
-    public int getWriteCount() {
-        return Util.readIntBE(writeCount);
-    }
-
-}

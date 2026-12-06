@@ -1,6 +1,0 @@
-public class ReaderWrapper {
-    public int[] getChannelDimLengths() {
-        return reader.getChannelDimLengths();
-    }
-
-}

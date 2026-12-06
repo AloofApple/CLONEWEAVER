@@ -1,6 +1,0 @@
-public class EEGParser {
-    public int getChannelColumn() {
-        return channelColumn;
-    }
-
-}

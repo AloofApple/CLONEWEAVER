@@ -1,6 +1,0 @@
-public class T4CMessageTest {
-    public void testGetChannel() {
-        assertEquals("my channel", message.getChannel());
-    }
-
-}

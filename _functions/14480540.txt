@@ -1,6 +1,0 @@
-public class AbstractReplicatedMap {
-    public int getChannelSendOptions() {
-        return channelSendOptions;
-    }
-
-}

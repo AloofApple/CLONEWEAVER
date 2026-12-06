@@ -1,6 +1,0 @@
-public class StripChannelGroup {
-    public List<StripChannel> getChannelNames() {
-        return channels;
-    }
-
-}

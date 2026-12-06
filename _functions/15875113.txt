@@ -1,6 +1,0 @@
-public class LightModel {
-    public Channel[] getChannels() {
-        return channelValues.getChannels();
-    }
-
-}

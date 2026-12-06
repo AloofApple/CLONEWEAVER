@@ -1,6 +1,0 @@
-public class ChannelSelectionEvent {
-    public String getChannelName() {
-        return channelName;
-    }
-
-}

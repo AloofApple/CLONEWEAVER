@@ -1,6 +1,0 @@
-public class BpmoEditor {
-    public void updateView() {
-        getGraphicalViewer().getContents().refresh();
-    }
-
-}

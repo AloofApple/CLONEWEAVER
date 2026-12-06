@@ -1,6 +1,0 @@
-public class ChannelImpl {
-    public String getChannelName() {
-        return this.name;
-    }
-
-}

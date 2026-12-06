@@ -1,6 +1,0 @@
-public class DAudioReader {
-    public int getChannels() {
-        return nChannels;
-    }
-
-}

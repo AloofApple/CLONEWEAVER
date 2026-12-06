@@ -1,6 +1,0 @@
-public class HSBColorDialog {
-    public int getChannel() {
-        return channel;
-    }
-
-}

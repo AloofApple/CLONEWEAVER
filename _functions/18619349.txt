@@ -1,6 +1,0 @@
-public class PosterChannelsGetResponse {
-    public List<HuabaoChannel> getChannels() {
-        return this.channels;
-    }
-
-}

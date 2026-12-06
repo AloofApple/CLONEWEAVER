@@ -1,6 +1,0 @@
-public class AgiOperations {
-    public int getChannelStatus() throws AgiException {
-        return getChannel().getChannelStatus();
-    }
-
-}

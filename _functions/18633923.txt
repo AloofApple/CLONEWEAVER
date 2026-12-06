@@ -1,6 +1,0 @@
-public class AsteriskPbxService {
-        private String getAddress() {
-            return callParameters.getChannelAddress().getAddress();
-        }
-
-}

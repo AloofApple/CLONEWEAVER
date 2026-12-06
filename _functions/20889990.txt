@@ -1,6 +1,0 @@
-public class Receiver {
-    public String getChannelId() {
-        return channelId;
-    }
-
-}

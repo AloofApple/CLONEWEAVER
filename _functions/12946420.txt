@@ -1,6 +1,0 @@
-public class BattleNetChannel {
-    public String getChannelName() {
-        return channelName;
-    }
-
-}

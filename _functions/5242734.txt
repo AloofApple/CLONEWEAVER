@@ -1,6 +1,0 @@
-public class GL20ResourceShaderFragment {
-    public ChannelMap getChannelMap() {
-        return channelMap;
-    }
-
-}

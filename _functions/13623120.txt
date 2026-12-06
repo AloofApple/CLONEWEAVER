@@ -1,6 +1,0 @@
-public class SIPCall {
-    public SelectionKey getChannelKey() {
-        return key;
-    }
-
-}

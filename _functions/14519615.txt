@@ -1,6 +1,0 @@
-public class AbstractAggQuery {
-    public TreeSet<String> getChannelNames() {
-        return channelNames;
-    }
-
-}

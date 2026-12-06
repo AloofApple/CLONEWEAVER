@@ -1,6 +1,0 @@
-public class SmartCard {
-    public CardChannel getChannel() {
-        return chan;
-    }
-
-}

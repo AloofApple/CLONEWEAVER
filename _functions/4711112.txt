@@ -1,6 +1,0 @@
-public class TableConfigColumn {
-    public String getChannelMapping() {
-        return this.channelMapping;
-    }
-
-}

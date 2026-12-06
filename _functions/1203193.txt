@@ -1,6 +1,0 @@
-public class ConnectionstateRequest {
-    public final short getChannelID() {
-        return channelid;
-    }
-
-}

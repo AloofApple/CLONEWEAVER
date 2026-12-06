@@ -1,6 +1,0 @@
-public class SimpleLogger {
-    public LogChannel getChannel() {
-        return logChannel;
-    }
-
-}

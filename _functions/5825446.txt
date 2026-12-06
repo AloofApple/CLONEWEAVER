@@ -1,8 +1,0 @@
-public class WSConnectionHandler {
-    @Override
-    public void onWsOpen(String subprotocol) {
-        logger.debug("#wsOpen cid:" + getChannelId());
-        postMessage("OK");
-    }
-
-}

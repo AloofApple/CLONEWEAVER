@@ -1,6 +1,0 @@
-public class Multiplexer {
-    JChannel getChannel() {
-        return channel;
-    }
-
-}

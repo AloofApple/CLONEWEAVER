@@ -1,6 +1,0 @@
-public class CometMessage {
-    public String getChannel() {
-        return channel;
-    }
-
-}

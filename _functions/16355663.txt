@@ -1,6 +1,0 @@
-public class VPot {
-    public int getChannel() {
-        return channel;
-    }
-
-}

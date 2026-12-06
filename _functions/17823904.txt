@@ -1,6 +1,0 @@
-public class RSSItem {
-    public RSSChannel getChannel() {
-        return channel;
-    }
-
-}

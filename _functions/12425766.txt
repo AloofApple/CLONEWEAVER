@@ -1,6 +1,0 @@
-public class ChannelpropForm {
-    public String getChannelname() {
-        return channelname;
-    }
-
-}

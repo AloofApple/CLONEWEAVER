@@ -1,6 +1,0 @@
-public class FeedManagerEntry {
-    private ChannelBuilderIF getChannelBuilder() {
-        return channelBuilder;
-    }
-
-}

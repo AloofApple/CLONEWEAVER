@@ -1,6 +1,0 @@
-public class Problem36 {
-    private static boolean isBinaryPalindrome(Integer i) {
-        return PalindromeChecker.test(Integer.toBinaryString(i));
-    }
-
-}

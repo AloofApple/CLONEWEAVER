@@ -1,6 +1,0 @@
-public class TCP_NIO {
-    public int getWriterThreads() {
-        return writer_threads;
-    }
-
-}

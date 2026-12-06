@@ -1,6 +1,0 @@
-public class ConceptForm {
-    public void setReadwrite(boolean readwrite) {
-        this.readwrite = readwrite;
-    }
-
-}

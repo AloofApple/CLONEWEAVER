@@ -1,6 +1,0 @@
-public class ProlixWorkspace {
-    public GraphicalViewer getGraphicalViewer() {
-        return editor.getGraphicalViewer();
-    }
-
-}

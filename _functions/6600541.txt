@@ -1,6 +1,0 @@
-public class MqQueueManager {
-    public String getChannel() {
-        return channel;
-    }
-
-}

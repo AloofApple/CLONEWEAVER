@@ -1,6 +1,0 @@
-public class AddChannelCommand {
-    public SocketChannel getChannel() {
-        return channel;
-    }
-
-}

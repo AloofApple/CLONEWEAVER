@@ -1,6 +1,0 @@
-public class TCPConnection {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

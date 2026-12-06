@@ -1,6 +1,0 @@
-public class DMXDevice {
-    public short getChannel() {
-        return channel;
-    }
-
-}

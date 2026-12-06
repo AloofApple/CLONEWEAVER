@@ -1,6 +1,0 @@
-public class Channels {
-    public Channel getChannel(String channelId) {
-        return this.channels.get(channelId);
-    }
-
-}

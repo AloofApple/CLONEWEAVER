@@ -1,6 +1,0 @@
-public class ChatOptions {
-        public int getChannelCount() {
-            return getObjectCount();
-        }
-
-}

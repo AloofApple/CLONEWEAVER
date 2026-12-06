@@ -1,7 +1,0 @@
-public class OggInputStream {
-    @Override
-    public int getChannelCount() {
-        return info.channels;
-    }
-
-}

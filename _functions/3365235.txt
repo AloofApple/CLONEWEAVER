@@ -1,6 +1,0 @@
-public class ChannelListItem {
-    public String getChannelName() {
-        return channelName;
-    }
-
-}

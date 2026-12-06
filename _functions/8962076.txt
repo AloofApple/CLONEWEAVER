@@ -1,6 +1,0 @@
-public class SInDoubleSource {
-    public int getChannels() {
-        return 1;
-    }
-
-}

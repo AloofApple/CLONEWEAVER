@@ -1,6 +1,0 @@
-public class PortConnection {
-    public String getChannel() {
-        return this.channel;
-    }
-
-}

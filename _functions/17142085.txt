@@ -1,6 +1,0 @@
-public class MultiplexingCacheInstanceManager {
-    public ChannelFactory getChannelFactory() {
-        return channelFactory;
-    }
-
-}

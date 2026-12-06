@@ -1,6 +1,0 @@
-public class MockChannelsConfiguration {
-    public ChannelManager getChannelManager() {
-        return channelManager;
-    }
-
-}

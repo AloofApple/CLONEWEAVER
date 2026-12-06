@@ -1,6 +1,0 @@
-public class ClusterCommunicationService {
-    public AbstractReliableGroupChannel getChannel() {
-        return channel;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class AudioNormalizado {
-    public int getChannels() {
-        return channels;
-    }
-
-}

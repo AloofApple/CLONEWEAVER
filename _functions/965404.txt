@@ -1,6 +1,0 @@
-public class RingBPMtbtAvg {
-    public String getNamePV() {
-        return mpv.getChannelName();
-    }
-
-}

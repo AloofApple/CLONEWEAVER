@@ -1,6 +1,0 @@
-public class SecureTransport {
-    public SocketChannel getChannel() {
-        return transport.getChannel();
-    }
-
-}

@@ -1,6 +1,0 @@
-public class ActionEvent {
-    public String getChannel() {
-        return this.channel;
-    }
-
-}

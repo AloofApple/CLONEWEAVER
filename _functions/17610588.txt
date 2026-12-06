@@ -1,6 +1,0 @@
-public class WavFormatHeader {
-    public int getChannelNumber() {
-        return channels;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class PeerEntryEvent {
-    public String getChannelType() {
-        return channelType;
-    }
-
-}

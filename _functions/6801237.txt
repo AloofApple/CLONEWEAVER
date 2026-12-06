@@ -1,6 +1,0 @@
-public class ItemModel {
-    public ChannelIF getChannel() {
-        return channel;
-    }
-
-}

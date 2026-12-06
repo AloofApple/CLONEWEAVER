@@ -1,6 +1,0 @@
-public class ChannelTableModel {
-    public int getRowCount() {
-        return MODEL.getChannelPlaceholderCount();
-    }
-
-}

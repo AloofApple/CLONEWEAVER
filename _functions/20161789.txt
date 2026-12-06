@@ -1,6 +1,0 @@
-public class SampleBuffer {
-    public int getChannels() {
-        return channels;
-    }
-
-}

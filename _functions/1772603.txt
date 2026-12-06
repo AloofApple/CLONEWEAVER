@@ -1,6 +1,0 @@
-public class GlobalController {
-    private InformaBackEnd getInformaHdlr() {
-        return GlobalModel.SINGLETON.getChannelGuideSet().getInformaBackEnd();
-    }
-
-}

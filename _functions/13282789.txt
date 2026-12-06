@@ -1,7 +1,0 @@
-public class WavStreamHandler {
-    @Override
-    public int getChannels() {
-        return numChannels;
-    }
-
-}

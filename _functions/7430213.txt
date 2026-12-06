@@ -1,6 +1,0 @@
-public class OutputConfiguration {
-    public int getChannel() {
-        return channel;
-    }
-
-}

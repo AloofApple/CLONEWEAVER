@@ -1,6 +1,0 @@
-public class DataCallback {
-    public SocketChannel getChannel() {
-        return this.channel;
-    }
-
-}

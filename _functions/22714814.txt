@@ -1,6 +1,0 @@
-public class LoggerNetParser {
-    public String[] getChannels() {
-        return (String[]) this.get("channels");
-    }
-
-}

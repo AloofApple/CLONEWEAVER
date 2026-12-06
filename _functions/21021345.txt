@@ -1,6 +1,0 @@
-public class SecureShellTerminal {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

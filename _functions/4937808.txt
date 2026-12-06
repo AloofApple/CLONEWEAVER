@@ -1,6 +1,0 @@
-public class SocketSession {
-    public SocketChannel getChannel() {
-        return this.channel;
-    }
-
-}

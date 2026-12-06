@@ -1,6 +1,0 @@
-public class HangupCommand {
-    public String getChannel() {
-        return channel;
-    }
-
-}

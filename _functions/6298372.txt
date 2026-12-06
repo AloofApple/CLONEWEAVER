@@ -1,6 +1,0 @@
-public class BasicCue {
-    public Hashtable<Integer, ConsoleChannel> getChannels() {
-        return _channels;
-    }
-
-}

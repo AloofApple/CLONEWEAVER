@@ -1,7 +1,0 @@
-public class JGroupHelper {
-    public Channel getChannel() {
-        assertStarted();
-        return channel;
-    }
-
-}

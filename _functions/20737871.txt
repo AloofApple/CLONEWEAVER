@@ -1,6 +1,0 @@
-public class BaikeDataSource {
-    public String getChannelCode() {
-        return channelCode;
-    }
-
-}

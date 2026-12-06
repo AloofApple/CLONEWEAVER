@@ -1,6 +1,0 @@
-public class StrungNeck {
-        public int getChannel() {
-            return chan;
-        }
-
-}

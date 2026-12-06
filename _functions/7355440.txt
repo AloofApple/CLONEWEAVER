@@ -1,7 +1,0 @@
-public class Mp3StreamHandler {
-    @Override
-    public int getChannels() {
-        return mp3Chan;
-    }
-
-}

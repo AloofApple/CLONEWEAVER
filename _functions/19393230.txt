@@ -1,6 +1,0 @@
-public class ArticleObject {
-    public String getChannelTitle() {
-        return channelTitle;
-    }
-
-}

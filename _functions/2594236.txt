@@ -1,6 +1,0 @@
-public class RecordingData {
-    public int getChannel() {
-        return channel;
-    }
-
-}

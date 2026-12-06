@@ -1,6 +1,0 @@
-public class Meter {
-    public int getChannels() {
-        return numChannels;
-    }
-
-}

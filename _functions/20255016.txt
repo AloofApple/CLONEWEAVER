@@ -1,6 +1,0 @@
-public class TransferEvent {
-    public String getTargetChannel() {
-        return targetChannel;
-    }
-
-}

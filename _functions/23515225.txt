@@ -1,6 +1,0 @@
-public class TriggerInfo {
-    public int getChannel() {
-        return channel;
-    }
-
-}

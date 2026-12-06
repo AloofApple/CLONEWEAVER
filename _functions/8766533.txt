@@ -1,6 +1,0 @@
-public class ClassicToken {
-    public int getChannel() {
-        return channel;
-    }
-
-}

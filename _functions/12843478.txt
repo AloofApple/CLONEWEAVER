@@ -1,7 +1,0 @@
-public class AbstractSSLChannelHandler {
-    @Override
-    public ChannelWriter getChannelWriter() {
-        return channelWriter;
-    }
-
-}

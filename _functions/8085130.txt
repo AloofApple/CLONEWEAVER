@@ -1,7 +1,0 @@
-public class DigiBasePage {
-    @Override
-    protected IChannelService getChannelService() {
-        return getCometdService();
-    }
-
-}

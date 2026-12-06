@@ -1,6 +1,0 @@
-public class MP4DataStream {
-    public FileChannel getChannel() {
-        return is.getChannel();
-    }
-
-}

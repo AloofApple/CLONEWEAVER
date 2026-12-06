@@ -1,6 +1,0 @@
-public class CliConnection {
-    public SocketChannel getChannel() {
-        return channel;
-    }
-
-}

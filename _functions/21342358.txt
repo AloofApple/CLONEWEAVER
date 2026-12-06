@@ -1,6 +1,0 @@
-public class Bot {
-    public String getChannelName() {
-        return channelName;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class TetrinetClient {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

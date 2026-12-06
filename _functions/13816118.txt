@@ -1,6 +1,0 @@
-public class Stream {
-    public ArrayList<SourceChannel> getChannels() {
-        return channels;
-    }
-
-}

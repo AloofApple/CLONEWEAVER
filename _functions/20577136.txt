@@ -1,6 +1,0 @@
-public class LinkedChannelHistoryEntry {
-    public AsteriskChannel getChannel() {
-        return channel;
-    }
-
-}

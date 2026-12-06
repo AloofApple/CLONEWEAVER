@@ -1,6 +1,0 @@
-public class GraphicalViewerCreator {
-    public void createGraphicalViewer(Composite parent) {
-        viewer = createViewer(parent);
-    }
-
-}

@@ -1,6 +1,0 @@
-public class ConnectResponse {
-    public final short getChannelID() {
-        return channelid;
-    }
-
-}

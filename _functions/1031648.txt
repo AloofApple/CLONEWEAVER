@@ -1,6 +1,0 @@
-public class ChannelValidator {
-    public IChannelController getChannelController() {
-        return channelController;
-    }
-
-}

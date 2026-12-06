@@ -1,6 +1,0 @@
-public class GemsEditor {
-    protected FigureCanvas getEditor() {
-        return (FigureCanvas) getGraphicalViewer().getControl();
-    }
-
-}

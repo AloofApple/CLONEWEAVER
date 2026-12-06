@@ -1,6 +1,0 @@
-public class AudioTrack {
-    public String getChannels() {
-        return channels;
-    }
-
-}

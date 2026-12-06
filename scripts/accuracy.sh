@@ -18,6 +18,11 @@ source .venv/bin/activate
 
 ./mvnw clean package
 
-python scripts/database/transfer/accuracy.py
+# python scripts/database/transfer/accuracy.py
+
+java -cp mod-core/target/core-1.0-SNAPSHOT.jar \
+  com.thesis.test.expAccuracy
+
+python scripts/accuracy/lg.py
 
 # scripts/tools/CLONEWEAVER.sh accuracy unranked U1 0.0

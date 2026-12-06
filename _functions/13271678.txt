@@ -1,6 +1,0 @@
-public class SSHProtocolVersionExchange {
-    private SocketChannel getChannel() {
-        return this.getClient().getConnection().getChannel();
-    }
-
-}

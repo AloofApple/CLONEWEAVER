@@ -1,6 +1,0 @@
-public class InterleavedAudioStake {
-    public int getChannelNum() {
-        return f.getChannelNum();
-    }
-
-}

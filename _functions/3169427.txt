@@ -1,6 +1,0 @@
-public class AP {
-    public long getChannels() {
-        return channels;
-    }
-
-}

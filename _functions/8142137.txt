@@ -1,6 +1,0 @@
-public class BridgeExecEvent {
-    public String getChannel2() {
-        return channel2;
-    }
-
-}

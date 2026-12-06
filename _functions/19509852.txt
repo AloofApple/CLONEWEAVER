@@ -1,6 +1,0 @@
-public class AbstractIPSamplerTest {
-        public AbstractSelectableChannel getChannel() throws IOException {
-            return null;
-        }
-
-}

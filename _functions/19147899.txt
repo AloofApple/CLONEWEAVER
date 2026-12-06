@@ -1,6 +1,0 @@
-public class PacketCounter {
-    public synchronized long writePendingCount() {
-        return writeCount - readCount;
-    }
-
-}

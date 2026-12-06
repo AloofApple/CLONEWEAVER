@@ -1,6 +1,0 @@
-public class CharacterIdChannelPair {
-    public int getChannel() {
-        return channel;
-    }
-
-}

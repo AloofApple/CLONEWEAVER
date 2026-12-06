@@ -1,6 +1,0 @@
-public class BankSelectMessage {
-    public int getChannel() {
-        return channel;
-    }
-
-}

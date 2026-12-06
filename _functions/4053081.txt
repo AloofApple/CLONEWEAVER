@@ -1,6 +1,0 @@
-public class Destination {
-    public List<String> getChannelRefs() {
-        return channelRefs;
-    }
-
-}

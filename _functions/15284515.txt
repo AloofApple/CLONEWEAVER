@@ -1,6 +1,0 @@
-public class DefaultRangeWindowModel {
-    public DefaultRangeWindowModel() {
-        baseLevel = minLevel + (maxLevel - minLevel) / 2;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class FilterTransform {
-    public OutputType getChannelInputType(int idx) {
-        return OutputType.RGBA;
-    }
-
-}

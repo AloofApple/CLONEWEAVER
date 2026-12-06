@@ -1,6 +1,0 @@
-public class ChannelSetListDialog {
-    public List getChannelsSets() {
-        return channelsSets;
-    }
-
-}

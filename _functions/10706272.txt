@@ -1,6 +1,0 @@
-public class Remote1Impl {
-    public short getChannel() throws RemoteException {
-        return DataTestApplet.channel;
-    }
-
-}

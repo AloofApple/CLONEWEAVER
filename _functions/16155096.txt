@@ -1,7 +1,0 @@
-public class TopoViewEditor {
-    @Override
-    protected void initializeGraphicalViewer() {
-        getGraphicalViewer().setContents(currentSubnet);
-    }
-
-}

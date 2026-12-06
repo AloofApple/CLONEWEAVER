@@ -1,7 +1,0 @@
-public class ThreadBoundPrintStream {
-    @Override
-    public void write(byte b[]) throws IOException {
-        getOutputStreamForCurrentThread().write(b);
-    }
-
-}

@@ -1,6 +1,0 @@
-public class ChannelTableModel {
-    public Channels getChannels() {
-        return channels;
-    }
-
-}

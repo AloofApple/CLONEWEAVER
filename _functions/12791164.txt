@@ -1,6 +1,0 @@
-public class SOCNewChannel {
-    public String getChannel() {
-        return channel;
-    }
-
-}

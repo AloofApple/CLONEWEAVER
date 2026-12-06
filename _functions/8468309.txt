@@ -1,6 +1,0 @@
-public class SiteBotConfig {
-    public boolean getChannelAutoJoin() {
-        return _channelAutoJoin;
-    }
-
-}

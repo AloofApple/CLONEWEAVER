@@ -1,6 +1,0 @@
-public class TrLineBPMpv {
-    public String getNamePV() {
-        return mpv.getChannelName();
-    }
-
-}

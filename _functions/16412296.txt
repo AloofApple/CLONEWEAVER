@@ -1,6 +1,0 @@
-public class TooManyChannelsError {
-    public String getChannel() {
-        return channel;
-    }
-
-}

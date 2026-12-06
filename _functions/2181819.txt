@@ -1,6 +1,0 @@
-public class ZUSBChannel {
-    public int getChannel() {
-        return fChannel;
-    }
-
-}

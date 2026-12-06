@@ -1,6 +1,0 @@
-public class BaseTegsoftIVR {
-    public AgiChannel getChannel() {
-        return channel;
-    }
-
-}

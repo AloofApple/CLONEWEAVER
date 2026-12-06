@@ -1,6 +1,0 @@
-public class SinglePartyCall {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

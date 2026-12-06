@@ -1,6 +1,0 @@
-public class SoundModule {
-    public int getChannelsRequired() {
-        return CHANNELS_REQUIRED;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class WireRawData {
-    public int getChannelsNumber() {
-        return nChannels;
-    }
-
-}

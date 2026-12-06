@@ -1,6 +1,0 @@
-public class PortletWindowURL {
-    public ChannelMode getChannelMode() {
-        return PortletAppEngineUtils.getChannelMode(_portletURLImpl.getPortletMode());
-    }
-
-}

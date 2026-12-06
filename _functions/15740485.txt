@@ -1,6 +1,0 @@
-public class Permission {
-    public String getCachePolicy() {
-        return "nonstrict-read-write";
-    }
-
-}

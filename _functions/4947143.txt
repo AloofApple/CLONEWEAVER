@@ -1,6 +1,0 @@
-public class XTVDFrame {
-        public RequestThread(Writer writer) {
-            out = writer;
-        }
-
-}

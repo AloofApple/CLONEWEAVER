@@ -1,6 +1,0 @@
-public class CheapWAV {
-    public int getChannels() {
-        return mChannels;
-    }
-
-}

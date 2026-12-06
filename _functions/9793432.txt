@@ -1,6 +1,0 @@
-public class Socket {
-    public SelectableChannel getChannel() {
-        return channel;
-    }
-
-}

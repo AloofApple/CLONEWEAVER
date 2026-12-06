@@ -1,6 +1,0 @@
-public class IrcServerEntry {
-    public List getChannels() {
-        return canales;
-    }
-
-}

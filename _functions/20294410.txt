@@ -1,7 +1,0 @@
-public class SheepOpenALMemoryAudioPlayer {
-    @Override
-    public int getChannels() {
-        return getBuffer().getChannels();
-    }
-
-}

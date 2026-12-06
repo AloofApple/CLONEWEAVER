@@ -1,7 +1,0 @@
-public class NullSoundInfo {
-    @Override
-    public int getChannels() {
-        return 0;
-    }
-
-}

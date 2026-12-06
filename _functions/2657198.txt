@@ -1,6 +1,0 @@
-public class MasterChannelItem {
-    public String getChannelName() {
-        return channelName;
-    }
-
-}

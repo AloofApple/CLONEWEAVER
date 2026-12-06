@@ -1,6 +1,0 @@
-public class WorkItemSolexaAssembleParser {
-    public Set<String> getChannelNumbers() {
-        return channelContentMap.keySet();
-    }
-
-}

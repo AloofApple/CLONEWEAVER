@@ -1,6 +1,0 @@
-public class EditChannel {
-    public ChannelController getChannelController() {
-        return channelController;
-    }
-
-}

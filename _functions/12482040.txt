@@ -1,6 +1,0 @@
-public class ChannelsConfigHelper {
-    public ChannelManager getChannelManager() {
-        return channelManager;
-    }
-
-}

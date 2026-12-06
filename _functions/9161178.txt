@@ -1,6 +1,0 @@
-public class OggVorbisInfo {
-    public int getChannels() {
-        return channels;
-    }
-
-}

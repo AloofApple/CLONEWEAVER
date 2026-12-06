@@ -1,6 +1,0 @@
-public class TextMessage {
-    public int getChannel() {
-        return channel;
-    }
-
-}

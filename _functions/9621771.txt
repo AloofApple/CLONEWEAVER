@@ -1,6 +1,0 @@
-public class FTPTemplate {
-    public FTPChannelSpecification getChannelObject() {
-        return channelObject;
-    }
-
-}

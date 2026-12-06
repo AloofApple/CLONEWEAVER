@@ -1,7 +1,0 @@
-public class IcecastDirectoryEntry {
-    @Override
-    public int getChannels() {
-        return channels;
-    }
-
-}

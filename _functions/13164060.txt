@@ -1,7 +1,0 @@
-public class GZZ1Ugliness {
-    GZZ1Ugliness(PermanentSpace readFrom, PermanentSpace writeTo) {
-        this.readFrom = readFrom;
-        this.writeTo = writeTo;
-    }
-
-}

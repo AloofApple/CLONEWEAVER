@@ -1,6 +1,0 @@
-public class T4CMessage {
-    public String getChannel() {
-        return this.channel;
-    }
-
-}

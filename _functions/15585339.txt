@@ -1,6 +1,0 @@
-public class PropertyDescriptor {
-    protected IPropertyAccessor createPropertyAccessor() {
-        return new MethodAccessor(this, readMethod, writeMethod);
-    }
-
-}

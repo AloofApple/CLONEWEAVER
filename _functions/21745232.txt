@@ -1,6 +1,0 @@
-public class DynamicBuffer {
-    protected synchronized int available() {
-        return writepos - readpos;
-    }
-
-}

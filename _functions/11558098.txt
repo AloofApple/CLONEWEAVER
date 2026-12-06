@@ -1,6 +1,0 @@
-public class RequestGenerator {
-    public Channel getChannel() {
-        return requestedChannel;
-    }
-
-}

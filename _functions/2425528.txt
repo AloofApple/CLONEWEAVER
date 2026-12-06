@@ -1,6 +1,0 @@
-public class AbstractIcbm {
-    public final int getChannel() {
-        return channel;
-    }
-
-}

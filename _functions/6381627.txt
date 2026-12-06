@@ -1,6 +1,0 @@
-public class TestItem {
-        public ChannelIF getChannel() {
-            return null;
-        }
-
-}

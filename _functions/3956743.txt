@@ -1,6 +1,0 @@
-public class YellMessage {
-    public int getChannelNo() {
-        return channelNo;
-    }
-
-}

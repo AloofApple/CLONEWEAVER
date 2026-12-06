@@ -1,6 +1,0 @@
-public class MetaLinkBclDongleOperations {
-    public String getChannelbondingmode() {
-        return channelbondingmode;
-    }
-
-}

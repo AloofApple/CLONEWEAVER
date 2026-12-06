@@ -1,6 +1,0 @@
-public class DaapConnectionNIO {
-    public SocketChannel getChannel() {
-        return socketChannel;
-    }
-
-}

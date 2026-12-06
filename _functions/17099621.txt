@@ -1,6 +1,0 @@
-public class EChnlRsp {
-    public ChannelBean getChannelBean() {
-        return channelBean;
-    }
-
-}

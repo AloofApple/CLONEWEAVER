@@ -1,6 +1,0 @@
-public class Favicon {
-    public long getChannelId() {
-        return channelId;
-    }
-
-}

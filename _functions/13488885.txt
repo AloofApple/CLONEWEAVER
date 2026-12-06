@@ -1,6 +1,0 @@
-public class AudioRecord {
-    public int getChannelCount() {
-        return mChannelCount;
-    }
-
-}

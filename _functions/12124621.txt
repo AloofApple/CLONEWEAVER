@@ -1,6 +1,0 @@
-public class A2iaRequest {
-    protected A2iaChannel getChannel() {
-        return channel;
-    }
-
-}

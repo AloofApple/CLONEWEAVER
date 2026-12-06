@@ -1,6 +1,0 @@
-public class MedianBaselineFilter {
-    public int getChannels() {
-        return this.channels;
-    }
-
-}

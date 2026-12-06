@@ -1,6 +1,0 @@
-public class Podcast {
-    public Channel getChannelInfo() {
-        return channelInfo;
-    }
-
-}

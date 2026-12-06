@@ -1,6 +1,0 @@
-public class JWondrousMachine {
-    public int getChannel() {
-        return chan;
-    }
-
-}

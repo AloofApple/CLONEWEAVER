@@ -1,6 +1,0 @@
-public class Preferences {
-    public ElementAttributeSaveLevel getChannelAttrSaveLevel() {
-        return channelAttrSaveLevel;
-    }
-
-}

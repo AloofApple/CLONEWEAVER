@@ -1,6 +1,0 @@
-public class ChangeMonitorAction {
-    public String getChannel() {
-        return channel;
-    }
-
-}

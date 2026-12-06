@@ -1,6 +1,0 @@
-public class Category {
-    public Set getChannels() {
-        return channels;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class IPatchDriver {
-    public int getChannel() {
-        return channel;
-    }
-
-}

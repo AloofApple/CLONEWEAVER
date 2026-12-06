@@ -1,6 +1,0 @@
-public class SMASerialGenerationDataSource {
-    public Set<String> getChannelNamesToOffsetDaily() {
-        return channelNamesToOffsetDaily;
-    }
-
-}

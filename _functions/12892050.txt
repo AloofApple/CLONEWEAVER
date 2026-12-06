@@ -1,6 +1,0 @@
-public class StationIdentifierType {
-    public String getChannelCode() {
-        return channelCode;
-    }
-
-}

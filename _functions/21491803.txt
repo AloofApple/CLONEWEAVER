@@ -1,6 +1,0 @@
-public class SocketChannelResponder {
-    public boolean isConnected() {
-        return getChannel().isConnected();
-    }
-
-}

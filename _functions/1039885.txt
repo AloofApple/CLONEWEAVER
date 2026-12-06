@@ -1,6 +1,0 @@
-public class CommonToken {
-    public int getChannel() {
-        return channel;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class FluxChannelMapBuilder {
-    public Vector<FluxChannelMap> getChannels() {
-        return channels;
-    }
-
-}

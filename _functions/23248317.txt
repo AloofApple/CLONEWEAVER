@@ -1,6 +1,0 @@
-public class MMRecord {
-    public String getChannelNo() {
-        return _jeriChannelNo;
-    }
-
-}

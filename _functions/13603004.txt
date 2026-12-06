@@ -1,6 +1,0 @@
-public class TrackerBuilder {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

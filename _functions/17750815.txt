@@ -1,6 +1,0 @@
-public class AppContext {
-    public double getChannelNumber() {
-        return channelNumber;
-    }
-
-}

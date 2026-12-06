@@ -1,6 +1,0 @@
-public class DataFlowNetwork {
-    public Collection<Channel<?>> getChannels() {
-        return channels.values();
-    }
-
-}

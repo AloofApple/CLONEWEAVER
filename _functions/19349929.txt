@@ -1,6 +1,0 @@
-public class Weather {
-    public String getChannelLink() {
-        return Objects.toString(channelLink, "");
-    }
-
-}

@@ -1,7 +1,0 @@
-public class GenericInfo {
-    @Override
-    public int getChannels() {
-        return channels;
-    }
-
-}

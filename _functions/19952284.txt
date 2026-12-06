@@ -1,6 +1,0 @@
-public class ResponseTimeMonitorEvent {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

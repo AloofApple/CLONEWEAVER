@@ -1,6 +1,0 @@
-public class MessageRecipient {
-    public String getChannelName() throws RecipientException {
-        return channelName;
-    }
-
-}

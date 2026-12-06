@@ -1,7 +1,0 @@
-public class ArchimateDiagramEditor {
-    protected void setViewpoint() {
-        setPaletteViewpoint();
-        getGraphicalViewer().setContents(getModel());
-    }
-
-}

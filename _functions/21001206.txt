@@ -1,6 +1,0 @@
-public class MixerTrack {
-    public int getChannelCount() {
-        return struct.getChannelCount();
-    }
-
-}

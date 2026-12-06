@@ -1,6 +1,0 @@
-public class BaseScriptNode {
-    public IChannelScope getChannelScope() {
-        return channelScope;
-    }
-
-}

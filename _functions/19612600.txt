@@ -1,6 +1,0 @@
-public class AudioDescriptor {
-    public int getChannelCount() {
-        return channelCount;
-    }
-
-}

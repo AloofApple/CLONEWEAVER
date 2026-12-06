@@ -1,6 +1,0 @@
-public class MapleGuildCharacter {
-    public int getChannel() {
-        return channel;
-    }
-
-}

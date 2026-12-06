@@ -1,6 +1,0 @@
-public class ADTSDemultiplexer {
-    public int getChannelCount() {
-        return frame.getChannelCount();
-    }
-
-}

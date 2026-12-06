@@ -1,6 +1,0 @@
-public class CREFEmulatorTerminal {
-        public int getChannelNumber() {
-            return 0;
-        }
-
-}

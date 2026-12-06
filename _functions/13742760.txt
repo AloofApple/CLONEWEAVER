@@ -1,6 +1,0 @@
-public class Packet {
-    public int getChannelID() {
-        return channelID;
-    }
-
-}

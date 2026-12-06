@@ -1,6 +1,0 @@
-public class Channel {
-    public static String getChannelMsgSchemaOut() {
-        return channelMsgSchemaOut;
-    }
-
-}

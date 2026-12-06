@@ -1,6 +1,0 @@
-public class Rss20Feed {
-    public List<ChannelType> getChannelList() {
-        return channelList;
-    }
-
-}

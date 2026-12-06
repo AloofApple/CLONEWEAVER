@@ -1,6 +1,0 @@
-public class FileURIDereferencer {
-        public ReadableByteChannel getChannel() throws IOException {
-            return null;
-        }
-
-}

@@ -1,6 +1,0 @@
-public class SaveEmailBPHandlerBean {
-    public DeliveryChannel getChannel() {
-        return channel;
-    }
-
-}

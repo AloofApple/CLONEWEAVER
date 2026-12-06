@@ -1,6 +1,0 @@
-public class DataHolder {
-    public SocketChannel getChannel() {
-        return channel;
-    }
-
-}

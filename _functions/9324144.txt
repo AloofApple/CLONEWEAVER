@@ -1,6 +1,0 @@
-public class ConditionListenerPair {
-    public ChannelInfo getChannelInfo() {
-        return this;
-    }
-
-}

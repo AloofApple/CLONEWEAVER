@@ -1,6 +1,0 @@
-public class AbstractEEGDevice {
-    public List<EEGChannelState> getChannelStates() {
-        return new ArrayList<EEGChannelState>(channelStates);
-    }
-
-}

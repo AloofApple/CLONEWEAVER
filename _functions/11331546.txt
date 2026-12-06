@@ -1,6 +1,0 @@
-public class NodeChannelControl {
-    public String getChannelId() {
-        return channelId;
-    }
-
-}

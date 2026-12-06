@@ -1,6 +1,0 @@
-public class CdrEvent {
-    public String getChannel() {
-        return channel;
-    }
-
-}

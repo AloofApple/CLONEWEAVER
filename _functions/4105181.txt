@@ -1,6 +1,0 @@
-public class ExtensionTransferImpl {
-    public DynamicValue getChannelType() {
-        return channelType;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class Teamspeak {
-    public final Vector<Channel> getChannel() {
-        return channel;
-    }
-
-}

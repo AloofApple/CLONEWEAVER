@@ -1,6 +1,0 @@
-public class SAWFileTransferServerTransfer {
-    private boolean getFileChecksums() {
-        return (writeLocalFileChecksum() && readRemoteFileChecksum());
-    }
-
-}

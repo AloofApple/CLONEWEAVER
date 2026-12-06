@@ -1,6 +1,0 @@
-public class ScheduleItem {
-    public String getChannel() {
-        return channel;
-    }
-
-}

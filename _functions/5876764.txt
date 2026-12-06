@@ -1,6 +1,0 @@
-public class ConstantScoreQuery {
-    public Query rewrite(IndexReader reader) throws IOException {
-        return this;
-    }
-
-}

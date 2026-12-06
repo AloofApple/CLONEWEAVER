@@ -1,6 +1,0 @@
-public class ArrayDataPV {
-    public String getChannelName() {
-        return mpv.getChannelName();
-    }
-
-}

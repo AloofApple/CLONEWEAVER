@@ -1,6 +1,0 @@
-public class ChannelModeCommand {
-    public String getChannel() {
-        return channelName;
-    }
-
-}

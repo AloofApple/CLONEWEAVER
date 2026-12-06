@@ -1,6 +1,0 @@
-public class AudioWavReader {
-    public int getChannels() {
-        return nChannels;
-    }
-
-}

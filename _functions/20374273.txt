@@ -1,6 +1,0 @@
-public class MIDIPageChangeRule {
-    public int getChannel() {
-        return channel;
-    }
-
-}

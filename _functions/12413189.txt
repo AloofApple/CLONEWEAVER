@@ -1,7 +1,0 @@
-public class AbstractDiagramEditor {
-    @Override
-    public GraphicalViewer getGraphicalViewer() {
-        return super.getGraphicalViewer();
-    }
-
-}

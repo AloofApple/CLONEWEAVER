@@ -1,6 +1,0 @@
-public class RandomAccessFileInputStream {
-    public final FileChannel getChannel() {
-        return randomFile.getChannel();
-    }
-
-}

@@ -1,6 +1,0 @@
-public class CloseElement {
-    public int getChannelNumber() {
-        return channelNumber;
-    }
-
-}

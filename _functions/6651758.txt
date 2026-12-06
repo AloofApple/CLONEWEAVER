@@ -1,6 +1,0 @@
-public class VdrSmartSearch {
-    public int getChannel() {
-        return channel;
-    }
-
-}

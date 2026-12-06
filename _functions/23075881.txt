@@ -1,6 +1,0 @@
-public class HUDConsole {
-    public final int getChannelFilter() {
-        return (logHandler.getChannelFilter());
-    }
-
-}

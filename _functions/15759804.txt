@@ -1,6 +1,0 @@
-public class ChannelManager {
-    public ChannelDaemon getChannelDaemon() {
-        return channelDaemon;
-    }
-
-}

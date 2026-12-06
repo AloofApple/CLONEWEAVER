@@ -1,6 +1,0 @@
-public class Diffuse2D {
-    public void update() {
-        writeMatrix.copyMatrixTo(readMatrix);
-    }
-
-}

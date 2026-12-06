@@ -1,6 +1,0 @@
-public class EmptyGraphicalEditor {
-    protected void hookGraphicalViewer() {
-        getSelectionSynchronizer().addViewer(getGraphicalViewer());
-    }
-
-}

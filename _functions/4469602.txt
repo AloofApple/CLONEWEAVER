@@ -1,6 +1,0 @@
-public class Server {
-    public int getChannelCount() {
-        return this.channels.size();
-    }
-
-}

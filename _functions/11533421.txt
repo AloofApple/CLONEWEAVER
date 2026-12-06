@@ -1,6 +1,0 @@
-public class TVChannelsSet {
-        public String getChannelID() {
-            return channelID;
-        }
-
-}

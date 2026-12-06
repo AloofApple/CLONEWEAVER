@@ -1,6 +1,0 @@
-public class Science {
-    public int getChanneling() {
-        return channeling;
-    }
-
-}

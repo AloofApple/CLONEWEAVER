@@ -1,6 +1,0 @@
-public class SAWClientSession {
-    public Thread getWriterThread() {
-        return writerThread;
-    }
-
-}

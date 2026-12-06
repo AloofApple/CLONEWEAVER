@@ -1,6 +1,0 @@
-public class ReplicatedHashMap {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

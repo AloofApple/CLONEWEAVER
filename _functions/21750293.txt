@@ -1,6 +1,0 @@
-public class MPEGFrame {
-    public int getChannelMode() {
-        return channelMode;
-    }
-
-}

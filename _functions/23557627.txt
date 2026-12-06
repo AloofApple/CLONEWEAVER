@@ -1,6 +1,0 @@
-public class MessageEventImpl {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

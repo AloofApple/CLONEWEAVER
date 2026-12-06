@@ -1,6 +1,0 @@
-public class ConfigurationAbstractImpl {
-    public String getChannelId() {
-        return this.channelId;
-    }
-
-}

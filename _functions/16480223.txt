@@ -1,6 +1,0 @@
-public class LDAPChannelSpecification {
-    public IGenericChannelTemplate getChannelTemplate() throws XAwareException {
-        return null;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class UserListEvent {
-    public String getChannel() {
-        return channel;
-    }
-
-}

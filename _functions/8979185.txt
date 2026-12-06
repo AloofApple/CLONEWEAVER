@@ -1,6 +1,0 @@
-public class NXTData {
-    public ChannelInfo getChannelInfo() {
-        return info;
-    }
-
-}

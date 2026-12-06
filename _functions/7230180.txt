@@ -1,6 +1,0 @@
-public class Audio {
-    public String getChannels() {
-        return this.channels;
-    }
-
-}

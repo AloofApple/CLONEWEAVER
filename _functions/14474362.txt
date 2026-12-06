@@ -1,6 +1,0 @@
-public class DbR66Configuration {
-    public void updateConfiguration() {
-        Configuration.configuration.changeNetworkLimit(writegloballimit, readgloballimit, writesessionlimit, readsessionlimit);
-    }
-
-}

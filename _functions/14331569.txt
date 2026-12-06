@@ -1,6 +1,0 @@
-public class CommunicationChannel {
-    protected String getChannelID() {
-        return channelID;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class DialogChannelStatusBean {
-    public Enumeration getChannelIndexes() {
-        return channelIndexStatusHash.keys();
-    }
-
-}

@@ -1,6 +1,0 @@
-public class ScrEvent {
-    public final int getChannel() {
-        return itsChannel;
-    }
-
-}

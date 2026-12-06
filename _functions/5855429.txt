@@ -1,6 +1,0 @@
-public class ChannelWebController {
-    public IChannelController getChannelController() {
-        return channelController;
-    }
-
-}

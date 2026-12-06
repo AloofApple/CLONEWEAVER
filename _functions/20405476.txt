@@ -1,6 +1,0 @@
-public class Port {
-    public Channel<V> getChannel() {
-        return channel;
-    }
-
-}

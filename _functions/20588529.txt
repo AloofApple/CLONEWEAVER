@@ -1,6 +1,0 @@
-public class AudioTrail {
-    public int[][] getChannelMaps() {
-        return channelMaps;
-    }
-
-}

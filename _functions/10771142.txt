@@ -1,6 +1,0 @@
-public class SFSChannel {
-    public ChannelListener getChannelListener() {
-        return Listener;
-    }
-
-}

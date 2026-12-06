@@ -1,6 +1,0 @@
-public class ChannelGroup {
-    public ChannelWrapper[] getChannelWrappers() {
-        return _channelWrappers;
-    }
-
-}

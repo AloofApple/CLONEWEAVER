@@ -1,6 +1,0 @@
-public class SessionData {
-    public BrowserChannelClient getChannel() {
-        return browserChannel;
-    }
-
-}

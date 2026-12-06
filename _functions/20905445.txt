@@ -1,6 +1,0 @@
-public class ConnectionMgr {
-    public DatagramChannel getChannel() {
-        return channel;
-    }
-
-}

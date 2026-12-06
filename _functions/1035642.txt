@@ -1,6 +1,0 @@
-public class CaMonitorBuffer {
-    public String getChannelName() {
-        return ch;
-    }
-
-}

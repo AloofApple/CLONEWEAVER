@@ -1,6 +1,0 @@
-public class ChannelModeRequestEvent {
-    public String getChannel() {
-        return this.channel;
-    }
-
-}

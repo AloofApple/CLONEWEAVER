@@ -1,6 +1,0 @@
-public class SynthRack {
-    public MidiChannel[] getChannels() {
-        return null;
-    }
-
-}

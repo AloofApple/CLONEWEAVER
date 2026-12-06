@@ -1,6 +1,0 @@
-public class Connectionstate_Response {
-    public short getChannelid() {
-        return channelid;
-    }
-
-}

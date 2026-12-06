@@ -1,6 +1,0 @@
-public class ACR122TerminalFactorySpi {
-        public int getChannelNumber() {
-            return number;
-        }
-
-}

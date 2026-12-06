@@ -1,6 +1,0 @@
-public class PatchModel {
-    public PatchChannelTableModel getChannelTableModel() {
-        return channelTableModel;
-    }
-
-}

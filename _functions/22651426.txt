@@ -1,6 +1,0 @@
-public class AsteriskQueueEntryImpl {
-    public String getChannelName() {
-        return channel.getName();
-    }
-
-}

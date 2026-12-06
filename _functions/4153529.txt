@@ -1,6 +1,0 @@
-public class CueChannelLevel {
-    public int getChannelIntValue() {
-        return channelLevelValue.getIntValue();
-    }
-
-}

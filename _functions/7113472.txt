@@ -1,6 +1,0 @@
-public class AbstractGenericGEFEditor {
-    public GraphicalViewer getViewer() {
-        return getGraphicalViewer();
-    }
-
-}

@@ -1,6 +1,0 @@
-public class BAC {
-    public Probability getChannelBitError() {
-        return channelBitError;
-    }
-
-}

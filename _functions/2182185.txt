@@ -1,6 +1,0 @@
-public class GetFullVariableCommand {
-    public String getChannel() {
-        return channel;
-    }
-
-}

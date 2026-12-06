@@ -1,6 +1,0 @@
-public class DSSISynthesizer {
-    public MidiChannel[] getChannels() {
-        return channels;
-    }
-
-}

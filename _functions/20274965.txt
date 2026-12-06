@@ -1,6 +1,0 @@
-public class IOPort_USB {
-    public int getChannel() {
-        return fChannel;
-    }
-
-}

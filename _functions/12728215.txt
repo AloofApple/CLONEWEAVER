@@ -1,6 +1,0 @@
-public class GraphicalTestEditor {
-    public GraphicalViewer getGraphicalViewer() {
-        return graphicalViewer;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class AlarmEvent {
-    public Integer getChannel() {
-        return channel;
-    }
-
-}

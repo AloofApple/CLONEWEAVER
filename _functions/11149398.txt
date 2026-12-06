@@ -1,6 +1,0 @@
-public class GradientModel {
-    protected int getChannelIndex() {
-        return getChannelIndex(imageChannel);
-    }
-
-}

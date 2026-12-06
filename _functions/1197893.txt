@@ -1,6 +1,0 @@
-public class ChannelStatusCommand {
-    public String getChannel() {
-        return channel;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class ChannelImpl {
-    public boolean remove() {
-        return _bayeux.removeChannel(getChannelId());
-    }
-
-}

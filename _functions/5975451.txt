@@ -1,6 +1,0 @@
-public class CacheManager {
-    public int getChannelCachePeriod() {
-        return channelCachePeriod;
-    }
-
-}

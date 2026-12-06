@@ -1,6 +1,0 @@
-public class ConstraintLimitHandler {
-    public static int getChannelLimit() {
-        return channelLimit;
-    }
-
-}

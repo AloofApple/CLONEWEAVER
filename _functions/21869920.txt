@@ -1,7 +1,0 @@
-public class SocketChannelImpl {
-        @Override
-        public SocketChannel getChannel() {
-            return channel;
-        }
-
-}

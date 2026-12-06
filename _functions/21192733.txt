@@ -1,6 +1,0 @@
-public class Transaction {
-    public String getChannel() {
-        return itsChannel;
-    }
-
-}

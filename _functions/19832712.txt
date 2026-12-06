@@ -1,6 +1,0 @@
-public class SimulHandler {
-    public static boolean getChannelOut() {
-        return channelOut;
-    }
-
-}

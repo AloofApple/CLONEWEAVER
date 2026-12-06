@@ -1,6 +1,0 @@
-public class SendLoginChannelContent {
-    public String getChannelPassword() {
-        return channelPassword;
-    }
-
-}

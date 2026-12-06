@@ -1,6 +1,0 @@
-public class NoteMessage {
-    public int getChannel() {
-        return channel;
-    }
-
-}

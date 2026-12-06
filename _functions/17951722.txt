@@ -1,6 +1,0 @@
-public class Datalogger_Gain {
-    public BigInteger getChannel() {
-        return channel;
-    }
-
-}

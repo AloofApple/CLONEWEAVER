@@ -1,6 +1,0 @@
-public class QuantitationType {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

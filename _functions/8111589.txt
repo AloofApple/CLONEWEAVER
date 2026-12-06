@@ -1,6 +1,0 @@
-public class RssChannelView {
-    public ChannelContentPanel getChannelPanel() {
-        return channelPanel;
-    }
-
-}

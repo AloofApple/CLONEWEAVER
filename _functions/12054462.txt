@@ -1,6 +1,0 @@
-public class PartCommand {
-    public String getChannel() {
-        return channel;
-    }
-
-}

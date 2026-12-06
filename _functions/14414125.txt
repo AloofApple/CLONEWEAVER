@@ -1,6 +1,0 @@
-public class TSWorkspace {
-    public Channel getChannel() {
-        return this.channel;
-    }
-
-}

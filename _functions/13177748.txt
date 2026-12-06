@@ -1,6 +1,0 @@
-public class Channel {
-    IChannel getChannel() {
-        return channel;
-    }
-
-}

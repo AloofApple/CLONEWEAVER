@@ -1,6 +1,0 @@
-public class IRCNetwork {
-    public List<IRCChannel> getChannels() {
-        return this.channels;
-    }
-
-}

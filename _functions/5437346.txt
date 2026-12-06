@@ -1,6 +1,0 @@
-public class MissedMsgInfo {
-    public final int getChannel() {
-        return channel;
-    }
-
-}

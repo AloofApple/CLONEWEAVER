@@ -1,6 +1,0 @@
-public class AudioBuffer {
-    public int getChannels() {
-        return channels;
-    }
-
-}

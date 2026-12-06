@@ -1,7 +1,0 @@
-public class HTTPRawSamplerDirectFileTest {
-        @Override
-        protected AbstractSelectableChannel getChannel() throws IOException {
-            return sockEmul;
-        }
-
-}

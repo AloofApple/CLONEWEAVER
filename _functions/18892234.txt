@@ -1,6 +1,0 @@
-public class JndiChannelKey {
-    public Type getChannelKeyType() {
-        return TYPE;
-    }
-
-}

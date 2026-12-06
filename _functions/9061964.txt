@@ -1,6 +1,0 @@
-public class AbstractContentHandler {
-    public ChannelBuilderIF getChannelBuilder() {
-        return builder;
-    }
-
-}

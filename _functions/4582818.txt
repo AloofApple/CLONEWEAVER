@@ -1,6 +1,0 @@
-public class ChannelTreeNode {
-    public ChannelIF getChannel() {
-        return channel;
-    }
-
-}

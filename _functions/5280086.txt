@@ -1,6 +1,0 @@
-public class CommunicationType {
-    public ChannelCodeType getChannelCode() {
-        return channelCode;
-    }
-
-}

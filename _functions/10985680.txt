@@ -1,6 +1,0 @@
-public class ClientCommunication {
-    public final ChannelConteiner getChannelConteiner() {
-        return channelConteiner;
-    }
-
-}

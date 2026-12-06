@@ -1,6 +1,0 @@
-public class SetMem {
-    public int getChannel() {
-        return localChannel;
-    }
-
-}

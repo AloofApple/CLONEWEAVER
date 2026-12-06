@@ -1,6 +1,0 @@
-public class ChannelProgramEvent {
-    public ChannelProgram getChannel() {
-        return channel;
-    }
-
-}

@@ -1,7 +1,0 @@
-public class DecoySessionHandler {
-    @Override
-    SocketChannel getChannel() {
-        return null;
-    }
-
-}

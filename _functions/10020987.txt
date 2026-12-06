@@ -1,6 +1,0 @@
-public class SocketOrChannelConnectionImpl {
-    public SelectableChannel getChannel() {
-        return socketChannel;
-    }
-
-}

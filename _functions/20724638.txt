@@ -1,6 +1,0 @@
-public class TaobaoItemRequest {
-    public String getChannelKey() {
-        return channelKey;
-    }
-
-}

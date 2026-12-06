@@ -1,6 +1,0 @@
-public class TChannelSale_vo {
-    public String getChannelCode() {
-        return this.channelCode;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class FieldConfigPanel {
-    public static ArrayList getChannels() {
-        return channels;
-    }
-
-}

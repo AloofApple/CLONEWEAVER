@@ -1,6 +1,0 @@
-public class JinFreechessConnection {
-    public ChannelsListenerManager getChannelsListenerManager() {
-        return getFreechessListenerManager();
-    }
-
-}

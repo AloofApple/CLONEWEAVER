@@ -1,6 +1,0 @@
-public class SimulationProject {
-    public Vector<String> getChannels() {
-        return channels;
-    }
-
-}

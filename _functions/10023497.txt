@@ -1,6 +1,0 @@
-public class IncomingBatch {
-    public String getChannelId() {
-        return channelId;
-    }
-
-}

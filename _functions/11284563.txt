@@ -1,6 +1,0 @@
-public class ChannelSearchPanel {
-    public ChannelSearch getChannelSearch() {
-        return _search;
-    }
-
-}

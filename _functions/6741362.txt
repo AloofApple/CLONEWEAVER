@@ -1,6 +1,0 @@
-public class SimpleChannelAwareComponent {
-    public List<MessageAlertChannel> getChannels() {
-        return channels;
-    }
-
-}

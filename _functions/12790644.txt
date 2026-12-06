@@ -1,7 +1,0 @@
-public class NNJDataLayout464ii {
-    @Override
-    public final int getChannelCount() {
-        return CHANNEL_COUNT;
-    }
-
-}

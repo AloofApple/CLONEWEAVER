@@ -1,6 +1,0 @@
-public class CoherenceCommunication {
-    public CommunicationChannel getChannel() {
-        return this.chan;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class Calculator {
-            public com.google.protobuf.RpcChannel getChannel() {
-                return channel;
-            }
-
-}

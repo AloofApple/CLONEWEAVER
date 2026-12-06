@@ -1,6 +1,0 @@
-public class Mailstore {
-    public List getChannels() {
-        return channels;
-    }
-
-}

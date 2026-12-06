@@ -1,6 +1,0 @@
-public class ExpandOnWriteCircularBuffer {
-    public boolean isEmpty() {
-        return writeIndex == readIndex;
-    }
-
-}

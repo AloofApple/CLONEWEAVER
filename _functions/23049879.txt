@@ -1,6 +1,0 @@
-public class SshNode {
-    public ChannelSftp getChannel() {
-        return channel;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class MarqueeSelectionTool {
-    protected boolean isViewerImportant(EditPartViewer viewer) {
-        return viewer instanceof GraphicalViewer;
-    }
-
-}

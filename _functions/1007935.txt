@@ -1,6 +1,0 @@
-public class BanlistEvent {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

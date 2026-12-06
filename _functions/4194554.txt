@@ -1,6 +1,0 @@
-public class ForwardingBindingChannel {
-    public byte[] getChannelOpenData() {
-        return channel.getChannelOpenData();
-    }
-
-}

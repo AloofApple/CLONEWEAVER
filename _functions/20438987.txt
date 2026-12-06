@@ -1,6 +1,0 @@
-public class RulerEditPartFactory {
-    public RulerEditPartFactory(GraphicalViewer primaryViewer) {
-        diagramViewer = primaryViewer;
-    }
-
-}

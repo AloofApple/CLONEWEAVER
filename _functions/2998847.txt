@@ -1,6 +1,0 @@
-public class SingletonMessageSenderFactoryImpl {
-    public ChannelManager getChannelManager() {
-        return channelManager;
-    }
-
-}

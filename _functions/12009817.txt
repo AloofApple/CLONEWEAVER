@@ -1,6 +1,0 @@
-public class FakeApplication {
-    public List getChannelsSetsList() {
-        return null;
-    }
-
-}

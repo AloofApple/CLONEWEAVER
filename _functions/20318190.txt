@@ -1,6 +1,0 @@
-public class PersistentDeliveryManager {
-        public MessageManager.Channel getChannel() {
-            return channel;
-        }
-
-}

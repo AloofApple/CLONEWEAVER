@@ -1,6 +1,0 @@
-public class MuxChannel {
-    public ProtocolStack getProtocolStack() {
-        return mux.getChannel().getProtocolStack();
-    }
-
-}

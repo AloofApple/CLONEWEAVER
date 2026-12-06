@@ -1,7 +1,0 @@
-public class ClassProperty {
-    @Override
-    public Class getBaseType() {
-        return reader == null ? writer.getBaseType() : reader.getBaseType();
-    }
-
-}

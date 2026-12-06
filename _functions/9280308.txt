@@ -1,6 +1,0 @@
-public class CandidateAction {
-    public String getChannelSource() {
-        return channelSource;
-    }
-
-}

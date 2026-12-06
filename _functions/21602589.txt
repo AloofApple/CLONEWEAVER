@@ -1,6 +1,0 @@
-public class PutGetStressor {
-        public long totalDuration() {
-            return readDuration + writeDuration;
-        }
-
-}

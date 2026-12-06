@@ -1,6 +1,0 @@
-public class Envelope {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

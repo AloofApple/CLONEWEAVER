@@ -1,6 +1,0 @@
-public class DSSISynthesizer {
-        public int getChannelPressure() {
-            return 0;
-        }
-
-}

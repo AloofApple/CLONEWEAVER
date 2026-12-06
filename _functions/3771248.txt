@@ -1,6 +1,0 @@
-public class MpegInfo {
-    public String getChannelsMode() {
-        return channelsMode;
-    }
-
-}

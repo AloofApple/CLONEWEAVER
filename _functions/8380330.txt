@@ -1,6 +1,0 @@
-public class EmbeddedMetaService {
-    public MetaServiceChannel getChannel() {
-        return channel;
-    }
-
-}

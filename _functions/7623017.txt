@@ -1,6 +1,0 @@
-public class MockChannelChangeProcessor {
-    public int getChannelChangeCount() {
-        return channelChanges.size();
-    }
-
-}

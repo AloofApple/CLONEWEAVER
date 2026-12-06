@@ -1,6 +1,0 @@
-public class SOCMembers {
-    public String getChannel() {
-        return channel;
-    }
-
-}

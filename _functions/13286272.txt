@@ -1,6 +1,0 @@
-public class LogGraphEditor {
-    @Override
-    protected void initializeGraphicalViewer() {
-    }
-
-}

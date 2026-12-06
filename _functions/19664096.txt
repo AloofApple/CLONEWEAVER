@@ -1,6 +1,0 @@
-public class RBNBReader {
-        public String getChannel() {
-            return channel;
-        }
-
-}

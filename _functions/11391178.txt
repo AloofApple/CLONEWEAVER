@@ -1,6 +1,0 @@
-public class ChannelGroup {
-    public Collection<ChannelIF> getAll() {
-        return getChannels();
-    }
-
-}

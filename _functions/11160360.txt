@@ -1,6 +1,0 @@
-public class PositionsTable {
-        public List<MySequencer.Data> getChannelData() {
-            return channelData;
-        }
-
-}

@@ -1,6 +1,0 @@
-public class ForwardingSocketChannel {
-    public byte[] getChannelOpenData() {
-        return channel.getChannelOpenData();
-    }
-
-}

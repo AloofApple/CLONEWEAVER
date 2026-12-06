@@ -1,6 +1,0 @@
-public class NodeMonitor {
-    public List<ChannelMonitor> getChannelMonitors() {
-        return CHANNEL_MONITORS;
-    }
-
-}

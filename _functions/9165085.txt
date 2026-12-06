@@ -1,6 +1,0 @@
-public class RadioTapLayer {
-    public int getChannelFlags() {
-        return channelFlags;
-    }
-
-}

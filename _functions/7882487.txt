@@ -1,6 +1,0 @@
-public class CDSMovie {
-    public String getChannelName() {
-        return channelName;
-    }
-
-}

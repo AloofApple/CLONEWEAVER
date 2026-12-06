@@ -1,6 +1,0 @@
-public class IRCChatPanel {
-    public JaicWainIRCChannel getChannel() {
-        return channel;
-    }
-
-}

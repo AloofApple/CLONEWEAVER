@@ -1,6 +1,0 @@
-public class PubSubMessage {
-    public String getChannelName() {
-        return channel.getName();
-    }
-
-}

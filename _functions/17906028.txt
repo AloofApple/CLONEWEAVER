@@ -1,6 +1,0 @@
-public class IRCWindow {
-    public Channel getChannel() {
-        return getDocument().getChannel();
-    }
-
-}

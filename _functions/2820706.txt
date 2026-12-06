@@ -1,6 +1,0 @@
-public class CustomConsolesPrefsPanel {
-        public List getChannels() {
-            return Collections.unmodifiableList(channels);
-        }
-
-}

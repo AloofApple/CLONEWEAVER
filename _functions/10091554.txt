@@ -1,6 +1,0 @@
-public class AbstractPreferenceAction {
-    protected GraphicalViewer getViewer() {
-        return viewer;
-    }
-
-}

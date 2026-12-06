@@ -1,6 +1,0 @@
-public class ForwardingChannelImpl {
-    public String getChannelType() {
-        return forwardType;
-    }
-
-}

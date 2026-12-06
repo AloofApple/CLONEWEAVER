@@ -1,6 +1,0 @@
-public class SimulHandler {
-    public static String getChannel() {
-        return channel;
-    }
-
-}

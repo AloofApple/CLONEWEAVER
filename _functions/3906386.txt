@@ -1,6 +1,0 @@
-public class SelectEvent {
-    public SelectableChannel getChannel() {
-        return task.getChannel();
-    }
-
-}

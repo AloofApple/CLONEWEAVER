@@ -1,6 +1,0 @@
-public class HomenetHardware {
-    public List<Channel> getChannels() {
-        return this.channels;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class MIDIEvent {
-    public int getChannel() {
-        return message.getChannel();
-    }
-
-}

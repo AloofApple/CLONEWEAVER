@@ -1,6 +1,0 @@
-public class NetworkPackage {
-    public EClass getChannelBehavior() {
-        return channelBehaviorEClass;
-    }
-
-}

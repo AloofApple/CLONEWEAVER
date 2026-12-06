@@ -1,6 +1,0 @@
-public class MessageStatus {
-    public Channel getChannel() {
-        return this.channel;
-    }
-
-}

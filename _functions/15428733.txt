@@ -1,6 +1,0 @@
-public class CCIConnectionSpec {
-    public String getChannelId() {
-        return channelId;
-    }
-
-}

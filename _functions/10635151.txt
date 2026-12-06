@@ -1,6 +1,0 @@
-public class FilterManagerImpl {
-    public ChannelManager getChannelManager() {
-        return channelManager;
-    }
-
-}

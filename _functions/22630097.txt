@@ -1,6 +1,0 @@
-public class ExpeditionOryxUI {
-    public void transferFromExpedition(GoodsCache toCache) {
-        transferFromExpedition(toCache, -1);
-    }
-
-}

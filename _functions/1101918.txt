@@ -1,6 +1,0 @@
-public class FluxLightBuilder {
-    public Vector<FluxChannelMap> getLightChannels() {
-        return shaderBuilder.getChannelBuilder().getChannels();
-    }
-
-}

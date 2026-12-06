@@ -1,7 +1,0 @@
-public class SliceEffect {
-    @Override
-    public int getChannelCount() {
-        return wrapped.getChannelCount();
-    }
-
-}

@@ -1,6 +1,0 @@
-public class AsyncFragmentLoader {
-        public int size() {
-            return write - read;
-        }
-
-}

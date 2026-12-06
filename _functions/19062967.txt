@@ -1,6 +1,0 @@
-public class TMidiChannelTestCase {
-        public int getChannelNumber() {
-            return getChannel();
-        }
-
-}

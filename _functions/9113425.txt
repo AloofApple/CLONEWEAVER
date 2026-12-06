@@ -1,6 +1,0 @@
-public class TcpSocket {
-    public SocketChannel getChannel() {
-        throw new RuntimeException("not implemented");
-    }
-
-}

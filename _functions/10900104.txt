@@ -1,6 +1,0 @@
-public class AbstractProgram {
-    public String getChannelId() {
-        return channelId;
-    }
-
-}

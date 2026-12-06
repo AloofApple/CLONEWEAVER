@@ -1,6 +1,0 @@
-public class TranslatedInputStream {
-        public boolean isReadAvailable() {
-            return (readIndex < writeIndex);
-        }
-
-}

@@ -1,7 +1,0 @@
-public class SSLBenchmarkClient {
-    @Override
-    public ChannelReader getChannelReader() {
-        return channelReader;
-    }
-
-}

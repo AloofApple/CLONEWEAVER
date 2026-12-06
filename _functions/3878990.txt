@@ -1,6 +1,0 @@
-public class MultiTapDelayStereoControls {
-    public int getChannelCount() {
-        return 2;
-    }
-
-}

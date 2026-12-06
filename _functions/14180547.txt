@@ -1,6 +1,0 @@
-public class SoundInputDialog {
-    public int getChannels() {
-        return channels;
-    }
-
-}

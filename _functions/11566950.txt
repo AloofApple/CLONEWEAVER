@@ -1,6 +1,0 @@
-public class EhCacheTest {
-    public String getCacheConcurrencyStrategy() {
-        return "read-write";
-    }
-
-}

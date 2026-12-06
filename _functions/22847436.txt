@@ -1,6 +1,0 @@
-public class ObjectContextQueryAction {
-    protected void runQuery() {
-        this.response = actingContext.getChannel().onQuery(actingContext, query);
-    }
-
-}

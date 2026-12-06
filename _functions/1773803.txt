@@ -1,6 +1,0 @@
-public class CaUpdateCounter {
-    public String getChannelName() {
-        return ch;
-    }
-
-}

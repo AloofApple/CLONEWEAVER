@@ -1,6 +1,0 @@
-public class TransferMoneyModel {
-    public void setTransferFrom(String transferFrom) {
-        this.transferFrom = transferFrom;
-    }
-
-}

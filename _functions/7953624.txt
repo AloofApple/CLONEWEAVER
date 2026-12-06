@@ -1,5 +1,0 @@
-public class ActivityDiagramEditor {
-    protected void createDiagramAction(GraphicalViewer viewer) {
-    }
-
-}

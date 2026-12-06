@@ -1,6 +1,0 @@
-public class COptions {
-    public String getChannel() {
-        return this.channel;
-    }
-
-}

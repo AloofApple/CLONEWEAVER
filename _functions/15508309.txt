@@ -1,6 +1,0 @@
-public class SystemController {
-    public BufferedImage createScreenCapture(Rectangle rect) {
-        return robot.createScreenCapture(rect);
-    }
-
-}

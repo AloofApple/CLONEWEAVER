@@ -1,6 +1,0 @@
-public class Task {
-    public SelectableChannel getChannel() {
-        return state.getChannel();
-    }
-
-}

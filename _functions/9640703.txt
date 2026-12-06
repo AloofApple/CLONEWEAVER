@@ -1,6 +1,0 @@
-public class ChannelChange {
-    public int getChannelId() {
-        return channelId;
-    }
-
-}

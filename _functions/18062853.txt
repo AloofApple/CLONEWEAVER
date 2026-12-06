@@ -1,6 +1,0 @@
-public class ParkAction {
-    public String getChannel() {
-        return channel;
-    }
-
-}

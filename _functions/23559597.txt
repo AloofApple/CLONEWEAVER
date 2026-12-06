@@ -1,6 +1,0 @@
-public class RvResponse {
-    public final int getChannel() {
-        return channel;
-    }
-
-}

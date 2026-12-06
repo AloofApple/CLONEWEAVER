@@ -1,6 +1,0 @@
-public class Transceiver {
-            public short read() {
-                return (short) getChannel();
-            }
-
-}

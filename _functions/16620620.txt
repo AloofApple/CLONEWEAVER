@@ -1,6 +1,0 @@
-public class ChannelServer {
-    public int getChannel() {
-        return channel;
-    }
-
-}

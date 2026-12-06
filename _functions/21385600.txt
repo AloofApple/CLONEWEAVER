@@ -1,6 +1,0 @@
-public class WAVESong {
-    public long[][] getChannels() {
-        return _channels;
-    }
-
-}

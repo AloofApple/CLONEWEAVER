@@ -1,6 +1,0 @@
-public class Channel {
-    public double getChannelNumber() {
-        return channelNumber;
-    }
-
-}

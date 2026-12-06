@@ -1,6 +1,0 @@
-public class ChannelCreatedEvent {
-    public int getChannel() {
-        return channel;
-    }
-
-}

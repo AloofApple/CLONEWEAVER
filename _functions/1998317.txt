@@ -1,6 +1,0 @@
-public class TCPServer2 {
-        public SocketChannel getChannel() {
-            return this.channel;
-        }
-
-}

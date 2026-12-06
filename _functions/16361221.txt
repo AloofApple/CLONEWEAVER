@@ -1,6 +1,0 @@
-public class VolumeMessage {
-    public int getChannel() {
-        return channel;
-    }
-
-}

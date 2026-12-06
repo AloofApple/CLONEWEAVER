@@ -1,6 +1,0 @@
-public class WaveMessage {
-    public int getChannel() {
-        return channel;
-    }
-
-}

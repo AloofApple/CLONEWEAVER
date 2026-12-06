@@ -1,6 +1,0 @@
-public class GgChannelFuture {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

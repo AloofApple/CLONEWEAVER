@@ -1,6 +1,0 @@
-public class BaseCmsAcquisitionHistory {
-    public java.lang.String getChannelUrl() {
-        return channelUrl;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class Trackback {
-    public String getChannelUri() {
-        return channelUri;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class ConnectionInfo {
-    public String getChannelType() {
-        return channelType;
-    }
-
-}

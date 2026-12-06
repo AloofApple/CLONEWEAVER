@@ -1,6 +1,0 @@
-public class ModelDiagramEditor {
-    public ShowInContext getShowInContext() {
-        return new ShowInContext(getEditorInput(), getGraphicalViewer().getSelection());
-    }
-
-}

@@ -1,6 +1,0 @@
-public class YahooVideoSearch {
-        public int getChannels() {
-            return channels;
-        }
-
-}

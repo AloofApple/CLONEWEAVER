@@ -1,6 +1,0 @@
-public class FlowCellChannelParser {
-    public Map getChannelMap() {
-        return channelMap;
-    }
-
-}

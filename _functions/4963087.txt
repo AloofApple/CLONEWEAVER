@@ -1,6 +1,0 @@
-public class JobDataFlow {
-    public ChannelManager getChannelManager() {
-        return channelManager;
-    }
-
-}

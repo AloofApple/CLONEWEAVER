@@ -1,6 +1,0 @@
-public class MediaStore {
-    public String getChannel() {
-        return channel;
-    }
-
-}

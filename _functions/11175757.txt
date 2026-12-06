@@ -1,6 +1,0 @@
-public class DosboxLaunchInfo {
-    public String getInstallPath() {
-        return GameDatabase.getInstallPath(roomData.getChannel());
-    }
-
-}

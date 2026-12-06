@@ -1,6 +1,0 @@
-public class SocketMultiplexer {
-        public WriteThread() {
-            super("Cool RMI write thread");
-        }
-
-}

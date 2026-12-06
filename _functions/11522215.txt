@@ -1,6 +1,0 @@
-public class IndexManager {
-    public void releaseWriteLock() {
-        readWriteLock.writeLock().unlock();
-    }
-
-}

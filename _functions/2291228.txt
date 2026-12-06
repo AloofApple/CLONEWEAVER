@@ -1,6 +1,0 @@
-public class TDirectSynthesizerTestCase {
-        public MidiChannel[] getChannels() {
-            return m_channels;
-        }
-
-}

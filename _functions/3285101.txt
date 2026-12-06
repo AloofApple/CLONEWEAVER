@@ -1,6 +1,0 @@
-public class ScratchPanel {
-    public void scratchBeatUp() {
-        channel.getChannelBeat().scratchBeatUp();
-    }
-
-}

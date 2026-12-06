@@ -1,6 +1,0 @@
-public class GenericPanel {
-    protected ChannelSupport getChannelSupport() {
-        return myChannels;
-    }
-
-}

@@ -1,7 +1,0 @@
-public class SFSServerAdapter {
-        @Override
-        public Channel getChannel(int id) {
-            return channels.get(id);
-        }
-
-}

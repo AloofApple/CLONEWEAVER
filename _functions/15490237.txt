@@ -1,6 +1,0 @@
-public class MidiImportRecord {
-    public int getChannel() {
-        return channel;
-    }
-
-}

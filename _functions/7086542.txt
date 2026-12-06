@@ -1,6 +1,0 @@
-public class Content {
-    public Channel getChannel() {
-        return this._channel;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class InboundEventChannel {
-    public IChannelManager getChannelManager() {
-        return null;
-    }
-
-}

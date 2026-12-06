@@ -1,6 +1,0 @@
-public class FileChannelSpecification54 {
-    public IGenericChannelTemplate getChannelTemplate() throws XAwareException {
-        throw new XAwareException("Unimplemented, instead use getChannelObject()");
-    }
-
-}

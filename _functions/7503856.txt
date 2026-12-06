@@ -1,7 +1,0 @@
-public class SSLBenchmarkClient {
-    @Override
-    public ChannelWriter getChannelWriter() {
-        return channelWriter;
-    }
-
-}

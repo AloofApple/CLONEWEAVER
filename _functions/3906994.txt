@@ -1,7 +1,0 @@
-public class ChannelWrapper {
-    public Channel leaveAll() {
-        getChannel().leaveAll();
-        return this;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class DefaultPlayerStats {
-    public int getChannelMask() {
-        return channelMask;
-    }
-
-}

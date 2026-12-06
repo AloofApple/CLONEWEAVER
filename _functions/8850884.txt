@@ -1,6 +1,0 @@
-public class AudioControlServiceDescriptor {
-    public ChannelFormat getChannelFormat() {
-        return channelFormat;
-    }
-
-}

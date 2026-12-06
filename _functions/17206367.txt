@@ -1,6 +1,0 @@
-public class BasicMidiSynth {
-    public SynthChannel getChannel(int chan) {
-        return synthChannels[chan];
-    }
-
-}

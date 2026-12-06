@@ -1,6 +1,0 @@
-public class TVData {
-    public int getChannelsCount() {
-        return channels.size();
-    }
-
-}

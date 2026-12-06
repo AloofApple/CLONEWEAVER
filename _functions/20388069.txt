@@ -1,6 +1,0 @@
-public class RtpSocketImpl {
-    public DatagramChannel getChannel() {
-        return this.channel;
-    }
-
-}

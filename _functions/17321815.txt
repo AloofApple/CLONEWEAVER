@@ -1,6 +1,0 @@
-public class RBNBExport {
-        public String getChannel() {
-            return channel;
-        }
-
-}

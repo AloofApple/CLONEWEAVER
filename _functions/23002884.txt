@@ -1,6 +1,0 @@
-public class Mixer {
-    public Channel getSubChannel(int index) {
-        return subChannels.getChannel(index);
-    }
-
-}

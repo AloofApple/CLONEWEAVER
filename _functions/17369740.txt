@@ -1,6 +1,0 @@
-public class NettyRpcClient {
-        public ChannelUpstreamHandler getChannelUpstreamHandler() {
-            return new NettyRpcClientChannelUpstreamHandler();
-        }
-
-}

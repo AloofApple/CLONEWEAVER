@@ -1,6 +1,0 @@
-public class EgaChannelManager {
-    public static Properties getChannelProperties() {
-        return channelProperties;
-    }
-
-}

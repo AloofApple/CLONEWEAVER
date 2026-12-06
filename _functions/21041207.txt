@@ -1,6 +1,0 @@
-public class GnuPacket {
-    int numPending() {
-        return writePtr - readPtr;
-    }
-
-}

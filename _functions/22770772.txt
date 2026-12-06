@@ -1,6 +1,0 @@
-public class PropertyFileUrlMap {
-    private long writerCheckInterval() {
-        return writeThreadCheckInterval;
-    }
-
-}

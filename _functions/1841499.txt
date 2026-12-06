@@ -1,6 +1,0 @@
-public class Buffer {
-    public boolean readable() {
-        return write_index > read_index;
-    }
-
-}

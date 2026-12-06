@@ -1,6 +1,0 @@
-public class FullArticlesRSS {
-    public String getChannelLanguage() {
-        return "en-us";
-    }
-
-}

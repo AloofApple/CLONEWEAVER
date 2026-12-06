@@ -1,6 +1,0 @@
-public class Getback {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

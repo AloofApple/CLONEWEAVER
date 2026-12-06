@@ -1,6 +1,0 @@
-public class EcoreDiagramEditor {
-        public DropTargetListener() {
-            super(getDiagramGraphicalViewer(), LocalTransfer.getInstance());
-        }
-
-}

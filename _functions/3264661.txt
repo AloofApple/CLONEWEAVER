@@ -1,6 +1,0 @@
-public class Testsine {
-        public int getChannels() {
-            return 1;
-        }
-
-}

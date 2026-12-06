@@ -1,6 +1,0 @@
-public class ChannelEditor {
-    public File getChannelFile() {
-        return channelFile;
-    }
-
-}

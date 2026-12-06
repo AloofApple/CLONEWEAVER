@@ -1,6 +1,0 @@
-public class GLMEditor {
-    public GraphicalViewer getGraphicalViewer() {
-        return this.mainFrame.getGraphicalViewer();
-    }
-
-}

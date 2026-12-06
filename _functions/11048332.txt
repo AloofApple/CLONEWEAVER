@@ -1,6 +1,0 @@
-public class Backyard {
-    public Channel getChannel(String name) {
-        return channelhandler.getChannel(name);
-    }
-
-}

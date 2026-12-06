@@ -1,6 +1,0 @@
-public class SingleOutputPort {
-    public OutputChannel getChannel(int n) {
-        return channel;
-    }
-
-}

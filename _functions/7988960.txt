@@ -1,6 +1,0 @@
-public class AudioStreamChunk {
-    public long getChannelCount() {
-        return this.channelCount;
-    }
-
-}

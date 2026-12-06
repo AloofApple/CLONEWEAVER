@@ -1,6 +1,0 @@
-public class SNTMeetMeUser {
-    public String getChannel() {
-        return channel;
-    }
-
-}

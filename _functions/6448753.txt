@@ -1,6 +1,0 @@
-public class Driver {
-    public final int getChannel() {
-        return device.getChannel();
-    }
-
-}

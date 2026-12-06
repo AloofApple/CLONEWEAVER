@@ -1,6 +1,0 @@
-public class MachineSnapshotSP {
-    public ChannelSnapshot[] getChannelSnapshotsSP() {
-        return _channelSnapshotsSP;
-    }
-
-}

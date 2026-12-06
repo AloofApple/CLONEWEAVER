@@ -1,6 +1,0 @@
-public class ChannelServiceEP {
-    public List getChannelList() {
-        return service.getChannelList();
-    }
-
-}

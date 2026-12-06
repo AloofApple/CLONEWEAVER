@@ -1,6 +1,0 @@
-public class ChannelBeanMetaData {
-    public String getChannel() {
-        return channel;
-    }
-
-}

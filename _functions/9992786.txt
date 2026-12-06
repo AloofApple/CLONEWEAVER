@@ -1,6 +1,0 @@
-public class NonBlockingEndpoint {
-    final DatagramChannel getChannel() {
-        return channel;
-    }
-
-}

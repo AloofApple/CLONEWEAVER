@@ -1,6 +1,0 @@
-public class ChannelData {
-    public int getChannelNumber() {
-        return _channelNumber;
-    }
-
-}

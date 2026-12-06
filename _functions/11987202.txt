@@ -1,6 +1,0 @@
-public class ServerChannelHouse {
-        protected ChannelMsgListener getChannelMsgListener() {
-            return channelMsgListener;
-        }
-
-}

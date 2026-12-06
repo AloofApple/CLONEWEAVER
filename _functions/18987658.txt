@@ -1,6 +1,0 @@
-public class UCISearchMediatorImpl_Base {
-    protected Channel getChannel() {
-        return channel;
-    }
-
-}

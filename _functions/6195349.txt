@@ -1,6 +1,0 @@
-public class Acceptor {
-    public SelectableChannel getChannel() {
-        return server;
-    }
-
-}

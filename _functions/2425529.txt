@@ -1,6 +1,0 @@
-public class AbstractIcbm {
-    protected final ByteBlock getChannelData() {
-        return channelData;
-    }
-
-}

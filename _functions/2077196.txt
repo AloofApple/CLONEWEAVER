@@ -1,6 +1,0 @@
-public class ContactChannelDisplayBean {
-    public String getChannel() {
-        return contactChannel.getChannel();
-    }
-
-}

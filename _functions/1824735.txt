@@ -1,6 +1,0 @@
-public class DatagramSession {
-    public DatagramChannel getChannel() {
-        return channel;
-    }
-
-}

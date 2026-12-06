@@ -1,6 +1,0 @@
-public class JoinEvent {
-    public final Channel getChannel() {
-        return chan;
-    }
-
-}

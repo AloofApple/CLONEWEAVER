@@ -1,6 +1,0 @@
-public class MRM {
-    public ChannelModel getChannelModel() {
-        return currentChannelModel;
-    }
-
-}

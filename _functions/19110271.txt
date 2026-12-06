@@ -1,6 +1,0 @@
-public class Note {
-    public Integer getChannel() {
-        return channel;
-    }
-
-}

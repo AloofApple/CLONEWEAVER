@@ -1,6 +1,0 @@
-public class HachoirLibrary {
-    public int getChannelNumber() {
-        return -1;
-    }
-
-}

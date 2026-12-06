@@ -1,6 +1,0 @@
-public class AudioFileIn {
-    public int getChannels() {
-        return this.channels;
-    }
-
-}

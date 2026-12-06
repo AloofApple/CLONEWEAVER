@@ -1,6 +1,0 @@
-public class ConfigurationTestImpl {
-    public String getChannelId() {
-        return channelId;
-    }
-
-}

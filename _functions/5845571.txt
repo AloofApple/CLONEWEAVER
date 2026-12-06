@@ -1,6 +1,0 @@
-public class ArrayViewerPV {
-    public Channel getChannel() {
-        return arrayDataPV.getChannel();
-    }
-
-}

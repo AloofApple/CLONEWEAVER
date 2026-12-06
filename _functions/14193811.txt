@@ -1,6 +1,0 @@
-public class ForwardingSocketChannel {
-    public String getChannelType() {
-        return channel.getChannelType();
-    }
-
-}

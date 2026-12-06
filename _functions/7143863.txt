@@ -1,6 +1,0 @@
-public class Track {
-    public int getChannel() {
-        return midiChannel;
-    }
-
-}

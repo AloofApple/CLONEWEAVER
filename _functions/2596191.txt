@@ -1,6 +1,0 @@
-public class AsteriskDiagramEditor {
-        protected Control getEditor() {
-            return getGraphicalViewer().getControl();
-        }
-
-}

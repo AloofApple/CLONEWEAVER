@@ -1,6 +1,0 @@
-public class ServiceAck {
-    public final short getChannelID() {
-        return channelid;
-    }
-
-}

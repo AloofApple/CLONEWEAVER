@@ -1,6 +1,0 @@
-public class Referral {
-    public String getCachePolicy() {
-        return "nonstrict-read-write";
-    }
-
-}

@@ -1,6 +1,0 @@
-public class CancelEvent {
-    public SelectableChannel getChannel() {
-        return event.getChannel();
-    }
-
-}

@@ -1,6 +1,0 @@
-public class SshMsgChannelData {
-    public long getChannelDataLength() {
-        return channelData.length;
-    }
-
-}

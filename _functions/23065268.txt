@@ -1,9 +1,0 @@
-public class VorbisDecoder {
-    public int getChannels() {
-        if (hasReadHeaders()) {
-            return audioFormat.getChannels();
-        }
-        return 2;
-    }
-
-}

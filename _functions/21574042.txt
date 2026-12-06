@@ -1,6 +1,0 @@
-public class RssFeed {
-    public String getChannelTitle() {
-        return "Woko feed - " + title + " (" + type + ")";
-    }
-
-}

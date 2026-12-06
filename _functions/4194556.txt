@@ -1,6 +1,0 @@
-public class ForwardingBindingChannel {
-    public String getChannelType() {
-        return channel.getChannelType();
-    }
-
-}

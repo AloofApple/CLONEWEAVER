@@ -1,6 +1,0 @@
-public class ChannelTouchEvent {
-    public ChannelTouch getChannelTouch() {
-        return channelTouch;
-    }
-
-}

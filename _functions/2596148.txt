@@ -1,7 +1,0 @@
-public class AsteriskDiagramEditor {
-    @Override
-    protected void configureGraphicalViewer() {
-        super.configureGraphicalViewer();
-    }
-
-}

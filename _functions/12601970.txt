@@ -1,6 +1,0 @@
-public class Ugc {
-    public String getChannel() {
-        return channel;
-    }
-
-}

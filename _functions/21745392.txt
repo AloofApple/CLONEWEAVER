@@ -1,6 +1,0 @@
-public class StartCommand {
-    public String getChannel() {
-        return channel;
-    }
-
-}

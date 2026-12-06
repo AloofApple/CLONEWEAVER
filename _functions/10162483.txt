@@ -1,7 +1,0 @@
-public class GraphicalEditorWithPaletteAndTray {
-    @Override
-    public void setFocus() {
-        getGraphicalViewer().getControl().setFocus();
-    }
-
-}

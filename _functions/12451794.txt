@@ -1,6 +1,0 @@
-public class JobScheduler {
-    public ChannelMapper getChannelMapper() {
-        return channelMapper;
-    }
-
-}

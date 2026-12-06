@@ -1,6 +1,0 @@
-public class ConnectionDTO {
-    public List<String> getChannels() {
-        return channels;
-    }
-
-}

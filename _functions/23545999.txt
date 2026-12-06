@@ -1,6 +1,0 @@
-public class AbstractHardwareData {
-    public Integer getChannel() {
-        return channel;
-    }
-
-}

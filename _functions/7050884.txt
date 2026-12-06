@@ -1,6 +1,0 @@
-public class TDirectSynthesizer {
-    private MidiChannel getChannel(int nChannel) {
-        return getChannels()[nChannel];
-    }
-
-}

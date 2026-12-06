@@ -1,7 +1,0 @@
-public class AbiChromatogramBuilder {
-        @Override
-        public List<Nucleotide> getChannelOrder() {
-            return channelOrder;
-        }
-
-}

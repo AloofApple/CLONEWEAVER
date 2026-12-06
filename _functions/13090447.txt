@@ -1,6 +1,0 @@
-public class UIHandler {
-    public Hashtable getChannels() {
-        return channels;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class SourceECG {
-    public String[] getChannelNames() {
-        return channelNames;
-    }
-
-}

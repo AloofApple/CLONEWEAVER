@@ -1,6 +1,0 @@
-public class JoinCommand {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

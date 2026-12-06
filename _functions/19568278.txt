@@ -1,6 +1,0 @@
-public class GEFWorkbenchUtilities {
-    public static EditDomain getEditDomain(GraphicalViewer viewer) {
-        return viewer.getEditDomain();
-    }
-
-}

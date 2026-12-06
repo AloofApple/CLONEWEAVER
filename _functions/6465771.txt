@@ -1,6 +1,0 @@
-public class PalindromeCheckerTest {
-    public void testReverse() {
-        assertEquals("dog", PalindromeChecker.reverse("god"));
-    }
-
-}

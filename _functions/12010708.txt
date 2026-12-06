@@ -1,7 +1,0 @@
-public class GraphicalView {
-    protected void hookGraphicalViewer() {
-        getSelectionSynchronizer().addViewer(getGraphicalViewer());
-        getSite().setSelectionProvider(getGraphicalViewer());
-    }
-
-}

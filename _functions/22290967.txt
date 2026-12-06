@@ -1,6 +1,0 @@
-public class LoggerSession {
-    public ChannelGroup getChannelGroup() {
-        return _group;
-    }
-
-}

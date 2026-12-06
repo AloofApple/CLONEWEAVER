@@ -1,6 +1,0 @@
-public class MagnetPowerSupply {
-    public ChannelSuite getChannelSuite() {
-        return channelSuite;
-    }
-
-}

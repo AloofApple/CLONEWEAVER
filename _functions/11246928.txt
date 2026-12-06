@@ -1,6 +1,0 @@
-public class ServiceCall {
-    public String[] getChannelIDs() {
-        return channelIDs;
-    }
-
-}

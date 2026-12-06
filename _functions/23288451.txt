@@ -1,8 +1,0 @@
-public class PlcDomainsLookupService {
-    @Create
-    public void transferFromCacheToMap() throws PlcException {
-        transferClassesLookup();
-        transferClassesDiscreetDomains();
-    }
-
-}

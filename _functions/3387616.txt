@@ -1,7 +1,0 @@
-public class KnobElement {
-    @Override
-    public String toString() {
-        return getChannelString();
-    }
-
-}

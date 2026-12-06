@@ -1,6 +1,0 @@
-public class ClientState {
-    public Enumeration getChannels() {
-        return channels.elements();
-    }
-
-}

@@ -1,6 +1,0 @@
-public class ISDN_Setup {
-    public byte getChannel() {
-        return channel;
-    }
-
-}

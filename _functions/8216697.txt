@@ -1,6 +1,0 @@
-public class ChatPanel {
-        public ChatChannel getChannel() {
-            return ChatChannel.getChannel(channelID);
-        }
-
-}

@@ -1,8 +1,0 @@
-public class GanttchartEditor {
-    @Override
-    protected void initializeGraphicalViewer() {
-        GraphicalViewer viewer = getGraphicalViewer();
-        viewer.setContents(getProjectGridViewer());
-    }
-
-}

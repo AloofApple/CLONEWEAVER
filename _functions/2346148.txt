@@ -1,6 +1,0 @@
-public class NotonchannelError {
-    public static String getChannel(IRCMessage msg) {
-        return (String) msg.getArgs().elementAt(0);
-    }
-
-}

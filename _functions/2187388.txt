@@ -1,6 +1,0 @@
-public class ServiceDescription {
-    public ChannelUseDescriptionCollection getChannelUses() {
-        return channelUses;
-    }
-
-}

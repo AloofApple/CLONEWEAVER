@@ -1,6 +1,0 @@
-public class MessageContextImpl {
-    public String getChannel() {
-        return channel;
-    }
-
-}

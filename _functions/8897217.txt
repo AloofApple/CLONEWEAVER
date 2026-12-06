@@ -1,6 +1,0 @@
-public class JKadDatagramSocket {
-    public DatagramChannel getChannel() {
-        return socket.getChannel();
-    }
-
-}

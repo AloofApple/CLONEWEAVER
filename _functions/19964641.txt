@@ -1,6 +1,0 @@
-public class Channel {
-    public List<ModeAdjustment> getChannelModes() {
-        return new ArrayList<ModeAdjustment>(channelModes);
-    }
-
-}

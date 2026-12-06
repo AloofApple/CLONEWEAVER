@@ -1,6 +1,0 @@
-public class ItemsCountAttributes {
-    public String getChannel() {
-        return channel;
-    }
-
-}

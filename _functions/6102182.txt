@@ -1,6 +1,0 @@
-public class TimingCenter {
-    public ChannelSuite getChannelSuite() {
-        return _channelSuite;
-    }
-
-}

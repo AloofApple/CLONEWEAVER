@@ -1,6 +1,0 @@
-public class XMLTVGrabberThreadPool {
-    public List<Channel> getChannels() {
-        return channels;
-    }
-
-}

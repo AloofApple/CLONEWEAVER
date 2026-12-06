@@ -1,8 +1,0 @@
-public class SoftChannel {
-    public int getChannelPressure() {
-        synchronized (control_mutex) {
-            return channelpressure;
-        }
-    }
-
-}

@@ -1,6 +1,0 @@
-public class MapleClient {
-    public int getChannel() {
-        return channel;
-    }
-
-}

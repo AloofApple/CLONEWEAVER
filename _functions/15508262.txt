@@ -1,6 +1,0 @@
-public class JNerveConfiguration {
-    public String getChannelsFilePath() {
-        return channelsFilePath;
-    }
-
-}

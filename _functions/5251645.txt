@@ -1,6 +1,0 @@
-public class MeetMeUserImpl {
-    public AsteriskChannelImpl getChannel() {
-        return channel;
-    }
-
-}

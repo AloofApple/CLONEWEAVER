@@ -1,6 +1,0 @@
-public class BpmViewerPV {
-    public String getChannelName() {
-        return arrayDataPV.getChannelName();
-    }
-
-}

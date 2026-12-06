@@ -1,6 +1,0 @@
-public class Handshake {
-    public SelectableChannel getChannel() {
-        return channel;
-    }
-
-}

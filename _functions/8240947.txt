@@ -1,6 +1,0 @@
-public class LogCenter {
-    public String getChannel() {
-        return m_csChannel;
-    }
-
-}

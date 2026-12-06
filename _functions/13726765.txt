@@ -1,6 +1,0 @@
-public class SetupHelper {
-    public String getReadwriteUrl() {
-        return readwriteUrl;
-    }
-
-}

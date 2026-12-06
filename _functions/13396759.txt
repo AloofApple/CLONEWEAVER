@@ -1,6 +1,0 @@
-public class Channel {
-    public String getChannelId() {
-        return channelId;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class FiledState {
-    public void commit() {
-        writeThread.trigger();
-    }
-
-}

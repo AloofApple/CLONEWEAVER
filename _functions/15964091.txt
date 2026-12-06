@@ -1,6 +1,0 @@
-public class NLGlobalDialog {
-    public int getChannel() {
-        return channelList.getSelectedIndex();
-    }
-
-}

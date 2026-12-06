@@ -1,6 +1,0 @@
-public class StereoInConnection {
-    public ChannelFormat getChannelFormat() {
-        return ChannelFormat.STEREO;
-    }
-
-}

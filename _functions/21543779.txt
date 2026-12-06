@@ -1,7 +1,0 @@
-public class ChannelBufferGroup {
-    @Override
-    public ChannelWrapper[] getChannelWrappers() {
-        return _channelWrappers;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class Airing {
-    public String getChannel() throws Exception {
-        return getChannelNum() + "-" + getChannelName();
-    }
-
-}

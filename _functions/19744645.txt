@@ -1,6 +1,0 @@
-public class LLVersionInfo {
-    public String getChannelName() {
-        return ChannelName;
-    }
-
-}

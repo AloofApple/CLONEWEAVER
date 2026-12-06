@@ -1,6 +1,0 @@
-public class SshMsgChannelOpen {
-    public byte[] getChannelData() {
-        return channelData;
-    }
-
-}

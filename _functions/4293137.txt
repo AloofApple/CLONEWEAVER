@@ -1,6 +1,0 @@
-public class BattleNetUserPresenceFilter {
-    public BattleNetChannel getChannel() {
-        return channel.getObject();
-    }
-
-}

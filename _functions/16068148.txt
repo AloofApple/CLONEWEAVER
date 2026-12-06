@@ -1,6 +1,0 @@
-public class LobbyWindow {
-                public void run() {
-                    new GameWindow(settings, players, reader, writer);
-                }
-
-}

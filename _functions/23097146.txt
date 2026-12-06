@@ -1,6 +1,0 @@
-public class AgiExecEvent {
-    public String getChannel() {
-        return channel;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class BaseContent {
-    public com.bocoon.entity.cms.main.Channel getChannel() {
-        return channel;
-    }
-
-}

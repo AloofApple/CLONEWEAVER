@@ -1,6 +1,0 @@
-public class DatagramSocketAdaptor {
-    public DatagramChannel getChannel() {
-        return dc;
-    }
-
-}

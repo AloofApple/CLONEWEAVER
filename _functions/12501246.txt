@@ -1,6 +1,0 @@
-public class Show {
-    public Levels getChannelInputs() {
-        return channelInputs;
-    }
-
-}

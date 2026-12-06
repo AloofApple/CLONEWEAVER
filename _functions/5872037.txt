@@ -1,6 +1,0 @@
-public class RssParser {
-    public Channel getChannel() {
-        return (this.channel);
-    }
-
-}

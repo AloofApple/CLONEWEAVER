@@ -1,6 +1,0 @@
-public class _ComponentRating {
-    public String getWriteUp() {
-        return (String) readProperty("writeUp");
-    }
-
-}

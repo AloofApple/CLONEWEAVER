@@ -1,6 +1,0 @@
-public class TextFormatPanel {
-    public int getChannelID() {
-        return channelID;
-    }
-
-}

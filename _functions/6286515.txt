@@ -1,6 +1,0 @@
-public class HuabaoChannel {
-    public String getChannelUrl() {
-        return this.channelUrl;
-    }
-
-}

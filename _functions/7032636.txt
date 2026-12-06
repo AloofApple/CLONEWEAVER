@@ -1,6 +1,0 @@
-public class AbstractFilter {
-    public String getChannelName() {
-        return this.channelName;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class Flap {
-    public int getChannelId() {
-        return channelId.getValue();
-    }
-
-}

@@ -1,6 +1,0 @@
-public class SampleRateConversionProvider {
-        public int getChannels() {
-            return getFormat().getChannels();
-        }
-
-}

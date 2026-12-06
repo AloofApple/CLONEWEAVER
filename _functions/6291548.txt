@@ -1,6 +1,0 @@
-public class EEGParser {
-    public String getChannel() {
-        return channel;
-    }
-
-}

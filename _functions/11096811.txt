@@ -1,6 +1,0 @@
-public class ConnectionChannelConfig {
-    public String getChannelname() {
-        return channelname;
-    }
-
-}

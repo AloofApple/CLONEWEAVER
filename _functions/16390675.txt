@@ -1,6 +1,0 @@
-public class MessageChannel {
-    public String getChannelName() {
-        return channelName;
-    }
-
-}

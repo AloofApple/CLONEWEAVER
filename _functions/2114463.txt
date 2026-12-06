@@ -1,6 +1,0 @@
-public class SubsystemChannel {
-    public byte[] getChannelOpenData() {
-        return null;
-    }
-
-}

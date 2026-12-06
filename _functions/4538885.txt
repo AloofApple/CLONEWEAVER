@@ -1,6 +1,0 @@
-public class TGChannelItem {
-    public TGChannel getChannel() {
-        return this.channel;
-    }
-
-}

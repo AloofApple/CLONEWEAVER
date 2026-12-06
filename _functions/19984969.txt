@@ -1,6 +1,0 @@
-public class DistributedTree {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

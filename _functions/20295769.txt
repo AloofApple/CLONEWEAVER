@@ -1,6 +1,0 @@
-public class NeonSingleStringData {
-    public static String[] getChannels() {
-        return CHANNEL_LIST;
-    }
-
-}

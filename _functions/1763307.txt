@@ -1,6 +1,0 @@
-public class SipNotifyAction {
-    public String getChannel() {
-        return channel;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class EChnlMsg {
-    public String getChannelName() {
-        return channelName;
-    }
-
-}

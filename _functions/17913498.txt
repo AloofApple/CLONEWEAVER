@@ -1,6 +1,0 @@
-public class JmxServiceComponent {
-    public List<MessageAlertChannel> getChannels() {
-        return channels;
-    }
-
-}

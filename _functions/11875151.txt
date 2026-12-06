@@ -1,6 +1,0 @@
-public class FirstLineFilter {
-    public char[] getChannelPrefixes() {
-        return _channelPrefixes;
-    }
-
-}

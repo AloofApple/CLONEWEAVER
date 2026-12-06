@@ -1,6 +1,0 @@
-public class ByteRasterLayer {
-    public int getChannelsCount() {
-        return 1;
-    }
-
-}

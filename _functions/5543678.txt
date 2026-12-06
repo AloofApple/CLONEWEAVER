@@ -1,6 +1,0 @@
-public class DataWriter {
-    public DataWriter(XMLReader xmlreader, Writer writer) {
-        super(xmlreader, writer);
-    }
-
-}

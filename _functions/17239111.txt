@@ -1,7 +1,0 @@
-public class MumbleUser {
-    @XmlElement(name = "channel")
-    public int getChannel() {
-        return channel;
-    }
-
-}

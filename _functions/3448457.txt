@@ -1,6 +1,0 @@
-public class MonitoredArrayPV {
-    public String getChannelName() {
-        return mpv.getChannelName();
-    }
-
-}

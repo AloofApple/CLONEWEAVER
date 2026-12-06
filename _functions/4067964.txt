@@ -1,6 +1,0 @@
-public class Rdf {
-    public List<RdfChannel> getChannels() {
-        return channels;
-    }
-
-}

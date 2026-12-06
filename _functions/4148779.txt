@@ -1,6 +1,0 @@
-public class HuabaoChannelGetRequest {
-    public Long getChannelId() {
-        return this.channelId;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class UserThumb {
-    public String getCachePolicy() {
-        return "nonstrict-read-write";
-    }
-
-}

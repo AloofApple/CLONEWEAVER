@@ -1,6 +1,0 @@
-public class Connection {
-    protected SocketChannel getChannel() {
-        return channel;
-    }
-
-}

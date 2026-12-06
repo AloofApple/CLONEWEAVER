@@ -1,6 +1,0 @@
-public class RupereChatUser {
-    public int getChannelId() {
-        return channelId;
-    }
-
-}

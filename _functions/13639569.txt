@@ -1,6 +1,0 @@
-public class ChannelListRequest {
-    public List getChannelList() {
-        return list;
-    }
-
-}

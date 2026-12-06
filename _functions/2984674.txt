@@ -1,6 +1,0 @@
-public class SysOpsChange {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

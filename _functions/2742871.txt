@@ -1,6 +1,0 @@
-public class MetaLinkBclDongleOperationsCleaned {
-    public int getChannel() {
-        return channel;
-    }
-
-}

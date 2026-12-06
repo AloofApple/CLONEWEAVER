@@ -1,6 +1,0 @@
-public class UserNotInChannelError {
-    public String getChannel() {
-        return channel;
-    }
-
-}

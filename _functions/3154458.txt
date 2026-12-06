@@ -1,6 +1,0 @@
-public class ContentProcessor {
-    public ChannelIF getChannel() {
-        return channel;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class ChannelledSynthControls {
-    public SynthChannelControls getChannelControls(int chan) {
-        return channelControls[chan];
-    }
-
-}

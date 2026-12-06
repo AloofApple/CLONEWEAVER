@@ -1,6 +1,0 @@
-public class NotificationBus {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

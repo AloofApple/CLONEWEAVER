@@ -1,6 +1,0 @@
-public class PluginWrapper {
-    public String getChannel() {
-        return room;
-    }
-
-}

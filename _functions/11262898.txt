@@ -1,6 +1,0 @@
-public class ReceiptGenerator {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

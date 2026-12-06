@@ -1,6 +1,0 @@
-public class AChannelPlotter {
-    public AChannel getChannelModel() {
-        return (AChannel) model;
-    }
-
-}

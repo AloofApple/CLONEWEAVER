@@ -1,6 +1,0 @@
-public class BaseTiffReader {
-    private String getChannelName(int i) {
-        return null;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class SftpSessionImpl {
-    public ChannelSftp getChannelSftp() {
-        return channelSftp;
-    }
-
-}

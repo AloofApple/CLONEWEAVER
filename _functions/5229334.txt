@@ -1,6 +1,0 @@
-public class Tune {
-    public int getChannel() {
-        return this.channel;
-    }
-
-}

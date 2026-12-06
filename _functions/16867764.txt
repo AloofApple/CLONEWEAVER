@@ -1,6 +1,0 @@
-public class CFlowGraphicalEditor {
-    @Override
-    protected void initializeGraphicalViewer() {
-    }
-
-}

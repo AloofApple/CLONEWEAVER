@@ -1,6 +1,0 @@
-public class DataLoaderContext {
-    public String getChannelId() {
-        return channelId;
-    }
-
-}

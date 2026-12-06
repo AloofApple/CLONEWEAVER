@@ -1,6 +1,0 @@
-public class FunctionalTestCase {
-    public String getCacheConcurrencyStrategy() {
-        return "nonstrict-read-write";
-    }
-
-}

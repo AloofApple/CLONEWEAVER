@@ -1,6 +1,0 @@
-public class Rss2 {
-    public List<Channel> getChannels() {
-        return channels;
-    }
-
-}

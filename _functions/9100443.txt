@@ -1,7 +1,0 @@
-public class OpenALMemoryAudioPlayer {
-    @Override
-    public int getChannels() {
-        return getBuffer().getChannels();
-    }
-
-}

@@ -1,6 +1,0 @@
-public class Wire {
-    public int getChannel() {
-        return channel;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class ConnectionHandler {
-    public boolean isDisconnected() {
-        return !getChannel().isConnected();
-    }
-
-}

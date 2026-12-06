@@ -1,8 +1,0 @@
-public class IndexerManagerImpl {
-    public void destroy() throws Exception {
-        if (writerThread != null) {
-            writerThread.stopExecution();
-        }
-    }
-
-}

@@ -1,6 +1,0 @@
-public class PortSampleLine {
-    public final SampleLine getChannelLine() {
-        return channelLine;
-    }
-
-}

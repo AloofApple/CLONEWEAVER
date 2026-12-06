@@ -1,6 +1,0 @@
-public class ContextLoaderListener {
-    public FCGIConnectionFactory getChannelName() {
-        return channelName;
-    }
-
-}

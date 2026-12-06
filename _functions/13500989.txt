@@ -1,6 +1,0 @@
-public class TurbineSrcConfig {
-    public Vector<String> getChannelNames() {
-        return channelNames;
-    }
-
-}

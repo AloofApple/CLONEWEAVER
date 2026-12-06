@@ -1,6 +1,0 @@
-public class Client {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

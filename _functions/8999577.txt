@@ -1,6 +1,0 @@
-public class SleepPartDTO {
-    public String getChannel() {
-        return channel;
-    }
-
-}

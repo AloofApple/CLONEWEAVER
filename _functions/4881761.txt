@@ -1,6 +1,0 @@
-public class BioAssay_package {
-    public Channel_list getChannel_list() {
-        return channel_list;
-    }
-
-}

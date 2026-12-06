@@ -1,6 +1,0 @@
-public class NewsItem {
-    public String getChannelUrl() {
-        return channelUrl;
-    }
-
-}

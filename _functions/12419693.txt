@@ -1,6 +1,0 @@
-public class AbstractDiagramEditor {
-    public void removeSelectionChangedListener(ISelectionChangedListener listener) {
-        this.getGraphicalViewer().removeSelectionChangedListener(listener);
-    }
-
-}

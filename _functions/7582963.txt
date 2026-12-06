@@ -1,6 +1,0 @@
-public class MP4Atom {
-    public int getChannelCount() {
-        return channelCount;
-    }
-
-}

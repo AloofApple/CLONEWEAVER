@@ -1,6 +1,0 @@
-public class ChannelSource {
-    public Integer getChannelSourceId() {
-        return this.channelSourceId;
-    }
-
-}

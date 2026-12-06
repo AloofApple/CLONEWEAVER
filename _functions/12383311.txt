@@ -1,6 +1,0 @@
-public class MessageMSGStub {
-    public Channel getChannel() {
-        throw new UnsupportedOperationException();
-    }
-
-}

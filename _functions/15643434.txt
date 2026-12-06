@@ -1,6 +1,0 @@
-public class TopicEventImpl {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

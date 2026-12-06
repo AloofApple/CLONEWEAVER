@@ -1,6 +1,0 @@
-public class GMChannelSettingsHandler {
-    public TGChannelSettingsDialog getChannelSettingsDialog() {
-        return new GMChannelSettingsDialog();
-    }
-
-}

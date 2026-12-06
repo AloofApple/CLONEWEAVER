@@ -1,6 +1,0 @@
-public class JSAudio {
-    protected int getChannelNumber() {
-        return myChannels;
-    }
-
-}

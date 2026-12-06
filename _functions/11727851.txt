@@ -1,6 +1,0 @@
-public class SessionChannelServer {
-    public String getChannelType() {
-        return SESSION_CHANNEL_TYPE;
-    }
-
-}

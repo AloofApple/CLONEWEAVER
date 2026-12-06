@@ -1,6 +1,0 @@
-public class DataPacket {
-    public Vector<String> getChannelNameVec() {
-        return channelNameVec;
-    }
-
-}

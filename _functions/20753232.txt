@@ -1,6 +1,0 @@
-public class Symbiosis {
-    public static ChannelManager getChannelManager() {
-        return channelManager;
-    }
-
-}

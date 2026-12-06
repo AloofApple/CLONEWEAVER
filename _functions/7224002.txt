@@ -1,6 +1,0 @@
-public class Fifo_boolean {
-    public String toString() {
-        return write + "/" + read;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class AVFeed {
-    public String getChannel() {
-        return channel;
-    }
-
-}

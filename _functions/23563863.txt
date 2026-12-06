@@ -1,6 +1,0 @@
-public class TVListService {
-    public List getChannels() throws PersistenceException {
-        return channelDAO.getAll();
-    }
-
-}

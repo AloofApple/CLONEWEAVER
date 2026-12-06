@@ -1,6 +1,0 @@
-public class ConsoleMessage {
-    public String getChannel() {
-        return "#console";
-    }
-
-}

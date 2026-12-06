@@ -1,7 +1,0 @@
-public class SocketSessionHandler {
-    @Override
-    SocketChannel getChannel() {
-        return stub.getChannel();
-    }
-
-}

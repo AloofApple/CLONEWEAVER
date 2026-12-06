@@ -1,6 +1,0 @@
-public class GnuPacket {
-    void reset() {
-        readPtr = writePtr = 0;
-    }
-
-}

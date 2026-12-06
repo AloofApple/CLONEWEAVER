@@ -1,6 +1,0 @@
-public class HtmlReport {
-    void writeThreadsDump() throws IOException {
-        htmlCoreReport.writeThreadsDump();
-    }
-
-}

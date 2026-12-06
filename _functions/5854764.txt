@@ -1,6 +1,0 @@
-public class LightController {
-            public Channel[] getChannelsForCue() {
-                return model.getChannelsForCue();
-            }
-
-}

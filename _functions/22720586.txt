@@ -1,6 +1,0 @@
-public class BusControls {
-    public ChannelFormat getChannelFormat() {
-        return channelFormat;
-    }
-
-}

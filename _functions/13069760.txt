@@ -1,6 +1,0 @@
-public class DelayEvent {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

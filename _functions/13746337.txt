@@ -1,6 +1,0 @@
-public class TraceItem {
-    public TraceChannel getChannel() {
-        return channel_;
-    }
-
-}

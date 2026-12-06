@@ -1,6 +1,0 @@
-public class FilterPanel {
-    public ChannelBeat getChannelBeat() {
-        return channelBeat;
-    }
-
-}

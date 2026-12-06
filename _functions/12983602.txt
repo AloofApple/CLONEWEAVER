@@ -1,6 +1,0 @@
-public class Supply {
-    public Set<Channel> getChannels() {
-        return channels;
-    }
-
-}

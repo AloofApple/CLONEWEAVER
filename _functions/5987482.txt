@@ -1,6 +1,0 @@
-public class IdObject {
-    public String getChannelId() {
-        return channelId;
-    }
-
-}

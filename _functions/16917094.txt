@@ -1,6 +1,0 @@
-public class ContactPanel {
-        public Channel getChannel() {
-            return channel;
-        }
-
-}

@@ -1,6 +1,0 @@
-public class AbstractMonitorEvent {
-    public String getChannel() {
-        return channel;
-    }
-
-}

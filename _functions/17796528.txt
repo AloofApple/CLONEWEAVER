@@ -1,6 +1,0 @@
-public class DSTempRefManageTag {
-    public String getChannelPath() {
-        return channelPath;
-    }
-
-}

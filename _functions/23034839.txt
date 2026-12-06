@@ -1,6 +1,0 @@
-public class ClientReactor {
-    public Channel getChannel() {
-        return handler.getSocketChannel();
-    }
-
-}

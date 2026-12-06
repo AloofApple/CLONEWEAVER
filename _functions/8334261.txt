@@ -1,6 +1,0 @@
-public class ModulationMessage {
-    public int getChannel() {
-        return channel;
-    }
-
-}

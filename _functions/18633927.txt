@@ -1,6 +1,0 @@
-public class AsteriskPbxService {
-        private String getApplicationData() {
-            return getApplicationServerRoot() + callParameters.getChannelApplet().getChannelAppletLocation().getStringRepresentation();
-        }
-
-}

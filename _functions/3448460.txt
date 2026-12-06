@@ -1,6 +1,0 @@
-public class MonitoredArrayPV {
-    public Channel getChannel() {
-        return mpv.getChannel();
-    }
-
-}

@@ -1,6 +1,0 @@
-public class SSHChannel {
-    private SocketChannel getChannel() {
-        return this.getClient().getConnection().getChannel();
-    }
-
-}

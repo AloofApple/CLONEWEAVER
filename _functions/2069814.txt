@@ -1,6 +1,0 @@
-public class SensorPhy {
-    public Port getChannelPort() {
-        return channelPort;
-    }
-
-}

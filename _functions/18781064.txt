@@ -1,6 +1,0 @@
-public class ContractPage {
-    protected GraphicalViewer getGraphicalViewer() {
-        return viewer;
-    }
-
-}

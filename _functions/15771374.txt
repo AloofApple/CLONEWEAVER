@@ -1,6 +1,0 @@
-public class ExpeditionConsoleUI {
-    public void transferFromExpedition(GoodsCache ship) {
-        transferFromExpedition(ship, -1);
-    }
-
-}

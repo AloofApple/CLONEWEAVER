@@ -1,6 +1,0 @@
-public class KeyBoard {
-    public int getChannel() {
-        return channel;
-    }
-
-}

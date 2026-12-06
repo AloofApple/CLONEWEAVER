@@ -1,6 +1,0 @@
-public class PlayerJoined {
-    public int getChannelId() {
-        return channelId;
-    }
-
-}

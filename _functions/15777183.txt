@@ -1,6 +1,0 @@
-public class SshNode {
-    public ChannelSftp getChannel() throws JSchException {
-        return root.getChannelFtp();
-    }
-
-}

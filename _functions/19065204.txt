@@ -1,6 +1,0 @@
-public class ProgramChangeMessage {
-    public int getChannel() {
-        return channel;
-    }
-
-}

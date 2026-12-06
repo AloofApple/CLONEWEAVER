@@ -1,6 +1,0 @@
-public class GameAccountFilter {
-    public String getChannelWebServiceUID() {
-        return channelWebServiceUID;
-    }
-
-}

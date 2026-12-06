@@ -1,6 +1,0 @@
-public class JSASoundManager {
-    public int getSeChannels() {
-        return sePlayer.getChannels();
-    }
-
-}

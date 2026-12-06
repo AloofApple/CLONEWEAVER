@@ -1,6 +1,0 @@
-public class WSRPWindowChannelURL {
-    public ChannelState getWindowState() {
-        return PortletAppEngineUtils.getChannelState(_portletURLImpl.getWindowState());
-    }
-
-}

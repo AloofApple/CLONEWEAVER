@@ -1,6 +1,0 @@
-public class Formatter {
-    public InkChannel getChannel() {
-        return c;
-    }
-
-}

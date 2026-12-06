@@ -1,6 +1,0 @@
-public class MixerSpec {
-    public int getChannels() {
-        return this.channels;
-    }
-
-}

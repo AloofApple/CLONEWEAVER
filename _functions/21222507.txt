@@ -1,6 +1,0 @@
-public class PortDefinition {
-    public String getChannelName() {
-        return channelName;
-    }
-
-}

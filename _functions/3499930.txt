@@ -1,6 +1,0 @@
-public class ThreadSafetyTest {
-        public IndexerThread(IndexWriter writer) {
-            this.writer = writer;
-        }
-
-}

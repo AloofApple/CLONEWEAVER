@@ -1,6 +1,0 @@
-public class Reader {
-    public SocketChannel getChannel() {
-        return task.getSocket();
-    }
-
-}

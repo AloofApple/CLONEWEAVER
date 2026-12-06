@@ -1,6 +1,0 @@
-public class Environment {
-    public static boolean isOpenPathSupported() {
-        return Desktop.isDesktopSupported();
-    }
-
-}

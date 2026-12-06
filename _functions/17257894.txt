@@ -1,6 +1,0 @@
-public class CamelMediationEndpoint {
-    public String getChannelRef() {
-        return channelRef;
-    }
-
-}

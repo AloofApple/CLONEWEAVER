@@ -1,6 +1,0 @@
-public class SocketInterestReadAdapter {
-    ReadableByteChannel getChannel() {
-        return channel;
-    }
-
-}

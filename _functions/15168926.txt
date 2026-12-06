@@ -1,6 +1,0 @@
-public class Server {
-    public List<String> getChannels() {
-        return channels;
-    }
-
-}

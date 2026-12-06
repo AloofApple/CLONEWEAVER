@@ -1,6 +1,0 @@
-public class Krb5Context {
-    final ChannelBinding getChannelBinding() {
-        return channelBinding;
-    }
-
-}

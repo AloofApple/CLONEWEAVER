@@ -1,6 +1,0 @@
-public class PVTreeNode {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

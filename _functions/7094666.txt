@@ -1,6 +1,0 @@
-public class UserOnChannelError {
-    public String getChannel() {
-        return channel;
-    }
-
-}

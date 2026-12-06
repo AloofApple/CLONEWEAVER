@@ -1,6 +1,0 @@
-public class WavInputStream {
-    public int getChannelCount() {
-        return numChannels;
-    }
-
-}

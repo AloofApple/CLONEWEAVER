@@ -1,6 +1,0 @@
-public class ChannelVolumePanel {
-    public int getChannelNumber() {
-        return this.channelNumber;
-    }
-
-}

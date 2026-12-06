@@ -1,6 +1,0 @@
-public class TransferMoneyModel {
-    public String getTransferFromEntityCD() {
-        return transferFromEntityCD;
-    }
-
-}

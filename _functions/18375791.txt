@@ -1,6 +1,0 @@
-public class Strip {
-    public List<StripChannelBinding> getChannelBindings() {
-        return channelBindings;
-    }
-
-}

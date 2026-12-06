@@ -1,6 +1,0 @@
-public class MDC2D {
-    public static int getChannelForMotionAlgorithm() {
-        return rawChannelUsedByMotionMethod;
-    }
-
-}

@@ -43,9 +43,14 @@ public class expAccuracy {
     "data/_dbs/hpc.duckdb"
   );
 
-  private static final String TABLE = "hpc.main.CLONESTRUE";
-  private static final Path FILE_OUT = ROOT.resolve(
-    "data/output/accuracy/cloneweaver/U1true.csv"
+  private static final List<String> TABLES = List.of(
+    "hpc.main.CLONESTRUE",
+    "hpc.main.CLONESFALSE"
+  );
+
+  private static final List<Path> FILES_OUT = List.of(
+    ROOT.resolve("data/output/accuracy/cloneweaver/U1true.csv"),
+    ROOT.resolve("data/output/accuracy/cloneweaver/U1false.csv")
   );
 
   private static final cwConfig CONFIG = new cwConfig()
@@ -63,78 +68,84 @@ public class expAccuracy {
   public static void main(String[] args)
     throws IOException, SQLException
   {
-    Files.deleteIfExists(FILE_OUT);
-    Files.createDirectories(FILE_OUT.getParent());
+    for (int r = 0; r < TABLES.size(); r++) {
+      String TABLE = TABLES.get(r);
+      Path FILE_OUT = FILES_OUT.get(r);
 
-    List<Integer[]> pairs = new ArrayList<>();
-    Set<Integer> uniqueFunctionIds = new HashSet<>();
+      Files.deleteIfExists(FILE_OUT);
+      Files.createDirectories(FILE_OUT.getParent());
 
-    String query = """
-      SELECT
-          FUNCTION_ID_ONE,
-          FUNCTION_ID_TWO
-      FROM %s
-      WHERE NOT REDUNDANT
-    """.formatted(TABLE);
+      List<Integer[]> pairs = new ArrayList<>();
+      Set<Integer> uniqueFunctionIds = new HashSet<>();
 
-    try (
-      Connection conn = DriverManager.getConnection(
-        "jdbc:duckdb:" + DIR_DB
-      );
-      Statement stmt = conn.createStatement();
-      ResultSet rs = stmt.executeQuery(query)
-    ) {
-      while (rs.next()) {
-        int id1 = rs.getInt("FUNCTION_ID_ONE");
-        int id2 = rs.getInt("FUNCTION_ID_TWO");
-        pairs.add(new Integer[] { id1, id2 });
-        uniqueFunctionIds.add(id1);
-        uniqueFunctionIds.add(id2);
+      String query = """
+        SELECT
+            FUNCTION_ID_ONE,
+            FUNCTION_ID_TWO
+        FROM %s
+        WHERE NOT REDUNDANT
+      """.formatted(TABLE);
+
+      try (
+        Connection conn = DriverManager.getConnection(
+          "jdbc:duckdb:" + DIR_DB
+        );
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(query)
+      ) {
+        while (rs.next()) {
+          int id1 = rs.getInt("FUNCTION_ID_ONE");
+          int id2 = rs.getInt("FUNCTION_ID_TWO");
+          pairs.add(new Integer[] { id1, id2 });
+          uniqueFunctionIds.add(id1);
+          uniqueFunctionIds.add(id2);
+        }
       }
-    }
 
-    System.out.printf(
-      "[I] Loaded %d pairs, %d unique functions from %s%n",
-      pairs.size(),
-      uniqueFunctionIds.size(),
-      TABLE
-    );
+      System.out.printf(
+        "[I] Loaded %d pairs, %d unique functions from %s%n",
+        pairs.size(),
+        uniqueFunctionIds.size(),
+        TABLE
+      );
 
-    TermGenerator prod = new TermGenerator(true);
-    Map<Integer, Candidate> uniqueFiles = new HashMap<>();
+      TermGenerator prod = new TermGenerator(true);
+      Map<Integer, Candidate> uniqueFiles = new HashMap<>();
 
-    try (
-      ProgressBar pb = new ProgressBar(
-        "Parsing",
-        uniqueFunctionIds.size()
-      )
-    ) {
+      // try (
+      //   ProgressBar pb = new ProgressBar(
+      //     "Parsing",
+      //     uniqueFunctionIds.size()
+      //   )
+      // ) {
       for (Integer funcId : uniqueFunctionIds) {
         Path p = DIR_FUNS.resolve(funcId + ".txt");
         uniqueFiles.put(
           funcId,
           Parser.parseFile(p, p.getParent(), prod).get(0)
         );
-        pb.step();
+        //   pb.step();
+        // }
       }
-    }
-    prod.clear();
+      prod.clear();
 
-    CloneWeaver cw = new CloneWeaver(CONFIG);
-    String is_clone = TABLE.toLowerCase().contains("true")
-      ? "1"
-      : "0";
-
-    try (BufferedWriter w = Files.newBufferedWriter(FILE_OUT)) {
-      w.write(cw.header() + ",is_clone");
-      w.newLine();
+      CloneWeaver cw = new CloneWeaver(CONFIG);
+      String is_clone = TABLE.toLowerCase().contains("true")
+        ? "1"
+        : "0";
 
       try (
-        ProgressBar pb = new ProgressBar(
-          "Comparing",
-          pairs.size()
-        )
+        BufferedWriter w = Files.newBufferedWriter(FILE_OUT)
       ) {
+        w.write(cw.header() + ",is_clone");
+        w.newLine();
+
+        // try (
+        //   ProgressBar pb = new ProgressBar(
+        //     "Comparing",
+        //     pairs.size()
+        //   )
+        // ) {
         for (int i = 0; i < pairs.size(); i++) {
           Integer[] pair = pairs.get(i);
 
@@ -149,15 +160,16 @@ public class expAccuracy {
           if (i < 5) {
             System.out.println(row);
           }
-          pb.step();
+          //   pb.step();
+          // }
         }
       }
-    }
 
-    System.out.printf(
-      "[I] Saved %d clone pairs to %s%n",
-      pairs.size(),
-      FILE_OUT.toAbsolutePath().normalize()
-    );
+      System.out.printf(
+        "[I] Saved %d clone pairs to %s%n",
+        pairs.size(),
+        FILE_OUT.toAbsolutePath().normalize()
+      );
+    }
   }
 }

@@ -1,6 +1,0 @@
-public class ChannelLineDataManager {
-    public Channels getChannels() {
-        return channels;
-    }
-
-}

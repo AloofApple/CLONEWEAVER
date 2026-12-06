@@ -1,6 +1,0 @@
-public class StoreManager {
-    public ChannelBean getChannel() {
-        return channel;
-    }
-
-}

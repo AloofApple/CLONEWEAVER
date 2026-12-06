@@ -1,6 +1,0 @@
-public class NettyClientServerSession {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

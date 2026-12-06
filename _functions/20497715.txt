@@ -1,6 +1,0 @@
-public class SimpleLeaseManager {
-    public String getChannel() {
-        return leaseChannel;
-    }
-
-}

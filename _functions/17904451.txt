@@ -1,6 +1,0 @@
-public class SensorSubscriptionData {
-    public String[] getChannels() {
-        return channels;
-    }
-
-}

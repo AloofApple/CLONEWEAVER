@@ -1,6 +1,0 @@
-public class ScanVariable {
-    public String getChannelName() {
-        return mpv.getChannelName();
-    }
-
-}

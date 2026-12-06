@@ -1,6 +1,0 @@
-public class JarFilter {
-            public void next(String path) throws IOException {
-                zos.putNextEntry(new ZipEntry(path));
-            }
-
-}

@@ -1,6 +1,0 @@
-public class ChannelWrapper {
-    protected Channel getChannel() {
-        return channel;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class SmtpChannelSpecification {
-    public Object getChannelObject() throws XAwareException {
-        return this;
-    }
-
-}

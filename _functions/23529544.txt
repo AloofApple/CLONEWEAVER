@@ -1,6 +1,0 @@
-public class MaintPersonalHomePreferenceForm {
-    public List getChannelSquence() {
-        return channelSquence;
-    }
-
-}

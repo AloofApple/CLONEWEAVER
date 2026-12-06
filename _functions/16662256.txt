@@ -1,6 +1,0 @@
-public class CellProperty {
-        public String getChannelName() {
-            return channelName;
-        }
-
-}

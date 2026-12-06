@@ -1,6 +1,0 @@
-public class GroupMember {
-    public String getChannelStringProps() {
-        return channelStringProps;
-    }
-
-}

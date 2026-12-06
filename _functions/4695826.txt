@@ -1,6 +1,0 @@
-public class SiteSource {
-    public Vector<String> getChannelNames() {
-        return src.srcChannelNames;
-    }
-
-}

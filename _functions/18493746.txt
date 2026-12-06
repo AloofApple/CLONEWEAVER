@@ -1,6 +1,0 @@
-public class RssView {
-    public RssArticleOverview getChannelTitle() {
-        return channelTitle;
-    }
-
-}

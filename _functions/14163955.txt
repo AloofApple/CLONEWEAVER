@@ -1,6 +1,0 @@
-public class ChainEditor {
-    public GraphicalViewer getMonViewer() {
-        return getGraphicalViewer();
-    }
-
-}

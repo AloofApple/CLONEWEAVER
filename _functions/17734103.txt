@@ -1,6 +1,0 @@
-public class AgiChannelImpl {
-    public String getName() {
-        return request.getChannel();
-    }
-
-}

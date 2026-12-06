@@ -1,6 +1,0 @@
-public class Client {
-    public ColecaoCanal getChannels() {
-        return channels;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class FluidSynthesizer {
-        public int getPitchBend() {
-            return FluidSynthesizer.this.getPitchBend(getChannel());
-        }
-
-}

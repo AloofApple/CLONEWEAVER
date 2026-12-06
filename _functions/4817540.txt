@@ -1,6 +1,0 @@
-public class ConnectionImpl {
-    final short getChannelID() {
-        return channelID;
-    }
-
-}

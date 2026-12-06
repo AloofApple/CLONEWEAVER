@@ -1,6 +1,0 @@
-public class ChannelLine {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

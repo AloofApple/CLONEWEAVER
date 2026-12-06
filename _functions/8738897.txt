@@ -1,6 +1,0 @@
-public class ManageController {
-    public ChannelService getChannelService() {
-        return this.channelService;
-    }
-
-}

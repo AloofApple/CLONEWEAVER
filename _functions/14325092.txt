@@ -1,6 +1,0 @@
-public class Track {
-    public String getChannel() {
-        return channel;
-    }
-
-}

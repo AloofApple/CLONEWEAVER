@@ -1,7 +1,0 @@
-public class NIOSocket {
-    @Override
-    public SocketChannel getChannel() {
-        return channel;
-    }
-
-}

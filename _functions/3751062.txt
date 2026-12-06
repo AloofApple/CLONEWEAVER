@@ -1,6 +1,0 @@
-public class AbstractBaseAction {
-    protected GraphicalViewer getGraphicalViewer() {
-        return this.editor.getGraphicalViewer();
-    }
-
-}

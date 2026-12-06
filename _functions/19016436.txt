@@ -1,6 +1,0 @@
-public class ChannelPreferenceBean {
-    public String getChannelName() {
-        return channelName;
-    }
-
-}

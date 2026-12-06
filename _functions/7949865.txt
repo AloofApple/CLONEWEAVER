@@ -1,6 +1,0 @@
-public class AbstractBattleNetChatBot {
-    public final String getChannel() {
-        return channel;
-    }
-
-}

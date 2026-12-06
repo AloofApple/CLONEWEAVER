@@ -1,6 +1,0 @@
-public class GenericJoinError {
-    public String getChannel() {
-        return channel;
-    }
-
-}

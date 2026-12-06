@@ -1,6 +1,0 @@
-public class DevPollSelectorProvider {
-    public Channel inheritedChannel() throws IOException {
-        return InheritedChannel.getChannel();
-    }
-
-}

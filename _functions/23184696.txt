@@ -1,6 +1,0 @@
-public class SynthWrapper {
-                public int getChannelPressure() {
-                    return 0;
-                }
-
-}

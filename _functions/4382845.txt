@@ -1,6 +1,0 @@
-public class SocketWrapper {
-    public SocketChannel getChannel() {
-        return s.getChannel();
-    }
-
-}

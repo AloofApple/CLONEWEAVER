@@ -1,6 +1,0 @@
-public class IndicatorPanel {
-    public int getChannelID() {
-        return channelID;
-    }
-
-}

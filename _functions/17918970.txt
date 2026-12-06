@@ -1,6 +1,0 @@
-public class Realm {
-    public String getChannel() {
-        return this.channel;
-    }
-
-}

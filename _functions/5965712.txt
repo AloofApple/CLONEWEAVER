@@ -1,6 +1,0 @@
-public class GrabMasterChannelData {
-    public static void main(String[] args) {
-        getChannelData();
-    }
-
-}

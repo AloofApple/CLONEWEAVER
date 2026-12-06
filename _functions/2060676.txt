@@ -1,6 +1,0 @@
-public class Request {
-    public final SocketChannel getChannel() {
-        return this.socket.getChannel();
-    }
-
-}

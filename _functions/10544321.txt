@@ -1,6 +1,0 @@
-public class Feeder {
-    public SocketChannel getFeederReplicaChannel() {
-        return feederReplicaChannel.getChannel();
-    }
-
-}

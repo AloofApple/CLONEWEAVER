@@ -1,6 +1,0 @@
-public class ClientHandle {
-    public String getChannel() {
-        return channel;
-    }
-
-}

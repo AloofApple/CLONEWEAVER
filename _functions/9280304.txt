@@ -1,6 +1,0 @@
-public class CandidateAction {
-    public ChannelSourceManager getChannelSourceManager() {
-        return channelSourceManager;
-    }
-
-}

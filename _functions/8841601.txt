@@ -1,6 +1,0 @@
-public class ChannelFrame {
-                    public void run() {
-                        ((ChannelPanel) getChannelPanel()).part();
-                    }
-
-}

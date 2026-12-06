@@ -1,7 +1,0 @@
-public class Saveable {
-    @Override
-    public void beginWrite() {
-        readWriteLock.writeLock().lock();
-    }
-
-}

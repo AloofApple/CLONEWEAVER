@@ -1,6 +1,0 @@
-public class ChannelInstance {
-    public VirtualChannel getChannel() {
-        return channel;
-    }
-
-}

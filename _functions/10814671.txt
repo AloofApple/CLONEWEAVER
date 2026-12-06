@@ -1,8 +1,0 @@
-public class ReadWriteLockBase {
-    protected ReadWriteLockBase() {
-        readWriteLock = createReadWriteLock();
-        readLock = readWriteLock.readLock();
-        writeLock = readWriteLock.writeLock();
-    }
-
-}

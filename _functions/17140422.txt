@@ -1,6 +1,0 @@
-public class Endpoint {
-    public VirtualChannel getChannel() {
-        return channel;
-    }
-
-}

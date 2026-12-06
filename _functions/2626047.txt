@@ -1,6 +1,0 @@
-public class UPBProduct {
-    public int getChannelCount() {
-        return channelCount;
-    }
-
-}

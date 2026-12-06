@@ -1,6 +1,0 @@
-public class Map {
-    public final String getChannel() {
-        return channel;
-    }
-
-}

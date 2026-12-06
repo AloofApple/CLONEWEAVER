@@ -1,6 +1,0 @@
-public class Channel {
-    public boolean supportsInbound() {
-        return "true".equals(getChannelAttributeValue("supportsinbound"));
-    }
-
-}

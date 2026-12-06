@@ -1,6 +1,0 @@
-public class Configurator {
-    public ChannelState getChannelState() {
-        return channelState;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class Cell {
-    public final Channel getChannel() {
-        return refChannel.get();
-    }
-
-}

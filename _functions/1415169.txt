@@ -1,6 +1,0 @@
-public class CLImageFormat {
-    public int getChannelOrder() {
-        return channelOrder;
-    }
-
-}

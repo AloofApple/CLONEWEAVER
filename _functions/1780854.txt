@@ -1,6 +1,0 @@
-public class AudioBuffer {
-    public ChannelFormat getChannelFormat() {
-        return channelFormat;
-    }
-
-}

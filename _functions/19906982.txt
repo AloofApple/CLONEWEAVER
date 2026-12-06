@@ -1,6 +1,0 @@
-public class RSSHandler {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

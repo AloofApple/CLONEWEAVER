@@ -1,6 +1,0 @@
-public class FilterModel {
-    public Collection<Channel> getChannels() {
-        return _referencedChannels;
-    }
-
-}

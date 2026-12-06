@@ -1,6 +1,0 @@
-public class SiteBot {
-        public String getChannel() {
-            return _channel;
-        }
-
-}

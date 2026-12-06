@@ -1,6 +1,0 @@
-public class IheConnector {
-    public String getChannelId() {
-        return this.channelId;
-    }
-
-}

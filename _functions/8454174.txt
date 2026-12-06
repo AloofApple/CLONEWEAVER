@@ -1,6 +1,0 @@
-public class KickEventImpl {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

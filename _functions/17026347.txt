@@ -1,5 +1,0 @@
-public class EPlusDefaultResultCollector {
-    public void collectReports(ReportReader reader, ReportWriter writer) {
-    }
-
-}

@@ -1,6 +1,0 @@
-public class NonBlockingEndpoint {
-        public SelectableChannel getChannel() {
-            return endpoint.channel;
-        }
-
-}

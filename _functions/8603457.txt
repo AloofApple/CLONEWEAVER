@@ -1,6 +1,0 @@
-public class Payload {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

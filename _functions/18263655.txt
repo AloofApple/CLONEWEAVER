@@ -1,6 +1,0 @@
-public class ReentrantReadWriteLockTest {
-            public void run() {
-                threadAssertFalse(lock.writeLock().tryLock());
-            }
-
-}

@@ -1,6 +1,0 @@
-public class Workspace {
-    public File getChannelsDirectory() {
-        return new File(location, "channels");
-    }
-
-}

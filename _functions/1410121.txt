@@ -1,6 +1,0 @@
-public class ChannelPacketBuffer {
-    public boolean numPending() {
-        return writePos - readPos != 0;
-    }
-
-}

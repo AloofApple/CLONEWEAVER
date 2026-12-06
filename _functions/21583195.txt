@@ -1,6 +1,0 @@
-public class IrcBot2rc {
-    public String getChannelName(int channelId) {
-        return channelIdArray[channelId];
-    }
-
-}

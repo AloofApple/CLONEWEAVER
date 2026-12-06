@@ -1,6 +1,0 @@
-public class PublicMessageEvent {
-    public String getChannel() {
-        return this.channel;
-    }
-
-}

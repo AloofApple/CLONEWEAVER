@@ -1,6 +1,0 @@
-public class ChannelMap {
-    int getChannelsPut() {
-        return channelsPut;
-    }
-
-}

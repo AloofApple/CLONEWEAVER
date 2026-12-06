@@ -1,6 +1,0 @@
-public class AudioClipReader {
-    public int getChannels() {
-        return nch;
-    }
-
-}

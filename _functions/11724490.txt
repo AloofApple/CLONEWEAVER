@@ -1,6 +1,0 @@
-public class ServerSocketChannelImpl {
-        public ServerSocketChannel getChannel() {
-            return channelImpl;
-        }
-
-}

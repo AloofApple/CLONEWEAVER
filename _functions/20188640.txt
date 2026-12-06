@@ -1,6 +1,0 @@
-public class JMIDI {
-    public static MidiChannel[] getChannels() {
-        return channels;
-    }
-
-}

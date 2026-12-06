@@ -1,6 +1,0 @@
-public class DeviceMessageAttachment {
-    public String getChannelName() throws MessageException {
-        return channelName;
-    }
-
-}

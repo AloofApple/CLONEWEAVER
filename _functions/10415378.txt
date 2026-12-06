@@ -1,7 +1,0 @@
-public class InvigorationColorScheme {
-    @Override
-    public Color getChannelColor() {
-        return InvigGreen;
-    }
-
-}

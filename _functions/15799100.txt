@@ -1,6 +1,0 @@
-public class TVData {
-    public Iterator getChannelsIterator() {
-        return channels.values().iterator();
-    }
-
-}

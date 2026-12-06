@@ -1,6 +1,0 @@
-public class CtcpEvent {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

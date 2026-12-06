@@ -1,6 +1,0 @@
-public class PersistChanGrpMgr {
-    public boolean hasChannel(final Channel achannel) {
-        return group.getChannels().contains(achannel);
-    }
-
-}

@@ -1,6 +1,0 @@
-public class Channels {
-    public List getChannelsList() {
-        return null;
-    }
-
-}

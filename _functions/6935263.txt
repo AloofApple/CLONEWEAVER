@@ -1,6 +1,0 @@
-public class CircularBuffer {
-    public boolean isEmpty() {
-        return writeIndex == readIndex;
-    }
-
-}

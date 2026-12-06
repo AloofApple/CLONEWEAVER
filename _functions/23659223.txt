@@ -1,6 +1,0 @@
-public class CEMI_Connection_Ack {
-    public short getChannelid() {
-        return channelid;
-    }
-
-}

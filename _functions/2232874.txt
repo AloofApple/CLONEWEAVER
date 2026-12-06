@@ -1,6 +1,0 @@
-public class BasicSettings {
-    public int getChannelsPerLine() {
-        return _ChannelsPerLine;
-    }
-
-}

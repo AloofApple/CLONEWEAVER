@@ -1,6 +1,0 @@
-public class ClusterChannel {
-    public static Channel getChannel() throws ClusterException {
-        return channel;
-    }
-
-}

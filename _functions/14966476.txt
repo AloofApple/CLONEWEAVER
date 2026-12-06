@@ -1,6 +1,0 @@
-public class ChannelModeEvent {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

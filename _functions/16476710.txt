@@ -1,6 +1,0 @@
-public class PushedInputStream {
-    public synchronized int available() {
-        return writepos - readpos;
-    }
-
-}

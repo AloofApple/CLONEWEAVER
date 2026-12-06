@@ -1,6 +1,0 @@
-public class ChannelServiceStats {
-    public long getGetChannelCalls() {
-        return ((AggregateProfileOperation) getChannelOp).getCount();
-    }
-
-}

@@ -1,6 +1,0 @@
-public class SocketOutputStream {
-    public WritableByteChannel getChannel() {
-        return writer.channel;
-    }
-
-}

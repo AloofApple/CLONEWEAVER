@@ -1,6 +1,0 @@
-public class MessageEvent {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class MetricNChannelPair {
-    public int getChannel() {
-        return this.channel;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class WriteRequest {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

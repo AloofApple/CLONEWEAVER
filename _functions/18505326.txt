@@ -1,6 +1,0 @@
-public class BasicChromatogram {
-    public ChannelGroup getChannelGroup() {
-        return channelGroup;
-    }
-
-}

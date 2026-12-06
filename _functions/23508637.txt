@@ -1,6 +1,0 @@
-public class HttpTemplate {
-    public HttpChannelSpecification getChannelObject() {
-        return channelObject;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class Application {
-        public InfoChannel getChannel() {
-            return channel;
-        }
-
-}

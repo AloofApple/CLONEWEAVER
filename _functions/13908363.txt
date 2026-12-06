@@ -1,6 +1,0 @@
-public class t_village_signal_Form {
-    public String getChannel_code() {
-        return channel_code;
-    }
-
-}

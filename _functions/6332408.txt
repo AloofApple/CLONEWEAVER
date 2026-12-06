@@ -1,6 +1,0 @@
-public class SpeexDecoder {
-    public int getChannels() {
-        return channels;
-    }
-
-}

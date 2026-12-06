@@ -1,6 +1,0 @@
-public class TextInput {
-    public int getChannelID() {
-        return channelID;
-    }
-
-}

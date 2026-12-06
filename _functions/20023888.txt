@@ -1,6 +1,0 @@
-public class ChannelTest {
-    protected Channel getChannel() {
-        return new ChannelImpl();
-    }
-
-}

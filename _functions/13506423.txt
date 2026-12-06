@@ -1,6 +1,0 @@
-public class ChannelMapper {
-    public int get(ScrEvent e) {
-        return e.getChannel();
-    }
-
-}

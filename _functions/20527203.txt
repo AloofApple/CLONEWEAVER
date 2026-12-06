@@ -1,6 +1,0 @@
-public class AccessLog {
-    public long getChannelId() {
-        return channelId;
-    }
-
-}

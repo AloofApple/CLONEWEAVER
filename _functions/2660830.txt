@@ -1,6 +1,0 @@
-public class GraphicalLayoutEditor {
-        public ActionMenuListener(GraphicalViewer viewer) {
-            mViewer = viewer;
-        }
-
-}

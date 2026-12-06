@@ -1,6 +1,0 @@
-public class ChannelEntity {
-    public String getChannelUsetemplate() {
-        return channelUsetemplate;
-    }
-
-}

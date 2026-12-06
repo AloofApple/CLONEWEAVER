@@ -1,6 +1,0 @@
-public class ReadingType {
-    public Integer getChannelNumber() {
-        return channelNumber;
-    }
-
-}

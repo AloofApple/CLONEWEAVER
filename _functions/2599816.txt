@@ -1,6 +1,0 @@
-public class ModelByteBufferWavetable {
-    public int getChannels() {
-        return getFormat().getChannels();
-    }
-
-}

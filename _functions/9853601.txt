@@ -1,6 +1,0 @@
-public class IpConnectResp {
-    public int getChannelId() {
-        return this.channelId;
-    }
-
-}

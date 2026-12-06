@@ -1,6 +1,0 @@
-public class CallImpl {
-    public String getChannelName() {
-        return channelName;
-    }
-
-}

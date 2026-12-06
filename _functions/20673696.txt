@@ -1,6 +1,0 @@
-public class ConflictSetting {
-    public String getTargetChannelId() {
-        return targetChannelId;
-    }
-
-}

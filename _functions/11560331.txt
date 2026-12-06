@@ -1,6 +1,0 @@
-public class CutSite {
-    public void setPalindromic(boolean palindrome) {
-        this.palindrome = palindrome;
-    }
-
-}

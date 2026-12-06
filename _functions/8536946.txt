@@ -1,6 +1,0 @@
-public class ChannelMapOperationFactory {
-    public ColorCurve getChannelCurve(String channel) {
-        return (ColorCurve) channelCurves.get(channel);
-    }
-
-}

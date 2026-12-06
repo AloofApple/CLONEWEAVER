@@ -1,6 +1,0 @@
-public class ReadWriteCache {
-    public String toString() {
-        return cache + "(read-write)";
-    }
-
-}

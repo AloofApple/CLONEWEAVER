@@ -1,6 +1,0 @@
-public class AgiOperations {
-    public void hangup() throws AgiException {
-        getChannel().hangup();
-    }
-
-}

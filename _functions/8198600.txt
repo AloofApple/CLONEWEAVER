@@ -1,6 +1,0 @@
-public class ChordMessage {
-    public int getChannel() {
-        return this.channel;
-    }
-
-}

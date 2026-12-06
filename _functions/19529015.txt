@@ -1,6 +1,0 @@
-public class TopicCommand {
-    public String getChannel() {
-        return channel;
-    }
-
-}

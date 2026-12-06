@@ -1,6 +1,0 @@
-public class RootDragTracker {
-    private boolean isGraphicalViewer() {
-        return getCurrentViewer() instanceof GraphicalViewer;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class MappedRandomAccessFile {
-    public FileChannel getChannel() {
-        return channel;
-    }
-
-}

@@ -1,8 +1,0 @@
-public class PilotStatusView {
-    @Override
-    protected void initializeGraphicalViewer() {
-        GraphicalViewer viewer = getGraphicalViewer();
-        viewer.setContents(getContents());
-    }
-
-}

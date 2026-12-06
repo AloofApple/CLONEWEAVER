@@ -1,6 +1,0 @@
-public class ImageSaveManager {
-    private GraphicalViewer getGraphicalViewer() {
-        return this.editor.getGraphicalViewer();
-    }
-
-}

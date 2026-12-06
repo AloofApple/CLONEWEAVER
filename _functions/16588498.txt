@@ -1,6 +1,0 @@
-public class Channel {
-    public Integer getChannelID() {
-        return channelID;
-    }
-
-}

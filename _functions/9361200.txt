@@ -1,6 +1,0 @@
-public class SmfPvMonitor {
-    public String getChannelHandle() {
-        return this.strHandle;
-    }
-
-}

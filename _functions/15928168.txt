@@ -1,7 +1,0 @@
-public class NoFunction {
-    @Override
-    public double getChannel(final double energy) {
-        return energy;
-    }
-
-}

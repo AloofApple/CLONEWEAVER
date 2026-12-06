@@ -1,6 +1,0 @@
-public class FluidSynthesizer {
-        public int getChannelPressure() {
-            return 0;
-        }
-
-}

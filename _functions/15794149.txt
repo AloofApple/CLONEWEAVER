@@ -1,6 +1,0 @@
-public class AudioAttributes {
-    Integer getChannels() {
-        return channels;
-    }
-
-}

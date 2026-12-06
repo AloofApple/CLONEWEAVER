@@ -1,6 +1,0 @@
-public class MessageSenderFactoryImpl {
-    public ChannelManager getChannelManager() {
-        return channelManager;
-    }
-
-}

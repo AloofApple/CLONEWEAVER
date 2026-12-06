@@ -1,6 +1,0 @@
-public class EgaChannelLabel {
-    public static String getChannelPollingTime() {
-        return "egaChannel.pollingTime";
-    }
-
-}

@@ -1,6 +1,0 @@
-public class UnpauseMonitorAction {
-    public String getChannel() {
-        return channel;
-    }
-
-}

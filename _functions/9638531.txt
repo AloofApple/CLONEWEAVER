@@ -1,7 +1,0 @@
-public class Plot2d {
-    @Override
-    protected int getChannel(final double energy) {
-        return 0;
-    }
-
-}

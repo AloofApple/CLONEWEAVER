@@ -1,6 +1,0 @@
-public class PowerSupplyCycler {
-    public String getChannelNameRB() {
-        return rbCurrentCh.getChannelName();
-    }
-
-}

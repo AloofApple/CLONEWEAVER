@@ -1,6 +1,0 @@
-public class GrayScale {
-    public int getChannelsNumber() {
-        return 1;
-    }
-
-}

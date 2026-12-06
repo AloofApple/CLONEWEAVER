@@ -1,6 +1,0 @@
-public class PrintGraphicalViewerOperation {
-    public GraphicalViewer getViewer() {
-        return viewer;
-    }
-
-}

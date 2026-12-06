@@ -1,6 +1,0 @@
-public class ConnectionException {
-    public Channel getChannel() {
-        return _channel;
-    }
-
-}

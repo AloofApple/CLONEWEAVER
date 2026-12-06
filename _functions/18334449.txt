@@ -1,6 +1,0 @@
-public class ServerInformation {
-    public int getChannelJoinLimitForPrefix(String prefix) {
-        return joinLimits.get(prefix);
-    }
-
-}

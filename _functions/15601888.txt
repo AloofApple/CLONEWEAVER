@@ -1,6 +1,0 @@
-public class ChannelHandler {
-    public ChannelHandler() {
-        this(ChannelFactory.instance().getChannel());
-    }
-
-}

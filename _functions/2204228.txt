@@ -1,8 +1,0 @@
-public class AbstractGrabber {
-    @Override
-    public final int getChannel() {
-        state.checkReleased();
-        return channel;
-    }
-
-}

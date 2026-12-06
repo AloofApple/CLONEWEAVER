@@ -1,6 +1,0 @@
-public class PartEvent {
-    public final String getChannelName() {
-        return channel.getName();
-    }
-
-}

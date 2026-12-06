@@ -1,6 +1,0 @@
-public class ChannelImpl {
-    public long getChannelId() {
-        return this.id;
-    }
-
-}

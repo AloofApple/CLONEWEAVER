@@ -1,6 +1,0 @@
-public class _Mail {
-    public void setIsread(boolean isread) {
-        writeProperty(ISREAD_PROPERTY, isread);
-    }
-
-}

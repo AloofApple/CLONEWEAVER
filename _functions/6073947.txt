@@ -1,6 +1,0 @@
-public class J3DEarthPanel {
-    private void screenCaptureButtonActionPerformed(java.awt.event.ActionEvent evt) {
-        createScreenCapture();
-    }
-
-}

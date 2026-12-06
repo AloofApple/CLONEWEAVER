@@ -1,6 +1,0 @@
-public class CheapSoundFile {
-    public int getChannels() {
-        return 0;
-    }
-
-}

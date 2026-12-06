@@ -1,6 +1,0 @@
-public class BeatCountTestPanel {
-    public int getChannelID() {
-        return channelID;
-    }
-
-}

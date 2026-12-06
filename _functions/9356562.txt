@@ -1,7 +1,0 @@
-public class AsyncDatagramChannelImpl {
-        @Override
-        public MulticastChannel getChannel() {
-            return AsyncDatagramChannelImpl.this;
-        }
-
-}

@@ -1,6 +1,0 @@
-public class ChannelDecisionManagerImpl {
-    public List getChannelProcessors() {
-        return this.channelProcessors;
-    }
-
-}

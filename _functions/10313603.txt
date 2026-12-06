@@ -1,6 +1,0 @@
-public class Chats {
-    protected IChannelService getChannelService() {
-        return XtotoApplication.get().getCometdService();
-    }
-
-}

@@ -1,6 +1,0 @@
-public class NetListener {
-        public SocketChannel getChannel() {
-            return this.channel;
-        }
-
-}

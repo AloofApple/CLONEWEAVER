@@ -1,6 +1,0 @@
-public class DocumentEntity {
-    public Long getChannelId() {
-        return channelId;
-    }
-
-}

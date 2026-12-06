@@ -1,6 +1,0 @@
-public class FavoritesPanel {
-    public ChannelsFolderNode getChannelsNode() {
-        return _favChannels;
-    }
-
-}

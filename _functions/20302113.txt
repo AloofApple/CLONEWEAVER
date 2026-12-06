@@ -1,6 +1,0 @@
-public class UserScolding {
-    public CommunicationChannel getChannel() {
-        return channel;
-    }
-
-}

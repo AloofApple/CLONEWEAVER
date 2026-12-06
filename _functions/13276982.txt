@@ -1,6 +1,0 @@
-public class Trigger {
-    public Channel getChannel() {
-        return channel;
-    }
-
-}

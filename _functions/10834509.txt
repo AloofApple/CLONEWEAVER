@@ -1,6 +1,0 @@
-public class ChannelSource {
-    public String getChannelSourceDesc() {
-        return this.channelSourceDesc;
-    }
-
-}

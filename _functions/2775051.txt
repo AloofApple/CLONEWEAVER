@@ -1,6 +1,0 @@
-public class SSHSession {
-    public SSHSession(int readBufSizeVal, int writeBufSizeVal) {
-        super(readBufSizeVal, writeBufSizeVal);
-    }
-
-}

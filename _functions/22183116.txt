@@ -1,6 +1,0 @@
-public class HttpChannelSpecification {
-    public Object getChannelObject() throws XAwareException {
-        return this;
-    }
-
-}

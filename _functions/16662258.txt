@@ -1,6 +1,0 @@
-public class CellProperty {
-        public double getChannelIntensity() {
-            return channelIntensity;
-        }
-
-}

@@ -1,6 +1,0 @@
-public class MediaContent {
-    public int getChannels() {
-        return channels;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class CipherParametersBytes {
-    public synchronized CipherParametersChannel getChannel() {
-        return Chan;
-    }
-
-}

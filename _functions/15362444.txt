@@ -1,6 +1,0 @@
-public class ThdProxyWriteHandler {
-            public RegisterableChannel getChannel() {
-                return channel;
-            }
-
-}

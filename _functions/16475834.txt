@@ -1,6 +1,0 @@
-public class WSRPPortletSoap {
-    public String getChannelName() {
-        return _channelName;
-    }
-
-}

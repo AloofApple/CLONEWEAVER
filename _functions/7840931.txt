@@ -1,6 +1,0 @@
-public class EEGChannelValue {
-    public double getChannelStrength() {
-        return channelStrength;
-    }
-
-}

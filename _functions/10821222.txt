@@ -1,6 +1,0 @@
-public class ManagerLocatorImpl {
-    public ChannelManager getChannelManager() {
-        return ContextResolver.getChannelManager();
-    }
-
-}

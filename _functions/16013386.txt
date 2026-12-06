@@ -1,6 +1,0 @@
-public class MixControls {
-    public ChannelFormat getChannelFormat() {
-        return busControls.getChannelFormat();
-    }
-
-}

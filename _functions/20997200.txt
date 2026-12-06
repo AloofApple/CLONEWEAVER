@@ -1,6 +1,0 @@
-public class MockObjectContext {
-    public DataChannel getChannel() {
-        return null;
-    }
-
-}

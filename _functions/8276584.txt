@@ -1,6 +1,0 @@
-public class RigState {
-    public Channel[] getChannelList() {
-        return channelList;
-    }
-
-}

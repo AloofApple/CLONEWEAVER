@@ -1,6 +1,0 @@
-public class DummySocket {
-    public SocketChannel getChannel() {
-        throw new UnsupportedOperationException();
-    }
-
-}

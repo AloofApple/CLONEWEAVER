@@ -1,6 +1,0 @@
-public class AC3Frame {
-    public int getChannels() {
-        return CHANNEL_ID[getChannelIndex()];
-    }
-
-}

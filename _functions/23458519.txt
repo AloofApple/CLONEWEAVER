@@ -1,6 +1,0 @@
-public class GphotoOriginalVideo {
-    public boolean hasChannels() {
-        return getChannels() != null;
-    }
-
-}

@@ -1,6 +1,0 @@
-public class Jms102JndiChannelSpecification {
-    public IGenericChannelTemplate getChannelTemplate() throws XAwareException {
-        throw new XAwareException("Unimplemented, instead use getChannelObject()");
-    }
-
-}

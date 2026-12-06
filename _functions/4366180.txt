@@ -1,6 +1,0 @@
-public class KeySetError {
-    public String getChannel() {
-        return channel;
-    }
-
-}

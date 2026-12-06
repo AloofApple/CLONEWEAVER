@@ -1,7 +1,0 @@
-public class JMemoryPacket {
-    public JMemoryPacket(JMemoryPacket packet) {
-        super(Type.POINTER);
-        transferFrom(packet);
-    }
-
-}

@@ -1,7 +1,0 @@
-public class GraphicalView {
-    @Override
-    public void createPartControl(Composite parent) {
-        createGraphicalViewer(parent);
-    }
-
-}

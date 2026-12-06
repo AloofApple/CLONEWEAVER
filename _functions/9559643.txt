@@ -1,6 +1,0 @@
-public class CouponDetail {
-    public String getChannel() {
-        return this.channel;
-    }
-
-}

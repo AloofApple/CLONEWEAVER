@@ -1,6 +1,0 @@
-public class SocketChannelResponder {
-    public Socket getSocket() {
-        return getChannel().socket();
-    }
-
-}

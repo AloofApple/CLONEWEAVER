@@ -1,6 +1,0 @@
-public class ImagePlus {
-    public ImageProcessor getChannelProcessor() {
-        return getProcessor();
-    }
-
-}

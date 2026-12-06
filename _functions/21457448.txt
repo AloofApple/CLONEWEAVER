@@ -1,6 +1,0 @@
-public class AbstractXmlConfiguration {
-    public String[] getChannelsConfigLocations() {
-        return channelsConfigLocations;
-    }
-
-}

@@ -1,7 +1,0 @@
-public class FlacInfo {
-    @Override
-    public int getChannels() {
-        return channels;
-    }
-
-}

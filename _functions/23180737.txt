@@ -1,6 +1,0 @@
-public class AbstractInSimNioClient {
-        SelectableChannel getChannel() {
-            return fChannel;
-        }
-
-}

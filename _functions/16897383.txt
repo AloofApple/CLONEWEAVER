@@ -1,6 +1,0 @@
-public class cDVSTest20 {
-            String getChannelName(int i) {
-                return map.nameMap.get(i);
-            }
-
-}

@@ -1,6 +1,0 @@
-public class BridgeImpl {
-    public DynamicValue getChannel1() {
-        return channel1;
-    }
-
-}

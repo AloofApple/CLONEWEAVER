@@ -1,6 +1,0 @@
-public class TGTrack {
-    public boolean isPercussionTrack() {
-        return (getChannel().isPercussionChannel());
-    }
-
-}

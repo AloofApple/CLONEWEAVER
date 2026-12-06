@@ -1,6 +1,0 @@
-public class YouTubeVideo {
-    public List<String> getChannelList() {
-        return channelList;
-    }
-
-}

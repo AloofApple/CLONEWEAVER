@@ -1,6 +1,0 @@
-public class IrcManager {
-    public Vector getChannels() {
-        return mChannels;
-    }
-
-}
