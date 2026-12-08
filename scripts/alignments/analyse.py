@@ -31,7 +31,7 @@ KEY_COLUMNS = [
 ################################################################
 
 if __name__ == "__main__":
-  files: list[pd.DataFrame] = []
+  files = []
 
   for file in tqdm(
     list(INPUT_DIR.glob("*.csv")),
@@ -56,12 +56,32 @@ if __name__ == "__main__":
     )
 
   df = pd.concat(files, ignore_index=True)
+
+  # create diffferences relative to STM
+  stm_baseline = df.loc[
+    df["strategy"] == "STM",
+    KEY_COLUMNS + ["beam_mode", "beam_width", "differences"],
+  ].rename(columns={"differences": "stm_differences"})
+  df = df.merge(
+    stm_baseline,
+    on=KEY_COLUMNS + ["beam_mode", "beam_width"],
+    how="left",
+  )
+  df["diff_vs_stm"] = df["stm_differences"] - df["differences"]
+  df = df.drop(columns=["stm_differences"])
+
   df = df.sort_values(
     ["strategy", "beam_mode", "beam_width"],
     ignore_index=True,
   )
   df.to_csv(OUTPUT_DIR / "alignments.csv", index=False)
 
+  best_df = df.loc[df["beam_mode"] == "BEST"]
+  max_row = best_df.loc[best_df["diff_vs_stm"].idxmax()]
+  print(max_row.to_string())
+
+  # get the best pairs that are the best than all others
+  # in some row
   best_df = df.loc[df["beam_mode"] == "BEST"]
   beam_widths = pd.Series(best_df["beam_width"]).unique()
 

@@ -16,7 +16,7 @@ module load Java/21.0.2
 source .venv/bin/activate
 # pip install -r requirements.txt
 
-./mvnw clean package
+# ./mvnw clean package
 
 # python scripts/database/transfer/accuracy.py
 
@@ -24,6 +24,12 @@ source .venv/bin/activate
 #   cd mod-core &&
 #     java -cp target/core-1.0-SNAPSHOT.jar \
 #       com.thesis.test.expAccuracy
+# )
+
+# (
+#   cd mod-core &&
+#     java -cp target/core-1.0-SNAPSHOT.jar \
+#       com.thesis.test.expAlignments
 # )
 
 # ./scripts/tools/NICAD.sh \
@@ -44,4 +50,4 @@ python scripts/accuracy/lg.py
 # python scripts/accuracy/eval.py CWU1
 # python scripts/accuracy/eval.py NICAD
 
-python scripts/accuracy/plotpr.py 0.90 W1CWU1 W2CWU1 CWU1 NICAD
+python scripts/accuracy/plot.py 0.90 W1CWU1 W2CWU1 CWU1 NICAD

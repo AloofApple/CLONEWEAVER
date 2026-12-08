@@ -157,6 +157,9 @@ public final class au1Unranked {
     }
   }
 
+  // ISSUE Suppose the store contains X1 -> (f(A)) , (f(C))
+  // and a new mismatch occurs X2 -> (f(A), f(B)), (f(D), f(C))
+  // then X1 is subsumed in X2
   private List<Term> mismatch(
     Term[] hedge1,
     Term[] hedge2,

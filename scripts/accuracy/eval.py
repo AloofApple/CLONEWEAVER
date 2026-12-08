@@ -26,7 +26,7 @@ DUCKDB_MEMORY_LIMIT = "4GB"
 ################################################################
 
 
-def round(val):
+def fmt(val):
   if val is not None and pd.notna(val):
     return f"{val:.3f}"
   return ""
@@ -34,15 +34,15 @@ def round(val):
 
 def formatReport(target, thresh, row, metrics):
   bar = "#" * 64
-  mAll = round(metrics["microAll"])
-  micT1 = round(metrics["microT1"])
-  micT2 = round(metrics["microT2"])
-  micT3 = round(metrics["microT3"])
-  macAll = round(metrics["macroAll"])
-  macT1 = round(metrics["macroT1"])
-  macT2 = round(metrics["macroT2"])
-  macT3 = round(metrics["macroT3"])
-  f1 = round(row.f1)
+  mAll = fmt(metrics["microAll"])
+  micT1 = fmt(metrics["microT1"])
+  micT2 = fmt(metrics["microT2"])
+  micT3 = fmt(metrics["microT3"])
+  macAll = fmt(metrics["macroAll"])
+  macT1 = fmt(metrics["macroT1"])
+  macT2 = fmt(metrics["macroT2"])
+  macT3 = fmt(metrics["macroT3"])
+  f1 = fmt(row.f1)
 
   return (
     f"{bar}\n"
@@ -232,7 +232,7 @@ if __name__ == "__main__":
       metrics = (
         con.execute(  # SQL
           """
-          WITH annotated AS (
+          WITH detected AS (
             SELECT t.funcId, t.synType,
               (p.truthId IS NOT NULL)::INTEGER AS isFound
             FROM clonesTrue t
@@ -253,13 +253,13 @@ if __name__ == "__main__":
             GROUP BY funcId
           )
           SELECT
-            (SELECT AVG(isFound)::DOUBLE FROM annotated)
+            (SELECT AVG(isFound)::DOUBLE FROM detected)
               AS microAll,
-            (SELECT AVG(isFound)::DOUBLE FROM annotated
+            (SELECT AVG(isFound)::DOUBLE FROM detected
               WHERE synType = 1) AS microT1,
-            (SELECT AVG(isFound)::DOUBLE FROM annotated
+            (SELECT AVG(isFound)::DOUBLE FROM detected
               WHERE synType = 2) AS microT2,
-            (SELECT AVG(isFound)::DOUBLE FROM annotated
+            (SELECT AVG(isFound)::DOUBLE FROM detected
               WHERE synType = 3) AS microT3,
             AVG(fAll)::DOUBLE AS macroAll,
             AVG(fT1)::DOUBLE AS macroT1,

@@ -22,7 +22,7 @@ public class expAlignments {
 
   private static final int MAX = 1000;
   private static final int[] BEAMWIDTHS = {
-    1, //, 2, 4, 8, 16, 32, 64, 128,
+    1, 2, 4, 8, 16, 32, 64, 128,
   };
 
   // TODO maybe output format differntly already concatenated.

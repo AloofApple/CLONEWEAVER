@@ -3,7 +3,7 @@
 #SBATCH --job-name=embed
 #SBATCH --output=_embed_%j.txt
 #SBATCH --partition=tue.gpu2.q
-#SBATCH --time=10:00:00
+#SBATCH --time=20:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=1
@@ -17,6 +17,10 @@ export HF_TOKEN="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"
 
 # python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+# pip install -r requirements.txt
 
-python scripts/database/embeddings/jina.py
+# python scripts/database/embeddings/jina.py
+# python scripts/database/embeddings/codesage.py
+# python scripts/database/embeddings/coderankembed.py
+
+python scripts/database/embeddings/plot.py

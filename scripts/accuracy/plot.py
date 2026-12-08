@@ -13,7 +13,7 @@ import seaborn as sns
 ################################################################
 
 DIR_RESULTS = Path("data/output/accuracy")
-FILE_OUT = Path("pr.png")
+FILE_OUT = Path("data/plots/pr.png")
 
 ################################################################
 # SCRIPT
@@ -35,6 +35,8 @@ if __name__ == "__main__":
     prec = np.concatenate(([1.0], df["precision"].to_numpy()))
     ap = float(np.sum((rec[1:] - rec[:-1]) * prec[1:]))
 
+    print(name, ap)
+      
     frames.append(
       pd.DataFrame(
         {

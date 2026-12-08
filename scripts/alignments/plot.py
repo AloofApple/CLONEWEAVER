@@ -8,22 +8,88 @@ from matplotlib.lines import Line2D
 # CONFIG
 ################################################################
 
-DATA_PATH = Path("data/plots/alignments.csv")
-OUTPUT_DIR = Path("data/plots")
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+DIR_DATA = Path("data/plots/alignments.csv")
+DIR_OUT = Path("data/plots")
+DIR_OUT.mkdir(parents=True, exist_ok=True)
 
 sns.set_theme(style="whitegrid")
+
+################################################################
+# HELPERS
+################################################################
+
+
+def makePlot(
+  df,
+  yCol,
+  yLabel,
+  strats,
+  pal,
+  markerSizes,
+  dirOut,
+  errorBar=None,
+):
+  plot = sns.relplot(
+    data=df,
+    x="beam_width_str",
+    y=yCol,
+    hue="strategy",
+    hue_order=strats,
+    palette=pal,
+    col="beam_mode",
+    kind="line",
+    estimator="median",
+    errorbar=errorBar,
+    marker="o",
+  )
+
+  for ax in plot.axes.flat:
+    lines = [l for l in ax.lines if l.get_linestyle() != "--"]
+    for i, (line, s) in enumerate(zip(lines, strats)):
+      line.set_markersize(markerSizes[s])
+      line.set_markerfacecolor("none")
+      line.set_markeredgecolor(line.get_color())
+      line.set_markeredgewidth(1.5)
+      line.set_zorder(2 + i)
+
+  if "RANDOM" in plot.axes_dict:
+    for line in plot.axes_dict["RANDOM"].lines:
+      if line.get_linestyle() != "--":
+        line.set_linestyle(":")
+
+  assert plot.legend is not None
+  for h, s in zip(plot.legend.legend_handles, strats):
+    if isinstance(h, Line2D):
+      h.set_marker("o")
+      h.set_markersize(markerSizes[s] * 0.7)
+      h.set_markerfacecolor("none")
+      h.set_markeredgecolor(h.get_color())
+      h.set_markeredgewidth(1.5)
+
+  plot.set(
+    xlabel="Beam Width",
+    ylabel=yLabel,
+  )
+  plot.set_titles("{col_name}")
+  plot.savefig(dirOut)
+
 
 ################################################################
 # SCRIPT
 ################################################################
 
 if __name__ == "__main__":
-  df = pd.read_csv(DATA_PATH)
+  df = pd.read_csv(DIR_DATA)
   df["beam_width_str"] = df["beam_width"].astype(str)
 
-  strategies = ["LCSS", "LCSQ", "NWnogap", "NWnomis", "STM"]
-  marker_sizes = {
+  strats = ["LCSS", "LCSQ", "NWnogap", "NWnomis", "STM"]
+  othStrategies = [s for s in strats if s != "STM"]
+
+  palette = dict(
+    zip(strats, sns.color_palette(n_colors=len(strats)))
+  )
+
+  markerSizes = {
     "LCSS": 8,
     "LCSQ": 8,
     "NWnogap": 8,
@@ -31,47 +97,24 @@ if __name__ == "__main__":
     "STM": 8,
   }
 
-  grid = sns.relplot(
-    data=df,
-    x="beam_width_str",
-    y="differences",
-    hue="strategy",
-    hue_order=strategies,
-    col="beam_mode",
-    kind="line",
-    estimator="mean",
-    errorbar=None,
-    marker="o",
+  makePlot(
+    df=df,
+    yCol="differences",
+    yLabel="Substitution size",
+    strats=strats,
+    pal=palette,
+    markerSizes=markerSizes,
+    # errorBar=("pi", 50),
+    dirOut=DIR_OUT / "alignments.png",
   )
 
-  for ax in grid.axes.flat:
-    for i, (line, strategy) in enumerate(
-      zip(ax.lines, strategies)
-    ):
-      line.set_markersize(marker_sizes[strategy])
-      line.set_markerfacecolor("none")
-      line.set_markeredgecolor(line.get_color())
-      line.set_markeredgewidth(1.5)
-      line.set_zorder(2 + i)
-
-  if "RANDOM" in grid.axes_dict:
-    for line in grid.axes_dict["RANDOM"].lines:
-      line.set_linestyle(":")
-
-  assert grid.legend is not None
-  for handle, strategy in zip(
-    grid.legend.legend_handles, strategies
-  ):
-    if isinstance(handle, Line2D):
-      handle.set_marker("o")
-      handle.set_markersize(marker_sizes[strategy] * 0.7)
-      handle.set_markerfacecolor("none")
-      handle.set_markeredgecolor(handle.get_color())
-      handle.set_markeredgewidth(1.5)
-
-  grid.set(
-    xlabel="Beam width",
-    ylabel="Substitution size",
+  makePlot(
+    df=df.loc[df["strategy"] != "STM"],
+    yCol="diff_vs_stm",
+    yLabel="Substitution size difference (STM − other)",
+    strats=othStrategies,
+    pal=palette,
+    markerSizes=markerSizes,
+    dirOut=DIR_OUT / "alignments_stm.png",
+    errorBar=("pi", 50)
   )
-  grid.set_titles("{col_name}")
-  grid.savefig(OUTPUT_DIR / "alignments.png")

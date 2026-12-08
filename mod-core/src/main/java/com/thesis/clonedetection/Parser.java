@@ -49,7 +49,7 @@ public final class Parser {
         Integer.MAX_VALUE,
         (path, attrs) ->
           attrs.isRegularFile() &&
-          path.toString().endsWith(".txt"),
+          path.toString().endsWith(".java"),
         FileVisitOption.FOLLOW_LINKS
       )
     ) {
@@ -131,7 +131,7 @@ public final class Parser {
     return prod.newTerm("Root", childTerms);
   }
 
-  private static Term toTerm(Node node, TermGenerator prod) {
+  public static Term toTerm(Node node, TermGenerator prod) {
     List<Node> argNodes = node.getChildNodes();
     int size = argNodes.size();
     String top = node.getClass().getSimpleName();

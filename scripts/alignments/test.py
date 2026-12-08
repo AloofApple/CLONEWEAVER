@@ -1,7 +1,8 @@
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
-from scipy.stats import wilcoxon
+from scipy.stats import rankdata, wilcoxon
 
 ################################################################
 # CONFIG
@@ -21,6 +22,26 @@ KEY_COLUMNS = [
   "start2",
   "end2",
 ]
+
+################################################################
+# HELPERS
+################################################################
+
+
+def rb(stm, other):
+  diff = (stm - other).to_numpy()
+  nonzero = diff[diff != 0]
+  n = len(nonzero)
+  if n == 0:
+    return np.nan, 0
+
+  ranks = rankdata(np.abs(nonzero))
+  loss = ranks[nonzero > 0].sum()
+  wins = ranks[nonzero < 0].sum()
+  rb = (loss - wins) / (loss + wins)
+
+  return float(rb), n
+
 
 ################################################################
 # SCRIPT
@@ -55,6 +76,7 @@ if __name__ == "__main__":
         other,  # - Other
         alternative="less",  # D < 0
       )
+      r_rb, n_nonzero = rb(stm, other)
 
       results.append(
         {
@@ -63,11 +85,11 @@ if __name__ == "__main__":
           "median_STM": stm.median(),
           "median_strategy": other.median(),
           "p_value": p_value,
+          "rank_biserial": r_rb,
+          "n_nonzero": n_nonzero,
         }
       )
 
   results = pd.DataFrame(results)
-
   results.to_csv(OUTPUT_DIR, index=False)
-
   print(results.to_string(index=False))

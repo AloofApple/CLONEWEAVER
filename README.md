@@ -56,3 +56,8 @@ duckdb -ui data/_dbs/bcb.duckdb
 ```bash
 sbatch scripts/accuracy.sh
 ```
+
+
+           
+
+
