@@ -17,4 +17,15 @@ module load Java/21.0.2
 source .venv/bin/activate
 # pip install -r requirements.txt
 
-./mvnw -pl :core compile exec:java -Dexec.mainClass="com.thesis._test.expAlignments"
+./mvnw clean package
+
+python scripts/database/transfer/runtime.py
+
+(
+  cd mod-core &&
+    java -cp target/core-1.0-SNAPSHOT.jar \
+      com.thesis.test.expAlignments
+)
+
+python scripts/alignments/analyse.py
+python scripts/alignments/plot.py

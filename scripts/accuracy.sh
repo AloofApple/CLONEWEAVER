@@ -26,15 +26,6 @@ source .venv/bin/activate
 #       com.thesis.test.expAccuracy
 # )
 
-(
-  cd mod-core &&
-    java -cp target/core-1.0-SNAPSHOT.jar \
-      com.thesis.test.expAlignments
-)
-
-python scripts/alignments/analyse.py
-python scripts/alignments/plot.py
-
 # ./scripts/tools/NICAD.sh \
 #   clonestrue \
 #   1.00 \
