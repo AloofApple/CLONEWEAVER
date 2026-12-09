@@ -22,7 +22,7 @@ public class expAlignments {
 
   private static final int MAX = 1000;
   private static final int[] BEAMWIDTHS = {
-    1, 2, 4, 8, 16, 32, 64, 128,
+    1, 2, 4, 8, 16, 32, 64, 128, 256,
   };
 
   // TODO maybe output format differntly already concatenated.
@@ -56,11 +56,23 @@ public class expAlignments {
           List<ClonePair> allClones = new ArrayList<>();
           String label =
             strategy + " " + beamMode + " k=" + beamWidth;
-          for (Path repo : ProgressBar.wrap(
-            repositories,
-            label
-          )) {
-            allClones.addAll(cw.detect(repo, config));
+          // for (Path repo : ProgressBar.wrap(
+          //   repositories,
+          //   label
+          // )) {
+
+          System.out.println(label);
+          for (Path repo : repositories) {
+            List<ClonePair> detected = cw
+              .detect(repo, config)
+              .stream()
+              .filter(
+                p ->
+                  p.m1().startLine() == 2 &&
+                  p.m2().startLine() == 2
+              )
+              .toList();
+            allClones.addAll(detected);
           }
 
           String name = "%s_%s_a%d_k%d.csv".formatted(

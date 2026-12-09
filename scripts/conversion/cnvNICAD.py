@@ -6,45 +6,65 @@ from pathlib import Path
 from cnvUtil import writeHeader
 
 ################################################################
-# Convert the Nicad XML file clone report into an csv file.
+# HELPERS
 ################################################################
 
-def convert(in_path, out_path):
-  tree = ET.parse(in_path)  # parse the XML
-  root = tree.getroot()
 
-  with open(out_path, mode="w", newline="", encoding="utf-8") as csv_file:
-    writer = csv.writer(csv_file)
-    writeHeader(writer)
-
-    # Iterate over each <clone> XML element
-    for clone in root.findall("clone"):
-      similarity = clone.attrib["similarity"]
-      src1, src2 = clone.findall("source")
+def parseXmlToWriter(xmlPath, writer):
+  for event, elem in ET.iterparse(xmlPath, events=("end",)):
+    if elem.tag == "clone":
+      similarity = elem.attrib["similarity"]
+      src1, src2 = elem.findall("source")
 
       path1 = Path(src1.attrib["file"])
       path2 = Path(src2.attrib["file"])
 
-      row = [
-        path1.parent.name,
-        int(path1.stem),
-        src1.get("startline"),
-        src1.get("endline"),
-        path2.parent.name,
-        int(path2.stem),
-        src2.get("startline"),
-        src2.get("endline"),
-        float(similarity) / 100,
-      ]
+      writer.writerow(
+        [
+          path1.parent.name,
+          int(path1.stem),
+          src1.get("startline"),
+          src1.get("endline"),
+          path2.parent.name,
+          int(path2.stem),
+          src2.get("startline"),
+          src2.get("endline"),
+          float(similarity) / 100,
+        ]
+      )
+      elem.clear()
 
-      writer.writerow(row)
+
+################################################################
+# SCRIPT
+#   Convert the Nicad XML file clone report into an csv file.
+################################################################
 
 
 if __name__ == "__main__":
-  in_path = Path(sys.argv[1])
-  out_path = in_path.with_suffix(".csv")
+  dirIn = sys.argv[1]
+  csvOut = Path(sys.argv[2])
+  config = sys.argv[3]
 
-  convert(in_path, out_path)
-  print(f"Conversion completed: {out_path}")
+  parent = Path(dirIn)
 
-  # python mod-evaluation/conversion/cnvNICAD.py clones/nicad/clones.xml
+  with open(
+    csvOut, mode="w", newline="", encoding="utf-8"
+  ) as csvFile:
+    writer = csv.writer(csvFile)
+    writeHeader(writer)
+
+    for subdir in parent.iterdir():
+      if not subdir.is_dir():
+        continue
+
+      origName = subdir.name.split("_", 1)[1]
+      xmlPath = (
+        subdir
+        / f"{origName}_functions-blind-clones"
+        / f"{origName}_functions-blind-clones-{config}.xml"
+      )
+      if xmlPath.is_file():
+        parseXmlToWriter(xmlPath, writer)
+
+  print(f"Finished {csvOut}")

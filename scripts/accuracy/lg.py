@@ -68,7 +68,7 @@ if __name__ == "__main__":
   dfs = [pd.read_csv(path) for path in INPUTS]
   df = pd.concat(dfs, ignore_index=True)
 
-  # Regress 1 - is_clone = X * coeffs
+  # Regress 1 - is_clone = X * coeffs + ( X^2 * coeffs )
   y = 1.0 - df["is_clone"].to_numpy(dtype=np.float64)
   X = features(df, node_to_idx)
   del df
@@ -91,6 +91,7 @@ if __name__ == "__main__":
   )
 
   model = make_pipeline(*steps)
+
   model.fit(X, y)
 
   # reg = model.named_steps["linearregression"]

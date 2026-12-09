@@ -19,7 +19,7 @@ import com.thesis.clonedetection.Parser;
 public class testAntiUnification {
 
   public static void main(String[] args) {
-    test16();
+    test17();
   }
 
   private static void runAntiUnification(
@@ -182,6 +182,26 @@ public class testAntiUnification {
     );
   }
 
+  private static void test17() {
+    String code1 = """
+    private void a() {
+        int max = file.getReadCount();
+        int pos = -1;
+    }
+    """;
+
+    String code2 = """
+    private void b(){
+      while(true) {
+        int max = store.getPageCount();
+        int pos = 0;
+      }
+    }
+    """;
+
+    runAntiUnification(code1, code2);
+  }
+  
   // 3582
   private static void test16() {
     String code1 = """

@@ -116,5 +116,5 @@ if __name__ == "__main__":
     pal=palette,
     markerSizes=markerSizes,
     dirOut=DIR_OUT / "alignments_stm.png",
-    errorBar=("pi", 50)
+    errorBar=("pi", 50),
   )

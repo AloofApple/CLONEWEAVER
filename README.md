@@ -60,4 +60,9 @@ sbatch scripts/accuracy.sh
 
            
 
+## Build
+
+ant jarWOF
+in sourcercc clonedetector
+
 
