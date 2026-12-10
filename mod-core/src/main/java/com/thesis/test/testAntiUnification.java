@@ -2,7 +2,6 @@ package com.thesis.test;
 
 import com.github.javaparser.StaticJavaParser;
 import com.github.javaparser.ast.body.CallableDeclaration;
-import com.github.javaparser.printer.YamlPrinter;
 import com.thesis.antiunification.alignment.*;
 import com.thesis.antiunification.au1Ranked;
 import com.thesis.antiunification.au1Unranked;
@@ -19,7 +18,7 @@ import com.thesis.clonedetection.Parser;
 public class testAntiUnification {
 
   public static void main(String[] args) {
-    test17();
+    test1();
   }
 
   private static void runAntiUnification(
@@ -34,11 +33,6 @@ public class testAntiUnification {
       (CallableDeclaration<?>) StaticJavaParser.parseBodyDeclaration(
         code2
       );
-
-    //     YamlPrinter printer = new YamlPrinter(false);
-    //
-    //     System.out.println("METHOD 1:");
-    //     System.out.println(printer.output(method1));
 
     boolean hashCons = true;
     TermGenerator prod = new TermGenerator(hashCons);
@@ -114,7 +108,6 @@ public class testAntiUnification {
     test3261();
     test3495();
   }
-
 
   private static void benchmark() {
     StringBuilder code1 = new StringBuilder("void test() {");
@@ -201,7 +194,7 @@ public class testAntiUnification {
 
     runAntiUnification(code1, code2);
   }
-  
+
   // 3582
   private static void test16() {
     String code1 = """

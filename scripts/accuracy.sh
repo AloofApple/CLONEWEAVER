@@ -27,21 +27,32 @@ source .venv/bin/activate
 # )
 
 # ./scripts/tools/NICAD.sh \
-#   clonestrue \
+#   NICADtrue \
 #   1.00 \
 #   data/input/accuracy/inputtrue.txt &
 #
 # ./scripts/tools/NICAD.sh \
-#   clonesfalse \
+#   NICADfalse \
 #   1.00 \
 #   data/input/accuracy/inputfalse.txt &
 #
 # wait
+
+./scripts/tools/SOURCERCC2.sh \
+  SOURCERERCCfalse \
+  0 \
+  data/input/accuracy/inputfalse.txt &
+
+./scripts/tools/SOURCERCC2.sh \
+  SOURCERERCCtrue \
+  0 \
+  data/input/accuracy/inputtrue.txt &
 
 # python scripts/accuracy/lg.py
 
 # python scripts/accuracy/eval.py W1CWU1
 # python scripts/accuracy/eval.py CWU1
 # python scripts/accuracy/eval.py NICAD
+python scripts/accuracy/eval.py SOURCERCC
 
-# python scripts/accuracy/plot.py 0.90 W1CWU1 W2CWU1 CWU1 NICAD
+python scripts/accuracy/plot.py 0.90 CWU1 NICAD SOURCERCC

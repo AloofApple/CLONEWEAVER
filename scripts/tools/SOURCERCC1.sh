@@ -5,8 +5,8 @@ set -euo pipefail
 # Config
 ################################################################
 
-NAME="${1:-clones}"
-CONFIG="${2:-1}" # 0 is
+NAME="${1:-SCtest}"
+CONFIG="${2:-0}" # 0 is
 INPUT="${3:-data/input/accuracy/test.txt}"
 STAGE="${4:-both}" # preprocess compare both
 

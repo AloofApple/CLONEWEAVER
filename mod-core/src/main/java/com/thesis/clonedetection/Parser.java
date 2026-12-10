@@ -7,12 +7,14 @@ import com.esotericsoftware.kryo.util.DefaultInstantiatorStrategy;
 import com.github.javaparser.*;
 import com.github.javaparser.ParserConfiguration.LanguageLevel;
 import com.github.javaparser.ast.CompilationUnit;
-import com.github.javaparser.ast.Modifier;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.body.CallableDeclaration;
-import com.github.javaparser.ast.expr.BinaryExpr;
-import com.github.javaparser.ast.expr.SimpleName;
-import com.github.javaparser.ast.type.Type;
+import com.github.javaparser.ast.expr.NameExpr;
+import com.github.javaparser.metamodel.PropertyMetaModel;
+import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
+import com.github.javaparser.symbolsolver.JavaSymbolSolver;
+import com.github.javaparser.symbolsolver.resolution.typesolvers.CombinedTypeSolver;
+import com.github.javaparser.symbolsolver.resolution.typesolvers.ReflectionTypeSolver;
 import com.thesis.antiunification.term.Term;
 import com.thesis.antiunification.term.TermGenerator;
 import java.io.IOException;
@@ -25,10 +27,17 @@ import org.objenesis.strategy.StdInstantiatorStrategy;
 
 public final class Parser {
 
-  private static final JavaParser PARSER = new JavaParser(
+  private static final CombinedTypeSolver TYPE_SOLVER =
+    new CombinedTypeSolver(new ReflectionTypeSolver());
+
+  private static final ParserConfiguration CONFIGURATION =
     new ParserConfiguration()
       .setLanguageLevel(LanguageLevel.JAVA_8)
       .setAttributeComments(false)
+      .setSymbolResolver(new JavaSymbolSolver(TYPE_SOLVER));
+
+  private static final JavaParser PARSER = new JavaParser(
+    CONFIGURATION
   );
 
   private static final Path CACHEDIR = Path.of("target/cache");
@@ -132,34 +141,28 @@ public final class Parser {
   }
 
   public static Term toTerm(Node node, TermGenerator prod) {
-    List<Node> argNodes = node.getChildNodes();
-    int size = argNodes.size();
-    String top = node.getClass().getSimpleName();
+    List<Term> args = new ArrayList<>();
 
-    if (node instanceof SimpleName simpleName) {
-      top = top + ":" + simpleName.getIdentifier();
-    } else if (node instanceof Type typeNode) {
-      top = top + ":" + typeNode.asString();
-    } else if (node instanceof Modifier modifier) {
-      top = top + ":" + modifier.getKeyword().asString();
-    }
+    for (PropertyMetaModel property : node
+      .getMetaModel()
+      .getAllPropertyMetaModels()) {
+      if (property.isAttribute()) {
+        Object value = property.getValue(node);
 
-    if (node instanceof BinaryExpr binaryExpr) {
-      Term[] args = new Term[size + 1];
-      args[0] = prod.newTerm(
-        "Operator:" + binaryExpr.getOperator().name()
-      );
-      for (int i = 0; i < size; i++) {
-        args[i + 1] = toTerm(argNodes.get(i), prod);
+        if (value != null) {
+          args.add(prod.newTerm("" + value));
+        }
       }
-      return prod.newTerm(top, args);
     }
 
-    Term[] args = new Term[size];
-    for (int i = 0; i < size; i++) {
-      args[i] = toTerm(argNodes.get(i), prod);
+    for (Node child : node.getChildNodes()) {
+      args.add(toTerm(child, prod));
     }
-    return prod.newTerm(top, args);
+
+    return prod.newTerm(
+      node.getClass().getSimpleName(),
+      args.toArray(new Term[0])
+    );
   }
 
   /***************************************************************
