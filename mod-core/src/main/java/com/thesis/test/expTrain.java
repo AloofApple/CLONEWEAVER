@@ -92,10 +92,10 @@ public class expTrain {
 
     try (
       BufferedReader br = Files.newBufferedReader(FILE_JSONL);
-      ProgressBar pb = new ProgressBar(
-        "Parsing",
-        neededIds.size()
-      )
+      // ProgressBar pb = new ProgressBar(
+      //   "Parsing",
+      //   neededIds.size()
+      // )
     ) {
       String line;
       while ((line = br.readLine()) != null) {
@@ -108,7 +108,7 @@ public class expTrain {
           entry.idx(),
           Parser.parseMethod(entry.idx(), entry.func(), prod)
         );
-        pb.step();
+        // pb.step();
       }
     }
     prod.clear();
@@ -134,10 +134,10 @@ public class expTrain {
       BufferedWriter wFalse = Files.newBufferedWriter(
         FILE_OUT_FALSE
       );
-      ProgressBar pb = new ProgressBar(
-        "Comparing",
-        pairs.size()
-      )
+      // ProgressBar pb = new ProgressBar(
+      //   "Comparing",
+      //   pairs.size()
+      // )
     ) {
       String header = cw.header() + ",is_clone";
       wTrue.write(header);
@@ -150,7 +150,7 @@ public class expTrain {
         Candidate c1 = candidates.get(pair.id1());
         Candidate c2 = candidates.get(pair.id2());
         if (c1 == null || c2 == null) {
-          pb.step();
+          // pb.step();
           continue;
         }
 
@@ -170,7 +170,7 @@ public class expTrain {
         if (i < 1) {
           System.out.println(row);
         }
-        pb.step();
+        // pb.step();
       }
     }
 
