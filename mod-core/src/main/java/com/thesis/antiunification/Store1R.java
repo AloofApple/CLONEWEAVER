@@ -19,7 +19,7 @@ public final class Store1R {
   }
 
   public Variable put(TermPair pair) {
-    Variable v = new Variable(varCounter++, pair.size());
+    Variable v = new Variable(varCounter++, pair.size(), pair);
     store.put(pair, v);
     return v;
   }

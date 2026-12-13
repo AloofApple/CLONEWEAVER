@@ -21,8 +21,7 @@ import java.util.Random;
 
 public final class au1Unranked {
 
-  private static final boolean DEBUG = false;
-
+  private final boolean DEBUG;
   private final eBEAMMODE beamMode;
   private final Random random = new Random(4L);
   private final boolean hashCons;
@@ -34,11 +33,11 @@ public final class au1Unranked {
   private Variable X0;
 
   public au1Unranked() {
-    this(true, new alSTM(), eBEAMMODE.BEST);
+    this(true, new alSTM(), eBEAMMODE.BEST, false);
   }
 
   public au1Unranked(boolean hashCons, alI strategy) {
-    this(hashCons, strategy, eBEAMMODE.BEST);
+    this(hashCons, strategy, eBEAMMODE.BEST, false);
   }
 
   public au1Unranked(
@@ -46,9 +45,19 @@ public final class au1Unranked {
     alI strategy,
     eBEAMMODE beamMode
   ) {
+    this(hashCons, strategy, beamMode, false);
+  }
+
+  public au1Unranked(
+    boolean hashCons,
+    alI strategy,
+    eBEAMMODE beamMode,
+    boolean debug
+  ) {
     this.hashCons = hashCons;
     this.strategy = strategy;
     this.beamMode = beamMode;
+    this.DEBUG = debug;
   }
 
   public void antiunify(Term left, Term right, int maxbranch) {
@@ -75,6 +84,11 @@ public final class au1Unranked {
       if (!alignment.isEmpty()) {
         decompose(var, hedge1, hedge2, alignment);
       }
+    }
+
+    if (DEBUG) {
+      printStore();
+      printSubst();
     }
   }
 
@@ -200,7 +214,15 @@ public final class au1Unranked {
    * CREATE GENERALIZATION
    **************************************************************/
 
-  public pGen getGen(Term left, Term right, int max, int k) {
+  public Term getGen(Term left, Term right, int max, int k) {
+    pGen gen = getPGen(left, right, max, k);
+
+    Term result = gen.toTerm();
+
+    return result;
+  }
+
+  public pGen getPGen(Term left, Term right, int max, int k) {
     antiunify(left, right, max);
 
     List<pGen> beam = List.of(pGen.empty(X0));
@@ -223,40 +245,42 @@ public final class au1Unranked {
         }
       }
 
-      if (DEBUG) {
-        System.out.println(
-          "\nCandidates (%d)".formatted(beam.size())
-        );
-        for (pGen gen : beam) {
-          System.out.println(" " + gen);
-        }
-      }
+      // if (DEBUG) {
+      //   System.out.println(
+      //     "\nCandidates (%d)".formatted(beam.size())
+      //   );
+      //   for (pGen gen : beam) {
+      //     System.out.println(" " + gen);
+      //   }
+      // }
 
-      beam = pickBest(next, k);
+      beam = pickBeam(next, k);
     }
 
     return pickBest(gens, 1).get(0);
+  }
+
+  private List<pGen> pickBeam(List<pGen> candidates, int k) {
+    if (candidates.size() <= k) {
+      return candidates;
+    }
+
+    return switch (beamMode) {
+      case RANDOM -> {
+        List<pGen> shuffled = new ArrayList<>(candidates);
+        Collections.shuffle(shuffled, random);
+        yield new ArrayList<>(shuffled.subList(0, k));
+      }
+      default -> pickBest(candidates, k);
+    };
   }
 
   private List<pGen> pickBest(List<pGen> candidates, int k) {
     if (candidates.size() <= k) {
       return candidates;
     }
-
-    switch (beamMode) {
-      case RANDOM -> {
-        List<pGen> shuffled = new ArrayList<>(candidates);
-        Collections.shuffle(shuffled, random);
-        return new ArrayList<>(shuffled.subList(0, k));
-      }
-      default -> {
-        candidates.sort(
-          Comparator.comparingInt(pGen::differences)
-        );
-
-        return new ArrayList<>(candidates.subList(0, k));
-      }
-    }
+    candidates.sort(Comparator.comparingInt(pGen::cost));
+    return new ArrayList<>(candidates.subList(0, k));
   }
 
   private void addStep(
@@ -269,10 +293,6 @@ public final class au1Unranked {
     } else {
       next.add(g);
     }
-  }
-
-  public Map<String, Integer> getTypes(pGen gen) {
-    return store.getTypes(gen);
   }
 
   /***************************************************************

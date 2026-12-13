@@ -159,7 +159,7 @@ public class expAccuracy {
           String row = cw.row(cp) + "," + is_clone;
           w.write(row);
           w.newLine();
-          if (i < 5) {
+          if (i < 1) {
             System.out.println(row);
           }
           //   pb.step();

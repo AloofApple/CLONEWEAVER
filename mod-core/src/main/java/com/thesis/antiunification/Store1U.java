@@ -23,7 +23,7 @@ public final class Store1U {
 
   public Variable getOrCreate(HedgePair pair) {
     return store.computeIfAbsent(pair, p ->
-      new Variable(varCounter++, p.size())
+      new Variable(varCounter++, p.size(), pair)
     );
   }
 
@@ -66,50 +66,6 @@ public final class Store1U {
           " [R] " +
           pair.summarizeRight()
       );
-    }
-  }
-
-  public Map<String, Integer> getTypes(pGen gen) {
-    Map<String, Integer> types = new HashMap<>();
-
-    Set<Variable> relevant = new HashSet<>(gen.vars());
-    relevant.addAll(gen.todoVars());
-
-    for (Map.Entry<
-      HedgePair,
-      Variable
-    > entry : store.entrySet()) {
-      if (!relevant.contains(entry.getValue())) {
-        continue;
-      }
-
-      HedgePair pair = entry.getKey();
-
-      collectTypes(pair.left(), types);
-      collectTypes(pair.right(), types);
-    }
-
-    return types;
-  }
-
-  private void collectTypes(
-    Term[] terms,
-    Map<String, Integer> types
-  ) {
-    for (Term term : terms) {
-      collectTypes(term, types);
-    }
-  }
-
-  private void collectTypes(
-    Term term,
-    Map<String, Integer> types
-  ) {
-    String type = term.top().split(":", 2)[0];
-    types.merge(type, 1, Integer::sum);
-
-    for (Term arg : term.args()) {
-      collectTypes(arg, types);
     }
   }
 }

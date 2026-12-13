@@ -1,20 +1,18 @@
 package com.thesis.antiunification;
 
+import com.thesis.antiunification.term.AUPT;
+import com.thesis.antiunification.term.Term;
+import com.thesis.antiunification.term.TermPair;
+import com.thesis.antiunification.term.Variable;
+import com.thesis.antiunification.term.pGen;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
-
-import com.thesis.antiunification.term.AUPT;
-import com.thesis.antiunification.term.Term;
-import com.thesis.antiunification.term.TermPair;
-import com.thesis.antiunification.term.Variable;
-import com.thesis.antiunification.term.pGen;
-
-import java.util.ArrayList;
 
 // Always add a AUP to the store.
 // Don't add AUPs that are already solved before.
@@ -93,12 +91,12 @@ public final class au1Ranked {
    * CREATE GENERALIZATION
    **************************************************************/
 
-  public pGen getGen(Term t1, Term t2) {
+  public pGen getPGen(Term t1, Term t2) {
     antiunify(t1, t2);
 
     Term root = subst.get(X0);
     if (root == null) {
-      return new pGen(Set.of(X0));
+      return pGen.empty(X0);
     }
 
     Set<Variable> vars = new HashSet<>();
@@ -122,7 +120,7 @@ public final class au1Ranked {
       }
     }
 
-    return new pGen(vars);
+    return pGen.of(vars);
   }
 
   /***************************************************************

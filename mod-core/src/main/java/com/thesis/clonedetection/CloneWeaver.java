@@ -3,6 +3,8 @@ package com.thesis.clonedetection;
 import com.thesis.antiunification.alignment.*;
 import com.thesis.antiunification.au1Ranked;
 import com.thesis.antiunification.au1Unranked;
+import com.thesis.antiunification.term.Term;
+import com.thesis.antiunification.term.Variable;
 import com.thesis.antiunification.term.pGen;
 import com.thesis.enums.*;
 import java.io.IOException;
@@ -29,7 +31,8 @@ public final class CloneWeaver {
       this.unranked = new au1Unranked(
         config.getHashCons(),
         alignment(config.getAlignment()),
-        config.getBeamMode()
+        config.getBeamMode(),
+        config.getDEBUG()
       );
     }
   }
@@ -59,27 +62,38 @@ public final class CloneWeaver {
   }
 
   public ClonePair compare(Candidate m1, Candidate m2) {
-    pGen gen;
-    Map<String, Integer> types = null;
+    pGen pgen;
+    Map<String, Integer> sharedTypes = null;
+    Map<String, Integer> diffTypes = null;
 
     if (ranked != null) {
-      gen = ranked.getGen(m1.ast(), m2.ast());
+      pgen = ranked.getPGen(m1.ast(), m2.ast());
     } else {
-      gen = unranked.getGen(
+      pgen = unranked.getPGen(
         m1.ast(),
         m2.ast(),
         config.getMaxBranch(),
         config.getBeamWidth()
       );
       if (config.getRichOutput()) {
-        types = unranked.getTypes(gen);
+        sharedTypes = pgen.getSharedTypes();
+        diffTypes = pgen.getDifferenceTypes();
       }
     }
 
-    int diffs = gen.differences();
-    double sim = 1.0 - (double) diffs / (m1.size() + m2.size());
+    double sim =
+      (double) (2 * pgen.shared().size() + pgen.cost()) /
+      (m1.size() + m2.size());
 
-    return new ClonePair(m1, m2, sim, diffs, types);
+    return new ClonePair(
+      m1,
+      m2,
+      sim,
+      pgen.cost(),
+      sharedTypes,
+      diffTypes,
+      config.getDEBUG() ? pgen.toTerm() : null
+    );
   }
 
   private static alI alignment(eALIGN a) {
@@ -104,7 +118,7 @@ public final class CloneWeaver {
   public static final String CSV_HEADER_RICH =
     "folder1,id1,start1,end1,size1," +
     "folder2,id2,start2,end2,size2," +
-    "similarity,differences,differenceTypes";
+    "similarity,differences,sharedTypes,differenceTypes";
 
   public String header() {
     return config.getRichOutput()
@@ -145,17 +159,8 @@ public final class CloneWeaver {
       );
     }
 
-    StringJoiner joiner = new StringJoiner(";");
-    if (c.differenceTypes() != null) {
-      for (Map.Entry<String, Integer> entry : c
-        .differenceTypes()
-        .entrySet()) {
-        joiner.add(entry.getKey() + ":" + entry.getValue());
-      }
-    }
-
     return String.format(
-      "%s,%s,%d,%d,%d,%s,%s,%d,%d,%d,%.4f,%d,\"%s\"",
+      "%s,%s,%d,%d,%d,%s,%s,%d,%d,%d,%.4f,%d,\"%s\",\"%s\"",
       c.m1().folder(),
       c.m1().name(),
       c.m1().startLine(),
@@ -168,7 +173,21 @@ public final class CloneWeaver {
       (int) c.m2().size(),
       c.similarity(),
       c.differences(),
-      joiner.toString()
+      formatTypes(c.sharedTypes()),
+      formatTypes(c.differenceTypes())
     );
+  }
+
+  private static String formatTypes(
+    Map<String, Integer> types
+  ) {
+    if (types == null) {
+      return "";
+    }
+    StringJoiner joiner = new StringJoiner(";");
+    for (Map.Entry<String, Integer> entry : types.entrySet()) {
+      joiner.add(entry.getKey() + ":" + entry.getValue());
+    }
+    return joiner.toString();
   }
 }

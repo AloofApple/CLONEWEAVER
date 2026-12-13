@@ -53,13 +53,13 @@ public class testAntiUnification {
       new alNW(1, 0, -1)
     );
     System.out.println("Unranked STM");
-    pGen gen = unrankedSTM.getGen(term1, term2, 1000, 8);
+    pGen gen = unrankedSTM.getPGen(term1, term2, 1000, 8);
     System.out.println(gen);
     // unrankedSTM.printSubst();
     // unrankedSTM.printStore();
     //
     System.out.println("Unranked NWnogap");
-    gen = unrankedNWnogap.getGen(term1, term2, 1000, 8);
+    gen = unrankedNWnogap.getPGen(term1, term2, 1000, 8);
     System.out.println(gen);
     unrankedNWnogap.printSubst();
     unrankedNWnogap.printStore();

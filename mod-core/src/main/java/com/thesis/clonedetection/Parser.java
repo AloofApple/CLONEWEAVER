@@ -8,8 +8,12 @@ import com.github.javaparser.*;
 import com.github.javaparser.ParserConfiguration.LanguageLevel;
 import com.github.javaparser.ast.CompilationUnit;
 import com.github.javaparser.ast.Node;
+import com.github.javaparser.ast.body.BodyDeclaration;
 import com.github.javaparser.ast.body.CallableDeclaration;
+import com.github.javaparser.ast.body.Parameter;
+import com.github.javaparser.ast.body.VariableDeclarator;
 import com.github.javaparser.ast.expr.NameExpr;
+import com.github.javaparser.ast.expr.SimpleName;
 import com.github.javaparser.metamodel.PropertyMetaModel;
 import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
 import com.github.javaparser.symbolsolver.JavaSymbolSolver;
@@ -44,6 +48,47 @@ public final class Parser {
 
   public static List<Candidate> parse(Path folder) {
     return parse(folder, true);
+  }
+
+  public static Candidate parseMethod(
+    String id,
+    String code,
+    TermGenerator prod
+  ) {
+    try {
+      var result = PARSER.parseBodyDeclaration(code);
+      if (
+        !result.isSuccessful() || result.getResult().isEmpty()
+      ) {
+        System.err.println(
+          "[E] parseMethod " + id + ": " + result.getProblems()
+        );
+        return null;
+      }
+
+      var bodyDecl = result.getResult().get();
+      int beginLine = bodyDecl
+        .getRange()
+        .map(r -> r.begin.line)
+        .orElse(1);
+      int endLine = bodyDecl
+        .getRange()
+        .map(r -> r.end.line)
+        .orElse(1);
+
+      Term ast = toTerm(bodyDecl, prod);
+      return new Candidate(
+        "codeXGlue",
+        id,
+        beginLine,
+        endLine,
+        ast.size(),
+        ast
+      );
+    } catch (Exception e) {
+      System.err.println("[E] parseMethod " + id + ": " + e);
+      return null;
+    }
   }
 
   public static List<Candidate> parse(
@@ -148,9 +193,11 @@ public final class Parser {
       .getAllPropertyMetaModels()) {
       if (property.isAttribute()) {
         Object value = property.getValue(node);
-
         if (value != null) {
-          args.add(prod.newTerm("" + value));
+          String label = isVariableName(node)
+            ? "id#" + value
+            : "" + value;
+          args.add(prod.newTerm(label));
         }
       }
     }
@@ -162,6 +209,16 @@ public final class Parser {
     return prod.newTerm(
       node.getClass().getSimpleName(),
       args.toArray(new Term[0])
+    );
+  }
+
+  private static boolean isVariableName(Node node) {
+    if (!(node instanceof SimpleName)) return false;
+    Node parent = node.getParentNode().orElse(null);
+    return (
+      parent instanceof VariableDeclarator ||
+      parent instanceof Parameter ||
+      parent instanceof NameExpr
     );
   }
 

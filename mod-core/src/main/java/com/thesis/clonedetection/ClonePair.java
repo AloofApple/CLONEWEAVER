@@ -1,5 +1,6 @@
 package com.thesis.clonedetection;
 
+import com.thesis.antiunification.term.Term;
 import java.util.Map;
 
 public record ClonePair(
@@ -7,5 +8,7 @@ public record ClonePair(
   Candidate m2,
   double similarity,
   int differences,
-  Map<String, Integer> differenceTypes
+  Map<String, Integer> sharedTypes,
+  Map<String, Integer> differenceTypes,
+  Term generalization
 ) {}

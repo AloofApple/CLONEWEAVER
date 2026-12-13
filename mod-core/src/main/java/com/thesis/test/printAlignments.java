@@ -166,7 +166,7 @@ public final class printAlignments {
       System.out.println("\nRIGHT TREE");
       TermPrinter.print(right.ast());
 
-      pGen gen = au.getGen(
+      pGen gen = au.getPGen(
         left.ast(),
         right.ast(),
         MAX_BRANCH,

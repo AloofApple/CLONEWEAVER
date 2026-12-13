@@ -16,7 +16,7 @@ module load Java/21.0.2
 source .venv/bin/activate
 # pip install -r requirements.txt
 
-./mvnw clean package
+# ./mvnw clean package
 
 # python scripts/database/transfer/accuracy.py
 
@@ -41,12 +41,12 @@ source .venv/bin/activate
 ./scripts/tools/SOURCERCC2.sh \
   SOURCERERCCfalse \
   0 \
-  data/input/accuracy/inputfalse.txt &
+  data/input/accuracy/inputfalse.txt
 
 ./scripts/tools/SOURCERCC2.sh \
   SOURCERERCCtrue \
   0 \
-  data/input/accuracy/inputtrue.txt &
+  data/input/accuracy/inputtrue.txt
 
 # python scripts/accuracy/lg.py
 

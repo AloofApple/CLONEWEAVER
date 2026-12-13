@@ -19,7 +19,7 @@ source .venv/bin/activate
 
 # ./mvnw clean package
 
-python scripts/database/transfer/runtime.py
+# python scripts/database/transfer/runtime.py
 
 (
   cd mod-core &&

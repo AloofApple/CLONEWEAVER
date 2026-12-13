@@ -13,6 +13,7 @@ public class cwConfig {
   private int beamWidth = 1;
   private boolean hashCons = true;
   private eBEAMMODE beamMode = eBEAMMODE.BEST;
+  private boolean DEBUG = false;
   private boolean richOutput = false;
 
   /***************************************************************
@@ -49,6 +50,10 @@ public class cwConfig {
 
   public boolean getHashCons() {
     return hashCons;
+  }
+
+  public boolean getDEBUG() {
+    return DEBUG;
   }
 
   /***************************************************************
@@ -92,6 +97,11 @@ public class cwConfig {
 
   public cwConfig setBeamMode(eBEAMMODE beamMode) {
     this.beamMode = beamMode;
+    return this;
+  }
+
+  public cwConfig setDEBUG(boolean debug) {
+    this.DEBUG = debug;
     return this;
   }
 }
