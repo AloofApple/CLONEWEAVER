@@ -3,7 +3,7 @@
 #SBATCH --job-name=accuracy
 #SBATCH --output=_accuracy_%j.txt
 #SBATCH --partition=tue.cpu3.q
-#SBATCH --time=20:00:00
+#SBATCH --time=10:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=2
@@ -24,19 +24,20 @@ source .venv/bin/activate
   cd mod-core &&
     java -cp target/core-1.0-SNAPSHOT.jar \
       com.thesis.test.expTrain
-)
+) &
 
 (
   cd mod-core &&
     java -cp target/core-1.0-SNAPSHOT.jar \
       com.thesis.test.expAccuracy
-)
+) &
+
+wait
 
 python scripts/accuracy/lg.py
+python scripts/accuracy/conv.py data/output/accuracy/U1true.csv
+python scripts/accuracy/conv.py data/output/accuracy/U1false.csv
+python scripts/accuracy/eval.py U1
+python scripts/accuracy/eval.py WU1
 
-# python scripts/accuracy/eval.py W1CWU1
-# python scripts/accuracy/eval.py CWU1
-# python scripts/accuracy/eval.py NICAD
-# python scripts/accuracy/eval.py SOURCERCC
-
-python scripts/accuracy/plot.py 0.90 CU1 NICAD SOURCERCC
+python scripts/accuracy/plot.py 0.90 U1 WU1 NICAD SOURCERCC

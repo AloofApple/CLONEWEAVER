@@ -59,12 +59,12 @@ public class expAlignments {
           List<ClonePair> allClones = new ArrayList<>();
           String label =
             strategy + " " + beamMode + " k=" + beamWidth;
-          for (Path repo : ProgressBar.wrap(
-            repositories,
-            label
-          )) {
-            // System.out.println(label);
-            // for (Path repo : repositories) {
+          // for (Path repo : ProgressBar.wrap(
+          //   repositories,
+          //   label
+          // )) {
+            System.out.println(label);
+            for (Path repo : repositories) {
             List<ClonePair> detected = cw
               .detect(repo, config)
               .stream()

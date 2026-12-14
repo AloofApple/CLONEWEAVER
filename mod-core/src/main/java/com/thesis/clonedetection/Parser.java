@@ -57,14 +57,6 @@ public final class Parser {
   ) {
     try {
       var result = PARSER.parseBodyDeclaration(code);
-      if (
-        !result.isSuccessful() || result.getResult().isEmpty()
-      ) {
-        System.err.println(
-          "[E] parseMethod " + id + ": " + result.getProblems()
-        );
-        return null;
-      }
 
       var bodyDecl = result.getResult().get();
       int beginLine = bodyDecl

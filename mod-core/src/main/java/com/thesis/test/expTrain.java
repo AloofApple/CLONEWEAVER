@@ -41,10 +41,10 @@ public class expTrain {
   );
 
   private static final Path FILE_OUT_TRUE = ROOT.resolve(
-    "data/output/accuracy/U1true.csv"
+    "data/output/accuracy/U1traintrue.csv"
   );
   private static final Path FILE_OUT_FALSE = ROOT.resolve(
-    "data/output/accuracy/U1false.csv"
+    "data/output/accuracy/U1trainfalse.csv"
   );
 
   private static final cwConfig CONFIG = new cwConfig()

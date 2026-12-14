@@ -81,9 +81,16 @@ public final class CloneWeaver {
       }
     }
 
+    int totalSize = m1.size() + m2.size();
+    int sharedSize = pgen.shared().size();
+
+    // Weighted shared nodes + size of all variables - uniques
+
     double sim =
-      (double) (2 * pgen.shared().size() + pgen.cost()) /
-      (m1.size() + m2.size());
+      (double) (2 * sharedSize +
+        totalSize -
+        2 * sharedSize -
+        pgen.cost()) / totalSize;
 
     return new ClonePair(
       m1,

@@ -55,4 +55,4 @@ source .venv/bin/activate
 # python scripts/accuracy/eval.py NICAD
 python scripts/accuracy/eval.py SOURCERCC
 
-python scripts/accuracy/plot.py 0.90 CWU1 NICAD SOURCERCC
+python scripts/accuracy/plot.py 0.90 U1 NICAD SOURCERCC
