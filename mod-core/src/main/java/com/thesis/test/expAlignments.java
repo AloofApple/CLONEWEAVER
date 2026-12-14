@@ -55,7 +55,6 @@ public class expAlignments {
             .setBeamMode(beamMode);
 
           CloneWeaver cw = new CloneWeaver(config);
-          cw.resetRandom();
 
           List<ClonePair> allClones = new ArrayList<>();
           String label =
