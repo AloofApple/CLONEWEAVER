@@ -55,6 +55,7 @@ public class expAlignments {
             .setBeamMode(beamMode);
 
           CloneWeaver cw = new CloneWeaver(config);
+          cw.resetRandom();
 
           List<ClonePair> allClones = new ArrayList<>();
           String label =
@@ -63,8 +64,8 @@ public class expAlignments {
           //   repositories,
           //   label
           // )) {
-            System.out.println(label);
-            for (Path repo : repositories) {
+          System.out.println(label);
+          for (Path repo : repositories) {
             List<ClonePair> detected = cw
               .detect(repo, config)
               .stream()

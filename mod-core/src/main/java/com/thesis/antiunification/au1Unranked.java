@@ -23,7 +23,7 @@ public final class au1Unranked {
 
   private final boolean DEBUG;
   private final eBEAMMODE beamMode;
-  private final Random random = new Random(4L);
+  private Random random = new Random(4L);
   private final boolean hashCons;
   private final alI strategy;
   private final Deque<AUPH> worklist = new ArrayDeque<>();

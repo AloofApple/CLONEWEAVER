@@ -136,9 +136,9 @@ if __name__ == "__main__":
 
   importance = pd.DataFrame(
     {
-      "nodeType": featureNames,
+      "node_type": featureNames,
       "weight": reg.coef_,
-      "signedEffect": signedCoefs,
+      "signed_effect": signedCoefs,
     }
   ).sort_values("weight", ascending=False)
 
