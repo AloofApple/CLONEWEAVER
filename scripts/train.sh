@@ -20,24 +20,24 @@ source .venv/bin/activate
 
 # python scripts/database/transfer/accuracy.py
 
-(
-  cd mod-core &&
-    java -cp target/core-1.0-SNAPSHOT.jar \
-      com.thesis.test.expTrain
-) &
+# (
+#   cd mod-core &&
+#     java -cp target/core-1.0-SNAPSHOT.jar \
+#       com.thesis.test.expTrain
+# ) &
+#
+# (
+#   cd mod-core &&
+#     java -cp target/core-1.0-SNAPSHOT.jar \
+#       com.thesis.test.expAccuracy
+# ) &
+#
+# wait
 
-(
-  cd mod-core &&
-    java -cp target/core-1.0-SNAPSHOT.jar \
-      com.thesis.test.expAccuracy
-) &
+# python scripts/accuracy/lg.py
+# python scripts/accuracy/conv.py data/output/accuracy/U1true.csv
+# python scripts/accuracy/conv.py data/output/accuracy/U1false.csv
+# python scripts/accuracy/eval.py U1
+# python scripts/accuracy/eval.py WU1
 
-wait
-
-python scripts/accuracy/lg.py
-python scripts/accuracy/conv.py data/output/accuracy/U1true.csv
-python scripts/accuracy/conv.py data/output/accuracy/U1false.csv
-python scripts/accuracy/eval.py U1
-python scripts/accuracy/eval.py WU1
-
-python scripts/accuracy/plot.py 0.90 U1 WU1 NICAD SOURCERCC
+python scripts/accuracy/plot.py 0.90 U1 WU1 NICAD SOURCERERCC

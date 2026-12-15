@@ -52,17 +52,17 @@ def parseCounts(series, sizes, ids, scale=1.0):
 def buildFeatures(df, ids, nodeTypes, interactions=False):
   sizes = (df["size1"] + df["size2"]).to_numpy(dtype=np.float64)
 
-  # Shared nodes: 2 * counts / T
+  # Shared nodes 2 * counts / T
   xShared = parseCounts(
     df["sharedTypes"], sizes, ids, scale=2.0
   )
 
-  # Unique substitutions: counts / T
+  # Unique substitutions counts / T
   xDiff = parseCounts(
     df["differenceTypes"], sizes, ids, scale=1.0
   )
 
-  # Unweighted generalized size: g / T
+  # g / T
   gOverT = np.asarray(xShared.sum(axis=1)).ravel() / 2.0
 
   if interactions:
@@ -84,7 +84,7 @@ def buildFeatures(df, ids, nodeTypes, interactions=False):
     sharedNames = [f"shared:{n}" for n in nodeTypes]
     diffNames = [f"diff:{n}" for n in nodeTypes]
 
-  # Shared positive contribution, negative difference contribution.
+  # shared positive, difference negative
   x = hstack([xShared, -xDiff], format="csr")
 
   featureNames = sharedNames + diffNames
@@ -102,22 +102,13 @@ if __name__ == "__main__":
 
   nodeToIdx = {node: i for i, node in enumerate(nodeTypes)}
 
-  for path in inputs:
-    print(f"\nReading: {path.resolve()}")
-    temp = pd.read_csv(path)
-    print(temp.columns.tolist())
-
   dfs = [pd.read_csv(path) for path in inputs]
   df = pd.concat(dfs, ignore_index=True)
 
-  # Original clone labels.
   y = df["is_clone"].to_numpy(dtype=np.float64)
-
-  # Build features and obtain g/T.
   x, featureNames, gOverT = buildFeatures(
     df, nodeToIdx, nodeTypes, interactions=interactions
   )
-
   # yTrain = is_clone - 1 + 2g/T
   yTrain = y - 1.0 + 2.0 * gOverT
 
@@ -132,7 +123,7 @@ if __name__ == "__main__":
 
   reg.fit(x, yTrain)
 
-  # Restore negative signs for difference weights.
+  # restore signs
   signedCoefs = np.where(
     [name.startswith("diff:") for name in featureNames],
     -reg.coef_,
