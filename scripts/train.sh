@@ -39,5 +39,5 @@ source .venv/bin/activate
 # python scripts/accuracy/conv.py data/output/accuracy/U1false.csv
 # python scripts/accuracy/eval.py U1
 # python scripts/accuracy/eval.py WU1
-
+python scripts/accuracy/eval.py SOURCERERCC
 python scripts/accuracy/plot.py 0.90 U1 WU1 NICAD SOURCERERCC
