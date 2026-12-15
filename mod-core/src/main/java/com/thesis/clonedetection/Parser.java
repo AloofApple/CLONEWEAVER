@@ -12,6 +12,7 @@ import com.github.javaparser.ast.body.BodyDeclaration;
 import com.github.javaparser.ast.body.CallableDeclaration;
 import com.github.javaparser.ast.body.Parameter;
 import com.github.javaparser.ast.body.VariableDeclarator;
+import com.github.javaparser.ast.expr.LiteralExpr;
 import com.github.javaparser.ast.expr.NameExpr;
 import com.github.javaparser.ast.expr.SimpleName;
 import com.github.javaparser.metamodel.PropertyMetaModel;
@@ -178,6 +179,13 @@ public final class Parser {
   }
 
   public static Term toTerm(Node node, TermGenerator prod) {
+    // For now just dont add the concrete literal expression.
+    // If not normalized then fix a bug somehow that in the csv
+    // some literals break the csv format... ,
+    if (node instanceof LiteralExpr) {
+      return prod.newTerm(node.getClass().getSimpleName());
+    }
+
     List<Term> args = new ArrayList<>();
 
     for (PropertyMetaModel property : node

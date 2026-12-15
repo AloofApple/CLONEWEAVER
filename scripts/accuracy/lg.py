@@ -102,6 +102,11 @@ if __name__ == "__main__":
 
   nodeToIdx = {node: i for i, node in enumerate(nodeTypes)}
 
+  for path in inputs:
+    print(f"\nReading: {path.resolve()}")
+    temp = pd.read_csv(path)
+    print(temp.columns.tolist())
+
   dfs = [pd.read_csv(path) for path in inputs]
   df = pd.concat(dfs, ignore_index=True)
 
