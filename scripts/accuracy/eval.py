@@ -94,8 +94,15 @@ def plotMatchedSims(df, name, fileOut):
 
 if __name__ == "__main__":
   NAME = sys.argv[1]
-  FILE_TRUE = DIR_RESULTS / f"{NAME}true.csv"
-  FILE_FALSE = DIR_RESULTS / f"{NAME}false.csv"
+  TRUE_NAME = (
+    sys.argv[2] if len(sys.argv) > 2 else f"{NAME}true"
+  )
+  FALSE_NAME = (
+    sys.argv[3] if len(sys.argv) > 3 else f"{NAME}false"
+  )
+
+  FILE_TRUE = DIR_RESULTS / f"{TRUE_NAME}.csv"
+  FILE_FALSE = DIR_RESULTS / f"{FALSE_NAME}.csv"
 
   FILE_POINTS = DIR_RESULTS / f"{NAME}_pr.csv"
   FILE_REPORT = DIR_RESULTS / f"{NAME}_report.txt"

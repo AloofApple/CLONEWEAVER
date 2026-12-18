@@ -48,11 +48,6 @@ public class expAccuracy {
     "hpc.main.CLONESFALSE"
   );
 
-  private static final List<Path> FILES_OUT = List.of(
-    ROOT.resolve("data/output/accuracy/U1true.csv"),
-    ROOT.resolve("data/output/accuracy/U1false.csv")
-  );
-
   private static final cwConfig CONFIG = new cwConfig()
     .setAUtype(eAUT.U1)
     .setTheta(0.0)
@@ -69,6 +64,20 @@ public class expAccuracy {
   public static void main(String[] args)
     throws IOException, SQLException
   {
+    String outTrue = args.length > 0 ? args[0] : "U1true";
+    String outFalse = args.length > 1 ? args[1] : "U1false";
+    int outdents =
+      args.length > 2
+        ? Integer.parseInt(args[2])
+        : Integer.MAX_VALUE;
+
+    List<Path> FILES_OUT = List.of(
+      ROOT.resolve("data/output/accuracy/" + outTrue + ".csv"),
+      ROOT.resolve("data/output/accuracy/" + outFalse + ".csv")
+    );
+
+    CONFIG.setOutdents(outdents);
+
     for (int r = 0; r < TABLES.size(); r++) {
       String TABLE = TABLES.get(r);
       Path FILE_OUT = FILES_OUT.get(r);
