@@ -106,7 +106,12 @@ public class expTrain {
 
         candidates.put(
           entry.idx(),
-          Parser.parseMethod(entry.idx(), entry.func(), prod)
+          Parser.parseMethod(
+            entry.idx(),
+            entry.func(),
+            prod,
+            CONFIG.getOutdents()
+          )
         );
         // pb.step();
       }

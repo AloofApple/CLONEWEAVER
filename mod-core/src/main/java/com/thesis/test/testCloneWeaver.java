@@ -20,7 +20,7 @@ public class testCloneWeaver {
 
     CloneWeaver weaver = new CloneWeaver(config);
     ClonePair pair = weaver
-      .detect(Path.of("../data/test/test2.java"), config)
+      .detect(Path.of("../data/test/test490765.java"), config)
       .getFirst();
 
     System.out.println(pair.similarity());

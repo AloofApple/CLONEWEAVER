@@ -23,4 +23,4 @@ source .venv/bin/activate
 # python scripts/database/embeddings/codesage.py
 # python scripts/database/embeddings/coderankembed.py
 
-python scripts/database/embeddings/plot.py
+# python scripts/database/embeddings/plot.py

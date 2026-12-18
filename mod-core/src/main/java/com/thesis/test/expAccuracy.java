@@ -59,6 +59,7 @@ public class expAccuracy {
     .setAlignment(eALIGN.STM)
     .setMaxBranch(1000)
     .setRichOutput(true)
+    .setOutdents(Integer.MAX_VALUE)
     .setBeamWidth(1);
 
   /*************************************************************
@@ -123,7 +124,12 @@ public class expAccuracy {
         Path p = DIR_FUNS.resolve(funcId + ".txt");
         uniqueFiles.put(
           funcId,
-          Parser.parseFile(p, p.getParent(), prod).get(0)
+          Parser.parseFile(
+            p,
+            p.getParent(),
+            prod,
+            CONFIG.getOutdents()
+          ).get(0)
         );
         //   pb.step();
         // }

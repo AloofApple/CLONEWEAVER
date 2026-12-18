@@ -16,15 +16,15 @@ module load Java/21.0.2
 source .venv/bin/activate
 # pip install -r requirements.txt
 
-# ./mvnw clean package
+./mvnw clean package
 
-# python scripts/database/transfer/accuracy.py
+python scripts/database/transfer/accuracy.py
 
-# (
-#   cd mod-core &&
-#     java -cp target/core-1.0-SNAPSHOT.jar \
-#       com.thesis.test.expAccuracy
-# )
+time (
+  cd mod-core &&
+    java -cp target/core-1.0-SNAPSHOT.jar \
+      com.thesis.test.expAccuracy
+)
 
 # ./scripts/tools/NICAD.sh \
 #   NICADtrue \
@@ -38,21 +38,21 @@ source .venv/bin/activate
 #
 # wait
 
-./scripts/tools/SOURCERCC2.sh \
-  SOURCERERCCfalse \
-  0 \
-  data/input/accuracy/inputfalse.txt
-
-./scripts/tools/SOURCERCC2.sh \
-  SOURCERERCCtrue \
-  0 \
-  data/input/accuracy/inputtrue.txt
+# ./scripts/tools/SOURCERCC2.sh \
+#   SOURCERERCCfalse \
+#   0 \
+#   data/input/accuracy/inputfalse.txt
+# 
+# ./scripts/tools/SOURCERCC2.sh \
+#   SOURCERERCCtrue \
+#   0 \
+#   data/input/accuracy/inputtrue.txt
 
 # python scripts/accuracy/lg.py
 
-# python scripts/accuracy/eval.py W1CWU1
-# python scripts/accuracy/eval.py CWU1
+# python scripts/accuracy/eval.py WU1
+python scripts/accuracy/eval.py U1
 # python scripts/accuracy/eval.py NICAD
-python scripts/accuracy/eval.py SOURCERCC
+# python scripts/accuracy/eval.py SOURCERCC
 
 python scripts/accuracy/plot.py 0.90 U1 NICAD SOURCERCC

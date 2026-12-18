@@ -14,6 +14,7 @@ import seaborn as sns
 
 DIR_RESULTS = Path("data/output/accuracy")
 FILE_OUT = Path("data/plots/pr.png")
+TRUEBASELINE = 0.9688
 
 ################################################################
 # SCRIPT
@@ -33,10 +34,15 @@ if __name__ == "__main__":
     df = df.sort_values("threshold", ascending=False)
     rec = np.concatenate(([0.0], df["recall"].to_numpy()))
     prec = np.concatenate(([1.0], df["precision"].to_numpy()))
+
+    if rec[-1] < 1.0:
+      rec = np.append(rec, 1.0)
+      prec = np.append(prec, TRUEBASELINE)
+
     ap = float(np.sum((rec[1:] - rec[:-1]) * prec[1:]))
 
     print(name, ap)
-      
+
     frames.append(
       pd.DataFrame(
         {
@@ -57,6 +63,14 @@ if __name__ == "__main__":
     hue="Tool",
     drawstyle="steps-post",
     ax=ax,
+  )
+
+  ax.axhline(
+    y=TRUEBASELINE,
+    color="black",
+    linestyle="--",
+    linewidth=1.2,
+    label=f"Baseline (AP = {TRUEBASELINE:.3f})",
   )
 
   ax.set(xlim=(0.0, 1.0), ylim=(yMin, 1.00))

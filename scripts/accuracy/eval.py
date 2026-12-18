@@ -4,7 +4,9 @@ import sys
 from pathlib import Path
 
 import duckdb
+import matplotlib.pyplot as plt
 import pandas as pd
+import seaborn as sns
 
 ################################################################
 # CONFIG
@@ -12,14 +14,13 @@ import pandas as pd
 
 DIR_DB = Path("data/_dbs/hpc.duckdb")
 DIR_RESULTS = Path("data/output/accuracy")
+DIR_PLOTS = Path("data/plots")
 DIR_TMP = Path("data/_tmp_duckdb")
 
 TABLE_TRUE = 'hpc.main."CLONESTRUE"'
 TABLE_FALSE = 'hpc.main."CLONESFALSE"'
 OVERLAP = 0.90
-TARGET_PRECISIONS = [100, 95]
-
-DUCKDB_MEMORY_LIMIT = "4GB"
+TARGET_PRECISIONS = [100, 98]
 
 ################################################################
 # HELPERS
@@ -61,6 +62,32 @@ def formatReport(target, thresh, row, metrics):
   )
 
 
+def plotMatchedSims(df, name, fileOut):
+  sns.set_theme(style="whitegrid")
+  fig, ax = plt.subplots(figsize=(7, 5))
+
+  sns.histplot(
+    data=df,
+    x="similarity",
+    hue="isClone",
+    bins=100,
+    stat="density",
+    common_norm=False,
+    element="step",
+    ax=ax,
+  )
+
+  ax.set(
+    title=f"Similarity Distribution {name}",
+    xlabel="Similarity",
+    ylabel="Density",
+  )
+
+  fig.tight_layout()
+  fig.savefig(fileOut, dpi=300)
+  plt.close(fig)
+
+
 ################################################################
 # SCRIPT
 ################################################################
@@ -72,17 +99,20 @@ if __name__ == "__main__":
 
   FILE_POINTS = DIR_RESULTS / f"{NAME}_pr.csv"
   FILE_REPORT = DIR_RESULTS / f"{NAME}_report.txt"
+  FILE_MATCHES = DIR_RESULTS / f"{NAME}_matches.csv"
+  FILE_PLOT = DIR_PLOTS / f"{NAME}_sims.png"
 
   # FILE_TRUE = DIR_RESULTS / "cloneweaver/U1true.csv"
   # FILE_FALSE = DIR_RESULTS / "cloneweaver/U1false.csv"
 
   DIR_RESULTS.mkdir(parents=True, exist_ok=True)
+  DIR_PLOTS.mkdir(parents=True, exist_ok=True)
   DIR_TMP.mkdir(parents=True, exist_ok=True)
 
   con = duckdb.connect(
     str(DIR_DB),
     config={
-      "memory_limit": DUCKDB_MEMORY_LIMIT,
+      "memory_limit": "4GB",
       "temp_directory": str(DIR_TMP.resolve()),
       "preserve_insertion_order": False,
     },
@@ -129,7 +159,7 @@ if __name__ == "__main__":
 
     con.execute(  # SQL
       """
-      CREATE TEMP MACRO normPreds(filePath) AS TABLE
+      CREATE TEMP MACRO preds(filePath) AS TABLE
       SELECT
         LEAST(id1::BIGINT, id2::BIGINT) AS idOne,
         IF(id1::BIGINT <= id2::BIGINT, start1, start2
@@ -146,9 +176,12 @@ if __name__ == "__main__":
 
       CREATE TEMP TABLE matches AS
       WITH matchesTrue AS (
-        SELECT p.similarity, TRUE AS isClone,
+        SELECT
+          p.idOne, p.startOne, p.endOne,
+          p.idTwo, p.startTwo, p.endTwo,
+          p.similarity, TRUE AS isClone,
           c.funcId, c.truthId, c.synType
-        FROM normPreds(?) p
+        FROM preds(?) p
         JOIN clonesTrue c ON
           p.idOne = c.idOne AND p.idTwo = c.idTwo AND
           ov(p.startOne, p.endOne, c.startOne, c.endOne) >= ?
@@ -166,11 +199,14 @@ if __name__ == "__main__":
 
       UNION ALL
 
-      SELECT  p.similarity, FALSE AS isClone,
+      SELECT
+        p.idOne, p.startOne, p.endOne,
+        p.idTwo, p.startTwo, p.endTwo,
+        p.similarity, FALSE AS isClone,
         NULL::VARCHAR AS funcId,
         NULL::BIGINT AS truthId,
         NULL::INTEGER AS synType
-      FROM normPreds(?) p
+      FROM preds(?) p
       WHERE EXISTS (
         SELECT 1 FROM clonesFalse c
         WHERE p.idOne = c.idOne AND p.idTwo = c.idTwo AND
@@ -178,7 +214,7 @@ if __name__ == "__main__":
           AND
           ov(p.startTwo, p.endTwo, c.startTwo, c.endTwo) >= ?
       );
-      """,
+    """,
       [
         str(FILE_TRUE.resolve()),
         OVERLAP,
@@ -189,6 +225,23 @@ if __name__ == "__main__":
       ],
     )
 
+    con.execute(  # SQL
+      f"""
+        COPY matches
+        TO '{FILE_MATCHES.resolve()}' (HEADER, DELIMITER ',');
+      """
+    )
+
+    # Similarity Distribution
+    matchedSimsDf = con.execute(  # SQL
+      """
+      SELECT similarity, isClone
+      FROM matches
+      """
+    ).df()
+    plotMatchedSims(matchedSimsDf, NAME, FILE_PLOT)
+
+    # Precision Calculation
     pr = (
       con.execute(  # SQL
         """
@@ -249,7 +302,7 @@ if __name__ == "__main__":
                 ::DOUBLE AS fT2,
               AVG(isFound) FILTER (WHERE synType = 3)
                 ::DOUBLE AS fT3
-            FROM annotated
+            FROM detected
             GROUP BY funcId
           )
           SELECT

@@ -15,10 +15,15 @@ public class cwConfig {
   private eBEAMMODE beamMode = eBEAMMODE.BEST;
   private boolean DEBUG = false;
   private boolean richOutput = false;
+  private int outdents = 0;
 
   /***************************************************************
    * GETTERS
    **************************************************************/
+
+  public int getOutdents() {
+    return outdents;
+  }
 
   public boolean getRichOutput() {
     return richOutput;
@@ -59,6 +64,11 @@ public class cwConfig {
   /***************************************************************
    * SETTERS
    **************************************************************/
+
+  public cwConfig setOutdents(int outdents) {
+    this.outdents = outdents;
+    return this;
+  }
 
   public cwConfig setRichOutput(boolean richOutput) {
     this.richOutput = richOutput;

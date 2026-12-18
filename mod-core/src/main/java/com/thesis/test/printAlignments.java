@@ -106,7 +106,8 @@ public final class printAlignments {
     List<Candidate> methods = Parser.parseFile(
       file,
       root,
-      new TermGenerator(true)
+      new TermGenerator(true),
+      0
     );
 
     for (Candidate c : methods) {

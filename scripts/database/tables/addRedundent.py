@@ -7,8 +7,8 @@ import duckdb
 ################################################################
 
 DIR_DB = Path("data/_dbs/hpc.duckdb")
-DIR_OUT = Path("data/a.txt")
-TABLE = "hpc.main.CLONESFALSE"
+DIR_OUT = Path("data/functions.txt")
+TABLE = "hpc.main.CLONESTRUE"
 
 ################################################################
 # SCRIPT
@@ -25,7 +25,10 @@ if __name__ == "__main__":
       f"""
         ALTER TABLE {TABLE} ADD COLUMN IF NOT EXISTS
           REDUNDANT BOOLEAN;
+        ALTER TABLE FUNCTIONS ADD COLUMN IF NOT EXISTS
+          REDUNDANT BOOLEAN;
 
+        CREATE TEMP TABLE redundant AS
         -- Type I pairs entries (A, B) (B, A) both direction
         WITH T1clones AS (
           SELECT
@@ -41,20 +44,28 @@ if __name__ == "__main__":
             FUNCTION_ID_ONE AS other
           FROM {TABLE}
           WHERE SYNTACTIC_TYPE IN (1)
-        ),
+        )
         -- select min fid as the representative
         -- and all other having greater fid as redundent
-        redundant AS (
-          SELECT fid
-          FROM T1clones
-          GROUP BY fid
-          HAVING fid > MIN(other)
-        )
+        SELECT fid
+        FROM T1clones
+        GROUP BY fid
+        HAVING fid > MIN(other);
+
+        -- update CLONESTRUE
         UPDATE {TABLE} AS t
         SET REDUNDANT = (
           t.FUNCTION_ID_ONE IN (SELECT fid FROM redundant)
           OR t.FUNCTION_ID_TWO IN (SELECT fid FROM redundant)
         );
+
+        -- update FUNCTIONS
+        UPDATE FUNCTIONS AS f
+        SET REDUNDANT = (
+          f.ID IN (SELECT fid FROM redundant)
+        );
+
+        DROP TABLE redundant;
       """
     )
 

@@ -18,7 +18,7 @@ import com.thesis.clonedetection.Parser;
 public class testAntiUnification {
 
   public static void main(String[] args) {
-    test1();
+    test17();
   }
 
   private static void runAntiUnification(
@@ -37,10 +37,10 @@ public class testAntiUnification {
     boolean hashCons = true;
     TermGenerator prod = new TermGenerator(hashCons);
     int maxdepth = Integer.MAX_VALUE;
-    Term term1 = Parser.toTerm(method1, prod);
+    Term term1 = Parser.toTerm(method1, prod, 0);
     TermPrinter.print(term1, maxdepth);
 
-    Term term2 = Parser.toTerm(method2, prod);
+    Term term2 = Parser.toTerm(method2, prod, 0);
     TermPrinter.print(term2, maxdepth);
 
     au1Ranked ranked = new au1Ranked(hashCons);
@@ -58,11 +58,11 @@ public class testAntiUnification {
     // unrankedSTM.printSubst();
     // unrankedSTM.printStore();
     //
-    System.out.println("Unranked NWnogap");
-    gen = unrankedNWnogap.getPGen(term1, term2, 1000, 8);
-    System.out.println(gen);
-    unrankedNWnogap.printSubst();
-    unrankedNWnogap.printStore();
+    // System.out.println("Unranked NWnogap");
+    // gen = unrankedNWnogap.getPGen(term1, term2, 1000, 8);
+    // System.out.println(gen);
+    // unrankedNWnogap.printSubst();
+    // unrankedNWnogap.printStore();
 
     // System.out.println("Ranked");
     // pGen gen = ranked.getGen(term1, term2);
@@ -136,8 +136,8 @@ public class testAntiUnification {
     double RUNS = 100;
 
     TermGenerator gen = new TermGenerator(hashCons);
-    Term t1 = Parser.toTerm(method1, gen);
-    Term t2 = Parser.toTerm(method2, gen);
+    Term t1 = Parser.toTerm(method1, gen, 0);
+    Term t2 = Parser.toTerm(method2, gen, 0);
     au1Unranked auU1 = new au1Unranked(hashCons, new alSTM());
 
     for (int i = 0; i < WARMUP; i++) {
@@ -157,8 +157,8 @@ public class testAntiUnification {
     hashCons = false;
 
     TermGenerator gen2 = new TermGenerator(hashCons);
-    t1 = Parser.toTerm(method1, gen2);
-    t2 = Parser.toTerm(method2, gen2);
+    t1 = Parser.toTerm(method1, gen2, 0);
+    t2 = Parser.toTerm(method2, gen2, 0);
     auU1 = new au1Unranked(hashCons, new alSTM());
 
     for (int i = 0; i < WARMUP; i++) {

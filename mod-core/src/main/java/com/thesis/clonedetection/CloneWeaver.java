@@ -43,7 +43,8 @@ public final class CloneWeaver {
   ) throws IOException {
     List<Candidate> methods = Parser.parse(
       source,
-      config.getHashCons()
+      config.getHashCons(),
+      config.getOutdents()
     );
     List<ClonePair> clones = new ArrayList<>();
 

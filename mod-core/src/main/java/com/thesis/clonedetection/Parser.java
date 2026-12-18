@@ -15,6 +15,7 @@ import com.github.javaparser.ast.body.VariableDeclarator;
 import com.github.javaparser.ast.expr.LiteralExpr;
 import com.github.javaparser.ast.expr.NameExpr;
 import com.github.javaparser.ast.expr.SimpleName;
+import com.github.javaparser.ast.stmt.BlockStmt;
 import com.github.javaparser.metamodel.PropertyMetaModel;
 import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
 import com.github.javaparser.symbolsolver.JavaSymbolSolver;
@@ -47,14 +48,11 @@ public final class Parser {
 
   private static final Path CACHEDIR = Path.of("target/cache");
 
-  public static List<Candidate> parse(Path folder) {
-    return parse(folder, true);
-  }
-
   public static Candidate parseMethod(
     String id,
     String code,
-    TermGenerator prod
+    TermGenerator prod,
+    int outdents
   ) {
     try {
       var result = PARSER.parseBodyDeclaration(code);
@@ -69,7 +67,7 @@ public final class Parser {
         .map(r -> r.end.line)
         .orElse(1);
 
-      Term ast = toTerm(bodyDecl, prod);
+      Term ast = toTerm(bodyDecl, prod, outdents);
       return new Candidate(
         "codeXGlue",
         id,
@@ -84,9 +82,14 @@ public final class Parser {
     }
   }
 
+  public static List<Candidate> parse(Path folder) {
+    return parse(folder, true, Integer.MAX_VALUE);
+  }
+
   public static List<Candidate> parse(
     Path folder,
-    boolean hashCons
+    boolean hashCons,
+    int outdents
   ) {
     TermGenerator prod = new TermGenerator(hashCons);
 
@@ -101,7 +104,9 @@ public final class Parser {
       )
     ) {
       return paths
-        .flatMap(path -> parseFile(path, folder, prod).stream())
+        .flatMap(path ->
+          parseFile(path, folder, prod, outdents).stream()
+        )
         .collect(Collectors.toCollection(ArrayList::new));
     } catch (IOException e) {
       throw new RuntimeException("[E] parse" + folder, e);
@@ -113,7 +118,8 @@ public final class Parser {
   public static List<Candidate> parseFile(
     Path file,
     Path folder,
-    TermGenerator prod
+    TermGenerator prod,
+    int outdents
   ) {
     try {
       ParseResult<CompilationUnit> result = PARSER.parse(file);
@@ -142,7 +148,7 @@ public final class Parser {
           .toString();
         String filename = relative.getFileName().toString();
 
-        Term ast = toTerm(callable, prod);
+        Term ast = toTerm(callable, prod, outdents);
         int nodeCount = ast.size();
 
         methods.add(
@@ -166,22 +172,28 @@ public final class Parser {
   }
 
   public static Term toTerm(
-    CallableDeclaration<?> callable,
-    TermGenerator prod
+    BodyDeclaration<?> callable,
+    TermGenerator prod,
+    int outdents
   ) {
+    int[] budget = { outdents };
     List<Node> childNodes = callable.getChildNodes();
     Term[] childTerms = new Term[childNodes.size()];
 
     for (int i = 0; i < childNodes.size(); i++) {
-      childTerms[i] = toTerm(childNodes.get(i), prod);
+      childTerms[i] = toTerm(childNodes.get(i), prod, budget);
     }
     return prod.newTerm("Root", childTerms);
   }
 
-  public static Term toTerm(Node node, TermGenerator prod) {
-    // For now just dont add the concrete literal expression.
-    // If not normalized then fix a bug somehow that in the csv
-    // some literals break the csv format... ,
+  // For now just dont add the concrete literal expression.
+  // If not normalized then fix a bug somehow that in the csv
+  // some literals break the csv format... ,
+  public static Term toTerm(
+    Node node,
+    TermGenerator prod,
+    int[] budget
+  ) {
     if (node instanceof LiteralExpr) {
       return prod.newTerm(node.getClass().getSimpleName());
     }
@@ -202,14 +214,50 @@ public final class Parser {
       }
     }
 
-    for (Node child : node.getChildNodes()) {
-      args.add(toTerm(child, prod));
+    if (node instanceof BlockStmt) {
+      for (Node child : node.getChildNodes()) {
+        outdent(child, prod, budget, args);
+      }
+    } else {
+      for (Node child : node.getChildNodes()) {
+        args.add(toTerm(child, prod, budget));
+      }
     }
 
     return prod.newTerm(
       node.getClass().getSimpleName(),
       args.toArray(new Term[0])
     );
+  }
+
+  private static void outdent(
+    Node stmt,
+    TermGenerator prod,
+    int[] budget,
+    List<Term> parentArgs
+  ) {
+    List<Term> stmtArgs = new ArrayList<>();
+    List<Node> lifted = new ArrayList<>();
+
+    for (Node child : stmt.getChildNodes()) {
+      if (child instanceof BlockStmt block && budget[0] > 0) {
+        budget[0]--;
+        lifted.addAll(block.getChildNodes());
+      } else {
+        stmtArgs.add(toTerm(child, prod, budget));
+      }
+    }
+
+    parentArgs.add(
+      prod.newTerm(
+        stmt.getClass().getSimpleName(),
+        stmtArgs.toArray(new Term[0])
+      )
+    );
+
+    for (Node node : lifted) {
+      outdent(node, prod, budget, parentArgs);
+    }
   }
 
   private static boolean isVariableName(Node node) {

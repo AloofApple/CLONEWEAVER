@@ -20,7 +20,6 @@ prefix = "W1"
 fileCoef = Path(f"data/output/accuracy/{prefix}_coeffs.csv")
 interactions = False
 
-
 ################################################################
 # HELPERS
 ################################################################
@@ -52,12 +51,12 @@ def parseCounts(series, sizes, ids, scale=1.0):
 def buildFeatures(df, ids, nodeTypes, interactions=False):
   sizes = (df["size1"] + df["size2"]).to_numpy(dtype=np.float64)
 
-  # Shared nodes 2 * counts / T
+  # shared nodes 2 * counts / T
   xShared = parseCounts(
     df["sharedTypes"], sizes, ids, scale=2.0
   )
 
-  # Unique substitutions counts / T
+  # unique substitutions counts / T
   xDiff = parseCounts(
     df["differenceTypes"], sizes, ids, scale=1.0
   )
@@ -123,7 +122,6 @@ if __name__ == "__main__":
 
   reg.fit(x, yTrain)
 
-  # restore signs
   signedCoefs = np.where(
     [name.startswith("diff:") for name in featureNames],
     -reg.coef_,

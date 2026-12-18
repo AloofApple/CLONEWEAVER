@@ -19,7 +19,7 @@ if __name__ == "__main__":
       """
         SELECT ID, TREESIZE
         FROM FUNCTIONS
-        WHERE REDUNDENT = false
+        WHERE REDUNDANT = false AND codeXGlue = true
         ORDER BY TREESIZE ASC
       """
     ).to_arrow_table()
@@ -40,7 +40,7 @@ if __name__ == "__main__":
     tmp = pa.Table.from_pylist(pairs)
     con.execute(  # SQL
       """
-        CREATE OR REPLACE TABLE runtimetree AS
+        CREATE OR REPLACE TABLE benchRuntime AS
         SELECT * FROM tmp
       """
     )
