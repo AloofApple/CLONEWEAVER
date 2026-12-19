@@ -4,6 +4,7 @@ import com.thesis.antiunification.alignment.*;
 import com.thesis.antiunification.au1Ranked;
 import com.thesis.antiunification.au1Unranked;
 import com.thesis.antiunification.term.Term;
+import com.thesis.antiunification.term.TermPrinter;
 import com.thesis.antiunification.term.Variable;
 import com.thesis.antiunification.term.pGen;
 import com.thesis.enums.*;
@@ -46,6 +47,14 @@ public final class CloneWeaver {
       config.getHashCons(),
       config.getOutdents()
     );
+
+    if (config.getDEBUG()) {
+      for (Candidate m : methods) {
+        System.out.println(m.filename());
+        TermPrinter.print(m.ast());
+      }
+    }
+
     List<ClonePair> clones = new ArrayList<>();
 
     for (int i = 0; i < methods.size(); i++) {

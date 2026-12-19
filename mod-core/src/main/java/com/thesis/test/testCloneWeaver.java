@@ -16,11 +16,12 @@ public class testCloneWeaver {
     config.setMaxBranch(1);
     config.setBeamWidth(1);
     config.setTheta(0.0);
+    config.setOutdents(0);
     config.setDEBUG(true);
 
     CloneWeaver weaver = new CloneWeaver(config);
     ClonePair pair = weaver
-      .detect(Path.of("../data/test/test490765.java"), config)
+      .detect(Path.of("../data/test/test1T.java"), config)
       .getFirst();
 
     System.out.println(pair.similarity());

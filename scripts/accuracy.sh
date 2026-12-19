@@ -37,24 +37,60 @@ python scripts/database/transfer/accuracy.py
 ./scripts/tools/NICAD.sh \
   NICADtrue \
   1.00 \
-  data/input/accuracy/inputtrue.txt &
+  data/input/accuracy/inputtrue.txt \
+  both \
+  none &
 
 ./scripts/tools/NICAD.sh \
   NICADfalse \
   1.00 \
-  data/input/accuracy/inputfalse.txt &
+  data/input/accuracy/inputfalse.txt \
+  both \
+  none &
 
 wait
 
-./scripts/tools/SOURCERCC2.sh \
-  SOURCERERCCfalse \
-  0 \
-  data/input/accuracy/inputfalse.txt
+./scripts/tools/NICAD.sh \
+  NICADBtrue \
+  1.00 \
+  data/input/accuracy/inputtrue.txt \
+  both \
+  blind &
 
-./scripts/tools/SOURCERCC2.sh \
-  SOURCERERCCtrue \
-  0 \
-  data/input/accuracy/inputtrue.txt
+./scripts/tools/NICAD.sh \
+  NICADBfalse \
+  1.00 \
+  data/input/accuracy/inputfalse.txt \
+  both \
+  blind &
+
+wait
+
+./scripts/tools/NICAD.sh \
+  NICADCtrue \
+  1.00 \
+  data/input/accuracy/inputtrue.txt \
+  both \
+  consistent &
+
+./scripts/tools/NICAD.sh \
+  NICADCfalse \
+  1.00 \
+  data/input/accuracy/inputfalse.txt \
+  both \
+  consistent &
+
+wait
+
+# ./scripts/tools/SOURCERCC2.sh \
+#   SOURCERERCCfalse \
+#   0 \
+#   data/input/accuracy/inputfalse.txt
+#
+# ./scripts/tools/SOURCERCC2.sh \
+#   SOURCERERCCtrue \
+#   0 \
+#   data/input/accuracy/inputtrue.txt
 
 # python scripts/accuracy/lg.py
 
@@ -64,7 +100,9 @@ python scripts/accuracy/eval.py O3U1 O3U1true O3U1false
 python scripts/accuracy/eval.py O4U1 O4U1true O4U1false
 python scripts/accuracy/eval.py OMU1 OMU1true OMU1false
 python scripts/accuracy/eval.py NICAD NICADtrue NICADfalse
+python scripts/accuracy/eval.py NICADB NICADBtrue NICADBfalse
+python scripts/accuracy/eval.py NICADC NICADCtrue NICADCfalse
 python scripts/accuracy/eval.py SOURCERERCC SOURCERERCCtrue SOURCERERCCfalse
 
 python scripts/accuracy/plot.py 0.90 \
-  O1U1 O2U1 O3U1 O4U1 OMU1 NICAD SOURCERERCC
+  O1U1 O2U1 O3U1 O4U1 OMU1 NICAD NICADB NICADC SOURCERERCC

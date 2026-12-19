@@ -9,6 +9,7 @@ NAME="${1:-NICADtest}"
 CONFIG="${2:-1.00}" # 0 is 100% similar, difference threshold.
 INPUT="${3:-data/input/accuracy/test.txt}"
 STAGE="${4:-both}" # preprocess compare both
+NORM="${5:-blind}" # none blind consistent
 
 ROOT="$(
   cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." \
@@ -63,23 +64,29 @@ for i in "${!FOLDERS[@]}"; do
 
     mv "${folder}_functions.xml" "${dirNicadClones}/${name}_functions.xml"
 
-    pushd "$dirNicadClones" >/dev/null
-    "${DIR_NICAD}/src/scripts/rename.sh" \
-      functions java "${name}_functions.xml" blind &>/dev/null
-    popd >/dev/null
+    if [[ "$NORM" != "none" ]]; then
+      pushd "$dirNicadClones" >/dev/null
+      "${DIR_NICAD}/src/scripts/rename.sh" \
+        functions java "${name}_functions.xml" "$NORM" &>/dev/null
+      popd >/dev/null
+    fi
   fi
 
   if [[ "$STAGE" == "compare" || "$STAGE" == "both" ]]; then
-    blind_xml="${dirNicadClones}/${name}_functions-blind.xml"
+    if [[ "$NORM" == "none" ]]; then
+      target_xml="${dirNicadClones}/${name}_functions.xml"
+    else
+      target_xml="${dirNicadClones}/${name}_functions-${NORM}.xml"
+    fi
 
     pushd "$DIR_NICAD" >/dev/null
-    ./src/scripts/findclonepairs.sh "$blind_xml" "$CONFIG" 1 5000 &>/dev/null
+    ./src/scripts/findclonepairs.sh "$target_xml" "$CONFIG" 1 5000 &>/dev/null
     popd >/dev/null
   fi
 done
 
 if [[ "$STAGE" == "both" ]]; then
-  python3 "$FILE_CONV" "$DIR_NICADCLONES" "$FILE_OUT" "$CONFIG"
+  python3 "$FILE_CONV" "$DIR_NICADCLONES" "$FILE_OUT" "$CONFIG" "$NORM"
 fi
 
 echo "Finished"

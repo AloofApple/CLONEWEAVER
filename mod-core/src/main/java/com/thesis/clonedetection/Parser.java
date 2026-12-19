@@ -214,12 +214,13 @@ public final class Parser {
       }
     }
 
-    if (node instanceof BlockStmt) {
-      for (Node child : node.getChildNodes()) {
-        outdent(child, prod, budget, args);
-      }
-    } else {
-      for (Node child : node.getChildNodes()) {
+    for (Node child : node.getChildNodes()) {
+      if (child instanceof BlockStmt && budget[0] > 0) {
+        budget[0]--;
+        for (Node grandChild : child.getChildNodes()) {
+          args.add(toTerm(grandChild, prod, budget));
+        }
+      } else {
         args.add(toTerm(child, prod, budget));
       }
     }

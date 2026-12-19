@@ -45,8 +45,10 @@ if __name__ == "__main__":
   dirIn = sys.argv[1]
   csvOut = Path(sys.argv[2])
   config = sys.argv[3]
+  norm = sys.argv[4] if len(sys.argv) > 4 else "blind"
 
   parent = Path(dirIn)
+  suffix = "" if norm == "none" else f"-{norm}"
 
   with open(
     csvOut, mode="w", newline="", encoding="utf-8"
@@ -61,8 +63,8 @@ if __name__ == "__main__":
       origName = subdir.name.split("_", 1)[1]
       xmlPath = (
         subdir
-        / f"{origName}_functions-blind-clones"
-        / f"{origName}_functions-blind-clones-{config}.xml"
+        / f"{origName}_functions{suffix}-clones"
+        / f"{origName}_functions{suffix}-clones-{config}.xml"
       )
       if xmlPath.is_file():
         parseXmlToWriter(xmlPath, writer)
