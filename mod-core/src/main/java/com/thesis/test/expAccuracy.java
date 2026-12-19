@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Properties;
 import java.util.Set;
 import me.tongfei.progressbar.ProgressBar;
 
@@ -96,9 +97,13 @@ public class expAccuracy {
         WHERE NOT REDUNDANT
       """.formatted(TABLE);
 
+      Properties props = new Properties();
+      props.setProperty("duckdb.read_only", "true");
+
       try (
         Connection conn = DriverManager.getConnection(
-          "jdbc:duckdb:" + DIR_DB
+          "jdbc:duckdb:" + DIR_DB,
+          props
         );
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(query)

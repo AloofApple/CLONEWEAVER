@@ -18,18 +18,23 @@ source .venv/bin/activate
 
 ./mvnw clean package
 
-python scripts/database/transfer/accuracy.py
+# python scripts/database/transfer/accuracy.py
 
 (
   cd mod-core
+
   java -cp target/core-1.0-SNAPSHOT.jar \
-    com.thesis.test.expAccuracy O1U1true O1U1false 1
+    com.thesis.test.expAccuracy O1U1true O1U1false 1 &
   java -cp target/core-1.0-SNAPSHOT.jar \
-    com.thesis.test.expAccuracy O2U1true O2U1false 2
+    com.thesis.test.expAccuracy O2U1true O2U1false 2 &
+  wait
+
   java -cp target/core-1.0-SNAPSHOT.jar \
-    com.thesis.test.expAccuracy O3U1true O3U1false 3
+    com.thesis.test.expAccuracy O3U1true O3U1false 3 &
   java -cp target/core-1.0-SNAPSHOT.jar \
-    com.thesis.test.expAccuracy O4U1true O4U1false 4
+    com.thesis.test.expAccuracy O4U1true O4U1false 4 &
+  wait
+
   java -cp target/core-1.0-SNAPSHOT.jar \
     com.thesis.test.expAccuracy OMU1true OMU1false 1000000
 )
