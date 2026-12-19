@@ -4,7 +4,7 @@ TRAIN_FILE = Path("data/_codeXGlue/train.txt")
 VALID_FILE = Path("data/_codeXGlue/valid.txt")
 
 
-def parse_split(path: Path) -> tuple[set[int], set[tuple[int, int]]]:
+def parse_split(path: Path):
   ids: set[int] = set()
   pairs: set[tuple[int, int]] = set()
   for line in path.read_text().splitlines():
@@ -27,11 +27,11 @@ if __name__ == "__main__":
   print(f"Train unique IDs:   {len(train_ids)}")
   print(f"Valid unique IDs:   {len(valid_ids)}")
   print(
-      f"ID overlap:         {len(id_overlap)} ({len(id_overlap) / len(valid_ids):.2%} of valid)"
+    f"ID overlap:         {len(id_overlap)} ({len(id_overlap) / len(valid_ids):.2%} of valid)"
   )
   print("-" * 45)
   print(f"Train unique pairs: {len(train_pairs)}")
   print(f"Valid unique pairs: {len(valid_pairs)}")
   print(
-      f"Pair overlap:       {len(pair_overlap)} ({len(pair_overlap) / len(valid_pairs):.2%} of valid)"
+    f"Pair overlap:       {len(pair_overlap)} ({len(pair_overlap) / len(valid_pairs):.2%} of valid)"
   )

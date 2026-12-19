@@ -24,15 +24,7 @@ source .venv/bin/activate
 #   cd mod-core &&
 #     java -cp target/core-1.0-SNAPSHOT.jar \
 #       com.thesis.test.expTrain
-# ) &
-#
-(
-  cd mod-core &&
-    java -cp target/core-1.0-SNAPSHOT.jar \
-      com.thesis.test.expAccuracy
-) &
-#
-# wait
+# ) 
 
 # python scripts/accuracy/lg.py
 # python scripts/accuracy/conv.py data/output/accuracy/U1true.csv

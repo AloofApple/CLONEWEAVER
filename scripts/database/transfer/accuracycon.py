@@ -38,31 +38,36 @@ def link(fid, dir):
 
 
 if __name__ == "__main__":
-  with db.connect(DIR_DB) as con:
+  with db.connect(DIR_DB, read_only=True) as con:
     rowsFalse = con.execute(  # SQL
       """
         SELECT
-          FUNCTION_ID_ONE,
-          FUNCTION_ID_TWO
-        FROM main.CLONESCONFALSE
+          c.FUNCTION_ID_ONE,
+          c.FUNCTION_ID_TWO,
+          LEAST(f1.FUNCTIONALITY_ID, f2.FUNCTIONALITY_ID) AS FUNC_GROUP_A,
+          GREATEST(f1.FUNCTIONALITY_ID, f2.FUNCTIONALITY_ID) AS FUNC_GROUP_B
+        FROM hpc.main.CLONESCONSFALSE c
+        JOIN hpc.main.EMBEDDINGS f1 ON c.FUNCTION_ID_ONE = f1.FUNCTION_ID
+        JOIN hpc.main.EMBEDDINGS f2 ON c.FUNCTION_ID_TWO = f2.FUNCTION_ID
       """
     ).fetchall()
 
-  # CLONESCONS
-  dirTrue = DIR_OUT / "clonesconsfalse"
-  if dirTrue.exists():
-    shutil.rmtree(dirTrue)
+  dirFalse = DIR_OUT / "clonesconsfalse"
+  if dirFalse.exists():
+    shutil.rmtree(dirFalse)
 
-  dirsTrue = set()
-  # for f1, f2, funcId in tqdm(rowsTrue, desc="clonestrue"):
-  for f1, f2, funcId in rowsFalse:
-    dirCluster = dirTrue / str(funcId)
+  dirsFalse = set()
+  # for f1, f2, gA, gB in tqdm(rowsFalse, desc="clonesconsfalse"):
+  for f1, f2, gA, gB in rowsFalse:
+    dirCluster = dirFalse / f"{gA}0{gB}"
     dirCluster.mkdir(parents=True, exist_ok=True)
 
     link(f1, dirCluster)
     link(f2, dirCluster)
-    dirsTrue.add(str(dirCluster))
+    dirsFalse.add(str(dirCluster))
 
-  fileTrue = DIR_OUT / "inputconsfalse.txt"
-  fileTrue.write_text("\n".join(sorted(dirsTrue)) + "\n")
-  print(f"[I] saved {len(dirsTrue)} directories to {fileTrue}")
+  fileFalse = DIR_OUT / "inputconsfalse.txt"
+  fileFalse.write_text("\n".join(sorted(dirsFalse)) + "\n")
+  print(
+    f"[I] saved {len(dirsFalse)} directories to {fileFalse}"
+  )

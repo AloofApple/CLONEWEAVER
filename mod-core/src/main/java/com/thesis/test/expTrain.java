@@ -40,19 +40,13 @@ public class expTrain {
     "train.txt"
   );
 
-  private static final Path FILE_OUT_TRUE = ROOT.resolve(
-    "data/output/accuracy/U1traintrue.csv"
-  );
-  private static final Path FILE_OUT_FALSE = ROOT.resolve(
-    "data/output/accuracy/U1trainfalse.csv"
-  );
-
   private static final cwConfig CONFIG = new cwConfig()
     .setAUtype(eAUT.U1)
     .setTheta(0.0)
     .setAlignment(eALIGN.STM)
     .setMaxBranch(1000)
     .setRichOutput(true)
+    .setOutdents(Integer.MAX_VALUE)
     .setBeamWidth(1);
 
   private record PairEntry(
@@ -62,6 +56,17 @@ public class expTrain {
   ) {}
 
   public static void main(String[] args) throws IOException {
+    String outTrue = args.length > 0 ? args[0] : "U1traintrue";
+    String outFalse =
+      args.length > 1 ? args[1] : "U1trainfalse";
+
+    Path FILE_OUT_TRUE = ROOT.resolve(
+      "data/output/accuracy/" + outTrue + ".csv"
+    );
+    Path FILE_OUT_FALSE = ROOT.resolve(
+      "data/output/accuracy/" + outFalse + ".csv"
+    );
+
     List<PairEntry> pairs = new ArrayList<>();
     Set<String> neededIds = new HashSet<>();
 

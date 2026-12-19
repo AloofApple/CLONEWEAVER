@@ -19,6 +19,7 @@ DIR_TMP = Path("data/_tmp_duckdb")
 
 TABLE_TRUE = 'hpc.main."CLONESTRUE"'
 TABLE_FALSE = 'hpc.main."CLONESFALSE"'
+TABLE_CONS_FALSE = 'hpc.main."CLONESCONSFALSE"'
 OVERLAP = 0.90
 TARGET_PRECISIONS = [100, 98]
 
@@ -100,12 +101,18 @@ if __name__ == "__main__":
   FALSE_NAME = (
     sys.argv[3] if len(sys.argv) > 3 else f"{NAME}false"
   )
+  CONS = (
+    sys.argv[4].lower() == "true"
+    if len(sys.argv) > 4
+    else False
+  )
 
   FILE_TRUE = DIR_RESULTS / f"{TRUE_NAME}.csv"
   FILE_FALSE = DIR_RESULTS / f"{FALSE_NAME}.csv"
 
   FILE_POINTS = DIR_RESULTS / f"{NAME}_pr.csv"
   FILE_REPORT = DIR_RESULTS / f"{NAME}_report.txt"
+  # CHECK IF MATCHES IS ALWAYS 1.6... otherwise something si wrong
   FILE_MATCHES = DIR_RESULTS / f"{NAME}_matches.csv"
   FILE_PLOT = DIR_PLOTS / f"{NAME}_sims.png"
 
@@ -145,19 +152,38 @@ if __name__ == "__main__":
         SYNTACTIC_TYPE::INTEGER AS synType
       FROM {TABLE_TRUE}
       WHERE REDUNDANT IS FALSE;
-
-      CREATE TEMP TABLE clonesFalse AS
-      SELECT
-        FUNCTION_ID_ONE AS idOne,
-        START_ONE AS startOne,
-        END_ONE AS endOne,
-        FUNCTION_ID_TWO AS idTwo,
-        START_TWO AS startTwo,
-        END_TWO AS endTwo
-      FROM {TABLE_FALSE}
-      WHERE REDUNDANT IS FALSE;
       """
     )
+
+    if CONS:
+      con.execute(  # SQL
+        f"""
+        CREATE TEMP TABLE clonesFalse AS
+        SELECT
+          FUNCTION_ID_ONE AS idOne,
+          START_ONE AS startOne,
+          END_ONE AS endOne,
+          FUNCTION_ID_TWO AS idTwo,
+          START_TWO AS startTwo,
+          END_TWO AS endTwo
+        FROM {TABLE_CONS_FALSE};
+        """
+      )
+    else:
+      con.execute(  # SQL
+        f"""
+        CREATE TEMP TABLE clonesFalse AS
+        SELECT
+          FUNCTION_ID_ONE AS idOne,
+          START_ONE AS startOne,
+          END_ONE AS endOne,
+          FUNCTION_ID_TWO AS idTwo,
+          START_TWO AS startTwo,
+          END_TWO AS endTwo
+        FROM {TABLE_FALSE}
+        WHERE REDUNDANT IS FALSE;
+        """
+      )
 
     rowCount = con.execute(
       "SELECT COUNT(*) FROM clonesTrue"

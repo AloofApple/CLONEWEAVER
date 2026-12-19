@@ -80,6 +80,10 @@ if __name__ == "__main__":
   print(f"[I] saved {len(dirsTrue)} directories to {fileTrue}")
 
   # CLONESFALSE
+  # Maybe can be changed per method
+  # A is false to B
+  # A is flase to C
+  # A is false to D etc and put these all in one group.
   dirFalse = DIR_OUT / "clonesfalse"
   if dirFalse.exists():
     shutil.rmtree(dirFalse)
