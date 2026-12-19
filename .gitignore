@@ -5,3 +5,4 @@ data
 docs
 target/
 __pycache__/
+mod-core/dependency-reduced-pom.xml
