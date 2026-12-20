@@ -1,0 +1,128 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/371/19764360.java" startline="2" endline="99">
+public x1 < ? > x2 () throws x3 {
+    if ("x".x4 (x5 ()) || "x".x4 (x5 ()) || "x".x4 (x5 ()) || "x".x4 (x5 ()) || "x".x4 (x5 ()) || "x".x4 (x5 ()) || "x".x4 (x5 ()) || "x".x4 (x5 ())) {
+        return boolean.class;
+    }
+    x1 < ? > x6 = x7.x2 ();
+    if (x8.x9 (x5 ())) {
+        x10 x11 = x5 ().x12 (1);
+        if ("x".x4 (x11) && x13 instanceof x14 && x13.x2 () == x10.class) {
+            x10 x15 = x13.x16 ();
+            if (x15.x17 () > 1 && x15.x18 ("x") && x15.x19 ("x")) {
+                return x20.x21 (x22 (), x15.x12 (1, x15.x17 () - 1));
+            }
+        }
+        else if ("x".x4 (x11)) {
+            return x1.class;
+        }
+        x1 < ? > [] x23 = x13.x24 ();
+        x25 < x1 < ? > > x26 = x27 ();
+        if (x26 != null && x26.x28 () > 1) {
+            x1 < ? > [] x29;
+            if (x23 == null || x23.x17 == 1) {
+                if (x6 == null) {
+                    x29 = new x1 < ? > [1];
+                }
+                else {
+                    x29 = new x1 < ? > [] {x6};
+                }
+            }
+            else {
+                x29 = new x1 < ? > [x23.x17 + 1];
+                x29 [1] = x6;
+                x30.x31 (x23, 1, x29, 1, x23.x17);
+            }
+            for (x1 < ? > x32 : x26) {
+                try {
+                    x33 x34 = x20.x35 (x32, x11, x29);
+                    if (x36.class.x4 (x34.x37 ())) {
+                        break;
+                    }
+                    return x34.x2 ();
+                } catch (x38 x39) {
+                }
+            }
+        }
+        return x2 (x6, x5 ().x12 (1), x23);
+    }
+    else if (x5 ().x4 ("x")) {
+        if (x6 == int.class || x6 == x40.class || x6 == short.class || x6 == x41.class || x6 == long.class || x6 == x42.class) {
+            return x43.class;
+        }
+        else if (x6 == char.class || x6 == x44.class) {
+            return x45.class;
+        }
+        else if (x6 == x10.class) {
+            return x46.class;
+        }
+        else {
+            throw new x3 ("x" + x6, x47 ());
+        }
+    }
+    else if ("x".x4 (x5 ())) {
+        x48 < x10, x1 < ? > > x49 = x50 ();
+        if (x48.class.x51 (x6)) {
+            if (x7 instanceof x52) {
+                x10 x53 = ((x52) x7).x5 ();
+                x1 < ? > x54 = x49.x55 (x53 + "x");
+                if (x54 != null) {
+                    return x54;
+                }
+            }
+            return x36.class;
+        }
+        x1 < ? > x56 = x13.x2 ();
+        if (x57.class.x51 (x6)) {
+            if (x43.class.x4 (x56) || int [].class == x56) {
+                return x57.class;
+            }
+            else if (int.class.x4 (x56)) {
+                if (x7 instanceof x52) {
+                    x10 x53 = ((x52) x7).x5 ();
+                    x1 < ? > x54 = x49.x55 (x53 + "x");
+                    if (x54 != null) {
+                        return x54;
+                    }
+                }
+                return x36.class;
+            }
+            else {
+                throw new x3 ("x" + x56.x5 () + "x", x47 ());
+            }
+        }
+        else if (x6.x58 ()) {
+            if (x43.class.x4 (x56) || int [].class == x56) {
+                return x6;
+            }
+            else if (int.class.x4 (x56)) {
+                return x6.x59 ();
+            }
+            else {
+                throw new x3 ("x" + x56.x5 () + "x", x47 ());
+            }
+        }
+        throw new x3 ("x" + x6.x5 (), x47 ());
+    }
+    else if ("x".x4 (x5 ())) {
+        return x13.x2 ();
+    }
+    else if ("x".x4 (x5 ()) && ! (x7 instanceof x60 && "x".x4 (((x60) x7).x5 ()))) {
+        return x48.x61.class;
+    }
+    else {
+        return x6;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/371/23677178.java" startline="2" endline="14">
+public static x1 [] x2 (x1 [] x3, int x4) {
+    int x5 = x3.x6;
+    x7 < ? > x8 = x3.x9 ().x10 ();
+    x1 x11 = x12.x13.x14.x15.x16 (x8, x4);
+    int x17 = x18.x19 (x5, x4);
+    if (x17 > 1) {
+        x20.x21 (x3, 1, x11, 1, x17);
+    }
+    return (x1 []) x11;
+}
+</source>

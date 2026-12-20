@@ -1,0 +1,15 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/841/20962255.java" startline="2" endline="9">
+public void incrementDataSent (String channelId, long count) {
+    channelStatsLock.acquireUninterruptibly ();
+    try {
+        getChannelStats (channelId).incrementDataSent (count);
+    } finally {
+        channelStatsLock.release ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/841/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

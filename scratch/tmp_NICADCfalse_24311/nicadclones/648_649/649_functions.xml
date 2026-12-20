@@ -1,0 +1,10 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/649/8828431.java" startline="2" endline="4">
+public CommunicationChannel getChannel () {
+    return channel;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/649/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

@@ -1,0 +1,24 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1052/4883661.java" startline="2" endline="18">
+private void txtPostActionPerformed (java.awt.event.ActionEvent evt) {
+    ChannelBuilder builder = new ChannelBuilder ();
+    ChannelIF channelIF = this.channelSubscription.getChannel ();
+    ItemIF itemIF = builder.makeItem (this.txtTitle.getText (), this.txtData.getText (), channelIF.getLocation ());
+    channelIF.addItem (itemIF);
+    if (this.channelSubscription instanceof ChannelSubscription) {
+        ChannelSubscription cs = (ChannelSubscription) this.channelSubscription;
+        try {
+            cs.store ();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog (this, "Error storing channel: " + e.getMessage (), "Channel Update Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+    }
+    this.txtData.setText ("");
+    this.txtTitle.setText ("");
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1052/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

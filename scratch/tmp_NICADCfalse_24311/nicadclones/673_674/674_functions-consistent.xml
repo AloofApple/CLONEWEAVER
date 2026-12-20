@@ -1,0 +1,31 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/674/22603817.java" startline="2" endline="25">
+protected void x1 () {
+    x2 = new x3 (x4 (), x5.x6);
+    x2.x7 (x8 ());
+    x2.x9 (new x10 (1, false));
+    new x11 (x2, x5.x12).x7 ("x");
+    x13 = new x14 (x2, x5.x15);
+    x13.x16 (x17);
+    x13.x18 ("x", "x");
+    new x11 (x2, x5.x12).x7 ("x");
+    x19 = new x14 (x2, x5.x20 | x5.x15);
+    x19.x16 (x17);
+    x19.x18 ("x", "x");
+    new x11 (x2, x5.x12).x7 ("x");
+    x21 = new x14 (x2, x5.x22 | x5.x15);
+    x21.x16 (x17);
+    x21.x18 ("x", "x");
+    new x11 (x2, x5.x12).x7 ("x");
+    x23 = new x14 (x2, x5.x22 | x5.x20 | x5.x15);
+    x23.x16 (x17);
+    x23.x18 ("x", "x");
+    x2.x24 ();
+    x2.x25 ();
+    x2.x26 ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/674/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

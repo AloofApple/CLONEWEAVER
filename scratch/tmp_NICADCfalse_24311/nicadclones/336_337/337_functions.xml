@@ -1,0 +1,39 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/337/2644273.java" startline="2" endline="19">
+public void actionPerformed (ActionEvent e) {
+    RegionSelector selector = new RegionSelector ();
+    selector.run (bounds);
+    bounds = selector.getBounds ();
+    if (bounds.width > 0 && bounds.height > 0) {
+        EventQueue.invokeLater (new Runnable () {
+            public void run () {
+                try {
+                    BufferedImage image = new Robot ().createScreenCapture (bounds);
+                    TokenTool.getFrame ().getTokenCompositionPanel ().setToken (image);
+                } catch (AWTException ae) {
+                    ae.printStackTrace ();
+                }
+            }
+        }
+        );
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/337/2644273.java" startline="9" endline="16">
+public void run () {
+    try {
+        BufferedImage image = new Robot ().createScreenCapture (bounds);
+        TokenTool.getFrame ().getTokenCompositionPanel ().setToken (image);
+    } catch (AWTException ae) {
+        ae.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/337/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

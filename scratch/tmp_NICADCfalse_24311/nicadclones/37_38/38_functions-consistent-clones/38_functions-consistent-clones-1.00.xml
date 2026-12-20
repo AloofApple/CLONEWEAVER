@@ -1,0 +1,16 @@
+<clones>
+<systeminfo processor="nicad6" system="38" granularity="functions-consistent" threshold="100%" minlines="1" maxlines="5000"/>
+<cloneinfo npcs="5" npairs="2"/>
+<runinfo ncompares="10" cputime="26638"/>
+
+<clone nlines="35" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/38/23677215.java" startline="2" endline="33" pcid="2"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/38/2721355.java" startline="2" endline="44" pcid="1"></source>
+</clone>
+
+<clone nlines="7" similarity="50">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/38/23677215.java" startline="12" endline="19" pcid="4"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/38/23677215.java" startline="22" endline="31" pcid="5"></source>
+</clone>
+
+</clones>

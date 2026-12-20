@@ -1,0 +1,3345 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/350482.java" startline="2" endline="23">
+public static void doVersionCheck (View view) {
+    view.showWaitCursor ();
+    try {
+        URL url = new URL (jEdit.getProperty ("version-check.url"));
+        InputStream in = url.openStream ();
+        BufferedReader bin = new BufferedReader (new InputStreamReader (in));
+        String line;
+        String develBuild = null;
+        String stableBuild = null;
+        while ((line = bin.readLine ()) != null) {
+            if (line.startsWith (".build")) develBuild = line.substring (6).trim ();
+            else if (line.startsWith (".stablebuild")) stableBuild = line.substring (12).trim ();
+        }
+        bin.close ();
+        if (develBuild != null && stableBuild != null) {
+            doVersionCheck (view, stableBuild, develBuild);
+        }
+    } catch (IOException e) {
+        String [] args = {jEdit.getProperty ("version-check.url"), e.toString ()};
+        GUIUtilities.error (view, "read-error", args);
+    }
+    view.hideWaitCursor ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/22442270.java" startline="3" endline="46">
+public void handledRun () throws Throwable {
+    try {
+        URL url = new URL (ONLINE_CLIENT_DATA + "gamedata.xml");
+        BufferedReader br = new BufferedReader (new InputStreamReader (url.openStream ()));
+        int lastversion = 0;
+        String readHeader1 = br.readLine ();
+        String readHeader2 = br.readLine ();
+        String [] parts = readHeader2.split (" ");
+        lastversion = new Integer (parts [1]);
+        GameDatabase.loadVersion ();
+        if (GameDatabase.version < lastversion) {
+            Logger.log (LogTypes.LOG, "Downloading new gamedata");
+            BufferedOutputStream bo = null;
+            File destfile = new File (GameDatabase.dataFilePath);
+            if (! destfile.createNewFile ()) {
+                destfile.delete ();
+                destfile.createNewFile ();
+            }
+            bo = new BufferedOutputStream (new FileOutputStream (destfile));
+            bo.write ((readHeader1 + "\n").getBytes ());
+            bo.write ((readHeader2 + "\n").getBytes ());
+            int readedbyte;
+            while ((readedbyte = br.read ()) != - 1) {
+                bo.write (readedbyte);
+            }
+            bo.flush ();
+            try {
+                br.close ();
+                bo.close ();
+            } catch (Exception ex) {
+                Logger.log (ex);
+            }
+        }
+    } catch (java.net.UnknownHostException unknownHost) {
+        Logger.log ("Sourceforge is down, cannot update gamedata");
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog (FrameOrganizer.getClientFrame (), "The gamedata is outdated, but Coopnet couldn't update it!", "Gamedata outdated", JOptionPane.INFORMATION_MESSAGE);
+        throw e;
+    } finally {
+        GameDatabase.loadVersion ();
+        GameDatabase.load ("", GameDatabase.dataFilePath);
+        GameDatabase.detectGames ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/9210168.java" startline="3" endline="29">
+public void run () {
+    try {
+        URL url = Thread.currentThread ().getContextClassLoader ().getResource (path);
+        InputStream fis = url.openStream ();
+        InputStreamReader r = new InputStreamReader (fis, "UTF-8");
+        BufferedReader br = new BufferedReader (r);
+        String line;
+        StringBuilder sb = new StringBuilder ();
+        while (null != (line = br.readLine ())) {
+            sb.append (line);
+            sb.append ("\r\n");
+        }
+        br.close ();
+        r.close ();
+        fis.close ();
+        final String text = sb.toString ();
+        SwingUtilities.invokeLater (new Runnable () {
+            @Override
+            public void run () {
+                MainPanel.this.source.setText (text);
+                MainPanel.this.source.setCaretPosition (0);
+            }
+        }
+        );
+    } catch (Exception ex) {
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/9210168.java" startline="22" endline="25">
+public void run () {
+    MainPanel.this.source.setText (text);
+    MainPanel.this.source.setCaretPosition (0);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/6558022.java" startline="2" endline="13">
+public static String CheckUrl (String urlvalue) {
+    String inputLine = "";
+    try {
+        URL url = new URL (urlvalue);
+        HttpURLConnection urlConnection = (HttpURLConnection) url.openConnection ();
+        BufferedReader in = new BufferedReader (new InputStreamReader (urlConnection.getInputStream ()));
+        inputLine = in.readLine ().toString ();
+    } catch (Exception e) {
+        e.printStackTrace ();
+    }
+    return inputLine;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/20602651.java" startline="2" endline="22">
+protected void readURL (URL url) {
+    InputStream istream = null;
+    InputStreamReader isr = null;
+    BufferedReader in = null;
+    try {
+        istream = url.openStream ();
+        isr = new InputStreamReader (istream);
+        in = new BufferedReader (isr);
+        String line = in.readLine ();
+        while (null != line) {
+            System.out.println (line);
+            line = in.readLine ();
+        }
+    } catch (Exception e) {
+        e.printStackTrace ();
+    } finally {
+        IOUtilities.close (in);
+        IOUtilities.close (isr);
+        IOUtilities.close (istream);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/14038176.java" startline="2" endline="17">
+public static String fetchUrl (String urlString) {
+    try {
+        URL url = new URL (urlString);
+        BufferedReader reader = new BufferedReader (new InputStreamReader (url.openStream ()));
+        String line = null;
+        StringBuilder builder = new StringBuilder ();
+        while ((line = reader.readLine ()) != null) {
+            builder.append (line);
+        }
+        reader.close ();
+        return builder.toString ();
+    } catch (MalformedURLException e) {
+    } catch (IOException e) {
+    }
+    return "";
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/19549577.java" startline="2" endline="30">
+protected InputStream callApiPost (String apiUrl, Map < String, List < String > > parameters, int expected) {
+    try {
+        URL url = new URL (apiUrl);
+        HttpURLConnection request = (HttpURLConnection) url.openConnection ();
+        if (ApplicationConstants.CONNECT_TIMEOUT > - 1) {
+            request.setConnectTimeout (ApplicationConstants.CONNECT_TIMEOUT);
+        }
+        if (ApplicationConstants.READ_TIMEOUT > - 1) {
+            request.setReadTimeout (ApplicationConstants.READ_TIMEOUT);
+        }
+        for (String headerName : requestHeaders.keySet ()) {
+            request.setRequestProperty (headerName, requestHeaders.get (headerName));
+        }
+        request.setRequestMethod ("POST");
+        request.setDoOutput (true);
+        PrintStream out = new PrintStream (new BufferedOutputStream (request.getOutputStream ()));
+        out.print (getParametersString (parameters));
+        out.flush ();
+        out.close ();
+        request.connect ();
+        if (request.getResponseCode () != expected) {
+            throw new BingMapsException (convertStreamToString (request.getErrorStream ()));
+        }
+        else {
+            return getWrappedInputStream (request.getInputStream (), GZIP_ENCODING.equalsIgnoreCase (request.getContentEncoding ()));
+        }
+    } catch (IOException e) {
+        throw new BingMapsException (e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/17901739.java" startline="2" endline="43">
+private static void setMembers () {
+    try {
+        URL url = new URL (getTracUrl () + "newticket");
+        BufferedReader reader = new BufferedReader (new InputStreamReader (url.openStream ()));
+        String buffer = reader.readLine ();
+        while (buffer != null) {
+            if (buffer.contains ("<select id=\"component\" name=\"component\">")) {
+                Pattern pattern = Pattern.compile (">[^<]+?<");
+                Matcher matcher = pattern.matcher (buffer);
+                Vector < String > erg = new Vector < String > ();
+                int start = 0;
+                while (matcher.find (start)) {
+                    int von = matcher.start () + 1;
+                    int bis = matcher.end () - 1;
+                    erg.add (Recoder.recode (buffer.substring (von, bis), "UTF-8", Recoder.getDefaultEncoding ()));
+                    start = bis;
+                }
+                m_strComponents = new String [erg.size ()];
+                erg.toArray (m_strComponents);
+            }
+            if (buffer.contains ("<select id=\"priority\" name=\"priority\">")) {
+                Pattern pattern = Pattern.compile (">[^<]+?<");
+                Matcher matcher = pattern.matcher (buffer);
+                Vector < String > erg = new Vector < String > ();
+                int start = 0;
+                while (matcher.find (start)) {
+                    int von = matcher.start () + 1;
+                    int bis = matcher.end () - 1;
+                    erg.add (Recoder.recode (buffer.substring (von, bis), "UTF-8", Recoder.getDefaultEncoding ()));
+                    start = bis;
+                }
+                m_strPriorities = new String [erg.size ()];
+                erg.toArray (m_strPriorities);
+            }
+            buffer = reader.readLine ();
+        }
+    } catch (MalformedURLException e) {
+        System.out.println ("e1");
+    } catch (IOException e) {
+        System.out.println (e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/21821404.java" startline="2" endline="15">
+public static String getWebPage (URL urlObj) {
+    try {
+        String content = "";
+        InputStreamReader is = new InputStreamReader (urlObj.openStream ());
+        BufferedReader reader = new BufferedReader (is);
+        String line;
+        while ((line = reader.readLine ()) != null) {
+            content += line;
+        }
+        return content;
+    } catch (IOException e) {
+        throw new Error ("The page " + dbg.quote (urlObj.toString ()) + "could not be retrieved." + "\nThis is could be caused by a number of things:" + "\n" + "\n  - the computer hosting the web page you want is down, or has returned an error" + "\n  - your computer does not have Internet access" + "\n  - the heat death of the universe has occurred, taking down all web servers with it");
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/11962480.java" startline="2" endline="26">
+public void read (String skeletonFilename) throws Exception {
+    ClassLoader loader = UnicodePropertiesSkeleton.class.getClassLoader ();
+    URL url = loader.getResource (skeletonFilename);
+    if (null == url) {
+        throw new Exception ("Cannot locate '" + skeletonFilename + "' - aborting.");
+    }
+    String line;
+    StringBuilder section = new StringBuilder ();
+    BufferedReader reader = new BufferedReader (new InputStreamReader (url.openStream (), "UTF-8"));
+    while (null != (line = reader.readLine ())) {
+        if (line.startsWith ("---")) {
+            sections.add (section.toString ());
+            section.setLength (0);
+        }
+        else {
+            section.append (line);
+            section.append (NL);
+        }
+    }
+    if (section.length () > 0) {
+        sections.add (section.toString ());
+    }
+    if (sections.size () != size) {
+        throw new Exception ("Skeleton file '" + skeletonFilename + "' has " + sections.size () + " static sections, but " + size + " were expected.");
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/20568568.java" startline="2" endline="55">
+private String createHTML (PAGE_TYPE requestPage) {
+    String result = "<html><head>";
+    URL url = getClass ().getClassLoader ().getResource ("org/compiere/images/PAPanel.css");
+    InputStreamReader ins;
+    try {
+        ins = new InputStreamReader (url.openStream ());
+        BufferedReader bufferedReader = new BufferedReader (ins);
+        String cssLine;
+        while ((cssLine = bufferedReader.readLine ()) != null) result += cssLine + "\n";
+    } catch (IOException e1) {
+        log.log (Level.SEVERE, e1.getLocalizedMessage (), e1);
+    }
+    switch (requestPage) {
+        case PAGE_LOGO :
+            result += "</head><body class=\"header\">" + "<table width=\"100%\"><tr><td>" + "<img src=\"res:org/compiere/images/logo_ad.png\">" + "</td><td></td><td width=\"290\">" + "</td></tr></table>" + "</body></html>";
+            break;
+        case PAGE_HOME :
+            result += "</head><body><div class=\"content\">\n";
+            queryZoom = null;
+            queryZoom = new ArrayList < MQuery > ();
+            String appendToHome = null;
+            String sql = " SELECT x.AD_CLIENT_ID, x.NAME, x.DESCRIPTION, x.AD_WINDOW_ID, x.PA_GOAL_ID, x.LINE, x.HTML, m.AD_MENU_ID" + " FROM PA_DASHBOARDCONTENT x" + " LEFT OUTER JOIN AD_MENU m ON x.ad_window_id=m.ad_window_id" + " WHERE (x.AD_Client_ID=0 OR x.AD_Client_ID=?) AND x.IsActive='Y'" + " ORDER BY LINE";
+            PreparedStatement pstmt = null;
+            ResultSet rs = null;
+            try {
+                pstmt = DB.prepareStatement (sql, null);
+                pstmt.setInt (1, Env.getAD_Client_ID (Env.getCtx ()));
+                rs = pstmt.executeQuery ();
+                while (rs.next ()) {
+                    appendToHome = rs.getString ("HTML");
+                    if (appendToHome != null) {
+                        if (rs.getString ("DESCRIPTION") != null) result += "<H2>" + rs.getString ("DESCRIPTION") + "</H2>\n";
+                        result += stripHtml (appendToHome, false) + "<br>\n";
+                    }
+                    if (rs.getInt ("AD_MENU_ID") > 0) {
+                        result += "<a class=\"hrefNode\" href=\"http:///window/node#" + String.valueOf (rs.getInt ("AD_WINDOW_ID") + "\">" + rs.getString ("DESCRIPTION") + "</a><br>\n");
+                    }
+                    result += "<br>\n";
+                    if (rs.getInt ("PA_GOAL_ID") > 0) result += goalsDetail (rs.getInt ("PA_GOAL_ID"));
+                }
+            } catch (SQLException e) {
+                log.log (Level.SEVERE, sql, e);
+            } finally {
+                DB.close (rs, pstmt);
+                rs = null;
+                pstmt = null;
+            }
+            result += "<br><br><br>\n" + "</div>\n</body>\n</html>\n";
+            break;
+        default :
+            log.warning ("Unknown option - " + requestPage);
+    }
+    return result;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/6890417.java" startline="2" endline="35">
+public static void main (String [] args) throws IOException {
+    PostParameter a1 = new PostParameter ("v", Utils.encode ("1.0"));
+    PostParameter a2 = new PostParameter ("api_key", Utils.encode (RenRenConstant.apiKey));
+    PostParameter a3 = new PostParameter ("method", Utils.encode ("feed.publishTemplatizedAction"));
+    PostParameter a4 = new PostParameter ("call_id", System.nanoTime ());
+    PostParameter a5 = new PostParameter ("session_key", Utils.encode ("5.b2ca405eef80b4da1f68d0df64e471be.86400.1298372400-350727914"));
+    PostParameter a8 = new PostParameter ("format", Utils.encode ("JSON"));
+    PostParameter a9 = new PostParameter ("template_id", Utils.encode ("1"));
+    PostParameter a10 = new PostParameter ("title_data", Utils.encode ("\"conteng\":\"xkt\""));
+    PostParameter a11 = new PostParameter ("body_data", Utils.encode ("\"conteng\":\"xkt\""));
+    RenRenPostParameters ps = new RenRenPostParameters (Utils.encode (RenRenConstant.secret));
+    ps.addParameter (a1);
+    ps.addParameter (a2);
+    ps.addParameter (a3);
+    ps.addParameter (a4);
+    ps.addParameter (a5);
+    ps.addParameter (a8);
+    ps.addParameter (a9);
+    ps.addParameter (a10);
+    ps.addParameter (a11);
+    System.out.println (RenRenConstant.apiUrl + "?" + ps.generateUrl ());
+    URL url = new URL (RenRenConstant.apiUrl + "?" + ps.generateUrl ());
+    HttpURLConnection request = (HttpURLConnection) url.openConnection ();
+    request.setDoOutput (true);
+    request.setRequestMethod ("POST");
+    System.out.println ("Sending request...");
+    request.connect ();
+    System.out.println ("Response: " + request.getResponseCode () + " " + request.getResponseMessage ());
+    BufferedReader reader = new BufferedReader (new InputStreamReader (request.getInputStream ()));
+    String b = null;
+    while ((b = reader.readLine ()) != null) {
+        System.out.println (b);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/7945594.java" startline="2" endline="20">
+public static void fileDownload (String fAddress, String destinationDir) {
+    int slashIndex = fAddress.lastIndexOf ('/');
+    int periodIndex = fAddress.lastIndexOf ('.');
+    String fileName = fAddress.substring (slashIndex + 1);
+    URL url;
+    try {
+        url = new URL (fAddress);
+        URLConnection uc = url.openConnection ();
+        BufferedReader in = new BufferedReader (new InputStreamReader (uc.getInputStream ()));
+        File file = new File (destinationDir + "/download.pdf");
+        FileOutputStream fos = new FileOutputStream (file);
+        BufferedWriter out = new BufferedWriter (new OutputStreamWriter (fos));
+        int inputLine;
+        while ((inputLine = in.read ()) != - 1) out.write (inputLine);
+        in.close ();
+    } catch (Exception ex) {
+        Logger.getLogger (UrlDownload.class.getName ()).log (Level.SEVERE, null, ex);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/5543349.java" startline="2" endline="24">
+public UserFunction loadMFileViaWeb (URL codeBase, String directoryAndFile, String mFileName) {
+    String code = "";
+    UserFunction function = null;
+    ErrorLogger.debugLine ("MFileLoader: loading >" + mFileName + ".m<");
+    try {
+        URL url = new URL (codeBase, directoryAndFile);
+        InputStream in = url.openStream ();
+        BufferedReader inReader = new BufferedReader (new InputStreamReader (in));
+        String line;
+        while ((line = inReader.readLine ()) != null) {
+            code += line + "\n";
+        }
+        inReader.close ();
+    } catch (Exception e) {
+        Errors.throwMathLibException ("MFileLoader: m-file exception via web");
+    }
+    ErrorLogger.debugLine ("MFileLoader: code: begin \n" + code + "\ncode end");
+    FunctionParser funcParser = new FunctionParser ();
+    function = funcParser.parseFunction (code);
+    function.setName (mFileName);
+    ErrorLogger.debugLine ("MFileLoader: finished webloading >" + mFileName + ".m<");
+    return function;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/16550855.java" startline="2" endline="21">
+public String readPage (boolean ignoreComments) throws Exception {
+    BufferedReader in = new BufferedReader (new InputStreamReader (url.openStream ()));
+    String inputLine;
+    String html = "";
+    if (ignoreComments) {
+        while ((inputLine = in.readLine ()) != null) {
+            if (inputLine.length () > 0) {
+                if (inputLine.substring (0, 1).compareTo ("#") != 0) {
+                    html = html + inputLine + "\n";
+                }
+            }
+        }
+    }
+    else {
+        while ((inputLine = in.readLine ()) != null) {
+            html = html + inputLine + "\n";
+        }
+    }
+    in.close ();
+    return html;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/13439950.java" startline="2" endline="25">
+public String readRemoteFile () throws IOException {
+    String response = "";
+    boolean eof = false;
+    URL url = new URL (StaticData.remoteFile);
+    InputStream is = url.openStream ();
+    BufferedReader br = new BufferedReader (new InputStreamReader (is));
+    String s;
+    s = br.readLine ();
+    response = s;
+    while (! eof) {
+        try {
+            s = br.readLine ();
+            if (s == null) {
+                eof = true;
+                br.close ();
+            }
+            else response += s;
+        } catch (EOFException eo) {
+            eof = true;
+        } catch (IOException e) {
+            System.out.println ("IO Error : " + e.getMessage ());
+        }
+    }
+    return response;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/3631989.java" startline="2" endline="13">
+public void run () {
+    URL url;
+    try {
+        url = new URL ("http://localhost:8080/glowaxes/dailytrend.jsp");
+        BufferedReader in = new BufferedReader (new InputStreamReader (url.openStream ()));
+        while ((str = in.readLine ()) != null) {
+        }
+        in.close ();
+    } catch (MalformedURLException e) {
+    } catch (IOException e) {
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/293167.java" startline="2" endline="25">
+public static void doVersionCheck (View view) {
+    view.showWaitCursor ();
+    try {
+        URL url = new URL (jEdit.getProperty ("version-check.url"));
+        InputStream in = url.openStream ();
+        BufferedReader bin = new BufferedReader (new InputStreamReader (in));
+        String line;
+        String version = null;
+        String build = null;
+        while ((line = bin.readLine ()) != null) {
+            if (line.startsWith (".version")) version = line.substring (8).trim ();
+            else if (line.startsWith (".build")) build = line.substring (6).trim ();
+        }
+        bin.close ();
+        if (version != null && build != null) {
+            if (jEdit.getBuild ().compareTo (build) < 0) newVersionAvailable (view, version, url);
+            else {
+                GUIUtilities.message (view, "version-check" + ".up-to-date", new String [0]);
+            }
+        }
+    } catch (IOException e) {
+        String [] args = {jEdit.getProperty ("version-check.url"), e.toString ()};
+        GUIUtilities.error (view, "read-error", args);
+    }
+    view.hideWaitCursor ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/8665321.java" startline="2" endline="29">
+public Vector < String > getNetworkServersIPs (String netaddress) {
+    Vector < String > result = new Vector < String > ();
+    boolean serverline = false;
+    String line;
+    String [] splitline;
+    try {
+        URL url = new URL (netaddress);
+        URLConnection connection = url.openConnection ();
+        BufferedReader reader = new BufferedReader (new InputStreamReader (connection.getInputStream ()));
+        while ((line = reader.readLine ()) != null) {
+            if ((serverline) && line.startsWith (";")) {
+                serverline = false;
+            }
+            if (serverline) {
+                splitline = line.split (":");
+                result.add (splitline [1]);
+            }
+            if (line.startsWith ("!SERVERS")) {
+                serverline = true;
+            }
+        }
+    } catch (MalformedURLException e) {
+        e.printStackTrace ();
+    } catch (IOException e) {
+        e.printStackTrace ();
+    }
+    return result;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/9319440.java" startline="2" endline="23">
+public static String load (String id) {
+    String xml = "";
+    if (id.length () < 5) return "";
+    try {
+        working = true;
+        URL url = new URL ("http://pastebin.com/download.php?i=" + id);
+        URLConnection conn = url.openConnection ();
+        BufferedReader reader = new BufferedReader (new InputStreamReader (url.openStream ()));
+        xml = "";
+        String str;
+        while ((str = reader.readLine ()) != null) {
+            xml += str;
+        }
+        reader.close ();
+        working = false;
+        return xml.toString ();
+    } catch (IOException ex) {
+        JOptionPane.showMessageDialog (null, " Load error");
+    }
+    working = false;
+    return xml;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/7044153.java" startline="2" endline="60">
+private static void sendExceptionToServer (String server, Throwable ex, String config, String prob) {
+    try {
+        StringBuilder dataSB = new StringBuilder ();
+        dataSB.append (URLEncoder.encode ("secret", "UTF-8"));
+        dataSB.append ('=');
+        dataSB.append (URLEncoder.encode ("badsecurity", "UTF-8"));
+        dataSB.append ('&');
+        dataSB.append (URLEncoder.encode ("version", "UTF-8"));
+        dataSB.append ('=');
+        dataSB.append (URLEncoder.encode (BuildInfo.revisionNumber, "UTF-8"));
+        dataSB.append ('&');
+        dataSB.append (URLEncoder.encode ("os", "UTF-8"));
+        dataSB.append ('=');
+        dataSB.append (URLEncoder.encode (System.getProperty ("os.name") + " " + System.getProperty ("os.version"), "UTF-8"));
+        dataSB.append ('&');
+        dataSB.append (URLEncoder.encode ("user", "UTF-8"));
+        dataSB.append ('=');
+        dataSB.append (URLEncoder.encode (System.getProperty ("user.name"), "UTF-8"));
+        dataSB.append ('&');
+        dataSB.append (URLEncoder.encode ("msg", "UTF-8"));
+        dataSB.append ('=');
+        dataSB.append (URLEncoder.encode (ex.getMessage (), "UTF-8"));
+        ByteArrayOutputStream trace = new ByteArrayOutputStream ();
+        ex.printStackTrace (new PrintStream (trace));
+        dataSB.append ('&');
+        dataSB.append (URLEncoder.encode ("trace", "UTF-8"));
+        dataSB.append ('=');
+        dataSB.append (URLEncoder.encode (trace.toString (), "UTF-8"));
+        if (config != null) {
+            dataSB.append ('&');
+            dataSB.append (URLEncoder.encode ("config", "UTF-8"));
+            dataSB.append ('=');
+            dataSB.append (URLEncoder.encode (config, "UTF-8"));
+        }
+        if (prob != null) {
+            dataSB.append ('&');
+            dataSB.append (URLEncoder.encode ("problem", "UTF-8"));
+            dataSB.append ('=');
+            dataSB.append (URLEncoder.encode (prob, "UTF-8"));
+        }
+        URL url = new URL (errorServerURL);
+        URLConnection conn = url.openConnection ();
+        conn.setDoOutput (true);
+        OutputStreamWriter wr = new OutputStreamWriter (conn.getOutputStream ());
+        wr.write (dataSB.toString ());
+        wr.flush ();
+        BufferedReader rd = new BufferedReader (new InputStreamReader (conn.getInputStream ()));
+        String response = null;
+        String line = null;
+        while ((line = rd.readLine ()) != null) {
+            if (response == null) response = line;
+            else System.out.println (line);
+        }
+        wr.close ();
+        rd.close ();
+        if (response.equals ("success")) System.out.println ("Exception sent to maRla development team");
+        else System.out.println ("Unable to send exception to development team: " + response);
+    } catch (IOException ex2) {
+        System.out.println ("Unable to send exception to development team: " + ex2.getMessage ());
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/8973505.java" startline="2" endline="48">
+public static void writeFileType (String uriFile, String outputfile, int num) {
+    BufferedWriter writer = null;
+    String uri = null;
+    try {
+        int counter = 1;
+        writer = new BufferedWriter (new FileWriter (outputfile));
+        BufferedReader reader = new BufferedReader (new FileReader (uriFile));
+        uri = null;
+        while (counter < num) {
+            uri = reader.readLine ();
+            counter ++;
+        }
+        while ((uri = reader.readLine ()) != null) {
+            try {
+                System.err.println ("working on the [" + counter + "]th document.");
+                counter ++;
+                URL url = new URL (uri);
+                URLConnection myConnection = url.openConnection ();
+                BufferedReader myReader = new BufferedReader (new InputStreamReader (myConnection.getInputStream ()));
+                String line = null;
+                boolean hasOWL = false;
+                boolean hasRDFS = false;
+                boolean hasRDF = false;
+                int linecount = 0;
+                while ((line = myReader.readLine ()) != null) {
+                    if (line.indexOf ("http://www.w3.org/2002/07/owl") != - 1) hasOWL = true;
+                    else if (line.indexOf ("http://www.w3.org/2000/01/rdf-schema") != - 1) hasRDFS = true;
+                    else if (line.indexOf ("http://www.w3.org/1999/02/22-rdf-syntax-ns") != - 1) hasRDF = true;
+                    linecount ++;
+                    if (linecount > 100) break;
+                }
+                if (hasOWL) writer.write (uri + "\t" + OWL);
+                else if (hasRDFS) writer.write (uri + "\t" + RDFS);
+                else if (hasRDF) writer.write (uri + "\t" + RDF);
+                else writer.write (uri + "\t" + UNKNOWN);
+                writer.newLine ();
+                writer.flush ();
+            } catch (Exception e) {
+                e.printStackTrace ();
+                try {
+                    writer.write (uri + "\t" + BROKEN);
+                    writer.newLine ();
+                    writer.flush ();
+                } catch (Exception ex) {
+                    ex.printStackTrace ();
+                }
+            }
+        }
+    } catch (Exception e) {
+        e.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/21642215.java" startline="2" endline="98">
+private int addIDs (PeakListRow row, String name) {
+    {
+        BufferedReader in = null;
+        try {
+            String urlName = "http://gmd.mpimp-golm.mpg.de/search.aspx?query=" + name;
+            URL url = new URL (urlName);
+            in = new BufferedReader (new InputStreamReader (url.openStream ()));
+            String inputLine, score = "0";
+            while ((inputLine = in.readLine ()) != null) {
+                String metaboliteID = "";
+                if (inputLine.contains ("href=\"Metabolites/")) {
+                    String [] dataScore = inputLine.split ("</td><td>");
+                    score = dataScore [0].substring (dataScore [0].indexOf ("<td>") + 4);
+                    metaboliteID = inputLine.substring (inputLine.indexOf ("href=\"Metabolites/") + 18, inputLine.indexOf ("aspx\">") + 4);
+                    urlName = "http://gmd.mpimp-golm.mpg.de/Metabolites/" + metaboliteID;
+                    inputLine = in.readLine ();
+                    inputLine = in.readLine ();
+                    String [] data = inputLine.split ("</td><td>");
+                    String molecularWeight = data [data.length - 1].replaceAll ("&nbsp;", "");
+                    row.setVar (GCGCColumnName.MOLWEIGHT.getSetFunctionName (), molecularWeight);
+                    break;
+                }
+                else if (inputLine.contains ("href=\"Analytes/")) {
+                    String [] dataScore = inputLine.split ("</td><td>");
+                    score = dataScore [0].substring (dataScore [0].indexOf ("<td>") + 4);
+                    metaboliteID = inputLine.substring (inputLine.indexOf ("href=\"Analytes/") + 15, inputLine.indexOf ("aspx\">") + 4);
+                    urlName = "http://gmd.mpimp-golm.mpg.de/Analytes/" + metaboliteID;
+                    inputLine = in.readLine ();
+                    inputLine = in.readLine ();
+                    String [] data = inputLine.split ("</td><td>");
+                    String molecularWeight = data [data.length - 1].replaceAll ("&nbsp;", "");
+                    row.setVar (GCGCColumnName.MOLWEIGHT.getSetFunctionName (), molecularWeight);
+                    break;
+                }
+                else if (inputLine.contains ("href=\"ReferenceSubstances/")) {
+                    String [] dataScore = inputLine.split ("</td><td>");
+                    score = dataScore [0].substring (dataScore [0].indexOf ("<td>") + 4);
+                    metaboliteID = inputLine.substring (inputLine.indexOf ("href=\"ReferenceSubstances/") + 26, inputLine.indexOf ("aspx\">") + 4);
+                    urlName = "http://gmd.mpimp-golm.mpg.de/ReferenceSubstances/" + metaboliteID;
+                    inputLine = in.readLine ();
+                    inputLine = in.readLine ();
+                    String [] data = inputLine.split ("</td><td>");
+                    String molecularWeight = data [data.length - 1].replaceAll ("&nbsp;", "");
+                    row.setVar (GCGCColumnName.MOLWEIGHT.getSetFunctionName (), molecularWeight);
+                    break;
+                }
+            }
+            in.close ();
+            urlName = searchMetabolite (urlName);
+            if (urlName != null && urlName.contains (".aspx")) {
+                url = new URL (urlName);
+                in = new BufferedReader (new InputStreamReader (url.openStream ()));
+                while ((inputLine = in.readLine ()) != null) {
+                    if (inputLine.contains ("<meta http-equiv=\"keywords\" content=")) {
+                        String line = inputLine.substring (inputLine.indexOf ("<meta http-equiv=\"keywords\" content=") + 37, inputLine.indexOf ("\" /></head>"));
+                        String [] names = line.split (", ");
+                        for (String id : names) {
+                            if (id.contains ("PubChem")) {
+                                id = id.substring (id.indexOf ("PubChem") + 8);
+                                String pubChem = (String) row.getVar (GCGCColumnName.PUBCHEM.getGetFunctionName ());
+                                if (pubChem.length () == 0) {
+                                    pubChem += id;
+                                }
+                                else {
+                                    pubChem += ", " + id;
+                                }
+                                row.setVar (GCGCColumnName.PUBCHEM.getSetFunctionName (), pubChem);
+                            }
+                            else if (id.contains ("ChEBI")) {
+                                id = id.substring (id.indexOf ("ChEBI:") + 6);
+                                row.setVar (GCGCColumnName.ChEBI.getSetFunctionName (), id);
+                            }
+                            else if (id.contains ("KEGG")) {
+                                id = id.substring (id.indexOf ("KEGG:") + 6);
+                                row.setVar (GCGCColumnName.KEGG.getSetFunctionName (), id);
+                            }
+                            else if (id.contains ("CAS")) {
+                                id = id.substring (id.indexOf ("CAS:") + 5);
+                                row.setVar (GCGCColumnName.CAS2.getSetFunctionName (), id);
+                            }
+                            else if (id.contains ("ChemSpider") || id.contains ("MAPMAN") || id.contains ("Beilstein:")) {
+                            }
+                            else {
+                                String synonym = (String) row.getVar (GCGCColumnName.SYNONYM.getGetFunctionName ());
+                                if (synonym.length () == 0) {
+                                    synonym += id;
+                                }
+                                else {
+                                    synonym += " // " + id;
+                                }
+                                synonym = synonym.replaceAll ("&amp;#39;", "'");
+                                row.setVar (GCGCColumnName.SYNONYM.getSetFunctionName (), synonym);
+                            }
+                        }
+                        break;
+                    }
+                }
+                in.close ();
+            }
+            return Integer.parseInt (score);
+        } catch (IOException ex) {
+            Logger.getLogger (GetGolmIDsTask.class.getName ()).log (Level.SEVERE, null, ex);
+            return 0;
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/14194234.java" startline="2" endline="39">
+private String File2String (String directory, String filename) {
+    String line;
+    InputStream in = null;
+    try {
+        File f = new File (filename);
+        System.out.println ("File On:>>>>>>>>>> " + f.getCanonicalPath ());
+        in = new FileInputStream (f);
+    } catch (FileNotFoundException ex) {
+        in = null;
+    } catch (IOException ex) {
+        in = null;
+    }
+    try {
+        if (in == null) {
+            filename = directory + "/" + filename;
+            java.net.URL urlFile = ClassLoader.getSystemResource (filename);
+            if (urlFile == null) {
+                System.out.println ("Integrated Chips list file not found: " + filename);
+                System.exit (- 1);
+            }
+            in = urlFile.openStream ();
+        }
+        BufferedReader reader = new BufferedReader (new InputStreamReader (in));
+        StringBuffer xmlText = new StringBuffer ();
+        while ((line = reader.readLine ()) != null) {
+            xmlText.append (line);
+        }
+        reader.close ();
+        return xmlText.toString ();
+    } catch (FileNotFoundException ex) {
+        System.out.println ("Integrated Chips list file not found");
+        System.exit (- 1);
+    } catch (IOException ex) {
+        ex.printStackTrace ();
+        System.exit (- 1);
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/19109981.java" startline="2" endline="21">
+private void startScript (wabclient.Attributes prop) throws SAXException {
+    dialog.beginScript ();
+    String url = prop.getValue ("src");
+    if (url.length () > 0) {
+        try {
+            BufferedReader r = new BufferedReader (new InputStreamReader (new URL (url).openStream ()));
+            String buffer;
+            while (true) {
+                buffer = r.readLine ();
+                if (buffer == null) break;
+                dialog.script += buffer + "\n";
+            }
+            r.close ();
+            dialog.endScript ();
+        } catch (IOException ioe) {
+            System.err.println ("[IOError] " + ioe.getMessage ());
+            System.exit (0);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/22503685.java" startline="2" endline="48">
+public static Collection < Tuple < String, ArrayList < String > > > readGeoParserResult (String recordContent, boolean getGazeteerIds) {
+    if (TESTING) {
+        HashSet < Tuple < String, ArrayList < String > > > ret = new HashSet < Tuple < String, ArrayList < String > > > ();
+        ret.add (new Tuple < String, ArrayList < String > > ("teste", new ArrayList < String > ()));
+        return ret;
+    }
+    int retries = 0;
+    while (retries < 3) {
+        try {
+            ArrayList < Tuple < String, ArrayList < String > > > ret = new ArrayList < Tuple < String, ArrayList < String > > > ();
+            String reqPre = "<?xml version=\"1.0\"?>\r\n" + (getGazeteerIds ? "<GetFeature" : "<GetParsing") + " xmlns=\"http://www.opengis.net/gp\" xmlns:wfs=\"http://www.opengis.net/wfs\"" + " xmlns:xsi=\"http://www.w3.org/2000/10/XMLSchema-instance\"" + " xsi:schemaLocation=\"http://www.opengis.net/gp ../gp/GetFeatureRequest.xsd http://www.opengis.net/wfs ../wfs/GetFeatureRequest.xsd\"\r\n" + " wfs:outputFormat=\"GML2\">" + "<wfs:Query wfs:TypeName=\"PlaceName\" />" + "<Resource mine=\"text/plain\">" + "<Contents></Contents>" + "</Resource>" + (getGazeteerIds ? "</GetFeature>" : "</GetParsing>");
+            Document doc = DocumentHelper.parseText (reqPre);
+            doc.getRootElement ().element ("Resource").element ("Contents").setText (recordContent);
+            URL url = new URL (geoParserBaseUrl + "?request=" + URLEncoder.encode (doc.asXML (), "ISO8859-1"));
+            InputStreamReader reader = new InputStreamReader (url.openStream (), "UTF-8");
+            BufferedReader buffered = new BufferedReader (reader);
+            StringBuffer sb = new StringBuffer ();
+            String line;
+            while ((line = buffered.readLine ()) != null) {
+                sb.append (line);
+            }
+            Document d = DocumentHelper.parseText (sb.toString ());
+            HashSet < String > places = new HashSet < String > ();
+            for (Iterator < Element > it = d.getRootElement ().element ("EntryCollection").elementIterator ("PlaceName"); it.hasNext ();) {
+                Element plcEl = it.next ();
+                String val = plcEl.elementTextTrim ("TermName");
+                if (! val.equals ("") && ! places.contains (val)) {
+                    places.add (val);
+                    String entryID = plcEl.attributeValue ("entryID");
+                    Tuple < String, ArrayList < String > > plc = new Tuple < String, ArrayList < String > > (val, new ArrayList < String > ());
+                    for (Iterator < Element > it2 = d.getRootElement ().element ("EntryCollection").elementIterator ("GazetteerEntry"); it2.hasNext ();) {
+                        Element idEl = it2.next ();
+                        if (idEl.attributeValue ("entryID").equals (entryID)) plc.getV2 ().add (idEl.attributeValue ("id"));
+                    }
+                    ret.add (plc);
+                }
+            }
+            return ret;
+        } catch (Exception e) {
+            log.debug ("Erro ao pesquisar a lista de termos para o registo " + recordContent + "! " + e.getMessage (), e);
+            System.out.println ("Erro ao pesquisar a lista de termos para o registo " + recordContent + "! " + e.getMessage ());
+            retries ++;
+        }
+    }
+    System.out.println ("Too many retries. Giving up.");
+    return new HashSet < Tuple < String, ArrayList < String > > > ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/22875895.java" startline="2" endline="36">
+private void readVersion () {
+    URL url = ClassLoader.getSystemResource ("version");
+    if (url == null) {
+        return;
+    }
+    BufferedReader reader = null;
+    String line = null;
+    try {
+        reader = new BufferedReader (new InputStreamReader (url.openStream ()));
+        while ((line = reader.readLine ()) != null) {
+            if (line.startsWith ("Version=")) {
+                version = (line.split ("=")) [1];
+            }
+            if (line.startsWith ("Revision=")) {
+                revision = (line.split ("=")) [1];
+            }
+            if (line.startsWith ("Date=")) {
+                String sSec = (line.split ("=")) [1];
+                Long lSec = Long.valueOf (sSec);
+                compileDate = new Date (lSec);
+            }
+        }
+    } catch (IOException e) {
+        e.printStackTrace ();
+    } finally {
+        if (reader != null) {
+            try {
+                reader.close ();
+            } catch (IOException e) {
+                e.printStackTrace ();
+            }
+        }
+    }
+    return;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/9526031.java" startline="2" endline="42">
+public boolean register (Object o) {
+    String passwordAsText;
+    if (o == null) throw new IllegalArgumentException ("object cannot be null");
+    if (! (o instanceof User)) {
+        throw new IllegalArgumentException ("passed argument is not an instance of the User class");
+    }
+    User newUser = (User) o;
+    passwordAsText = newUser.getPassword ();
+    newUser.setPassword (passwordEncoder.encodePassword (passwordAsText, null));
+    newUser.setRegDate (new Date ());
+    logger.debug ("Setting default Authority {} to new user!", Authority.DEFAULT_NAME);
+    newUser.getAuthorities ().add (super.find (Authority.class, 1));
+    logger.debug ("Creating hash from email address! using Base64");
+    newUser.setHash (new String (Base64.encodeBase64 (newUser.getEmail ().getBytes ())));
+    logger.debug ("Creating phpBB forum User, by calling URL: {}", forumUrl);
+    try {
+        StringBuilder urlString = new StringBuilder (forumUrl);
+        urlString.append ("phpBB.php?action=register").append ("&login=").append (newUser.getLogin ()).append ("&password=").append (passwordAsText).append ("&email=").append (newUser.getEmail ());
+        sqlInjectionPreventer (urlString.toString ());
+        logger.debug ("Connecting to URL: {}", urlString.toString ());
+        URL url = new URL (urlString.toString ());
+        URLConnection urlCon = url.openConnection ();
+        BufferedReader in = new BufferedReader (new InputStreamReader (urlCon.getInputStream ()));
+        String inputLine;
+        while ((inputLine = in.readLine ()) != null) newUser.setForumID (Integer.valueOf (inputLine));
+        in.close ();
+    } catch (IOException io) {
+        logger.error ("Connecting failed! Msg: {}", io.getMessage ());
+        throw new RuntimeException ("Couldn't conntect to phpBB");
+    } catch (NumberFormatException e) {
+        logger.error ("phpBB user generation failed! Msg: {}", e.getMessage ());
+        throw new RuntimeException ("phpBB user generation failed!");
+    }
+    entityManager.persist (newUser);
+    try {
+        sendConfirmationEmail (newUser);
+        return true;
+    } catch (MailException ex) {
+        return false;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/20519261.java" startline="2" endline="24">
+public String readReferenceText (final String ident) throws NoContentException {
+    try {
+        String name = getFilename (ident);
+        URL url = new URL (FreqAnalysisPlugin.getDefault ().getBundle ().getEntry ("/"), name);
+        InputStream in = url.openStream ();
+        InputStreamReader isr = new InputStreamReader (in, "UTF-8");
+        BufferedReader br = new BufferedReader (isr);
+        StringBuffer buffer = new StringBuffer ();
+        String line = br.readLine ();
+        while (null != line) {
+            buffer.append (line + "\n");
+            line = br.readLine ();
+        }
+        return buffer.toString ();
+    } catch (MalformedURLException muEx) {
+        logError (muEx);
+    } catch (UnsupportedEncodingException ueEx) {
+        logError (ueEx);
+    } catch (IOException ioEx) {
+        logError (ioEx);
+    }
+    throw new NoContentException ("Unable to find or read reference text.");
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/807346.java" startline="2" endline="17">
+String runScript (String scriptName) {
+    String data = "";
+    try {
+        URL url = new URL (getCodeBase ().toString () + scriptName);
+        InputStream in = url.openStream ();
+        BufferedInputStream buffIn = new BufferedInputStream (in);
+        do {
+            int temp = buffIn.read ();
+            if (temp == - 1) break;
+            data = data + (char) temp;
+        }
+        while (true);
+    } catch (Exception e) {
+        data = "error!";
+    }
+    return data;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/10690321.java" startline="2" endline="284">
+private static void readData () {
+    StringTokenizer sTok;
+    topSet = new HashSet ();
+    sTok = new StringTokenizer (tops, ",");
+    while (sTok.hasMoreTokens ()) topSet.add (sTok.nextToken ());
+    leftSet = new HashSet ();
+    sTok = new StringTokenizer (lefts, ",");
+    while (sTok.hasMoreTokens ()) leftSet.add (sTok.nextToken ());
+    rightSet = new HashSet ();
+    sTok = new StringTokenizer (rights, ",");
+    while (sTok.hasMoreTokens ()) rightSet.add (sTok.nextToken ());
+    farRightSet = new HashSet ();
+    sTok = new StringTokenizer (farrights, ",");
+    while (sTok.hasMoreTokens ()) farRightSet.add (sTok.nextToken ());
+    vowelSet = new HashSet ();
+    sTok = new StringTokenizer (vowels, ",");
+    while (sTok.hasMoreTokens ()) {
+        String ntk;
+        vowelSet.add (ntk = sTok.nextToken ());
+        if (maxEwtsVowelLength < ntk.length ()) maxEwtsVowelLength = ntk.length ();
+        validInputSequences.put (ntk, anyOldObjectWillDo);
+    }
+    puncSet = new HashSet ();
+    sTok = new StringTokenizer (others, ",");
+    while (sTok.hasMoreTokens ()) {
+        String ntk;
+        puncSet.add (ntk = sTok.nextToken ());
+        validInputSequences.put (ntk, anyOldObjectWillDo);
+    }
+    charSet = new HashSet ();
+    tibSet = new HashSet ();
+    sTok = new StringTokenizer (tibetanConsonants, ",");
+    while (sTok.hasMoreTokens ()) {
+        String ntk;
+        charSet.add (ntk = sTok.nextToken ());
+        tibSet.add (ntk);
+        validInputSequences.put (ntk, anyOldObjectWillDo);
+    }
+    sanskritStackSet = new HashSet ();
+    sTok = new StringTokenizer (otherConsonants, ",");
+    while (sTok.hasMoreTokens ()) {
+        String ntk;
+        charSet.add (ntk = sTok.nextToken ());
+        sanskritStackSet.add (ntk);
+        validInputSequences.put (ntk, anyOldObjectWillDo);
+    }
+    numberSet = new HashSet ();
+    sTok = new StringTokenizer (numbers, ",");
+    while (sTok.hasMoreTokens ()) {
+        String ntk;
+        charSet.add (ntk = sTok.nextToken ());
+        numberSet.add (ntk);
+        validInputSequences.put (ntk, anyOldObjectWillDo);
+    }
+    charSet.add ("Y");
+    charSet.add ("R");
+    charSet.add ("W");
+    validInputSequences.put ("Y", anyOldObjectWillDo);
+    validInputSequences.put ("R", anyOldObjectWillDo);
+    validInputSequences.put ("W", anyOldObjectWillDo);
+    sTok = null;
+    top_vowels = new HashSet ();
+    top_vowels.add (i_VOWEL);
+    top_vowels.add (e_VOWEL);
+    top_vowels.add (o_VOWEL);
+    top_vowels.add (ai_VOWEL);
+    top_vowels.add (au_VOWEL);
+    top_vowels.add (reverse_i_VOWEL);
+    try {
+        URL url = TibetanMachineWeb.class.getResource (fileName);
+        if (url == null) {
+            System.err.println ("Cannot find " + fileName + "; aborting.");
+            System.exit (1);
+        }
+        InputStreamReader isr = new InputStreamReader (url.openStream ());
+        BufferedReader in = new BufferedReader (isr);
+        System.out.println ("Reading Tibetan Machine Web code table " + fileName);
+        String line;
+        boolean hashOn = false;
+        boolean isTibetan = false;
+        boolean isSanskrit = false;
+        boolean ignore = false;
+        while ((line = in.readLine ()) != null) {
+            if (line.startsWith ("<?")) {
+                if (line.equalsIgnoreCase ("<?Consonants?>")) {
+                    isSanskrit = false;
+                    isTibetan = true;
+                    hashOn = false;
+                    ignore = false;
+                    do {
+                        line = in.readLine ();
+                    }
+                    while (line.startsWith ("//") || line.equals (""));
+                }
+                else if (line.equalsIgnoreCase ("<?Numbers?>")) {
+                    isSanskrit = false;
+                    isTibetan = false;
+                    hashOn = false;
+                    ignore = false;
+                    do {
+                        line = in.readLine ();
+                    }
+                    while (line.startsWith ("//") || line.equals (""));
+                }
+                else if (line.equalsIgnoreCase ("<?Vowels?>")) {
+                    isSanskrit = false;
+                    isTibetan = false;
+                    hashOn = false;
+                    ignore = false;
+                    do {
+                        line = in.readLine ();
+                    }
+                    while (line.startsWith ("//") || line.equals (""));
+                }
+                else if (line.equalsIgnoreCase ("<?Other?>")) {
+                    isSanskrit = false;
+                    isTibetan = false;
+                    hashOn = false;
+                    ignore = false;
+                    do {
+                        line = in.readLine ();
+                    }
+                    while (line.startsWith ("//") || line.equals (""));
+                }
+                else if (line.equalsIgnoreCase ("<?Input:Punctuation?>") || line.equalsIgnoreCase ("<?Input:Vowels?>")) {
+                    isSanskrit = false;
+                    isTibetan = false;
+                    hashOn = true;
+                    ignore = false;
+                }
+                else if (line.equalsIgnoreCase ("<?Input:Tibetan?>")) {
+                    isSanskrit = false;
+                    isTibetan = true;
+                    hashOn = true;
+                    ignore = false;
+                }
+                else if (line.equalsIgnoreCase ("<?Input:Numbers?>")) {
+                    isSanskrit = false;
+                    isTibetan = false;
+                    hashOn = true;
+                    ignore = false;
+                }
+                else if (line.equalsIgnoreCase ("<?Input:Sanskrit?>")) {
+                    isSanskrit = true;
+                    isTibetan = false;
+                    hashOn = true;
+                    ignore = false;
+                }
+                else if (line.equalsIgnoreCase ("<?ToWylie?>")) {
+                    isSanskrit = false;
+                    isTibetan = false;
+                    hashOn = false;
+                    ignore = false;
+                }
+                else if (line.equalsIgnoreCase ("<?Ignore?>")) {
+                    isSanskrit = false;
+                    ignore = true;
+                }
+            }
+            else if (line.startsWith ("//")) {
+            }
+            else if (line.equals ("")) {
+            }
+            else {
+                StringTokenizer st = new StringTokenizer (line, DELIMITER, true);
+                String wylie = null;
+                DuffCode [] duffCodes;
+                duffCodes = new DuffCode [11];
+                int k = 0;
+                StringBuffer escapedToken = new StringBuffer ("");
+                ThdlDebug.verify (escapedToken.length () == 0);
+                while (st.hasMoreTokens ()) {
+                    String val = getEscapedToken (st, escapedToken);
+                    if (val.equals (DELIMITER) && escapedToken.length () == 0) {
+                        k ++;
+                    }
+                    else if (! val.equals ("")) {
+                        if (escapedToken.length () != 0) {
+                            escapedToken = new StringBuffer ("");
+                            ThdlDebug.verify (escapedToken.length () == 0);
+                        }
+                        switch (k) {
+                            case 0 :
+                                wylie = val;
+                                break;
+                            case 1 :
+                                duffCodes [TM] = new DuffCode (val, false);
+                                break;
+                            case 2 :
+                                if (! ignore) {
+                                    duffCodes [REDUCED_C] = new DuffCode (val, true);
+                                }
+                                break;
+                            case 3 :
+                                duffCodes [TMW] = new DuffCode (val, true);
+                                if (null != duffCodes [TM]) {
+                                    TMtoTMW [duffCodes [TM].getFontNum () - 1] [duffCodes [TM].getCharNum () - 32] = duffCodes [TMW];
+                                }
+                                if (null != TMWtoTM [duffCodes [TMW].getFontNum () - 1] [duffCodes [TMW].getCharNum () - 32]) throw new Error ("tibwn.ini is supposed to use the TibetanMachineWeb glyph as the unique key, but " + val + " appears two or more times.");
+                                TMWtoTM [duffCodes [TMW].getFontNum () - 1] [duffCodes [TMW].getCharNum () - 32] = duffCodes [TM];
+                                if (wylie.toLowerCase ().startsWith ("\\uf0")) {
+                                    int x = Integer.parseInt (wylie.substring ("\\u".length ()), 16);
+                                    ThdlDebug.verify ((x >= 0xF000 && x <= 0xF0FF));
+                                    NonUnicodeToTMW [x - ''] = new DuffCode [] {duffCodes [TMW]};
+                                }
+                                break;
+                            case 4 :
+                            case 5 :
+                            case 6 :
+                            case 7 :
+                            case 8 :
+                            case 9 :
+                                if (! ignore) {
+                                    try {
+                                        duffCodes [k - 1] = new DuffCode (val, true);
+                                    } catch (Exception e) {
+                                        System.err.println ("Couldn't make a DuffCode out of " + val + "; line is " + line + "; k is " + k);
+                                    }
+                                }
+                                break;
+                            case 10 :
+                                if (! val.equals ("none")) {
+                                    StringBuffer unicodeBuffer = new StringBuffer ();
+                                    StringTokenizer uTok = new StringTokenizer (val, ",");
+                                    while (uTok.hasMoreTokens ()) {
+                                        String subval = uTok.nextToken ();
+                                        ThdlDebug.verify (subval.length () == 4 || subval.length () == 3);
+                                        try {
+                                            int x = Integer.parseInt (subval, 16);
+                                            ThdlDebug.verify ((x >= 0x0F00 && x <= 0x0FFF) || x == 0x5350 || x == 0x534D || x == 0x0020 || x == 0x00A0 || x == 0x2003);
+                                            unicodeBuffer.append ((char) x);
+                                        } catch (NumberFormatException e) {
+                                            ThdlDebug.verify (false);
+                                        }
+                                    }
+                                    TMWtoUnicode [duffCodes [TMW].getFontNum () - 1] [duffCodes [TMW].getCharNum () - 32] = unicodeBuffer.toString ();
+                                    char ch;
+                                    if (unicodeBuffer.length () == 1 && UnicodeUtils.isInTibetanRange (ch = unicodeBuffer.charAt (0))) {
+                                        if (null != UnicodeToTMW [ch - 'ༀ'] [0] && 'ༀ' != ch && '༂' != ch && '༃' != ch && '་' != ch && '༎' != ch && 'ཀ' != ch && 'ག' != ch && 'ཉ' != ch && 'ཏ' != ch && 'ད' != ch && 'ན' != ch && 'ཞ' != ch && 'ར' != ch && 'ཤ' != ch && 'ཧ' != ch && 'ཪ' != ch && 'ཱ' != ch && 'ི' != ch && 'ཱི' != ch && 'ུ' != ch && 'ཱུ' != ch && 'ྲྀ' != ch && 'ཷ' != ch && 'ླྀ' != ch && 'ཹ' != ch && 'ེ' != ch && 'ོ' != ch && 'ཾ' != ch && 'ཱྀ' != ch) {
+                                            throw new Error ("tibwn.ini has more than one TMW fellow listed that has the Unicode " + val + ", but it's not on the list of specially handled glyphs");
+                                        }
+                                        UnicodeToTMW [ch - 'ༀ'] [0] = duffCodes [TMW];
+                                    }
+                                }
+                                break;
+                            case 11 :
+                                if (! ignore) {
+                                    duffCodes [HALF_C] = new DuffCode (val, true);
+                                }
+                                break;
+                            case 12 :
+                                if (! ignore) {
+                                    DuffCode binduCode = new DuffCode (val, true);
+                                    binduMap.put (duffCodes [TMW], binduCode);
+                                }
+                                break;
+                            case 13 :
+                                throw new Error ("tibwn.ini has only 13 columns, you tried to use a 14th column.");
+                        }
+                    }
+                    else {
+                        if (k == 10) {
+                            throw new Error ("needed none or some unicode; line is " + line);
+                        }
+                    }
+                }
+                if (k < 10) {
+                    throw new Error ("needed none or some unicode; line is " + line);
+                }
+                if (! ignore) {
+                    if (null == wylie) throw new Error (fileName + " has a line ^" + DELIMITER + " which means that no Wylie is assigned.  That isn't supported.");
+                    if (hashOn) {
+                        tibHash.put (Manipulate.unescape (wylie), duffCodes);
+                    }
+                    if (isTibetan) {
+                        StringBuffer wylieWithoutDashes = new StringBuffer (wylie);
+                        for (int wl = 0; wl < wylieWithoutDashes.length (); wl ++) {
+                            if (wylieWithoutDashes.charAt (wl) == '-') {
+                                wylieWithoutDashes.deleteCharAt (wl);
+                                -- wl;
+                            }
+                        }
+                        tibSet.add (wylieWithoutDashes.toString ());
+                    }
+                    if (isSanskrit) {
+                        sanskritStackSet.add (wylie);
+                    }
+                    if (null == duffCodes [TMW]) throw new Error (fileName + " has a line with wylie " + wylie + " but no TMW; that's not allowed");
+                    int font = duffCodes [TMW].getFontNum ();
+                    int code = duffCodes [TMW].getCharNum () - 32;
+                    toHashKey [font] [code] = Manipulate.unescape (wylie);
+                }
+            }
+        }
+    } catch (IOException e) {
+        System.out.println ("file Disappeared");
+        ThdlDebug.noteIffyCode ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/19276022.java" startline="2" endline="332">
+public DataSet parse () throws SnifflibDatatypeException {
+    NumberFormat numformat = NumberFormat.getInstance ();
+    if (this.headers.size () != this.types.size ()) {
+        throw new SnifflibDatatypeException ("Different number of headers (" + this.headers.size () + ") and types(" + this.types.size () + ").");
+    }
+    DataSet out = null;
+    if (! this.dryrun) {
+        out = new DataSet ();
+    }
+    BufferedReader r = null;
+    StreamTokenizer tokenizer = null;
+    try {
+        if (this.isURL) {
+            if (this.url2goto == null) {
+                return (null);
+            }
+            DataInputStream in = null;
+            try {
+                in = new DataInputStream (this.url2goto.openStream ());
+                System.out.println ("READY TO READ FROM URL:" + url2goto);
+                r = new BufferedReader (new InputStreamReader (in));
+            } catch (Exception err) {
+                throw new RuntimeException ("Problem reading from URL " + this.url2goto + ".", err);
+            }
+        }
+        else {
+            if (this.file == null) {
+                throw new RuntimeException ("Data file to be parsed can not be null.");
+            }
+            if (! this.file.exists ()) {
+                throw new RuntimeException ("The file " + this.file + " does not exist.");
+            }
+            r = new BufferedReader (new FileReader (this.file));
+        }
+        if (this.ignorePreHeaderLines > 0) {
+            String strLine;
+            int k = 0;
+            while ((k < this.ignorePreHeaderLines) && ((strLine = r.readLine ()) != null)) {
+                k ++;
+            }
+        }
+        tokenizer = new StreamTokenizer (r);
+        tokenizer.resetSyntax ();
+        tokenizer.eolIsSignificant (true);
+        tokenizer.parseNumbers ();
+        if (this.delimiter.equals ("\\t")) {
+            tokenizer.whitespaceChars ('\t', '\t');
+        }
+        if (this.delimiter.equals (",")) {
+            tokenizer.whitespaceChars (',', ',');
+        }
+        tokenizer.quoteChar ('"');
+        tokenizer.whitespaceChars (' ', ' ');
+        boolean readingHeaders = true;
+        boolean readingInitialValues = false;
+        boolean readingData = false;
+        boolean readingScientificNotation = false;
+        if (this.headers.size () > 0) {
+            readingHeaders = false;
+            readingInitialValues = true;
+        }
+        if (this.types.size () > 0) {
+            readingInitialValues = false;
+            Class targetclass;
+            for (int j = 0; j < this.types.size (); j ++) {
+                targetclass = (Class) this.types.get (j);
+                try {
+                    this.constructors.add (targetclass.getConstructor (String.class));
+                } catch (java.lang.NoSuchMethodException err) {
+                    throw new SnifflibDatatypeException ("Could not find appropriate constructor for " + targetclass + ". " + err.getMessage ());
+                }
+            }
+            readingData = true;
+        }
+        int currentColumn = 0;
+        int currentRow = 0;
+        this.rowcount = 0;
+        boolean advanceField = true;
+        while (true) {
+            tokenizer.nextToken ();
+            switch (tokenizer.ttype) {
+                case StreamTokenizer.TT_WORD :
+                    {
+                        if (readingScientificNotation) {
+                            throw new RuntimeException ("Problem reading scientific notation at row " + currentRow + " column " + currentColumn + ".");
+                        }
+                        advanceField = true;
+                        if (readingHeaders) {
+                            this.headers.add (tokenizer.sval);
+                        }
+                        else {
+                            if (readingInitialValues) {
+                                this.types.add (String.class);
+                            }
+                            if (! this.dryrun) {
+                                if (out.getColumnCount () <= currentColumn) {
+                                    out.addColumn ((String) this.headers.get (currentColumn), (Class) this.types.get (currentColumn));
+                                }
+                            }
+                            try {
+                                Constructor construct;
+                                if (currentColumn < this.constructors.size ()) {
+                                    construct = (Constructor) this.constructors.get (currentColumn);
+                                }
+                                else {
+                                    Class targetclass = (Class) this.types.get (currentColumn);
+                                    construct = targetclass.getConstructor (String.class);
+                                    this.constructors.add (construct);
+                                }
+                                try {
+                                    try {
+                                        try {
+                                            if (! this.dryrun) {
+                                                out.setValueAt (construct.newInstance ((String) tokenizer.sval), currentRow, currentColumn);
+                                            }
+                                            else if (this.findingTargetValue) {
+                                                if ((this.targetRow == currentRow) && (this.targetColumn == currentColumn)) {
+                                                    this.targetValue = construct.newInstance ((String) tokenizer.sval);
+                                                    r.close ();
+                                                    return (null);
+                                                }
+                                            }
+                                        } catch (java.lang.reflect.InvocationTargetException err) {
+                                            throw new SnifflibDatatypeException ("Problem constructing 1" + err.getMessage ());
+                                        }
+                                    } catch (java.lang.IllegalAccessException err) {
+                                        throw new SnifflibDatatypeException ("Problem constructing 2" + err.getMessage ());
+                                    }
+                                } catch (java.lang.InstantiationException err) {
+                                    throw new SnifflibDatatypeException ("Problem constructing 3" + err.getMessage ());
+                                }
+                            } catch (java.lang.NoSuchMethodException err) {
+                                throw new SnifflibDatatypeException ("Problem constructing 4" + err.getMessage ());
+                            }
+                        }
+                        break;
+                    }
+                case StreamTokenizer.TT_NUMBER :
+                    {
+                        advanceField = true;
+                        if (readingHeaders) {
+                            throw new SnifflibDatatypeException ("Expecting string header at row=" + currentRow + ", column=" + currentColumn + ".");
+                        }
+                        else {
+                            if (readingInitialValues) {
+                                this.types.add (Double.class);
+                            }
+                            if (! this.dryrun) {
+                                if (out.getColumnCount () <= currentColumn) {
+                                    out.addColumn ((String) this.headers.get (currentColumn), (Class) this.types.get (currentColumn));
+                                }
+                            }
+                            try {
+                                Constructor construct;
+                                if (currentColumn < this.constructors.size ()) {
+                                    construct = (Constructor) this.constructors.get (currentColumn);
+                                }
+                                else {
+                                    Class targetclass = (Class) this.types.get (currentColumn);
+                                    construct = targetclass.getConstructor (double.class);
+                                    this.constructors.add (construct);
+                                }
+                                if (readingScientificNotation) {
+                                    Double val = this.scientificNumber;
+                                    if (! this.dryrun) {
+                                        try {
+                                            out.setValueAt (new Double (val.doubleValue () * tokenizer.nval), currentRow, currentColumn);
+                                        } catch (Exception err) {
+                                            throw new SnifflibDatatypeException ("Problem constructing " + construct.getDeclaringClass () + "at row " + currentRow + " column " + currentColumn + ".", err);
+                                        }
+                                    }
+                                    else if (this.findingTargetValue) {
+                                        if ((this.targetRow == currentRow) && (this.targetColumn == currentColumn)) {
+                                            Double NVAL = new Double (tokenizer.nval);
+                                            try {
+                                                this.targetValue = numformat.parse (val + "E" + NVAL);
+                                            } catch (Exception err) {
+                                                throw new RuntimeException ("Problem parsing scientific notation at row=" + currentRow + " col=" + currentColumn + ".");
+                                            }
+                                            tokenizer.nextToken ();
+                                            if (tokenizer.ttype != 'e') {
+                                                r.close ();
+                                                return (null);
+                                            }
+                                            else {
+                                                tokenizer.pushBack ();
+                                            }
+                                        }
+                                    }
+                                    readingScientificNotation = false;
+                                }
+                                else {
+                                    try {
+                                        this.scientificNumber = new Double (tokenizer.nval);
+                                        if (! this.dryrun) {
+                                            out.setValueAt (this.scientificNumber, currentRow, currentColumn);
+                                        }
+                                        else if (this.findingTargetValue) {
+                                            if ((this.targetRow == currentRow) && (this.targetColumn == currentColumn)) {
+                                                this.targetValue = this.scientificNumber;
+                                                r.close ();
+                                                return (null);
+                                            }
+                                        }
+                                    } catch (Exception err) {
+                                        throw new SnifflibDatatypeException ("Problem constructing " + construct.getDeclaringClass () + "at row " + currentRow + " column " + currentColumn + ".", err);
+                                    }
+                                }
+                            } catch (java.lang.NoSuchMethodException err) {
+                                throw new SnifflibDatatypeException ("Problem constructing" + err.getMessage ());
+                            }
+                        }
+                        break;
+                    }
+                case StreamTokenizer.TT_EOL :
+                    {
+                        if (readingHeaders) {
+                            readingHeaders = false;
+                            readingInitialValues = true;
+                        }
+                        else {
+                            if (readingInitialValues) {
+                                readingInitialValues = false;
+                                readingData = true;
+                            }
+                        }
+                        if (readingData) {
+                            currentRow ++;
+                        }
+                        break;
+                    }
+                case StreamTokenizer.TT_EOF :
+                    {
+                        if (readingHeaders) {
+                            throw new SnifflibDatatypeException ("End of file reached while reading headers.");
+                        }
+                        if (readingInitialValues) {
+                            throw new SnifflibDatatypeException ("End of file reached while reading initial values.");
+                        }
+                        if (readingData) {
+                            readingData = false;
+                        }
+                        break;
+                    }
+                default :
+                    {
+                        if (tokenizer.ttype == '"') {
+                            advanceField = true;
+                            if (readingHeaders) {
+                                this.headers.add (tokenizer.sval);
+                            }
+                            else {
+                                if (readingInitialValues) {
+                                    this.types.add (String.class);
+                                }
+                                if (! this.dryrun) {
+                                    if (out.getColumnCount () <= currentColumn) {
+                                        out.addColumn ((String) this.headers.get (currentColumn), (Class) this.types.get (currentColumn));
+                                    }
+                                }
+                                try {
+                                    Constructor construct;
+                                    if (currentColumn < this.constructors.size ()) {
+                                        construct = (Constructor) this.constructors.get (currentColumn);
+                                    }
+                                    else {
+                                        Class targetclass = (Class) this.types.get (currentColumn);
+                                        construct = targetclass.getConstructor (String.class);
+                                        this.constructors.add (construct);
+                                    }
+                                    try {
+                                        try {
+                                            try {
+                                                if (! this.dryrun) {
+                                                    out.setValueAt (construct.newInstance ((String) tokenizer.sval), currentRow, currentColumn);
+                                                }
+                                                else if (this.findingTargetValue) {
+                                                    if ((this.targetRow == currentRow) && (this.targetColumn == currentColumn)) {
+                                                        this.targetValue = construct.newInstance ((String) tokenizer.sval);
+                                                        r.close ();
+                                                        return (null);
+                                                    }
+                                                }
+                                            } catch (java.lang.reflect.InvocationTargetException err) {
+                                                throw new SnifflibDatatypeException ("Problem constructing 1 " + err.getMessage ());
+                                            }
+                                        } catch (java.lang.IllegalAccessException err) {
+                                            throw new SnifflibDatatypeException ("Problem constructing 2 " + err.getMessage ());
+                                        }
+                                    } catch (java.lang.InstantiationException err) {
+                                        throw new SnifflibDatatypeException ("Problem constructing 3 " + err.getMessage ());
+                                    }
+                                } catch (java.lang.NoSuchMethodException err) {
+                                    throw new SnifflibDatatypeException ("Problem constructing 4" + err.getMessage ());
+                                }
+                            }
+                        }
+                        else if (tokenizer.ttype == 'e') {
+                            Class targetclass = (Class) this.types.get (currentColumn);
+                            if (Number.class.isAssignableFrom (targetclass)) {
+                                currentColumn --;
+                                readingScientificNotation = true;
+                                advanceField = false;
+                            }
+                        }
+                        else {
+                            advanceField = false;
+                        }
+                        break;
+                    }
+            }
+            if (tokenizer.ttype == StreamTokenizer.TT_EOF) {
+                break;
+            }
+            if (advanceField) {
+                currentColumn ++;
+                if (! readingHeaders) {
+                    if (currentColumn >= this.headers.size ()) {
+                        currentColumn = 0;
+                    }
+                }
+            }
+        }
+        if (! readingHeaders) {
+            this.rowcount = currentRow;
+        }
+        else {
+            this.rowcount = 0;
+            readingHeaders = false;
+            if (this.ignorePostHeaderLines > 0) {
+                String strLine;
+                int k = 0;
+                while ((k < this.ignorePostHeaderLines) && ((strLine = r.readLine ()) != null)) {
+                    k ++;
+                }
+            }
+        }
+        r.close ();
+    } catch (java.io.IOException err) {
+        throw new SnifflibDatatypeException (err.getMessage ());
+    }
+    if (! this.dryrun) {
+        for (int j = 0; j < this.headers.size (); j ++) {
+            out.setColumnName (j, (String) this.headers.get (j));
+        }
+    }
+    return (out);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/7118860.java" startline="2" endline="30">
+private String getEncoding () throws IOException {
+    BufferedReader reader = null;
+    String encoding = null;
+    try {
+        URLConnection connection = url.openConnection ();
+        Map < String, List < String > > header = connection.getHeaderFields ();
+        for (Map.Entry < String, List < String > > entry : header.entrySet ()) {
+            if (entry.getKey ().toLowerCase ().equals ("content-type")) {
+                String item = entry.getValue ().toString ().toLowerCase ();
+                if (item.contains ("charset")) {
+                    encoding = extractEncoding (item);
+                    if (encoding != null && ! encoding.isEmpty ()) return encoding;
+                }
+            }
+        }
+        reader = new BufferedReader (new InputStreamReader (connection.getInputStream ()));
+        String line;
+        while ((line = reader.readLine ()) != null) {
+            line = line.toLowerCase ();
+            if (line.contains ("charset") || line.contains ("encoding")) {
+                encoding = extractEncoding (line);
+                if (encoding != null && ! encoding.isEmpty ()) return encoding;
+            }
+        }
+        return STANDARDENCODING;
+    } finally {
+        if (reader != null) reader.close ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/20855053.java" startline="2" endline="28">
+public void init (ServletContext context) throws ScratchException {
+    try {
+        log.debug ("Attempting to load Controllers from file: " + REGISTRY_FILENAME);
+        ClassLoader classLoader = Thread.currentThread ().getContextClassLoader ();
+        Enumeration < URL > urls = classLoader.getResources (REGISTRY_FILENAME);
+        while (urls.hasMoreElements ()) {
+            URL url = urls.nextElement ();
+            log.debug ("Found: " + url);
+            BufferedReader reader = new BufferedReader (new InputStreamReader (url.openStream ()));
+            String className = null;
+            while ((className = reader.readLine ()) != null) {
+                className = className.trim ();
+                if (! "".equals (className) && ! className.startsWith ("#")) {
+                    log.debug ("Found class: " + className);
+                    Class < ? > clazz = classLoader.loadClass (className);
+                    addClass (clazz);
+                }
+            }
+        }
+    } catch (IOException e) {
+        e.printStackTrace ();
+        log.error (e);
+    } catch (ClassNotFoundException e) {
+        e.printStackTrace ();
+        log.error (e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/2221297.java" startline="2" endline="19">
+public static String getURLContent (String urlToSearchString) throws IOException {
+    URL url = new URL (urlToSearchString);
+    URLConnection conn = url.openConnection ();
+    String encoding = conn.getContentEncoding ();
+    if (encoding == null) encoding = "ISO-8859-1";
+    BufferedReader br = new BufferedReader (new InputStreamReader (conn.getInputStream (), encoding));
+    StringBuilder sb = new StringBuilder (16384);
+    try {
+        String line;
+        while ((line = br.readLine ()) != null) {
+            sb.append (line);
+            sb.append ('\n');
+        }
+    } finally {
+        br.close ();
+    }
+    return sb.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/5989666.java" startline="2" endline="30">
+private String postXml (String url, String soapAction, String xml) {
+    try {
+        URLConnection conn = new URL (url).openConnection ();
+        if (conn instanceof HttpURLConnection) {
+            HttpURLConnection hConn = (HttpURLConnection) conn;
+            hConn.setRequestMethod ("POST");
+        }
+        conn.setConnectTimeout (this.connectionTimeout);
+        conn.setReadTimeout (this.connectionTimeout);
+        conn.setRequestProperty ("Content-Type", "text/xml; charset=utf-8");
+        conn.setRequestProperty ("Accept", "application/soap+xml, text/*");
+        if (soapAction != null) {
+            conn.setRequestProperty ("SOAPAction", soapAction);
+        }
+        conn.setDoOutput (true);
+        OutputStreamWriter out = new OutputStreamWriter (conn.getOutputStream ());
+        out.write (xml);
+        out.close ();
+        BufferedReader resp = new BufferedReader (new InputStreamReader (conn.getInputStream ()));
+        StringBuilder buf = new StringBuilder ();
+        String str;
+        while ((str = resp.readLine ()) != null) {
+            buf.append (str);
+        }
+        return buf.toString ();
+    } catch (IOException e) {
+        throw new RuntimeException (e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/11334468.java" startline="2" endline="23">
+public final int wordFrequency (String word) {
+    String replWebQuery = webQuery.replaceFirst ("WORDREPLACE", word);
+    try {
+        URL url = new URL (replWebQuery);
+        String content = url.toString ();
+        BufferedReader in = new BufferedReader (new InputStreamReader (url.openStream ()));
+        String inputLine;
+        while ((inputLine = in.readLine ()) != null) {
+            if (inputLine.matches (nrResultsPattern)) {
+                int fr = matchedLine (inputLine);
+                if (fr >= 0) {
+                    return fr;
+                }
+            }
+        }
+    } catch (MalformedURLException e) {
+        e.printStackTrace ();
+    } catch (IOException e) {
+        e.printStackTrace ();
+    }
+    return 0;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/7846688.java" startline="2" endline="29">
+public void postData (String protocol, String host, String form, String data) throws Exception {
+    if ((protocol == null) || (protocol.equals (""))) {
+        protocol = DEFAULT_PROTOCOL;
+    }
+    if ((host == null) || (host.equals (""))) {
+        host = DEFAULT_HOST;
+    }
+    if (form == null) {
+        form = DEFAULT_FORM;
+    }
+    if (data == null) {
+        throw new IllegalArgumentException ("Invalid data");
+    }
+    URL url = new URL (protocol, host, form);
+    URLConnection con = url.openConnection ();
+    con.setDoOutput (true);
+    con.setDoInput (true);
+    con.setUseCaches (false);
+    con.setRequestProperty ("Content-type", "application/x-www-form-urlencoded");
+    con.setRequestProperty ("Content-length", String.valueOf (data.length ()));
+    PrintStream out = new PrintStream (con.getOutputStream (), true);
+    out.print (data);
+    out.close ();
+    BufferedReader in = new BufferedReader (new InputStreamReader (con.getInputStream ()));
+    while (in.readLine () != null) {
+    }
+    in.close ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/2465747.java" startline="2" endline="28">
+public static String postRequest (String urlString, HashMap data) {
+    String returnData = "";
+    try {
+        URL url = new URL (urlString);
+        URLConnection connection = url.openConnection ();
+        connection.setDoOutput (true);
+        connection.setDoInput (true);
+        PrintWriter out = new PrintWriter (connection.getOutputStream ());
+        Object [] keySet = data.keySet ().toArray ();
+        Object [] values = data.values ().toArray ();
+        for (int count = 0; count < keySet.length; count ++) {
+            out.print (URLEncoder.encode ((String) keySet [count]) + "=" + URLEncoder.encode ((String) values [count]));
+            if ((count + 1) < keySet.length) out.print ("&");
+        }
+        out.close ();
+        BufferedReader in = new BufferedReader (new InputStreamReader (connection.getInputStream ()));
+        String inputLine;
+        while ((inputLine = in.readLine ()) != null) {
+            returnData += inputLine;
+        }
+        in.close ();
+    } catch (Exception e) {
+        e.printStackTrace ();
+        returnData = null;
+    }
+    return (returnData);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/7143591.java" startline="2" endline="41">
+public void getWebByUrl (String strUrl, String charset, String fileIndex) {
+    try {
+        System.out.println ("Getting web by url: " + strUrl);
+        addReport ("Getting web by url: " + strUrl + "\n");
+        URL url = new URL (strUrl);
+        URLConnection conn = url.openConnection ();
+        conn.setDoOutput (true);
+        InputStream is = null;
+        is = url.openStream ();
+        String filePath = fPath + "/web" + fileIndex + ".htm";
+        PrintWriter pw = null;
+        FileOutputStream fos = new FileOutputStream (filePath);
+        OutputStreamWriter writer = new OutputStreamWriter (fos);
+        pw = new PrintWriter (writer);
+        BufferedReader bReader = new BufferedReader (new InputStreamReader (is));
+        StringBuffer sb = new StringBuffer ();
+        String rLine = null;
+        String tmp_rLine = null;
+        while ((rLine = bReader.readLine ()) != null) {
+            tmp_rLine = rLine;
+            int str_len = tmp_rLine.length ();
+            if (str_len > 0) {
+                sb.append ("\n" + tmp_rLine);
+                pw.println (tmp_rLine);
+                pw.flush ();
+                if (deepUrls.get (strUrl) < webDepth) getUrlByString (tmp_rLine, strUrl);
+            }
+            tmp_rLine = null;
+        }
+        is.close ();
+        pw.close ();
+        System.out.println ("Get web successfully! " + strUrl);
+        addReport ("Get web successfully! " + strUrl + "\n");
+        addWebSuccessed ();
+    } catch (Exception e) {
+        System.out.println ("Get web failed!       " + strUrl);
+        addReport ("Get web failed!       " + strUrl + "\n");
+        addWebFailed ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/3401153.java" startline="2" endline="28">
+private String getHTML (String pageURL, String encoding, String dirPath) throws IOException {
+    StringBuilder pageHTML = new StringBuilder ();
+    HttpURLConnection connection = null;
+    try {
+        URL url = new URL (pageURL);
+        connection = (HttpURLConnection) url.openConnection ();
+        connection.setRequestProperty ("User-Agent", "MSIE 7.0");
+        connection.connect ();
+        BufferedReader br = new BufferedReader (new InputStreamReader (connection.getInputStream (), encoding));
+        String line = null;
+        while ((line = br.readLine ()) != null) {
+            pageHTML.append (line);
+            pageHTML.append ("\r\n");
+        }
+    } catch (Exception e) {
+        e.printStackTrace ();
+    } finally {
+        connection.disconnect ();
+    }
+    if (dirPath != null) {
+        File file = new File (dirPath);
+        BufferedWriter bufferedWriter = new BufferedWriter (new FileWriter (file));
+        bufferedWriter.write (pageHTML.toString ());
+        bufferedWriter.close ();
+    }
+    return pageHTML.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/6301863.java" startline="2" endline="18">
+protected String doRawRequest (String postData) throws IOException {
+    URL url = new URL (SERVICE_URL);
+    URLConnection conn = url.openConnection ();
+    conn.setDoOutput (true);
+    OutputStreamWriter wr = new OutputStreamWriter (conn.getOutputStream ());
+    wr.write (postData);
+    wr.flush ();
+    BufferedReader rd = new BufferedReader (new InputStreamReader (conn.getInputStream ()));
+    StringBuffer sb = new StringBuffer ();
+    String line;
+    while ((line = rd.readLine ()) != null) {
+        sb.append (line);
+    }
+    wr.close ();
+    rd.close ();
+    return sb.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/13152325.java" startline="2" endline="34">
+public void loadExistingAntlibs (ClassLoader classLoader) {
+    URL antlibUrl;
+    URI antlibUri;
+    try {
+        Enumeration < URL > resources = classLoader == null ? ClassLoader.getSystemResources (antLibsResource) : classLoader.getResources (antLibsResource);
+        while (resources.hasMoreElements ()) {
+            URL url = resources.nextElement ();
+            InputStream stream = url.openStream ();
+            BufferedReader reader = new BufferedReader (new InputStreamReader (stream, "UTF-8"));
+            for (String line = reader.readLine (); line != null; line = reader.readLine ()) {
+                String pkg = line.trim ();
+                URI uri = URI.create ("antlib:" + pkg);
+                URI resource2antlib = URI.create (antLibsResource2root + pkg.replace ('.', '/') + (pkg.isEmpty () ? "" : "/") + "antlib.xml");
+                antlibUri = NetUtils.resolve (url.toURI (), resource2antlib);
+                try {
+                    antlibUrl = antlibUri.toURL ();
+                } catch (IllegalArgumentException e) {
+                    System.err.println ("base uri: " + url);
+                    System.err.println ("relativepath: " + resource2antlib);
+                    System.err.println ("target uri: " + antlibUri);
+                    throw new RuntimeException (antlibUri.toString (), e);
+                }
+                loadAntLib (antlibUrl, uri);
+            }
+            reader.close ();
+            stream.close ();
+        }
+    } catch (IOException e) {
+        throw new RuntimeException (e);
+    } catch (URISyntaxException e) {
+        throw new RuntimeException (e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/4562786.java" startline="2" endline="20">
+private String GetResponse (URL url) {
+    String content = null;
+    try {
+        HttpURLConnection conn = (HttpURLConnection) url.openConnection ();
+        conn.setDoOutput (false);
+        conn.setRequestMethod ("GET");
+        if (conn.getResponseCode () == HttpURLConnection.HTTP_OK) {
+            BufferedReader br = new BufferedReader (new InputStreamReader (conn.getInputStream ()));
+            String line;
+            while ((line = br.readLine ()) != null) content += line;
+        }
+        else {
+        }
+    } catch (MalformedURLException e) {
+        e.getStackTrace ();
+    } catch (IOException e) {
+        e.getStackTrace ();
+    }
+    return content;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/11546108.java" startline="3" endline="42">
+public void run () {
+    try {
+        BufferedReader in = new BufferedReader (new InputStreamReader (new URL (urlInfo).openStream ()));
+        String ligneEnCours;
+        int i = 0;
+        informations = "";
+        while ((ligneEnCours = in.readLine ()) != null) {
+            switch (i) {
+                case 0 :
+                    version = ligneEnCours;
+                    break;
+                case 1 :
+                    url = ligneEnCours;
+                    break;
+                default :
+                    informations += ligneEnCours + '\n';
+                    break;
+            }
+            i ++;
+        }
+        in.close ();
+        erreur = false;
+    } catch (IOException e) {
+        erreur = true;
+        texteErreur = e.getMessage ();
+        if (texteErreur.equals ("Network is unreachable")) {
+            texteErreur = "Pas de réseau";
+            numErreur = 1;
+        }
+        if (e instanceof FileNotFoundException) {
+            texteErreur = "Problème paramétrage";
+            numErreur = 2;
+        }
+        e.printStackTrace ();
+    } finally {
+        for (ActionListener al : listeners) {
+            al.actionPerformed (null);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/5836744.java" startline="2" endline="17">
+public int read (String name) {
+    status = STATUS_OK;
+    try {
+        name = name.trim ();
+        if (name.indexOf ("://") > 0) {
+            URL url = new URL (name);
+            in = new BufferedInputStream (url.openStream ());
+        }
+        else {
+            in = new BufferedInputStream (new FileInputStream (name));
+        }
+        status = read (in);
+    } catch (IOException e) {
+        status = STATUS_OPEN_ERROR;
+    }
+    return status;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/10547671.java" startline="2" endline="15">
+private String retrieveTemplate () throws Exception {
+    if (cachedTemplate == null) {
+        final URL url = new URL (blogEditor.getBlogInfo ().getBlogUrl ());
+        final BufferedReader in = new BufferedReader (new InputStreamReader (url.openStream ()));
+        final StringBuilder result = new StringBuilder ();
+        String line;
+        while ((line = in.readLine ()) != null) {
+            result.append (line);
+        }
+        in.close ();
+        cachedTemplate = result.toString ();
+    }
+    return cachedTemplate;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/17580775.java" startline="2" endline="113">
+public void runInternal () {
+    connection = null;
+    boolean itemsLoadedPartially = false;
+    boolean loadNext = false;
+    HashSet < String > visited = new HashSet < String > ();
+    do {
+        try {
+            setProgressMessage (url.toString (), - 1);
+            visited.add (url.toString ());
+            long startTimeStamp = System.currentTimeMillis ();
+            delayedProgress = coolReader.getEngine ().showProgressDelayed (0, progressMessage, PROGRESS_DELAY_MILLIS);
+            URLConnection conn = url.openConnection ();
+            if (conn instanceof HttpsURLConnection) {
+                onError ("HTTPs is not supported yet");
+                return;
+            }
+            if (! (conn instanceof HttpURLConnection)) {
+                onError ("Only HTTP supported");
+                return;
+            }
+            connection = (HttpURLConnection) conn;
+            connection.setRequestProperty ("User-Agent", "CoolReader/3(Android)");
+            if (referer != null) connection.setRequestProperty ("Referer", referer);
+            connection.setInstanceFollowRedirects (true);
+            connection.setAllowUserInteraction (false);
+            connection.setConnectTimeout (CONNECT_TIMEOUT);
+            connection.setReadTimeout (READ_TIMEOUT);
+            connection.setDoInput (true);
+            String fileName = null;
+            String disp = connection.getHeaderField ("Content-Disposition");
+            if (disp != null) {
+                int p = disp.indexOf ("filename=");
+                if (p > 0) {
+                    fileName = disp.substring (p + 9);
+                }
+            }
+            int response = - 1;
+            response = connection.getResponseCode ();
+            L.d ("Response: " + response);
+            if (response != 200) {
+                onError ("Error " + response);
+                return;
+            }
+            String contentType = connection.getContentType ();
+            String contentEncoding = connection.getContentEncoding ();
+            int contentLen = connection.getContentLength ();
+            L.d ("Entity content length: " + contentLen);
+            L.d ("Entity content type: " + contentType);
+            L.d ("Entity content encoding: " + contentEncoding);
+            setProgressMessage (url.toString (), contentLen);
+            InputStream is = connection.getInputStream ();
+            delayedProgress.cancel ();
+            is = new ProgressInputStream (is, startTimeStamp, progressMessage, contentLen, 80);
+            final int MAX_CONTENT_LEN_TO_BUFFER = 256 * 1024;
+            boolean isZip = contentType != null && contentType.equals ("application/zip");
+            if (expectedType != null) contentType = expectedType;
+            else if (contentLen > 0 && contentLen < MAX_CONTENT_LEN_TO_BUFFER) {
+                byte [] buf = new byte [contentLen];
+                if (is.read (buf) != contentLen) {
+                    onError ("Wrong content length");
+                    return;
+                }
+                is.close ();
+                is = null;
+                is = new ByteArrayInputStream (buf);
+                if (findSubstring (buf, "<?xml version=") >= 0 && findSubstring (buf, "<feed") >= 0) contentType = "application/atom+xml";
+            }
+            if (contentType.startsWith ("application/atom+xml")) {
+                L.d ("Parsing feed");
+                parseFeed (is);
+                itemsLoadedPartially = true;
+                if (handler.docInfo.nextLink != null && handler.docInfo.nextLink.type.startsWith ("application/atom+xml;profile=opds-catalog")) {
+                    if (handler.entries.size () < MAX_OPDS_ITEMS) {
+                        url = new URL (handler.docInfo.nextLink.href);
+                        loadNext = ! visited.contains (url.toString ());
+                        L.d ("continue with next part: " + url);
+                    }
+                    else {
+                        L.d ("max item count reached: " + handler.entries.size ());
+                        loadNext = false;
+                    }
+                }
+                else {
+                    loadNext = false;
+                }
+            }
+            else {
+                if (fileName == null) fileName = defaultFileName;
+                L.d ("Downloading book: " + contentEncoding);
+                downloadBook (contentType, url.toString (), is, contentLen, fileName, isZip);
+                if (progressShown) coolReader.getEngine ().hideProgress ();
+                loadNext = false;
+                itemsLoadedPartially = false;
+            }
+        } catch (Exception e) {
+            L.e ("Exception while trying to open URI " + url.toString (), e);
+            if (progressShown) coolReader.getEngine ().hideProgress ();
+            onError ("Error occured while reading OPDS catalog");
+            break;
+        } finally {
+            if (connection != null) try {
+                connection.disconnect ();
+            } catch (Exception e) {
+            }
+        }
+    }
+    while (loadNext);
+    if (progressShown) coolReader.getEngine ().hideProgress ();
+    if (itemsLoadedPartially) BackgroundThread.guiExecutor.execute (new Runnable () {
+        @Override
+        public void run () {
+            L.d ("Parsing is finished successfully. " + handler.entries.size () + " entries found");
+            callback.onFinish (handler.docInfo, handler.entries);
+        }
+    }
+    );
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/17580775.java" startline="108" endline="111">
+public void run () {
+    L.d ("Parsing is finished successfully. " + handler.entries.size () + " entries found");
+    callback.onFinish (handler.docInfo, handler.entries);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/7166270.java" startline="2" endline="21">
+protected String issueCommandToServer (String command, ChangeCapsule changeCapsule) throws IOException {
+    URLConnection urlConn = serverURL.openConnection ();
+    urlConn.setDoInput (true);
+    urlConn.setDoOutput (true);
+    urlConn.setRequestProperty ("Content-Type", "application/x-www-form-urlencoded");
+    OutputStreamWriter wr = new OutputStreamWriter (urlConn.getOutputStream ());
+    String content = ApplyChangesServlet.PARAMETER_COMMAND + "=" + command;
+    content += "&" + ApplyChangesServlet.PARAMETER_CAPSULE + "=" + URLEncoder.encode (changeCapsule.toJSON (), "UTF-8");
+    wr.write (content);
+    wr.flush ();
+    BufferedReader input = new BufferedReader (new InputStreamReader (urlConn.getInputStream ()));
+    StringBuffer response = new StringBuffer ();
+    String str;
+    while (null != ((str = input.readLine ()))) {
+        response.append (str);
+    }
+    wr.close ();
+    input.close ();
+    return response.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/1508930.java" startline="2" endline="32">
+public String httpRequestByPOST (String url, int timeout, List < NameValuePair > params) {
+    String response = "";
+    try {
+        HttpClient httpClient = new DefaultHttpClient ();
+        HttpPost httpPost = new HttpPost (url);
+        httpPost.setEntity (new UrlEncodedFormEntity (params, "UTF-8"));
+        HttpResponse serverResponse = httpClient.execute (httpPost);
+        StatusLine statusLine = serverResponse.getStatusLine ();
+        if (statusLine.getStatusCode () < 400) {
+            InputStream inputStream = serverResponse.getEntity ().getContent ();
+            InputStreamReader inputReader = new InputStreamReader (inputStream);
+            BufferedReader bufferedReader = new BufferedReader (inputReader);
+            StringBuffer buffer = new StringBuffer ();
+            String line;
+            while ((line = bufferedReader.readLine ()) != null) {
+                buffer.append (line);
+            }
+            response = buffer.toString ();
+            inputStream.close ();
+        }
+        else {
+            this.lastErrorCode = String.valueOf (statusLine.getStatusCode ());
+            this.lastErrorMessage = statusLine.getReasonPhrase ();
+            return null;
+        }
+    } catch (IOException e) {
+        this.lastErrorCode = "-1";
+        this.lastErrorMessage = e.getLocalizedMessage ();
+        return null;
+    }
+    return response;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/6908537.java" startline="2" endline="25">
+public String login () {
+    System.out.println ("Logging in to LOLA");
+    try {
+        String data = URLEncoder.encode ("email", "UTF-8") + "=" + URLEncoder.encode (get_email (), "UTF-8");
+        data += "&" + URLEncoder.encode ("pw", "UTF-8") + "=" + URLEncoder.encode (get_pw (), "UTF-8");
+        URL url = new URL (URL_LOLA + FILE_LOGIN);
+        URLConnection conn = url.openConnection ();
+        conn.setDoOutput (true);
+        OutputStreamWriter wr = new OutputStreamWriter (conn.getOutputStream ());
+        wr.write (data);
+        wr.flush ();
+        BufferedReader rd = new BufferedReader (new InputStreamReader (conn.getInputStream ()));
+        String line, sessid;
+        line = rd.readLine ();
+        sessid = get_sessid (line);
+        this.set_session (sessid);
+        wr.close ();
+        rd.close ();
+        return sessid;
+    } catch (Exception e) {
+        System.out.println ("Login Error");
+        return "";
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/19494842.java" startline="2" endline="20">
+private void callService () {
+    try {
+        URL url = new URL (baseUrl + servicePath + attributes);
+        BufferedReader in = new BufferedReader (new InputStreamReader (url.openStream ()));
+        String inputLine;
+        StringBuffer buf = new StringBuffer ();
+        while ((inputLine = in.readLine ()) != null) {
+            buf.append (inputLine);
+        }
+        in.close ();
+        answer = buf.toString ();
+    } catch (MalformedURLException e) {
+        answer = "Malformed Url:" + e.getMessage ();
+        return;
+    } catch (IOException e) {
+        answer = "I/O exception: " + e.getMessage ();
+        return;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/21979462.java" startline="2" endline="11">
+protected String downloadURLtoString (URL url) throws IOException {
+    BufferedReader in = new BufferedReader (new InputStreamReader (url.openStream ()));
+    StringBuffer sb = new StringBuffer (100 * 1024);
+    String str;
+    while ((str = in.readLine ()) != null) {
+        sb.append (str);
+    }
+    in.close ();
+    return sb.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/13207437.java" startline="2" endline="76">
+public Object sendRequestObjectResponse (java.lang.String servletName, java.lang.String request) {
+    String osRoot = OSRoot.getRoot ();
+    String fname = "";
+    Object retobj = null;
+    String myurl = java.util.prefs.Preferences.systemRoot ().get ("serverurl", "");
+    String myport = java.util.prefs.Preferences.systemRoot ().get ("portno", "8080");
+    if (myport == null || myport.trim ().equals ("")) {
+        myport = "80";
+    }
+    if (this.serverURL == null) {
+        try {
+            java.net.URL codebase = newgen.presentation.NewGenMain.getAppletInstance ().getCodeBase ();
+            if (codebase != null) serverURL = codebase.getHost ();
+            else serverURL = "localhost";
+        } catch (Exception exp) {
+            exp.printStackTrace ();
+            serverURL = "localhost";
+        }
+        newgen.presentation.component.IPAddressPortNoDialog ipdig = new newgen.presentation.component.IPAddressPortNoDialog (myurl, myport);
+        ipdig.show ();
+        serverURL = myurl = ipdig.getIPAddress ();
+        myport = ipdig.getPortNo ();
+        java.util.prefs.Preferences.systemRoot ().put ("serverurl", serverURL);
+        java.util.prefs.Preferences.systemRoot ().put ("portno", myport);
+        System.out.println (serverURL);
+    }
+    try {
+        System.out.println ("http://" + serverURL + ":" + myport + "/newgenlibctxt/" + servletName);
+        java.net.URL url = new java.net.URL ("http://" + serverURL + ":" + myport + "/newgenlibctxt/" + servletName);
+        java.net.URLConnection urlconn = (java.net.URLConnection) url.openConnection ();
+        urlconn.setDoOutput (true);
+        urlconn.setRequestProperty ("Content-type", "text/xml; charset=UTF-8");
+        java.io.OutputStream os = urlconn.getOutputStream ();
+        String req1xml = request;
+        java.util.zip.CheckedOutputStream cos = new java.util.zip.CheckedOutputStream (os, new java.util.zip.Adler32 ());
+        java.util.zip.GZIPOutputStream gop = new java.util.zip.GZIPOutputStream (cos);
+        java.io.OutputStreamWriter dos = new java.io.OutputStreamWriter (gop, "UTF-8");
+        System.out.println (req1xml);
+        try {
+            java.io.FileOutputStream pw = new java.io.FileOutputStream ("log.txt");
+            pw.write (req1xml.getBytes ());
+            pw.flush ();
+            pw.close ();
+        } catch (Exception exp) {
+            exp.printStackTrace ();
+        }
+        dos.write (req1xml);
+        dos.flush ();
+        dos.close ();
+        System.out.println ("url conn: " + urlconn.getContentEncoding () + "  " + urlconn.getContentType ());
+        java.io.InputStream ios = urlconn.getInputStream ();
+        java.io.File f1 = new java.io.File (osRoot + "/localattachments/Reports");
+        if (! f1.exists ()) f1.mkdirs ();
+        java.io.File file = null;
+        if (urlconn.getContentType () != null && urlconn.getContentType ().trim ().equals ("application/vnd.oasis.opendocument.text")) {
+            file = new java.io.File (osRoot + "/localattachments/Reports/" + System.currentTimeMillis () + ".odt");
+        }
+        else if (urlconn.getContentType () != null && urlconn.getContentType ().trim ().equals ("text/html")) {
+            file = new java.io.File (osRoot + "/localattachments/Reports/" + System.currentTimeMillis () + ".html");
+        }
+        else {
+            file = new java.io.File (osRoot + "/localattachments/Reports/" + System.currentTimeMillis () + ".xls");
+        }
+        file = new java.io.File (file.getAbsolutePath ());
+        java.io.FileOutputStream fos = new java.io.FileOutputStream (file);
+        int c;
+        while ((c = ios.read ()) != - 1) fos.write (c);
+        fos.close ();
+        ios.close ();
+        fname = file.getAbsolutePath ();
+        System.out.println (fname);
+        newgen.presentation.component.Utility.getInstance ().showBrowser ("file://" + fname);
+    } catch (Exception exp) {
+        exp.printStackTrace (System.out);
+        javax.swing.JOptionPane.showMessageDialog (null, "<html>Could not establish connection with the server, <br>Please verify server name/IP adress, <br>Also check if NewGenLib server is running</html>", "Critical error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+    return fname;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/7891509.java" startline="2" endline="10">
+public PageLoader (String pageAddress) throws Exception {
+    URL url = new URL (pageAddress);
+    BufferedReader in = new BufferedReader (new InputStreamReader (url.openStream ()));
+    inputLine = "";
+    while (in.ready ()) {
+        inputLine = inputLine + in.readLine ();
+    }
+    in.close ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/701029.java" startline="2" endline="29">
+public void loadSourceCode () {
+    int length = MAX_SOURCE_LENGTH;
+    try {
+        File file = new File (filename);
+        length = (int) file.length ();
+    } catch (SecurityException ex) {
+    }
+    char [] buff = new char [length];
+    InputStream is;
+    InputStreamReader isr;
+    CodeViewer cv = new CodeViewer ();
+    URL url;
+    try {
+        url = getClass ().getResource (filename);
+        is = url.openStream ();
+        isr = new InputStreamReader (is);
+        BufferedReader reader = new BufferedReader (isr);
+        sourceCode = new String ("<html><pre>");
+        String line = reader.readLine ();
+        while (line != null) {
+            sourceCode += cv.syntaxHighlight (line) + " \n ";
+            line = reader.readLine ();
+        }
+        sourceCode += "</pre></html>";
+    } catch (Exception ex) {
+        sourceCode = getString ("SourceCode.error");
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/324679.java" startline="2" endline="45">
+public boolean import_hints (String filename) {
+    int pieceId;
+    int i, col, row;
+    int rotation;
+    int number;
+    boolean byurl = true;
+    e2piece temppiece;
+    String lineread;
+    StringTokenizer tok;
+    BufferedReader entree;
+    try {
+        if (byurl == true) {
+            URL url = new URL (baseURL, filename);
+            InputStream in = url.openStream ();
+            entree = new BufferedReader (new InputStreamReader (in));
+        }
+        else {
+            entree = new BufferedReader (new FileReader (filename));
+        }
+        pieceId = 0;
+        lineread = entree.readLine ();
+        tok = new StringTokenizer (lineread, " ");
+        number = Integer.parseInt (tok.nextToken ());
+        for (i = 0; i < number; i ++) {
+            lineread = entree.readLine ();
+            if (lineread == null) {
+                break;
+            }
+            tok = new StringTokenizer (lineread, " ");
+            pieceId = Integer.parseInt (tok.nextToken ());
+            col = Integer.parseInt (tok.nextToken ()) - 1;
+            row = Integer.parseInt (tok.nextToken ()) - 1;
+            rotation = Integer.parseInt (tok.nextToken ());
+            System.out.println ("placing hint piece : " + pieceId);
+            place_piece_at (pieceId, col, row, 0);
+            temppiece = board.get_piece_at (col, row);
+            temppiece.reset_rotation ();
+            temppiece.rotate (rotation);
+            temppiece.set_as_hint ();
+        }
+        return true;
+    } catch (IOException err) {
+        return false;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/20028790.java" startline="2" endline="29">
+private static boolean setBundleInfoName (String location, List < BundleInfo > list) {
+    try {
+        URL url = new URL (location);
+        BufferedReader br = new BufferedReader (new InputStreamReader (url.openStream (), "UTF-8"));
+        while (true) {
+            String line = br.readLine ();
+            if (line == null) {
+                break;
+            }
+            int pos1 = line.indexOf ('=');
+            if (pos1 < 0) {
+                continue;
+            }
+            String bundleSymbolicName = line.substring (0, pos1);
+            String bundleName = line.substring (pos1 + 1);
+            for (BundleInfo info : list) {
+                if (info.bundleSymbolicName.equals (bundleSymbolicName)) {
+                    info.bundleName = bundleName;
+                    break;
+                }
+            }
+        }
+        return true;
+    } catch (IOException e) {
+        e.printStackTrace ();
+    }
+    return false;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/11475527.java" startline="2" endline="19">
+void addDataFromURL (URL theurl) {
+    String line;
+    InputStream in = null;
+    try {
+        in = theurl.openStream ();
+        BufferedReader data = new BufferedReader (new InputStreamReader (in));
+        while ((line = data.readLine ()) != null) {
+            thetext.append (line + "\n");
+        }
+    } catch (Exception e) {
+        System.out.println (e.toString ());
+        thetext.append (theurl.toString ());
+    }
+    try {
+        in.close ();
+    } catch (Exception e) {
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/12039034.java" startline="2" endline="24">
+public static ArrayList < RoleName > importRoles (String urlString) {
+    ArrayList < RoleName > results = new ArrayList < RoleName > ();
+    try {
+        URL url = new URL (urlString);
+        BufferedReader in = new BufferedReader (new InputStreamReader (url.openStream ()));
+        StringBuffer buff = new StringBuffer ();
+        String line;
+        while ((line = in.readLine ()) != null) {
+            buff.append (line);
+            if (line.equals ("</RoleName>")) {
+                RoleName name = ProfileParser.parseRoleName (buff.toString ());
+                results.add (name);
+                buff = new StringBuffer ();
+            }
+            else {
+                buff.append (NL);
+            }
+        }
+    } catch (MalformedURLException e) {
+    } catch (IOException e) {
+    } catch (ParsingException e) {
+    }
+    return results;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/22401746.java" startline="2" endline="51">
+public String sendRequest (java.lang.String servletName, java.lang.String request) {
+    String reqxml = "";
+    org.jdom.Document retdoc = null;
+    String myurl = java.util.prefs.Preferences.systemRoot ().get ("serverurl", "");
+    String myport = java.util.prefs.Preferences.systemRoot ().get ("portno", "8080");
+    if (this.serverURL == null) {
+        try {
+            java.net.URL codebase = newgen.presentation.NewGenMain.getAppletInstance ().getCodeBase ();
+            if (codebase != null) serverURL = codebase.getHost ();
+            else serverURL = "localhost";
+        } catch (Exception exp) {
+            exp.printStackTrace ();
+            serverURL = "localhost";
+        }
+        newgen.presentation.component.IPAddressPortNoDialog ipdig = new newgen.presentation.component.IPAddressPortNoDialog (myurl, myport);
+        ipdig.show ();
+        serverURL = myurl = ipdig.getIPAddress ();
+        myport = ipdig.getPortNo ();
+        java.util.prefs.Preferences.systemRoot ().put ("serverurl", serverURL);
+        java.util.prefs.Preferences.systemRoot ().put ("portno", myport);
+        System.out.println (serverURL);
+    }
+    try {
+        System.out.println ("http://" + serverURL + ":" + myport + "/newgenlibctxt/" + servletName);
+        java.net.URL url = new java.net.URL ("http://" + serverURL + ":" + myport + "/newgenlibctxt/" + servletName);
+        java.net.URLConnection urlconn = (java.net.URLConnection) url.openConnection ();
+        urlconn.setDoOutput (true);
+        urlconn.setRequestProperty ("Content-type", "text/xml; charset=UTF-8");
+        java.io.OutputStream os = urlconn.getOutputStream ();
+        String req1xml = request;
+        java.util.zip.CheckedOutputStream cos = new java.util.zip.CheckedOutputStream (os, new java.util.zip.Adler32 ());
+        java.util.zip.GZIPOutputStream gop = new java.util.zip.GZIPOutputStream (cos);
+        java.io.OutputStreamWriter dos = new java.io.OutputStreamWriter (gop, "UTF-8");
+        System.out.println (req1xml);
+        dos.write (req1xml);
+        dos.flush ();
+        dos.close ();
+        System.out.println ("url conn: " + urlconn.getContentEncoding () + "  " + urlconn.getContentType ());
+        java.io.InputStream ios = urlconn.getInputStream ();
+        java.util.zip.CheckedInputStream cis = new java.util.zip.CheckedInputStream (ios, new java.util.zip.Adler32 ());
+        java.util.zip.GZIPInputStream gip = new java.util.zip.GZIPInputStream (cis);
+        java.io.InputStreamReader br = new java.io.InputStreamReader (gip, "UTF-8");
+        retdoc = (new org.jdom.input.SAXBuilder ()).build (br);
+    } catch (java.net.ConnectException conexp) {
+        javax.swing.JOptionPane.showMessageDialog (null, newgen.presentation.NewGenMain.getAppletInstance ().getMyResource ().getString ("ConnectExceptionMessage"), "Critical error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    } catch (Exception exp) {
+        exp.printStackTrace (System.out);
+    }
+    System.out.println (reqxml);
+    return "";
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/11082670.java" startline="3" endline="66">
+public List < Event > lookupFutureEvents (String groupIdentifier) throws GtugsException {
+    StringBuilder json = new StringBuilder ();
+    String requestUrl = "http://api.meetup.com/events.json/?group_urlname=" + groupIdentifier + "&key=" + key;
+    try {
+        URL url = new URL (requestUrl.toString ());
+        BufferedReader in = new BufferedReader (new InputStreamReader (url.openStream ()));
+        String inputLine;
+        while ((inputLine = in.readLine ()) != null) {
+            json.append (inputLine);
+        }
+        in.close ();
+    } catch (IOException e) {
+        throw new GtugsException (e);
+    }
+    List < Event > events = new ArrayList < Event > ();
+    JSONObject jsonObj = (JSONObject) JSONValue.parse (json.toString ());
+    JSONArray results = (JSONArray) jsonObj.get ("results");
+    for (int i = 0; i < results.size (); i ++) {
+        JSONObject result = (JSONObject) results.get (i);
+        Event e = new Event ();
+        e.setAttendeeCount (Integer.parseInt ((String) result.get ("rsvpcount")));
+        e.setCity ((String) result.get ("venue_city"));
+        e.setDescription ((String) result.get ("description"));
+        e.setLatitude (Double.parseDouble ((String) result.get ("venue_lat")));
+        e.setLongitude (Double.parseDouble ((String) result.get ("venue_lon")));
+        e.setName ((String) result.get ("name"));
+        Date myDate = null;
+        String time = (String) result.get ("time");
+        try {
+            myDate = meetupDateFormat.parse (time);
+            e.setStartTime (timeDateFormat.format (myDate));
+            e.setEndTime (timeDateFormat.format (myDate));
+            e.setStartDate (myDate);
+            e.setEndDate (myDate);
+            String tz = tzDateFormat.format (myDate);
+            if (tz != null && tz.startsWith ("+")) {
+                tz = tz.substring (1);
+            }
+            e.setTimeZone (Integer.toString (Integer.parseInt (tz) / 100));
+        } catch (ParseException ex) {
+            ex.printStackTrace ();
+            continue;
+        }
+        e.setState ((String) result.get ("venue_state"));
+        StringBuilder addressBuilder = new StringBuilder ();
+        if (result.get ("venue_address1") != null) {
+            addressBuilder.append ((String) result.get ("venue_address1") + " ");
+        }
+        if (result.get ("venue_address2") != null) {
+            addressBuilder.append ((String) result.get ("venue_address2") + " ");
+        }
+        if (result.get ("venue_address3") != null) {
+            addressBuilder.append ((String) result.get ("venue_address3") + " ");
+        }
+        if (result.get ("venue_address4") != null) {
+            addressBuilder.append ((String) result.get ("venue_address4"));
+        }
+        e.setStreetAddress (addressBuilder.toString ().trim ());
+        e.setZipCode ((String) result.get ("venue_zip"));
+        e.setUrl ((String) result.get ("event_url"));
+        events.add (e);
+    }
+    return events;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/5951610.java" startline="2" endline="36">
+public void testNetworkHTTP () {
+    Log.v ("Test", "[*] testNetworkHTTP()");
+    URL url = null;
+    HttpURLConnection urlConnection = null;
+    try {
+        url = new URL ("http://code.google.com/p/droidbox/");
+        urlConnection = (HttpURLConnection) url.openConnection ();
+        BufferedReader rd = new BufferedReader (new InputStreamReader (urlConnection.getInputStream ()));
+        @SuppressWarnings ("unused") String line = "";
+        while ((line = rd.readLine ()) != null);
+        url = new URL ("http://pjlantz.com/imei.php?imei=" + hashedImei);
+        urlConnection = (HttpURLConnection) url.openConnection ();
+        rd = new BufferedReader (new InputStreamReader (urlConnection.getInputStream ()));
+        while ((line = rd.readLine ()) != null);
+        url = new URL ("http://pjlantz.com/phone.php?phone=" + phoneNbr);
+        urlConnection = (HttpURLConnection) url.openConnection ();
+        rd = new BufferedReader (new InputStreamReader (urlConnection.getInputStream ()));
+        while ((line = rd.readLine ()) != null);
+        url = new URL ("http://pjlantz.com/msg.php?msg=" + msg.replace (" ", "+"));
+        urlConnection = (HttpURLConnection) url.openConnection ();
+        rd = new BufferedReader (new InputStreamReader (urlConnection.getInputStream ()));
+        url = new URL ("http://pjlantz.com/file.php?file=" + fileContent.replace (" ", "+"));
+        urlConnection = (HttpURLConnection) url.openConnection ();
+        rd = new BufferedReader (new InputStreamReader (urlConnection.getInputStream ()));
+        while ((line = rd.readLine ()) != null);
+        url = new URL ("http://pjlantz.com/app.php?installed=" + installedApps.replace (" ", "+"));
+        urlConnection = (HttpURLConnection) url.openConnection ();
+        rd = new BufferedReader (new InputStreamReader (urlConnection.getInputStream ()));
+        while ((line = rd.readLine ()) != null);
+    } catch (IOException e) {
+        e.printStackTrace ();
+    } finally {
+        urlConnection.disconnect ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/7809093.java" startline="2" endline="19">
+public static String getContent (HttpUriRequest request) throws Exception {
+    StringBuffer sb = new StringBuffer ();
+    HttpClient client = new DefaultHttpClient ();
+    HttpParams httpParams = client.getParams ();
+    HttpConnectionParams.setConnectionTimeout (httpParams, 30000);
+    HttpConnectionParams.setSoTimeout (httpParams, 50000);
+    HttpResponse response = client.execute (request);
+    HttpEntity entity = response.getEntity ();
+    if (entity != null) {
+        BufferedReader reader = new BufferedReader (new InputStreamReader (entity.getContent (), "UTF-8"), 8192);
+        String line = null;
+        while ((line = reader.readLine ()) != null) {
+            sb.append (line + "\n");
+        }
+        reader.close ();
+    }
+    return sb.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/16079868.java" startline="2" endline="28">
+private void readIntoList (URL url, Map < String, JMenuItem > list) {
+    try {
+        BufferedReader in = new BufferedReader (new InputStreamReader (url.openStream ()));
+        String inputLine;
+        while ((inputLine = in.readLine ()) != null) {
+            int commandNameBegin = inputLine.indexOf (">") + 1;
+            int commandNameEnd = inputLine.indexOf ("</a>");
+            JMenuItem item = new JMenuItem ("<html>" + inputLine + "</html>");
+            if (list == allRooms) {
+                item.setActionCommand ("/room " + inputLine.substring (commandNameBegin, commandNameEnd));
+            }
+            else {
+                item.setActionCommand ("/" + inputLine.substring (commandNameBegin, commandNameEnd) + " ");
+            }
+            item.addActionListener (new ActionListener () {
+                public void actionPerformed (ActionEvent e) {
+                    jTextField1.setText (e.getActionCommand ());
+                    popup.setVisible (false);
+                }
+            }
+            );
+            list.put (inputLine.substring (commandNameBegin, commandNameEnd), item);
+        }
+        in.close ();
+    } catch (Exception e) {
+        e.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/16079868.java" startline="17" endline="20">
+public void actionPerformed (ActionEvent e) {
+    jTextField1.setText (e.getActionCommand ());
+    popup.setVisible (false);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/23246123.java" startline="2" endline="48">
+protected Control createDialogArea (Composite parent) {
+    Composite composite = (Composite) super.createDialogArea (parent);
+    setTitle (DialogsMessages.getString ("LicenseDialog.Caption"));
+    setMessage (DialogsMessages.getString ("LicenseDialog.Explanation"));
+    Composite content = new Composite (composite, SWT.NONE);
+    content.setLayoutData (new GridData (GridData.FILL_BOTH));
+    final int ncol = 1;
+    GridLayout layout = new GridLayout (1, false);
+    layout.numColumns = ncol;
+    content.setLayout (layout);
+    Browser browser = null;
+    Text text = null;
+    try {
+        browser = new Browser (content, SWT.NONE);
+        browser.setLayoutData (new GridData (GridData.FILL_BOTH));
+    } catch (Throwable t) {
+        text = new Text (content, SWT.MULTI | SWT.WRAP | SWT.VERTICAL);
+        text.setLayoutData (new GridData (GridData.FILL_BOTH));
+    }
+    URL url = PalobrowserPlugin.getDefault ().getBundle ().getResource (browser != null ? "license.html" : "license.txt");
+    InputStream in = null;
+    BufferedReader r = null;
+    StringBuffer sb = new StringBuffer ();
+    try {
+        in = url.openStream ();
+        r = new BufferedReader (new InputStreamReader (in, "ISO-8859-1"));
+        String line;
+        while ((line = r.readLine ()) != null) sb.append (line).append ("\r\n");
+    } catch (IOException e) {
+        e.printStackTrace ();
+    } finally {
+        if (r != null) {
+            try {
+                r.close ();
+            } catch (IOException e) {
+            }
+        }
+        if (in != null) {
+            try {
+                in.close ();
+            } catch (IOException e) {
+            }
+        }
+    }
+    if (browser != null) browser.setText (sb.toString ());
+    else text.setText (sb.toString ());
+    return composite;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/22844377.java" startline="2" endline="33">
+public int scrapeForIsbns (URL url) {
+    int matches = 0;
+    Pattern p = Pattern.compile ("ISBN-10:</strong>\\s*(\\w{10})");
+    Matcher m;
+    for (int i = 0; i < RETRIES; i ++) {
+        try {
+            InputStream in = url.openStream ();
+            BufferedReader br = new BufferedReader (new InputStreamReader (in));
+            String str;
+            while ((str = br.readLine ()) != null) {
+                m = p.matcher (str);
+                while (m.find ()) {
+                    matches ++;
+                    outputIsbns.put (m.group (1));
+                    logger.debug ("Got ISBN: " + m.group (1));
+                }
+            }
+            break;
+        } catch (ConnectException e) {
+            logger.warn ("Connection attempt " + i + " failed, trying again. Max retries: " + RETRIES);
+            try {
+                Thread.sleep (5000);
+            } catch (InterruptedException e1) {
+            }
+        } catch (IOException e) {
+            logger.error ("Error reading URL stream", e);
+        } catch (InterruptedException e) {
+            logger.error ("Interrupted while calling put(Object E)", e);
+        }
+    }
+    return matches;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/7468819.java" startline="2" endline="27">
+public void run () {
+    try {
+        HttpURLConnection con = (HttpURLConnection) url.openConnection ();
+        con.setRequestMethod ("GET");
+        con.setDoInput (true);
+        byte [] encodedPassword = (username + ":" + password).getBytes ();
+        BASE64Encoder encoder = new BASE64Encoder ();
+        con.setRequestProperty ("Authorization", "Basic " + encoder.encode (encodedPassword));
+        InputStream is = con.getInputStream ();
+        BufferedReader rd = new BufferedReader (new InputStreamReader (is));
+        String line;
+        StringBuffer response = new StringBuffer ();
+        while ((line = rd.readLine ()) != null) {
+            response.append (line);
+            response.append ('\n');
+            lastIteraction = System.currentTimeMillis ();
+        }
+        rd.close ();
+        is.close ();
+        con.disconnect ();
+        result = response.toString ();
+        finish = true;
+    } catch (Throwable e) {
+        this.e = e;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/14688886.java" startline="2" endline="38">
+static void populateResources () throws BasicException {
+    try {
+        List < URL > templates = DatabaseValidator.listResources ("/net/adrianromero/templates/" + Locale.getDefault ().getLanguage ());
+        if (templates.size () == 0) {
+            templates = DatabaseValidator.listResources ("/net/adrianromero/templates/en");
+        }
+        for (URL url : templates) {
+            String fileName = url.getFile ();
+            fileName = fileName.substring (fileName.lastIndexOf ('/') + 1);
+            if (fileName.endsWith (".xml") || fileName.endsWith (".txt")) {
+                Resource templateResource = new Resource (fileName.substring (0, fileName.length () - 4));
+                InputStream is = url.openStream ();
+                StringBuffer strBuff = new StringBuffer ();
+                BufferedReader br = new BufferedReader (new InputStreamReader (is));
+                String str;
+                while ((str = br.readLine ()) != null) {
+                    strBuff.append (str + "\n");
+                }
+                templateResource.setText (strBuff.toString ());
+                templateResource.save ();
+            }
+        }
+    } catch (MalformedURLException e1) {
+        logger.error ("Unable to load templates", e1);
+    } catch (IOException e1) {
+        logger.error ("Unable to load templates", e1);
+    }
+    String [] [] images = new String [] [] {{"default.user", "yast_sysadmin.png"}, {"default.product", "colorize.png"}, {"Window.Logo", "windowlogo.png"}, {"Image.Backarrow", "3backarrow.png"}};
+    for (int i = 0; i < images.length; i ++) {
+        Image img = new Image ();
+        img.setBufferedImage (ImageUtils.readImage (DatabaseValidator.class.getResource ("/net/adrianromero/images/" + images [i] [1])));
+        img.save ();
+        Property imgProperty = new Property (images [i] [0]);
+        imgProperty.setValue ("" + img.getId ());
+        imgProperty.save ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/13657527.java" startline="2" endline="31">
+synchronized List < String > getDatasetsList (String surl) {
+    if (datasetsList == null) {
+        datasetsList = new HashMap < String, List < String > > ();
+    }
+    List < String > result = datasetsList.get (surl);
+    if (result == null) {
+        BufferedReader reader = null;
+        try {
+            URL url = new URL (surl + "?server=list");
+            reader = new BufferedReader (new InputStreamReader (url.openStream ()));
+            String s = reader.readLine ();
+            ArrayList < String > list = new ArrayList < String > ();
+            while (s != null) {
+                list.add (s);
+                s = reader.readLine ();
+            }
+            datasetsList.put (surl, list);
+        } catch (IOException ex) {
+            Logger.getLogger (Das2ServerDataSourceFactory.class.getName ()).log (Level.SEVERE, null, ex);
+            throw new RuntimeException (ex);
+        } finally {
+            try {
+                reader.close ();
+            } catch (IOException ex) {
+                Logger.getLogger (Das2ServerDataSourceFactory.class.getName ()).log (Level.SEVERE, null, ex);
+            }
+        }
+    }
+    return datasetsList.get (surl);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/3330775.java" startline="2" endline="23">
+public static JSONObject getJSONData (String url) throws JSONException {
+    JSONObject jObject = null;
+    InputStream data = null;
+    DefaultHttpClient httpClient = new DefaultHttpClient ();
+    URI uri;
+    try {
+        uri = new URI (url);
+        HttpGet httpGet = new HttpGet (uri);
+        HttpResponse response = httpClient.execute (httpGet);
+        data = response.getEntity ().getContent ();
+        String line;
+        StringBuilder builder = new StringBuilder ();
+        BufferedReader reader;
+        reader = new BufferedReader (new InputStreamReader (data), 8192);
+        while ((line = reader.readLine ()) != null) builder.append (line);
+        reader.close ();
+        jObject = (JSONObject) new JSONTokener (builder.toString ()).nextValue ();
+    } catch (Exception e) {
+        e.printStackTrace ();
+    }
+    return jObject;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/12197169.java" startline="2" endline="28">
+public void read () throws IOException {
+    if (log.isInfoEnabled ()) {
+        log.info ("Reading the camera log, " + url);
+    }
+    final BufferedReader in = new BufferedReader (new InputStreamReader (url.openStream ()));
+    String line;
+    int i = 0;
+    try {
+        while ((line = in.readLine ()) != null) {
+            i ++;
+            try {
+                final CameraLogRecord logDatum = new CameraLogRecord (line);
+                records.add (logDatum);
+            } catch (LogParseException e) {
+                if (log.isInfoEnabled ()) {
+                    log.info ("Bad record in " + url + " at line:" + i);
+                }
+            }
+        }
+    } finally {
+        in.close ();
+    }
+    Collections.sort (records);
+    if (log.isInfoEnabled ()) {
+        log.info ("Finished reading the camera log, " + url);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/7633336.java" startline="2" endline="13">
+private JSONObject executeHttpGet (String uri) throws Exception {
+    HttpGet req = new HttpGet (uri);
+    HttpClient client = new DefaultHttpClient ();
+    HttpResponse resLogin = client.execute (req);
+    BufferedReader r = new BufferedReader (new InputStreamReader (resLogin.getEntity ().getContent ()));
+    StringBuilder sb = new StringBuilder ();
+    String s = null;
+    while ((s = r.readLine ()) != null) {
+        sb.append (s);
+    }
+    return new JSONObject (sb.toString ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/9267602.java" startline="2" endline="11">
+public static void main (String [] args) throws IOException {
+    String urltext = "http://www.vogella.de";
+    URL url = new URL (urltext);
+    BufferedReader in = new BufferedReader (new InputStreamReader (url.openStream ()));
+    String inputLine;
+    while ((inputLine = in.readLine ()) != null) {
+        System.out.println (inputLine);
+    }
+    in.close ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/20073619.java" startline="2" endline="21">
+public static String getPagina (String strurl) {
+    String resp = "";
+    Authenticator.setDefault (new Autenticador ());
+    try {
+        URL url = new URL (strurl);
+        BufferedReader in = new BufferedReader (new InputStreamReader (url.openStream ()));
+        String str;
+        while ((str = in.readLine ()) != null) {
+            resp += str;
+        }
+        in.close ();
+    } catch (MalformedURLException e) {
+        resp = e.toString ();
+    } catch (IOException e) {
+        resp = e.toString ();
+    } catch (Exception e) {
+        resp = e.toString ();
+    }
+    return resp;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/12678045.java" startline="2" endline="74">
+private void addQDInformation () {
+    try {
+        long qdDate = System.currentTimeMillis ();
+        if (_local == true) {
+            File qdFile = new File ("qdinfo.dat");
+            if (! qdFile.exists ()) {
+                return;
+            }
+            qdDate = qdFile.lastModified ();
+        }
+        if (qdDate > this._qdFileDate) {
+            this._qdFileDate = qdDate;
+            for (int ii = 0; ii < this._projectInfo.size (); ii ++) {
+                Information info = getInfo (ii);
+                if (info != null) {
+                    info._qdValue = null;
+                }
+            }
+            Reader reader = null;
+            if (_local == true) {
+                reader = new FileReader ("qdinfo.dat");
+            }
+            else {
+                StringBuffer urlName = new StringBuffer ();
+                urlName.append ("http://boston.quik.com/rph/");
+                urlName.append ("qdinfo.dat");
+                try {
+                    URL url = new URL (urlName.toString ());
+                    InputStream stream = url.openStream ();
+                    reader = new InputStreamReader (stream);
+                } catch (MalformedURLException mue) {
+                    mue.printStackTrace ();
+                }
+            }
+            BufferedReader file = new BufferedReader (reader);
+            try {
+                String line = null;
+                while ((line = file.readLine ()) != null) {
+                    if (line.startsWith ("pg ")) {
+                        this._qdDate = Long.parseLong (line.substring (3), 16);
+                        this._qdDate = (this._qdDate + 946684800) * 1000;
+                    }
+                    else if (line.startsWith ("pt ")) {
+                        line = line.substring (3).trim ();
+                        int pos = - 1;
+                        while ((line.length () > 0) && ((pos = line.indexOf (' ')) > 0)) {
+                            int projectNum = 0;
+                            Double value = null;
+                            if (pos > 0) {
+                                projectNum = Integer.parseInt (line.substring (0, pos));
+                                line = line.substring (pos).trim ();
+                            }
+                            pos = line.indexOf (' ');
+                            if (pos > 0) {
+                                value = new Double ((double) Integer.parseInt (line.substring (0, pos)) / 100);
+                                line = line.substring (pos).trim ();
+                            }
+                            Information info = getInfo (projectNum);
+                            if (info == null) {
+                                info = createInfo (projectNum);
+                            }
+                            if (info._qdValue == null) {
+                                info._qdValue = value;
+                            }
+                        }
+                    }
+                }
+            } finally {
+                file.close ();
+            }
+        }
+    } catch (FileNotFoundException e) {
+    } catch (IOException e) {
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/8166767.java" startline="2" endline="40">
+public Object invoke (MethodInvocation invocation, int retryTimes) throws Throwable {
+    retryTimes --;
+    try {
+        String url = getServiceUrl () + "/" + invocation.getMethod ().getName ();
+        HttpPost postMethod = new HttpPost (url);
+        if (invocation.getMethod ().getParameterTypes ().length > 0) postMethod.setEntity (new StringEntity (JsonUtils.toJson (invocation.getArguments ())));
+        HttpResponse rsp = HttpClientUtils.getDefaultInstance ().execute (postMethod);
+        StatusLine sl = rsp.getStatusLine ();
+        if (sl.getStatusCode () >= 300) {
+            throw new RuntimeException ("Did not receive successful HTTP response: status code = " + sl.getStatusCode () + ", status message = [" + sl.getReasonPhrase () + "]");
+        }
+        HttpEntity entity = rsp.getEntity ();
+        StringBuilder sb = new StringBuilder ();
+        InputStream is = entity.getContent ();
+        BufferedReader reader = new BufferedReader (new InputStreamReader (is, "utf-8"));
+        String line;
+        while ((line = reader.readLine ()) != null) sb.append (line).append ("\n");
+        reader.close ();
+        is.close ();
+        String responseBody = null;
+        if (sb.length () > 0) {
+            sb.deleteCharAt (sb.length () - 1);
+            responseBody = sb.toString ();
+        }
+        Type t = invocation.getMethod ().getGenericReturnType ();
+        if (t.equals (Void.class) || responseBody == null) return null;
+        return JsonUtils.fromJson (responseBody, t);
+    } catch (ConnectTimeoutException e) {
+        if (retryTimes < 0) throw e;
+        if (urlFromDiscovery) {
+            String serviceUrl = discoverServiceUrl (getServiceInterface ().getName ());
+            if (! serviceUrl.equals (getServiceUrl ())) {
+                setServiceUrl (serviceUrl);
+                log.info ("relocate service url:" + serviceUrl);
+            }
+        }
+        return invoke (invocation, retryTimes);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/10212189.java" startline="2" endline="21">
+public String getXML (String servletURL, String request) {
+    StringBuffer stringBuffer = new StringBuffer ();
+    try {
+        String encodedRequest = URLEncoder.encode (request, "UTF-8");
+        URL url = new URL (servletURL + request);
+        BufferedReader in = new BufferedReader (new InputStreamReader (url.openStream ()));
+        String inputLine;
+        while ((inputLine = in.readLine ()) != null) {
+            stringBuffer.append (inputLine);
+        }
+        in.close ();
+    } catch (MalformedURLException ex) {
+        return null;
+    } catch (UnsupportedEncodingException ex) {
+        return null;
+    } catch (IOException ex) {
+        return null;
+    }
+    return stringBuffer.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/12883117.java" startline="2" endline="16">
+public PhoneSetImpl (URL url) throws IOException {
+    BufferedReader reader;
+    String line;
+    phonesetMap = new HashMap ();
+    reader = new BufferedReader (new InputStreamReader (url.openStream ()));
+    line = reader.readLine ();
+    lineCount ++;
+    while (line != null) {
+        if (! line.startsWith ("***")) {
+            parseAndAdd (line);
+        }
+        line = reader.readLine ();
+    }
+    reader.close ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/6299111.java" startline="2" endline="18">
+public static String retrieveQ (String urlToRetrieve) throws MalformedURLException, IOException {
+    URL url = new URL (urlToRetrieve);
+    URLConnection uc = url.openConnection ();
+    InputStream is = uc.getInputStream ();
+    BufferedReader in = new BufferedReader (new InputStreamReader (is));
+    StringBuilder output = new StringBuilder (16384);
+    String str;
+    boolean first = true;
+    while ((str = in.readLine ()) != null) {
+        if (! first) output.append ("\n");
+        first = false;
+        output.append (str);
+    }
+    in.close ();
+    System.err.println (((HttpURLConnection) uc).getResponseMessage ());
+    return output.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/13596891.java" startline="2" endline="57">
+protected void doTransfer (HttpServletRequest request, HttpServletResponse response, String method) throws ServletException, IOException {
+    ServletContext servletContext = this.getServletConfig ().getServletContext ();
+    WebApplicationContext wac = WebApplicationContextUtils.getRequiredWebApplicationContext (servletContext);
+    String szUrl = request.getParameter ("url");
+    System.out.println (szUrl);
+    URL url;
+    InputStream is = null;
+    ServletOutputStream sout = null;
+    try {
+        url = new URL (szUrl);
+        HttpURLConnection con = (HttpURLConnection) url.openConnection ();
+        Enumeration hNames = request.getHeaderNames ();
+        while (hNames.hasMoreElements ()) {
+            String txt = hNames.nextElement ().toString ();
+            con.setRequestProperty (txt, request.getHeader (txt));
+        }
+        con.setRequestProperty ("host", url.getHost ());
+        con.setRequestProperty ("refer", szUrl);
+        con.setRequestMethod (method);
+        con.setDoOutput (true);
+        con.setDoInput (true);
+        InputStreamReader inBody = new InputStreamReader (request.getInputStream ());
+        char bufCh [] = new char [1024];
+        int r;
+        OutputStreamWriter outReq = new OutputStreamWriter (con.getOutputStream ());
+        while ((r = inBody.read (bufCh)) != - 1) {
+            System.out.println (bufCh);
+            outReq.write (bufCh, 0, r);
+        }
+        outReq.flush ();
+        outReq.close ();
+        inBody.close ();
+        System.out.println (con.getResponseCode ());
+        System.out.println (con.getResponseMessage ());
+        if (con.getResponseCode () == con.HTTP_OK) {
+            response.setContentType (con.getContentType ());
+            response.addHeader ("Content-Encoding", con.getContentEncoding ());
+            sout = response.getOutputStream ();
+            is = con.getInputStream ();
+            byte buff [] = new byte [1024];
+            while ((r = is.read (buff)) != - 1) {
+                sout.write (buff, 0, r);
+                System.out.print (buff);
+            }
+            sout.flush ();
+            is.close ();
+            sout.close ();
+        }
+        else {
+            response.sendError (con.getResponseCode (), con.getResponseMessage ());
+        }
+    } catch (MalformedURLException e) {
+        e.printStackTrace ();
+    } catch (IOException e) {
+        e.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/9450274.java" startline="2" endline="13">
+public void seeURLConnection () throws Exception {
+    URL url = new URL ("http://wantmeet.iptime.org");
+    URLConnection uc = url.openConnection ();
+    BufferedReader br = new BufferedReader (new InputStreamReader (uc.getInputStream ()));
+    String s = null;
+    StringBuffer sb = new StringBuffer ();
+    while ((s = br.readLine ()) != null) {
+        sb.append (s);
+    }
+    br.close ();
+    log.debug ("sb=[" + sb.toString () + "]");
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/2/16931472.java" startline="2" endline="21">
+public void handler (Map < String, String > result, TargetPage target) {
+    try {
+        URL url = new URL (target.getUrl ());
+        BufferedReader reader = new BufferedReader (new InputStreamReader (url.openStream ()));
+        String line = null;
+        while ((line = reader.readLine ()) != null) {
+            for (Map.Entry < String, String > entry : result.entrySet ()) {
+                if (line.indexOf (target.getInclude ()) != - 1) {
+                    int fromIndex = line.indexOf (target.getFromStr ());
+                    String r = line.substring (fromIndex + target.getFromStr ().length (), line.indexOf (target.getToStr (), fromIndex));
+                    entry.setValue (r);
+                    line = line.substring (line.indexOf (target.getToStr ()) + target.getToStr ().length ());
+                }
+            }
+        }
+        reader.close ();
+    } catch (MalformedURLException e) {
+    } catch (IOException e) {
+    }
+}
+</source>

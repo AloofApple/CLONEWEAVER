@@ -1,0 +1,17 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1008/18588671.java" startline="3" endline="12">
+public void x1 (float x2) {
+    try {
+        x3.x4 ().x5 ();
+        for (x6 x7 : x8) {
+            x7.x1 (x2);
+        }
+    } finally {
+        x3.x4 ().x9 ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1008/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

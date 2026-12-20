@@ -1,0 +1,18 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/829/10403842.java" startline="2" endline="12">
+private synchronized NewStateEvent getActiveCall (String channel) {
+    if (channel == null) {
+        return null;
+    }
+    for (NewStateEvent activeCall : activeCalls) {
+        if (Compare.equal (activeCall.getChannel (), channel)) {
+            return activeCall;
+        }
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/829/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

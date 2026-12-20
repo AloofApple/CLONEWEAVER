@@ -1,0 +1,3059 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/2525897.java" startline="2" endline="25">
+public static byte [] decode (String cryptPassword, byte [] encoded, byte [] salt) {
+    try {
+        MessageDigest digester = MessageDigest.getInstance (DIGEST);
+        SecureRandom random = SecureRandom.getInstance (RANDOM);
+        digester.reset ();
+        for (int i = 0; i < ITERATIONS; i ++) {
+            digester.update (salt);
+            digester.update (cryptPassword.getBytes ("UTF-8"));
+        }
+        byte [] hash = digester.digest ();
+        random.setSeed (hash);
+        int maxKeySize = Cipher.getMaxAllowedKeyLength (CIPHER);
+        KeyGenerator generator = KeyGenerator.getInstance (CIPHER);
+        generator.init (maxKeySize, random);
+        SecretKey key = generator.generateKey ();
+        Cipher cipher = Cipher.getInstance (CIPHER);
+        cipher.init (Cipher.DECRYPT_MODE, key);
+        byte [] decoded = cipher.doFinal (encoded);
+        return decoded;
+    } catch (Exception e) {
+        StorePlugin.getDefault ().log (e);
+    }
+    return new byte [0];
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/16063533.java" startline="2" endline="8">
+public static byte [] encrypt (String x) throws Exception {
+    java.security.MessageDigest d = null;
+    d = java.security.MessageDigest.getInstance ("SHA-1");
+    d.reset ();
+    d.update (x.getBytes ());
+    return d.digest ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/3683344.java" startline="2" endline="38">
+private static String genRandomGUID (boolean secure) {
+    String valueBeforeMD5 = "";
+    String valueAfterMD5 = "";
+    MessageDigest md5 = null;
+    StringBuffer sbValueBeforeMD5 = new StringBuffer ();
+    try {
+        md5 = MessageDigest.getInstance ("MD5");
+    } catch (NoSuchAlgorithmException e) {
+        System.out.println ("Error: " + e);
+        return valueBeforeMD5;
+    }
+    long time = System.currentTimeMillis ();
+    long rand = 0;
+    if (secure) {
+        rand = mySecureRand.nextLong ();
+    }
+    else {
+        rand = myRand.nextLong ();
+    }
+    sbValueBeforeMD5.append (s_id);
+    sbValueBeforeMD5.append (":");
+    sbValueBeforeMD5.append (Long.toString (time));
+    sbValueBeforeMD5.append (":");
+    sbValueBeforeMD5.append (Long.toString (rand));
+    valueBeforeMD5 = sbValueBeforeMD5.toString ();
+    md5.update (valueBeforeMD5.getBytes ());
+    byte [] array = md5.digest ();
+    String strTemp = "";
+    for (int i = 0; i < array.length; i ++) {
+        strTemp = (Integer.toHexString (array [i] & 0XFF));
+        if (strTemp.length () == 1) {
+            valueAfterMD5 = valueAfterMD5 + "0" + strTemp;
+        }
+        else {
+            valueAfterMD5 = valueAfterMD5 + strTemp;
+        }
+    }
+    return valueAfterMD5.toUpperCase ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/8024375.java" startline="2" endline="36">
+private void getRandomGUID (boolean secure) {
+    MessageDigest md5 = null;
+    StringBuffer sbValueBeforeMD5 = new StringBuffer ();
+    try {
+        md5 = MessageDigest.getInstance ("MD5");
+    } catch (NoSuchAlgorithmException e) {
+        System.out.println ("Error: " + e);
+    }
+    try {
+        long time = System.currentTimeMillis ();
+        long rand = 0;
+        if (secure) {
+            rand = mySecureRand.nextLong ();
+        }
+        else {
+            rand = myRand.nextLong ();
+        }
+        sbValueBeforeMD5.append (s_id);
+        sbValueBeforeMD5.append (":");
+        sbValueBeforeMD5.append (Long.toString (time));
+        sbValueBeforeMD5.append (":");
+        sbValueBeforeMD5.append (Long.toString (rand));
+        valueBeforeMD5 = sbValueBeforeMD5.toString ();
+        md5.update (valueBeforeMD5.getBytes ());
+        byte [] array = md5.digest ();
+        StringBuffer sb = new StringBuffer ();
+        for (int j = 0; j < array.length; ++ j) {
+            int b = array [j] & 0xFF;
+            if (b < 0x10) sb.append ('0');
+            sb.append (Integer.toHexString (b));
+        }
+        valueAfterMD5 = sb.toString ();
+    } catch (Exception e) {
+        System.out.println ("Error:" + e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/4068555.java" startline="2" endline="6">
+public String shortURL (String url) throws NoSuchAlgorithmException, IOException {
+    MessageDigest digest = java.security.MessageDigest.getInstance ("MD5");
+    digest.update (url.getBytes ());
+    return new String (digest.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/4852691.java" startline="2" endline="13">
+public static final synchronized String hash (String data) {
+    if (digest == null) {
+        try {
+            digest = MessageDigest.getInstance ("MD5");
+        } catch (NoSuchAlgorithmException nsae) {
+            System.err.println ("Failed to load the MD5 MessageDigest. " + "Jive will be unable to function normally.");
+            nsae.printStackTrace ();
+        }
+    }
+    digest.update (data.getBytes ());
+    return toHex (digest.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/14691829.java" startline="2" endline="15">
+public static String getMD5Hash (String in) {
+    StringBuffer result = new StringBuffer (32);
+    try {
+        MessageDigest md5 = MessageDigest.getInstance ("MD5");
+        md5.update (in.getBytes ());
+        Formatter f = new Formatter (result);
+        for (byte b : md5.digest ()) {
+            f.format ("%02x", b);
+        }
+    } catch (NoSuchAlgorithmException ex) {
+        ex.printStackTrace ();
+    }
+    return result.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/13946197.java" startline="2" endline="20">
+public String transformByMD5 (String password) throws XSServiceException {
+    MessageDigest md5;
+    byte [] output;
+    StringBuffer bufferPass;
+    try {
+        md5 = MessageDigest.getInstance ("MD5");
+    } catch (NoSuchAlgorithmException e) {
+        logger.warn ("DataAccessException thrown while getting MD5 algorithm:" + e.getMessage (), e);
+        throw new XSServiceException ("Database error while saving user");
+    }
+    md5.reset ();
+    md5.update (password.getBytes ());
+    output = md5.digest ();
+    bufferPass = new StringBuffer ();
+    for (byte b : output) {
+        bufferPass.append (Integer.toHexString (0xff & b).length () == 1 ? "0" + Integer.toHexString (0xff & b) : Integer.toHexString (0xff & b));
+    }
+    return bufferPass.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/3756429.java" startline="2" endline="14">
+private static String scramble (String text) {
+    try {
+        MessageDigest md = MessageDigest.getInstance ("SHA-1");
+        md.update (text.getBytes ("UTF-8"));
+        StringBuffer sb = new StringBuffer ();
+        for (byte b : md.digest ()) sb.append (Integer.toString (b & 0xFF, 16));
+        return sb.toString ();
+    } catch (UnsupportedEncodingException e) {
+        return null;
+    } catch (NoSuchAlgorithmException e) {
+        return null;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/9099457.java" startline="2" endline="13">
+public static String hash (String value) {
+    try {
+        MessageDigest md = MessageDigest.getInstance ("MD5");
+        byte [] md5hash = new byte [32];
+        md.update (value.getBytes ("iso-8859-1"), 0, value.length ());
+        md5hash = md.digest ();
+        return Hex.encodeHexString (md5hash);
+    } catch (Exception e) {
+        e.printStackTrace ();
+        return null;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/6756635.java" startline="2" endline="9">
+public static String MD5 (String text) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    MessageDigest md;
+    md = MessageDigest.getInstance ("MD5");
+    byte [] md5hash = new byte [32];
+    md.update (text.getBytes ("iso-8859-1"), 0, text.length ());
+    md5hash = md.digest ();
+    return convertToHex (md5hash);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/11865906.java" startline="3" endline="24">
+public void testIdentification () {
+    try {
+        String username = "muchu";
+        String password = "123";
+        MessageDigest md5 = MessageDigest.getInstance ("MD5");
+        md5.update (password.getBytes ());
+        LogService logServiceMock = EasyMock.createMock (LogService.class);
+        DbService dbServiceMock = EasyMock.createMock (DbService.class);
+        userServ.setDbServ (dbServiceMock);
+        userServ.setLogger (logServiceMock);
+        logServiceMock.info (DbUserServiceImpl.class, ">>>identification " + username + "<<<");
+        IFeelerUser user = new FeelerUserImpl ();
+        user.setUsername (username);
+        user.setPassword (new String (md5.digest ()));
+        EasyMock.expect (dbServiceMock.queryFeelerUser (username)).andReturn (user);
+        EasyMock.replay (logServiceMock, dbServiceMock);
+        Assert.assertTrue (userServ.identification (username, password));
+        EasyMock.verify (logServiceMock, dbServiceMock);
+    } catch (NoSuchAlgorithmException e) {
+        e.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/11233303.java" startline="2" endline="6">
+public static String getStringDigest (String inputString) throws UnsupportedEncodingException, NoSuchAlgorithmException {
+    MessageDigest md = MessageDigest.getInstance ("MD5");
+    md.update (inputString.getBytes (), 0, inputString.length ());
+    return new BigInteger (1, md.digest ()).toString (16);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/6190356.java" startline="2" endline="21">
+public static String hashPasswordForOldMD5 (String password) {
+    try {
+        MessageDigest md = MessageDigest.getInstance ("MD5");
+        md.update (password.getBytes ("UTF-8"));
+        byte messageDigest [] = md.digest ();
+        StringBuffer hexString = new StringBuffer ();
+        for (int i = 0; i < messageDigest.length; i ++) {
+            String hex = Integer.toHexString (0xFF & messageDigest [i]);
+            if (hex.length () == 1) {
+                hexString.append ('0');
+            }
+            hexString.append (hex);
+        }
+        return hexString.toString ();
+    } catch (NoSuchAlgorithmException nsae) {
+        throw new IllegalStateException (nsae.getMessage ());
+    } catch (UnsupportedEncodingException uee) {
+        throw new IllegalStateException (uee.getMessage ());
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/3514286.java" startline="2" endline="12">
+public static String getHashedPassword (String password) {
+    try {
+        MessageDigest digest = MessageDigest.getInstance ("MD5");
+        digest.update (password.getBytes ());
+        BigInteger hashedInt = new BigInteger (1, digest.digest ());
+        return String.format ("%1$032X", hashedInt);
+    } catch (NoSuchAlgorithmException nsae) {
+        System.err.println (nsae.getMessage ());
+    }
+    return "";
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/13565787.java" startline="2" endline="18">
+public static String encryptPassword (String plainPassword) {
+    StringBuffer sb = new StringBuffer ();
+    try {
+        MessageDigest messageDigest = MessageDigest.getInstance ("MD5");
+        messageDigest.update (plainPassword.getBytes ());
+        byte [] digestBytes = messageDigest.digest ();
+        String hex = null;
+        for (int i = 0; i < digestBytes.length; i ++) {
+            hex = Integer.toHexString (0xFF & digestBytes [i]);
+            if (hex.length () < 2) sb.append ("0");
+            sb.append (hex);
+        }
+    } catch (Exception ex) {
+        System.out.println (ex.getMessage ());
+    }
+    return new String (sb);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/20929570.java" startline="2" endline="20">
+public static String toMd5 (String str) {
+    MessageDigest messageDigest = null;
+    try {
+        messageDigest = MessageDigest.getInstance ("MD5");
+        messageDigest.reset ();
+        messageDigest.update (str.getBytes ("UTF-8"));
+    } catch (NoSuchAlgorithmException e) {
+        System.out.println ("NoSuchAlgorithmException caught!");
+        System.exit (- 1);
+    } catch (UnsupportedEncodingException e) {
+        e.printStackTrace ();
+    }
+    byte [] byteArray = messageDigest.digest ();
+    StringBuffer md5StrBuff = new StringBuffer ();
+    for (int i = 0; i < byteArray.length; i ++) {
+        if (Integer.toHexString (0xFF & byteArray [i]).length () == 1) md5StrBuff.append ("0").append (Integer.toHexString (0xFF & byteArray [i]));
+        else md5StrBuff.append (Integer.toHexString (0xFF & byteArray [i]));
+    }
+    return md5StrBuff.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/13981689.java" startline="2" endline="10">
+public static String md5Hash (String src) {
+    try {
+        MessageDigest md = MessageDigest.getInstance ("MD5");
+        md.update (src.getBytes ());
+        return bytesArrayToHexString (md.digest ());
+    } catch (Exception e) {
+        return null;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/9826240.java" startline="2" endline="30">
+private boolean checkHashBack (Facade facade, HttpServletRequest req) {
+    String txtTransactionID = req.getParameter ("txtTransactionID");
+    String txtOrderTotal = req.getParameter ("txtOrderTotal");
+    String txtShopId = facade.getSystemParameter (GlobalParameter.yellowPayMDMasterShopID);
+    String txtArtCurrency = facade.getSystemParameter (GlobalParameter.yellowPayMDCurrency);
+    String txtHashBack = req.getParameter ("txtHashBack");
+    String hashSeed = facade.getSystemParameter (GlobalParameter.yellowPayMDHashSeed);
+    String securityValue = txtShopId + txtArtCurrency + txtOrderTotal + hashSeed + txtTransactionID;
+    MessageDigest digest;
+    try {
+        digest = java.security.MessageDigest.getInstance ("MD5");
+        digest.update (securityValue.getBytes ());
+        byte [] array = digest.digest ();
+        StringBuffer sb = new StringBuffer ();
+        for (int j = 0; j < array.length; ++ j) {
+            int b = array [j] & 0xFF;
+            if (b < 0x10) sb.append ('0');
+            sb.append (Integer.toHexString (b));
+        }
+        String hash = sb.toString ();
+        System.out.println ("com.eshop.http.servlets.PaymentController.checkHashBack: " + hash + " " + txtHashBack);
+        if (txtHashBack.equals (hash)) {
+            return true;
+        }
+    } catch (NoSuchAlgorithmException e) {
+        e.printStackTrace ();
+    }
+    return false;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/7044685.java" startline="2" endline="11">
+static String encrypt (String plaintext) {
+    MessageDigest d = null;
+    try {
+        d = MessageDigest.getInstance ("SHA-1");
+        d.update (plaintext.getBytes ("UTF-8"));
+    } catch (Exception e) {
+        e.printStackTrace ();
+    }
+    return new String (Base64.encodeBase64 (d.digest ()));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/16549995.java" startline="2" endline="21">
+public static String mysqlPasswordHash (String string) {
+    try {
+        MessageDigest digest = MessageDigest.getInstance (HashAlgorithms.SHA1);
+        try {
+            digest.update (string.getBytes ("UTF-8"));
+        } catch (UnsupportedEncodingException e) {
+            throw new RuntimeException (e);
+        }
+        byte [] encodedPassword = digest.digest ();
+        digest.update (encodedPassword);
+        encodedPassword = digest.digest ();
+        String hash = new BigInteger (1, encodedPassword).toString (16).toUpperCase ();
+        while (hash.length () < 40) {
+            hash = "0" + hash;
+        }
+        return "*" + hash;
+    } catch (NoSuchAlgorithmException e) {
+        throw new RuntimeException (e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/2936678.java" startline="2" endline="22">
+public static String getUniqueKey () {
+    String digest = "";
+    try {
+        final MessageDigest md = MessageDigest.getInstance ("MD5");
+        final String timeVal = "" + (System.currentTimeMillis () + 1);
+        String localHost = "";
+        try {
+            localHost = InetAddress.getLocalHost ().toString ();
+        } catch (UnknownHostException e) {
+            println ("Warn: getUniqueKey(), Error trying to get localhost" + e.getMessage ());
+        }
+        final String randVal = "" + new Random ().nextInt ();
+        final String val = timeVal + localHost + randVal;
+        md.reset ();
+        md.update (val.getBytes ());
+        digest = toHexString (md.digest ());
+    } catch (NoSuchAlgorithmException e) {
+        println ("Warn: getUniqueKey() " + e);
+    }
+    return digest;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/2685219.java" startline="2" endline="6">
+byte [] hashPassword (String s) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    MessageDigest md = MessageDigest.getInstance ("SHA-1");
+    md.update (s.getBytes ("UTF-16LE"));
+    return md.digest ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/7948308.java" startline="2" endline="36">
+private void getRandomGUID (boolean secure) {
+    MessageDigest md5 = null;
+    StringBuffer sbValueBeforeMD5 = new StringBuffer ();
+    try {
+        md5 = MessageDigest.getInstance ("MD5");
+    } catch (NoSuchAlgorithmException e) {
+        logger.error ("At RandomGUID !!!", e);
+    }
+    try {
+        long time = System.currentTimeMillis ();
+        long rand = 0;
+        if (secure) {
+            rand = mySecureRand.nextLong ();
+        }
+        else {
+            rand = myRand.nextLong ();
+        }
+        sbValueBeforeMD5.append (s_id);
+        sbValueBeforeMD5.append (":");
+        sbValueBeforeMD5.append (Long.toString (time));
+        sbValueBeforeMD5.append (":");
+        sbValueBeforeMD5.append (Long.toString (rand));
+        valueBeforeMD5 = sbValueBeforeMD5.toString ();
+        md5.update (valueBeforeMD5.getBytes ());
+        byte [] array = md5.digest ();
+        StringBuffer sb = new StringBuffer ();
+        for (int j = 0; j < array.length; ++ j) {
+            int b = array [j] & 0xFF;
+            if (b < 0x10) sb.append ('0');
+            sb.append (Integer.toHexString (b));
+        }
+        valueAfterMD5 = sb.toString ();
+    } catch (Exception e) {
+        logger.error ("At RandomGUID !!!", e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/491838.java" startline="2" endline="6">
+public static byte [] generateHash (String ValueToHash, String Algo) throws NoSuchAlgorithmException {
+    MessageDigest Hash = MessageDigest.getInstance (Algo);
+    Hash.update (ValueToHash.getBytes ());
+    return Hash.digest ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/4501356.java" startline="2" endline="9">
+static String calculateProfileDiffDigest (String profileDiff, boolean normaliseWhitespace) throws Exception {
+    if (normaliseWhitespace) {
+        profileDiff = removeWhitespaces (profileDiff);
+    }
+    MessageDigest md = MessageDigest.getInstance ("MD5");
+    md.update (profileDiff.getBytes ());
+    return new BASE64Encoder ().encode (md.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/16226644.java" startline="2" endline="234">
+public void upload () {
+    try {
+        HttpClient client = establishConnection ();
+        if (client == null) {
+            return;
+        }
+        Vector < File > successFiles = new Vector < File > (10);
+        String startDB = "";
+        String endDB = "";
+        setLog ("�A�b�v���[�h�J�n");
+        for (int i = 0; i < logFiles_.length; i ++) {
+            if (! isRunning_) {
+                releaseConnection (client);
+                break;
+            }
+            if (logFiles_ [i].exists ()) {
+                FileInputStream fis = new FileInputStream (logFiles_ [i]);
+                InputStreamReader isr = new InputStreamReader (fis);
+                BufferedReader br = new BufferedReader (isr);
+                String comment = "";
+                String line = null;
+                if ((line = br.readLine ()) != null) {
+                    if (line.startsWith ("#LockyStumbler Log")) {
+                        if ((line = br.readLine ()) != null) {
+                            if (line.startsWith ("#")) {
+                                comment = line.substring (1);
+                                while (comment.endsWith (" ")) {
+                                    comment = comment.substring (0, comment.length () - 1);
+                                }
+                            }
+                        }
+                    }
+                }
+                fis.close ();
+                isr.close ();
+                br.close ();
+                PostMethod uploadMethod = new PostMethod ("/member/result.html");
+                uploadMethod.getParams ().setBooleanParameter (HttpMethodParams.USE_EXPECT_CONTINUE, true);
+                Part [] parts = {new StringPart ("from", "logbrowser"), new StringPart ("comment", comment), new FilePart ("fileName", logFiles_ [i], "text/plain", null)};
+                uploadMethod.setRequestEntity (new MultipartRequestEntity (parts, uploadMethod.getParams ()));
+                client.getHttpConnectionManager ().getParams ().setConnectionTimeout (5000);
+                int statusCode = client.executeMethod (uploadMethod);
+                if (statusCode == HttpStatus.SC_OK) {
+                    String response = uploadMethod.getResponseBodyAsString ();
+                    String start = response.substring (0, response.indexOf ("\t"));
+                    String end = response.substring (response.indexOf ("\t") + 1);
+                    if (startDB.equals ("")) {
+                        startDB = start;
+                    }
+                    if (endDB.equals ("")) {
+                        endDB = end;
+                    }
+                    if (Integer.parseInt (endDB) < Integer.parseInt (end)) {
+                        endDB = end;
+                    }
+                    successFiles.add (logFiles_ [i]);
+                    if (isRunning_) {
+                        setLog (logFiles_ [i].getName () + "\t[ SUCCESS ]");
+                    }
+                }
+                uploadMethod.releaseConnection ();
+                setProgress (i + 1);
+            }
+        }
+        if (isRunning_) {
+            setLog ("�A�b�v���[�h�I��");
+        }
+        String view = readParameter (UPLOAD_RESULT);
+        if (! isRunning_) {
+        }
+        else if (view.equals ("MAP")) {
+            MessageDigest md5 = MessageDigest.getInstance ("MD5");
+            md5.update (accountName_.getBytes ());
+            byte [] digest = md5.digest ();
+            String userNameDigest = "";
+            for (int i = 0; i < digest.length; i ++) {
+                int d = digest [i];
+                if (d < 0) {
+                    d += 256;
+                }
+                if (d < 16) {
+                    userNameDigest += "0";
+                }
+                userNameDigest += Integer.toString (d, 16);
+            }
+            if (startDB.equals ("")) {
+                startDB = "0";
+            }
+            if (endDB.equals ("")) {
+                endDB = "0";
+            }
+            if (startDB.equals ("0") && endDB.equals ("0")) {
+                setLog ("�V�K�������F 0");
+            }
+            else {
+                ProcessBuilder process = new ProcessBuilder (readParameter (WEB_BROWSER), "http://" + readParameter (WEB_HOST) + "/service/logviewer.html?user=" + userNameDigest + "&start=" + startDB + "&end=" + endDB);
+                process.start ();
+            }
+        }
+        else if (view.equals ("TEXT")) {
+            if (startDB.equals ("") || endDB.equals ("")) {
+                setLog ("��M��񂪌����Ă��邽�ߕ��ł����");
+            }
+            else {
+                int newCount = Integer.parseInt (endDB) - Integer.parseInt (startDB);
+                setLog ("�V�K�������F " + String.valueOf (newCount));
+            }
+        }
+        for (int i = 0; i < successFiles.size (); i ++) {
+            try {
+                RandomAccessFile file = new RandomAccessFile (successFiles.get (i), "rw");
+                String line;
+                String seekString = "";
+                while ((line = file.readLine ()) != null) {
+                    if (line.startsWith ("#LockyStumbler Log")) {
+                        int version = Integer.parseInt (line.substring ("#LockyStumbler Log Version ".length ()));
+                        if (version < 2) {
+                            return;
+                        }
+                        file.readLine ();
+                        long pos = file.getFilePointer ();
+                        line = file.readLine ();
+                        String [] token = line.substring (1).split ("[|]");
+                        for (int j = 0; j < token.length; j ++) {
+                            if (token [j].startsWith ("UPLOAD=")) {
+                                file.seek (pos + "|UPLOAD=".length ());
+                                file.write ("T".getBytes ());
+                            }
+                            else {
+                                pos += ("|" + token [j]).length ();
+                            }
+                        }
+                    }
+                }
+                file.close ();
+            } catch (FileNotFoundException exception) {
+                exception.printStackTrace ();
+            } catch (IOException exception) {
+                exception.printStackTrace ();
+            }
+        }
+        if (! isRunning_) {
+            isRunning_ = true;
+            return;
+        }
+        isRunning_ = false;
+        enableClose ();
+        releaseConnection (client);
+    } catch (IOException exception) {
+        exception.printStackTrace ();
+    } catch (NoSuchAlgorithmException exception) {
+        exception.printStackTrace ();
+        setLog ("JRE�̃o�[�W�������Â����ߕ��ł���ł���");
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/16232202.java" startline="2" endline="44">
+protected void doPost (HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    if (request.getParameter ("edit") != null) {
+        try {
+            User cu = (User) request.getSession ().getAttribute ("currentuser");
+            UserDetails ud = cu.getUserDetails ();
+            String returnTo = "editprofile.jsp";
+            if (! request.getParameter ("password").equals ("")) {
+                String password = request.getParameter ("password");
+                MessageDigest md = MessageDigest.getInstance ("MD5");
+                md.update (new String (password).getBytes ());
+                byte [] hash = md.digest ();
+                String pass = new BigInteger (1, hash).toString (16);
+                cu.setClientPassword (pass);
+            }
+            ud.setFirstName (request.getParameter ("fname"));
+            ud.setLastName (request.getParameter ("lname"));
+            ud.setEmailAddress (request.getParameter ("email"));
+            ud.setAddress (request.getParameter ("address"));
+            ud.setZipcode (request.getParameter ("zipcode"));
+            ud.setTown (request.getParameter ("town"));
+            ud.setCountry (request.getParameter ("country"));
+            ud.setTrackingColor (request.getParameter ("input1"));
+            String vis = request.getParameter ("visibility");
+            if (vis.equals ("self")) {
+                cu.setVisibility (0);
+            }
+            else if (vis.equals ("friends")) {
+                cu.setVisibility (1);
+            }
+            else if (vis.equals ("all")) {
+                cu.setVisibility (2);
+            }
+            else {
+                response.sendRedirect ("error.jsp?id=8");
+            }
+            em.getTransaction ().begin ();
+            em.persist (cu);
+            em.getTransaction ().commit ();
+            response.sendRedirect (returnTo);
+        } catch (Throwable e) {
+            e.printStackTrace ();
+            response.sendRedirect ("error.jsp?id=5");
+        }
+        return;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/21999120.java" startline="2" endline="8">
+public String encrypt (String password) throws Exception {
+    MessageDigest md5 = MessageDigest.getInstance ("MD5");
+    md5.update (password.getBytes ());
+    BigInteger hash = new BigInteger (1, md5.digest ());
+    String hashword = hash.toString (16);
+    return hashword;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/6517139.java" startline="2" endline="12">
+private String getPrefsKey (String key) {
+    try {
+        if (MD5 == null) MD5 = MessageDigest.getInstance ("MD5");
+        MD5.reset ();
+        MD5.update (key.getBytes ("UTF-8"));
+        byte [] resultBytes = MD5.digest ();
+        return toHexString (resultBytes);
+    } catch (Exception nsae) {
+        return key;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/6778220.java" startline="2" endline="6">
+private byte [] generateHash (String s) throws NoSuchAlgorithmException {
+    MessageDigest md = MessageDigest.getInstance ("MD5");
+    md.update (s.getBytes ());
+    return md.digest ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/1863400.java" startline="2" endline="26">
+public static String makeMD5 (String text, int maxLength) {
+    MessageDigest md;
+    try {
+        md = MessageDigest.getInstance ("MD5");
+    } catch (NoSuchAlgorithmException e) {
+        throw new RuntimeException ("Stupid java sucks for MD5", e);
+    }
+    md.update (text.getBytes ());
+    StringBuilder sb = new StringBuilder ();
+    byte [] b_arr = md.digest ();
+    for (int i = 0; i < b_arr.length; i ++) {
+        byte b = b_arr [i];
+        b>>>= 4;
+        b &= 0x0f;
+        sb.append (Integer.toHexString (b));
+        b = b_arr [i];
+        b &= 0x0F;
+        sb.append (Integer.toHexString (b));
+    }
+    String md5 = sb.toString ();
+    if (maxLength > 0 && md5.length () > maxLength) {
+        md5 = md5.substring (0, maxLength);
+    }
+    return md5;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/16466743.java" startline="2" endline="18">
+public String getmd5 (String password) {
+    String pwHash = "";
+    MessageDigest md = null;
+    try {
+        md = MessageDigest.getInstance ("MD5");
+        md.reset ();
+        md.update (password.getBytes ());
+        byte [] b = md.digest ();
+        for (int i = 0; i < b.length; i ++) {
+            pwHash += Integer.toString ((b [i] & 0xFF) + 0x100, 16).substring (1);
+        }
+    } catch (NoSuchAlgorithmException ex) {
+        Logger.fatal ("MD5 Hash Algorithm not found", ex);
+    }
+    Logger.info ("PWHash erzeugt und wird übergeben");
+    return pwHash;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/21152728.java" startline="2" endline="53">
+private boolean authenticate (Module module) throws Exception {
+    SecureRandom rand = SecureRandom.getInstance ("SHA1PRNG");
+    rand.setSeed (System.currentTimeMillis ());
+    byte [] challenge = new byte [16];
+    rand.nextBytes (challenge);
+    String b64 = Util.base64 (challenge);
+    Util.writeASCII (out, RSYNCD_AUTHREQD + b64 + "\n");
+    String reply = Util.readLine (in);
+    if (reply.indexOf (" ") < 0) {
+        Util.writeASCII (out, AT_ERROR + ": bad response\n");
+        if (remoteVersion < 25) Util.writeASCII (out, RSYNCD_EXIT + "\n");
+        socket.close ();
+        throw new IOException ("bad response");
+    }
+    String user = reply.substring (0, reply.indexOf (" "));
+    String response = reply.substring (reply.indexOf (" ") + 1);
+    if (! module.users.contains (user)) {
+        Util.writeASCII (out, AT_ERROR + ": user " + user + " not allowed\n");
+        if (remoteVersion < 25) Util.writeASCII (out, RSYNCD_EXIT + "\n");
+        socket.close ();
+        throw new IOException ("user " + user + " not allowed");
+    }
+    LineNumberReader secrets = new LineNumberReader (new FileReader (module.secretsFile));
+    MessageDigest md4 = MessageDigest.getInstance ("BrokenMD4");
+    String line;
+    while ((line = secrets.readLine ()) != null) {
+        if (line.startsWith (user + ":")) {
+            String passwd = line.substring (line.lastIndexOf (":") + 1);
+            md4.update (new byte [4]);
+            md4.update (passwd.getBytes ("US-ASCII"));
+            md4.update (b64.getBytes ("US-ASCII"));
+            String hash = Util.base64 (md4.digest ());
+            if (hash.equals (response)) {
+                secrets.close ();
+                return true;
+            }
+            else {
+                Util.writeASCII (out, AT_ERROR + ": auth failed on module " + module.name + "\n");
+                if (remoteVersion < 25) Util.writeASCII (out, RSYNCD_EXIT + "\n");
+                socket.close ();
+                secrets.close ();
+                logger.error ("auth failed on module " + module.name);
+                return false;
+            }
+        }
+    }
+    Util.writeASCII (out, AT_ERROR + ": auth failed on module " + module.name + "\n");
+    if (remoteVersion < 25) Util.writeASCII (out, RSYNCD_EXIT + "\n");
+    socket.close ();
+    secrets.close ();
+    logger.error ("auth failed on module " + module.name);
+    return false;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/8801417.java" startline="2" endline="6">
+public static String digest (String in, String algorithm) throws NoSuchAlgorithmException {
+    MessageDigest digest = MessageDigest.getInstance (algorithm);
+    digest.update (in.getBytes ());
+    return bufferToHex (digest.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/20991673.java" startline="2" endline="14">
+public NodeId generateTopicId (String topicName) {
+    MessageDigest md = null;
+    try {
+        md = MessageDigest.getInstance ("SHA");
+    } catch (NoSuchAlgorithmException e) {
+        System.err.println ("No SHA support!");
+    }
+    if (m_ready) System.out.println ("Scribe is ready at" + getNodeId () + " , topic is " + topicName);
+    md.update (topicName.getBytes ());
+    byte [] digest = md.digest ();
+    NodeId newId = new NodeId (digest);
+    return newId;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/4056444.java" startline="2" endline="12">
+public final String hashPassword (String password) {
+    try {
+        MessageDigest md = MessageDigest.getInstance ("SHA");
+        md.update (password.getBytes ());
+        byte [] hash = md.digest ();
+        return "{SHA}" + byteToString (hash, 60);
+    } catch (NoSuchAlgorithmException nsae) {
+        log.error ("Error getting password hash - " + nsae.getMessage ());
+        return null;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/20717531.java" startline="2" endline="24">
+public static String encrypt (String plainText) {
+    if (TextUtils.isEmpty (plainText)) {
+        plainText = "";
+    }
+    StringBuilder text = new StringBuilder ();
+    for (int i = plainText.length () - 1; i >= 0; i --) {
+        text.append (plainText.charAt (i));
+    }
+    plainText = text.toString ();
+    MessageDigest mDigest;
+    try {
+        mDigest = MessageDigest.getInstance ("SHA-256");
+    } catch (NoSuchAlgorithmException e) {
+        return plainText;
+    }
+    mDigest.update (plainText.getBytes ());
+    byte d [] = mDigest.digest ();
+    StringBuffer hash = new StringBuffer ();
+    for (int i = 0; i < d.length; i ++) {
+        hash.append (Integer.toHexString (0xFF & d [i]));
+    }
+    return hash.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/22338097.java" startline="2" endline="12">
+private final String createMD5 (String pwd) throws Exception {
+    MessageDigest md = (MessageDigest) MessageDigest.getInstance ("MD5").clone ();
+    md.update (pwd.getBytes ("UTF-8"));
+    byte [] pd = md.digest ();
+    StringBuffer app = new StringBuffer ();
+    for (int i = 0; i < pd.length; i ++) {
+        String s2 = Integer.toHexString (pd [i] & 0xFF);
+        app.append ((s2.length () == 1) ? "0" + s2 : s2);
+    }
+    return app.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/20208819.java" startline="2" endline="21">
+private static final String hash (String input, String algorithm) {
+    try {
+        MessageDigest dig = MessageDigest.getInstance (algorithm);
+        dig.update (input.getBytes ());
+        StringBuffer result = new StringBuffer ();
+        byte [] digest = dig.digest ();
+        String [] hex = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "a", "b", "c", "d", "e", "f"};
+        for (int i = 0; i < digest.length; i ++) {
+            int u = digest [i];
+            u &= 0x000000FF;
+            int highCount = u / 16;
+            int lowCount = u - (highCount * 16);
+            result.append (hex [highCount]);
+            result.append (hex [lowCount]);
+        }
+        return result.toString ();
+    } catch (NoSuchAlgorithmException e) {
+        return null;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/14053882.java" startline="2" endline="17">
+public synchronized String encrypt (String plaintext) throws Exception {
+    MessageDigest md = null;
+    try {
+        md = MessageDigest.getInstance ("SHA");
+    } catch (NoSuchAlgorithmException e) {
+        throw new Exception (e.getMessage ());
+    }
+    try {
+        md.update (plaintext.getBytes ("UTF-8"));
+    } catch (UnsupportedEncodingException e) {
+        throw new Exception (e.getMessage ());
+    }
+    byte raw [] = md.digest ();
+    String hash = (new BASE64Encoder ()).encode (raw);
+    return hash;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/17111859.java" startline="2" endline="20">
+private String getHash (String string) {
+    Monitor hashTime = JamonMonitorLogger.getTimeMonitor (Cache.class, "HashTime").start ();
+    MessageDigest md5 = null;
+    try {
+        md5 = MessageDigest.getInstance ("MD5");
+    } catch (NoSuchAlgorithmException e) {
+        e.printStackTrace ();
+    }
+    md5.reset ();
+    md5.update (string.getBytes ());
+    byte [] result = md5.digest ();
+    StringBuffer hexString = new StringBuffer ();
+    for (int i = 0; i < result.length; i ++) {
+        hexString.append (Integer.toHexString (0xFF & result [i]));
+    }
+    String str = hexString.toString ();
+    hashTime.stop ();
+    return str;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/7981642.java" startline="3" endline="24">
+public void update (String mail, String email, String pwd, String firstname, String lastname) throws NamingException, NoSuchAlgorithmException, UnsupportedEncodingException {
+    jndiManagerConnection connection = new jndiManagerConnection ();
+    Attributes attrs = new BasicAttributes ();
+    attrs.put ("sn", lastname);
+    attrs.put ("givenName", firstname);
+    attrs.put ("cn", firstname + " " + lastname);
+    if (! pwd.isEmpty ()) {
+        MessageDigest sha = MessageDigest.getInstance ("md5");
+        sha.reset ();
+        sha.update (pwd.getBytes ("utf-8"));
+        byte [] digest = sha.digest ();
+        String hash = Base64.encodeBase64String (digest);
+        attrs.put ("userPassword", "{MD5}" + hash);
+    }
+    DirContext ctx = connection.getLDAPDirContext ();
+    ctx.modifyAttributes ("mail=" + mail + "," + dn, DirContext.REPLACE_ATTRIBUTE, attrs);
+    if (! mail.equals (email)) {
+        String newName = "mail=" + email + "," + dn;
+        String oldName = "mail=" + mail + "," + dn;
+        ctx.rename (oldName, newName);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/5878985.java" startline="2" endline="6">
+public static String md5 (String message) throws Exception {
+    final MessageDigest m = MessageDigest.getInstance ("MD5");
+    m.update (message.getBytes (), 0, message.length ());
+    return new BigInteger (1, m.digest ()).toString (16);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/937612.java" startline="2" endline="14">
+public String new2Password (String passwd) {
+    try {
+        MessageDigest md = MessageDigest.getInstance ("SHA-1");
+        String clearPassword = passwd;
+        md.update (clearPassword.getBytes ());
+        byte [] digestedPassword = md.digest ();
+        return new String (digestedPassword);
+    } catch (java.security.NoSuchAlgorithmException e) {
+        System.out.println ("MD5 doesn't exist");
+        System.out.println (e.toString ());
+        return null;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/4938100.java" startline="2" endline="9">
+public static String sha1 (String text) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    MessageDigest md;
+    md = MessageDigest.getInstance ("SHA-1");
+    byte [] sha1hash = new byte [40];
+    md.update (text.getBytes ("iso-8859-1"), 0, text.length ());
+    sha1hash = md.digest ();
+    return convertToHex (sha1hash);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/5551393.java" startline="2" endline="12">
+public static byte [] getMD5 (String source) {
+    byte [] tmp = null;
+    try {
+        java.security.MessageDigest md = java.security.MessageDigest.getInstance ("MD5");
+        md.update (source.getBytes ());
+        tmp = md.digest ();
+    } catch (Exception e) {
+        e.printStackTrace ();
+    }
+    return tmp;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/13720140.java" startline="2" endline="24">
+private void modifyProperty (String valueID, String value, Long userID) throws JspTagException {
+    Property property = new Property (new Long (valueID), userID);
+    String newValue = value;
+    System.out.println (property.getName ());
+    if (property.getName ().equals ("Password")) {
+        try {
+            MessageDigest crypt = MessageDigest.getInstance ("MD5");
+            crypt.update (value.getBytes ());
+            byte digest [] = crypt.digest ();
+            StringBuffer hexString = new StringBuffer ();
+            for (int i = 0; i < digest.length; i ++) {
+                hexString.append (hexDigit (digest [i]));
+            }
+            newValue = hexString.toString ();
+            crypt.reset ();
+        } catch (NoSuchAlgorithmException e) {
+            System.err.println ("jspShop: Could not get instance of MD5 algorithm. Please fix this!" + e.getMessage ());
+            e.printStackTrace ();
+            throw new JspTagException ("Error crypting password!: " + e.getMessage ());
+        }
+    }
+    property.setValue (newValue);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/5441579.java" startline="2" endline="28">
+public static String createPseudoUUID () {
+    try {
+        MessageDigest messageDigest = MessageDigest.getInstance ("MD5");
+        messageDigest.update (new UID ().toString ().getBytes ());
+        try {
+            String localHost = InetAddress.getLocalHost ().toString ();
+            messageDigest.update (localHost.getBytes ());
+        } catch (UnknownHostException e) {
+            throw new OXFException (e);
+        }
+        byte [] digestBytes = messageDigest.digest ();
+        StringBuffer sb = new StringBuffer ();
+        sb.append (toHexString (NumberUtils.readIntBigEndian (digestBytes, 0)));
+        sb.append ('-');
+        sb.append (toHexString (NumberUtils.readShortBigEndian (digestBytes, 4)));
+        sb.append ('-');
+        sb.append (toHexString (NumberUtils.readShortBigEndian (digestBytes, 6)));
+        sb.append ('-');
+        sb.append (toHexString (NumberUtils.readShortBigEndian (digestBytes, 8)));
+        sb.append ('-');
+        sb.append (toHexString (NumberUtils.readShortBigEndian (digestBytes, 10)));
+        sb.append (toHexString (NumberUtils.readIntBigEndian (digestBytes, 12)));
+        return sb.toString ();
+    } catch (NoSuchAlgorithmException e) {
+        throw new OXFException (e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/17190057.java" startline="2" endline="7">
+private static String encode (final String input) throws UnsupportedEncodingException, NoSuchAlgorithmException {
+    MessageDigest md = MessageDigest.getInstance ("MD5");
+    md.reset ();
+    md.update (input.getBytes ("UTF-8"));
+    return toHexString (md.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/20251960.java" startline="2" endline="6">
+public static String SHA1 (final String text) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    final MessageDigest md = MessageDigest.getInstance ("SHA-1");
+    md.update (text.getBytes ("utf-8"), 0, text.length ());
+    return convertToHex (md.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/8164056.java" startline="2" endline="18">
+private String encode (String str) {
+    StringBuffer buf = new StringBuffer ();
+    try {
+        MessageDigest md5 = MessageDigest.getInstance ("MD5");
+        md5.update (str.getBytes ());
+        byte bytes [] = md5.digest ();
+        for (int i = 0; i < bytes.length; i ++) {
+            String s = Integer.toHexString (bytes [i] & 0xff);
+            if (s.length () == 1) {
+                buf.append ("0");
+            }
+            buf.append (s);
+        }
+    } catch (Exception ex) {
+    }
+    return buf.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/14473711.java" startline="2" endline="11">
+public static String str2md5 (String str) {
+    try {
+        MessageDigest alga = MessageDigest.getInstance (MESSAGE_DIGEST_TYPE);
+        alga.update (str.getBytes ());
+        byte [] digesta = alga.digest ();
+        return byte2hex (digesta);
+    } catch (NoSuchAlgorithmException ex) {
+        return str;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/6159896.java" startline="2" endline="30">
+public static String md5 (String str) {
+    if (logger.isDebugEnabled ()) {
+        logger.debug ("md5(String) - start");
+    }
+    try {
+        MessageDigest md = MessageDigest.getInstance ("MD5");
+        md.update (str.getBytes ());
+        byte [] b = md.digest ();
+        StringBuffer sb = new StringBuffer ();
+        for (int i = 0; i < b.length; i ++) {
+            int v = (int) b [i];
+            v = v < 0 ? 0x100 + v : v;
+            String cc = Integer.toHexString (v);
+            if (cc.length () == 1) sb.append ('0');
+            sb.append (cc);
+        }
+        String returnString = sb.toString ();
+        if (logger.isDebugEnabled ()) {
+            logger.debug ("md5(String) - end");
+        }
+        return returnString;
+    } catch (Exception e) {
+        logger.warn ("md5(String) - exception ignored", e);
+    }
+    if (logger.isDebugEnabled ()) {
+        logger.debug ("md5(String) - end");
+    }
+    return "";
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/16556717.java" startline="2" endline="15">
+public static String getSHADigest (String password) {
+    String digest = null;
+    MessageDigest sha = null;
+    try {
+        sha = MessageDigest.getInstance ("SHA-1");
+        sha.reset ();
+        sha.update (password.getBytes ());
+        byte [] pwhash = sha.digest ();
+        digest = "{SHA}" + new String (Base64.encode (pwhash));
+    } catch (NoSuchAlgorithmException nsae) {
+        CofaxToolsUtil.log ("Algorithme SHA-1 non supporte a la creation du hashage" + nsae + id);
+    }
+    return digest;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/18370075.java" startline="2" endline="8">
+public static byte [] createPasswordDigest (String password, byte [] salt) throws Exception {
+    MessageDigest md = MessageDigest.getInstance ("MD5");
+    md.update (salt);
+    md.update (password.getBytes ("UTF8"));
+    byte [] digest = md.digest ();
+    return digest;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/17714022.java" startline="2" endline="6">
+public static final String getMD5Hash (String data, String key) throws NoSuchAlgorithmException {
+    MessageDigest md5 = MessageDigest.getInstance ("MD5");
+    md5.update (data.getBytes ());
+    return generateHash (md5.digest (key.getBytes ()));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/14567939.java" startline="2" endline="13">
+private static byte [] baseHash (String name, String password) {
+    try {
+        MessageDigest digest = MessageDigest.getInstance ("MD5");
+        digest.reset ();
+        digest.update (name.toLowerCase ().getBytes ());
+        digest.update (password.getBytes ());
+        return digest.digest ();
+    } catch (NoSuchAlgorithmException ex) {
+        d ("MD5 algorithm not found!");
+        throw new RuntimeException ("MD5 algorithm not found! Unable to authenticate");
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/12128591.java" startline="2" endline="16">
+public static final synchronized String hash (String data) {
+    if (digest == null) {
+        try {
+            digest = MessageDigest.getInstance ("MD5");
+        } catch (NoSuchAlgorithmException nsae) {
+            log.error ("Failed to load the MD5 MessageDigest. " + "Jive will be unable to function normally.", nsae);
+        }
+    }
+    try {
+        digest.update (data.getBytes ("utf-8"));
+    } catch (UnsupportedEncodingException e) {
+        log.error (e);
+    }
+    return encodeHex (digest.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/13012591.java" startline="2" endline="17">
+protected String getPasswordHash (String password) {
+    MessageDigest md = null;
+    try {
+        md = MessageDigest.getInstance ("MD5");
+    } catch (NoSuchAlgorithmException e) {
+        log.error ("MD5 algorithm not found", e);
+        throw new ServiceException (e);
+    }
+    md.update (password.getBytes ());
+    byte [] hash = md.digest ();
+    StringBuffer buf = new StringBuffer ();
+    for (int i = 0; i < hash.length; i ++) {
+        buf.append (Integer.toHexString (hash [i] & 0xff));
+    }
+    return buf.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/23335922.java" startline="2" endline="8">
+public String digest (String message) throws NoSuchAlgorithmException, EncoderException {
+    MessageDigest messageDigest = MessageDigest.getInstance ("SHA-256");
+    messageDigest.update (message.getBytes ());
+    byte [] raw = messageDigest.digest ();
+    byte [] chars = new Base64 ().encode (raw);
+    return new String (chars);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/6866575.java" startline="3" endline="12">
+public static Value caml_md5_string (final CodeRunner ctxt, final Value str, final Value ofs, final Value len) throws Fail.Exception {
+    try {
+        final MessageDigest md5 = MessageDigest.getInstance (Md5.ALGO);
+        md5.update (str.asBlock ().getBytes (), ofs.asLong (), len.asLong ());
+        return Value.createFromBlock (Block.createString (md5.digest ()));
+    } catch (final NoSuchAlgorithmException nsae) {
+        Fail.invalidArgument ("Digest.substring");
+        return Value.UNIT;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/12146394.java" startline="2" endline="58">
+public static String md5Crypt (final byte [] key, final byte [] salt) throws NoSuchAlgorithmException {
+    if (key == null || key.length == 0) {
+        throw new IllegalArgumentException ("Argument 'key' cannot be null or an empty array.");
+    }
+    if (salt == null || salt.length == 0) {
+        throw new IllegalArgumentException ("Argument 'salt' cannot be null or an empty array.");
+    }
+    final MessageDigest _md = MessageDigest.getInstance ("MD5");
+    _md.update (key);
+    _md.update (MAGIC.getBytes ());
+    _md.update (salt);
+    final MessageDigest md2 = MessageDigest.getInstance ("MD5");
+    md2.update (key);
+    md2.update (salt);
+    md2.update (key);
+    byte [] abyFinal = md2.digest ();
+    for (int n = key.length; n > 0; n -= 16) {
+        _md.update (abyFinal, 0, n > 16 ? 16 : n);
+    }
+    abyFinal = new byte [] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    for (int j = 0, i = key.length; i != 0; i>>>= 1) {
+        if ((i & 1) == 1) _md.update (abyFinal, j, 1);
+        else _md.update (key, j, 1);
+    }
+    final StringBuilder sbPasswd = new StringBuilder ();
+    sbPasswd.append (MAGIC);
+    sbPasswd.append (new String (salt));
+    sbPasswd.append ('$');
+    abyFinal = _md.digest ();
+    for (int n = 0; n < 1000; n ++) {
+        final MessageDigest md3 = MessageDigest.getInstance ("MD5");
+        if ((n & 1) != 0) {
+            md3.update (key);
+        }
+        else {
+            md3.update (abyFinal);
+        }
+        if ((n % 3) != 0) {
+            md3.update (salt);
+        }
+        if ((n % 7) != 0) {
+            md3.update (key);
+        }
+        if ((n & 1) != 0) {
+            md3.update (abyFinal);
+        }
+        else {
+            md3.update (key);
+        }
+        abyFinal = md3.digest ();
+    }
+    int [] anFinal = new int [] {(abyFinal [0] & 0x7f) | (abyFinal [0] & 0x80), (abyFinal [1] & 0x7f) | (abyFinal [1] & 0x80), (abyFinal [2] & 0x7f) | (abyFinal [2] & 0x80), (abyFinal [3] & 0x7f) | (abyFinal [3] & 0x80), (abyFinal [4] & 0x7f) | (abyFinal [4] & 0x80), (abyFinal [5] & 0x7f) | (abyFinal [5] & 0x80), (abyFinal [6] & 0x7f) | (abyFinal [6] & 0x80), (abyFinal [7] & 0x7f) | (abyFinal [7] & 0x80), (abyFinal [8] & 0x7f) | (abyFinal [8] & 0x80), (abyFinal [9] & 0x7f) | (abyFinal [9] & 0x80), (abyFinal [10] & 0x7f) | (abyFinal [10] & 0x80), (abyFinal [11] & 0x7f) | (abyFinal [11] & 0x80), (abyFinal [12] & 0x7f) | (abyFinal [12] & 0x80), (abyFinal [13] & 0x7f) | (abyFinal [13] & 0x80), (abyFinal [14] & 0x7f) | (abyFinal [14] & 0x80), (abyFinal [15] & 0x7f) | (abyFinal [15] & 0x80)};
+    to64 (sbPasswd, anFinal [0] << 16 | anFinal [6] << 8 | anFinal [12], 4);
+    to64 (sbPasswd, anFinal [1] << 16 | anFinal [7] << 8 | anFinal [13], 4);
+    to64 (sbPasswd, anFinal [2] << 16 | anFinal [8] << 8 | anFinal [14], 4);
+    to64 (sbPasswd, anFinal [3] << 16 | anFinal [9] << 8 | anFinal [15], 4);
+    to64 (sbPasswd, anFinal [4] << 16 | anFinal [10] << 8 | anFinal [5], 4);
+    to64 (sbPasswd, anFinal [11], 2);
+    return sbPasswd.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/3945236.java" startline="2" endline="21">
+public static void hash (String...plainTexts) {
+    try {
+        MessageDigest md = MessageDigest.getInstance ("MD5");
+        for (String plainText : plainTexts) md.update (plainText.getBytes ());
+        byte b [] = md.digest ();
+        int i;
+        StringBuffer buf = new StringBuffer ("");
+        for (int offset = 0; offset < b.length; offset ++) {
+            i = b [offset];
+            if (i < 0) i += 256;
+            if (i < 16) buf.append ("0");
+            buf.append (Integer.toHexString (i));
+        }
+        String str = buf.toString ();
+        System.out.println ("result: " + buf.toString ());
+        System.out.println ("result: " + buf.toString ().substring (8, 24));
+    } catch (NoSuchAlgorithmException e) {
+        e.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/3252116.java" startline="2" endline="21">
+public static String getMD5 (String source) {
+    String s = null;
+    char hexDigits [] = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+    try {
+        java.security.MessageDigest md = java.security.MessageDigest.getInstance ("MD5");
+        md.update (source.getBytes ());
+        byte tmp [] = md.digest ();
+        char str [] = new char [16 * 2];
+        int k = 0;
+        for (int i = 0; i < 16; i ++) {
+            byte byte0 = tmp [i];
+            str [k ++] = hexDigits [byte0>>> 4 & 0xf];
+            str [k ++] = hexDigits [byte0 & 0xf];
+        }
+        s = new String (str);
+    } catch (Exception e) {
+        e.printStackTrace ();
+    }
+    return s;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/5808579.java" startline="2" endline="12">
+public static final String encryptPassword (String loginName, String password) {
+    try {
+        MessageDigest md5 = MessageDigest.getInstance ("MD5");
+        md5.update (loginName.toUpperCase ().getBytes ("UTF-8"));
+        md5.update (password.getBytes ("UTF-8"));
+        byte [] ba = md5.digest ();
+        return byte2hex (ba);
+    } catch (Exception e) {
+        return password;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/9996334.java" startline="2" endline="11">
+public String generateToken (String code) {
+    try {
+        MessageDigest md = MessageDigest.getInstance ("SHA1");
+        md.update (code.getBytes ());
+        byte [] bytes = md.digest ();
+        return toHex (bytes);
+    } catch (NoSuchAlgorithmException e) {
+        throw new RuntimeException ("SHA1 missing");
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/3536332.java" startline="2" endline="8">
+private String digest (String input) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    MessageDigest md = MessageDigest.getInstance ("MD5");
+    byte [] md5hash = new byte [64];
+    md.update (input.getBytes ("iso-8859-1"), 0, input.length ());
+    md5hash = md.digest ();
+    return this.convertToHex (md5hash);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/932225.java" startline="2" endline="15">
+public void createVendorSignature () {
+    byte b;
+    try {
+        _vendorMessageDigest = MessageDigest.getInstance ("MD5");
+        _vendorSig = Signature.getInstance ("MD5/RSA/PKCS#1");
+        _vendorSig.initSign ((PrivateKey) _vendorPrivateKey);
+        _vendorMessageDigest.update (getBankString ().getBytes ());
+        _vendorMessageDigestBytes = _vendorMessageDigest.digest ();
+        _vendorSig.update (_vendorMessageDigestBytes);
+        _vendorSignatureBytes = _vendorSig.sign ();
+    } catch (Exception e) {
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/2017833.java" startline="2" endline="8">
+public static String hash (String text) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    MessageDigest md = MessageDigest.getInstance ("SHA-1");
+    byte [] sha1hash = new byte [40];
+    md.update (text.getBytes ("iso-8859-1"), 0, text.length ());
+    sha1hash = md.digest ();
+    return SHA1.convertToHex (sha1hash);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/8748514.java" startline="2" endline="6">
+public String hash (String var) throws Exception {
+    MessageDigest m = MessageDigest.getInstance ("MD5");
+    m.update (var.getBytes (), 0, var.length ());
+    return new BigInteger (1, m.digest ()).toString (16);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/5759961.java" startline="3" endline="19">
+public User saveUser (User user) {
+    try {
+        MessageDigest digest = java.security.MessageDigest.getInstance ("MD5");
+        digest.update (user.getPassword ().getBytes ("UTF-8"));
+        byte [] hash = digest.digest ();
+        BigInteger bigInt = new BigInteger (1, hash);
+        String hashtext = bigInt.toString (16);
+        while (hashtext.length () < 32) {
+            hashtext = "0" + hashtext;
+        }
+        user.setPassword (hashtext);
+        user.setDataRegjistrimit (new Date ());
+        return em.merge (user);
+    } catch (Exception e) {
+        throw new NestedException (e.getMessage (), e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/4223002.java" startline="2" endline="16">
+public String getPasswordMD5 () {
+    try {
+        MessageDigest algorithm = MessageDigest.getInstance ("MD5");
+        algorithm.reset ();
+        algorithm.update (password.getBytes ());
+        byte messageDigest [] = algorithm.digest ();
+        StringBuffer hexString = new StringBuffer ();
+        for (int i = 0; i < messageDigest.length; i ++) {
+            hexString.append (Integer.toHexString (0xFF & messageDigest [i]));
+        }
+        return hexString.toString ();
+    } catch (NoSuchAlgorithmException nsae) {
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/5399593.java" startline="2" endline="9">
+public synchronized String encrypt (String plaintext) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    MessageDigest md = null;
+    md = MessageDigest.getInstance ("SHA");
+    md.update (plaintext.getBytes ("UTF-8"));
+    byte raw [] = md.digest ();
+    String hash = (new BASE64Encoder ()).encode (raw);
+    return hash;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/6987642.java" startline="2" endline="12">
+public static String encodePassword (String password) {
+    MessageDigest md;
+    try {
+        md = MessageDigest.getInstance ("SHA");
+        md.update (password.getBytes ());
+        String encodedPassword = new String (md.digest (), new Base64Provider ().charsetForName ("x-base64"));
+        return encodedPassword;
+    } catch (NoSuchAlgorithmException e) {
+        return null;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/5894903.java" startline="2" endline="6">
+protected long hash (String key) {
+    IntegerHash ih = IntegerHash.getInstance (this.hashAlgo);
+    ih.update (key.getBytes ());
+    return ih.digest ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/12242903.java" startline="2" endline="14">
+private String hashKey (String key) {
+    String hashed = "";
+    try {
+        MessageDigest md5 = MessageDigest.getInstance ("MD5");
+        md5.update (key.getBytes ());
+        BigInteger hash = new BigInteger (1, md5.digest ());
+        hashed = hash.toString (16);
+    } catch (Exception ex) {
+        ex.printStackTrace ();
+        hashed = String.valueOf (key.hashCode ());
+    }
+    return hashed;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/14865947.java" startline="2" endline="36">
+public Object execute (ExecutionEvent event) throws ExecutionException {
+    try {
+        Shell shell = PlatformUI.getWorkbench ().getActiveWorkbenchWindow ().getShell ();
+        QuizTreeView view = (QuizTreeView) PlatformUI.getWorkbench ().getActiveWorkbenchWindow ().getActivePage ().showView ("org.rcpquizengine.views.quizzes");
+        Folder rootFolder = view.getRootFolder ();
+        if (rootFolder.isEncrypted ()) {
+            PasswordDialog dialog = new PasswordDialog (shell);
+            if (dialog.open () == Window.OK) {
+                String password = dialog.getPassword ();
+                if (! password.equals ("")) {
+                    String md5 = "";
+                    MessageDigest md = MessageDigest.getInstance ("MD5");
+                    md.update (password.getBytes ());
+                    md5 = new BigInteger (md.digest ()).toString ();
+                    if (rootFolder.getMd5Digest ().equals (md5)) {
+                        rootFolder.setMd5Digest ("");
+                        rootFolder.setEncrypted (false);
+                        MessageDialog.openInformation (shell, "Quiz bank unlocked", "The current quiz bank has been unlocked");
+                    }
+                    else {
+                        MessageDialog.openError (shell, "Error unlocking quiz bank", "Incorrect password");
+                    }
+                    password = "";
+                    md5 = "";
+                }
+            }
+        }
+        else {
+            MessageDialog.openError (shell, "Error unlocking quiz bank", "Quiz bank already unlocked");
+        }
+    } catch (PartInitException e) {
+        e.printStackTrace ();
+    } catch (NoSuchAlgorithmException e) {
+        e.printStackTrace ();
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/7902500.java" startline="2" endline="7">
+public String hash (String s) throws NoSuchAlgorithmException {
+    MessageDigest md;
+    md = MessageDigest.getInstance ("SHA-1");
+    md.update (s.getBytes ());
+    return Hex.toHex (md.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/11968328.java" startline="2" endline="11">
+public static String getMD5 (String _pwd) {
+    try {
+        MessageDigest md = MessageDigest.getInstance ("MD5");
+        md.update (_pwd.getBytes ());
+        return toHexadecimal (new String (md.digest ()).getBytes ());
+    } catch (NoSuchAlgorithmException x) {
+        x.printStackTrace ();
+        return "";
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/17158020.java" startline="2" endline="9">
+public synchronized String encryptPassword (String passwordString) throws Exception {
+    MessageDigest digest = null;
+    digest = MessageDigest.getInstance ("SHA");
+    digest.update (passwordString.getBytes ("UTF-8"));
+    byte raw [] = digest.digest ();
+    String hash = (new BASE64Encoder ()).encode (raw);
+    return hash;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/8320469.java" startline="2" endline="11">
+public static String md5 (String text) {
+    String encrypted = "";
+    try {
+        MessageDigest md = MessageDigest.getInstance ("MD5");
+        md.update (text.getBytes ());
+        encrypted = hex (md.digest ());
+    } catch (NoSuchAlgorithmException nsaEx) {
+    }
+    return encrypted;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/13673083.java" startline="2" endline="6">
+public static String md5 (String s) throws NoSuchAlgorithmException {
+    MessageDigest digester = MessageDigest.getInstance ("MD5");
+    digester.update (s.getBytes ());
+    return new BigInteger (1, digester.digest ()).toString (16);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/14820302.java" startline="2" endline="40">
+protected void innerProcess (ProcessorURI curi) throws InterruptedException {
+    Pattern regexpr = curi.get (this, STRIP_REG_EXPR);
+    ReplayCharSequence cs = null;
+    try {
+        cs = curi.getRecorder ().getReplayCharSequence ();
+    } catch (Exception e) {
+        curi.getNonFatalFailures ().add (e);
+        logger.warning ("Failed get of replay char sequence " + curi.toString () + " " + e.getMessage () + " " + Thread.currentThread ().getName ());
+        return;
+    }
+    MessageDigest digest = null;
+    try {
+        try {
+            digest = MessageDigest.getInstance (SHA1);
+        } catch (NoSuchAlgorithmException e1) {
+            e1.printStackTrace ();
+            return;
+        }
+        digest.reset ();
+        String s = null;
+        if (regexpr != null) {
+            s = cs.toString ();
+        }
+        else {
+            Matcher m = regexpr.matcher (cs);
+            s = m.replaceAll (" ");
+        }
+        digest.update (s.getBytes ());
+        byte [] newDigestValue = digest.digest ();
+        curi.setContentDigest (SHA1, newDigestValue);
+    } finally {
+        if (cs != null) {
+            try {
+                cs.close ();
+            } catch (IOException ioe) {
+                logger.warning (TextUtils.exceptionToString ("Failed close of ReplayCharSequence.", ioe));
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/13414771.java" startline="3" endline="12">
+public static String encriptPassword (String passwd) {
+    try {
+        MessageDigest md = MessageDigest.getInstance ("MD5");
+        md.update (passwd.getBytes ());
+        BigInteger hash = new BigInteger (1, md.digest ());
+        return hash.toString (16);
+    } catch (Exception e) {
+        return null;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/20535520.java" startline="2" endline="6">
+public String encrypt (String retazec) throws NoSuchAlgorithmException {
+    MessageDigest md = MessageDigest.getInstance ("SHA");
+    md.update (retazec.getBytes ());
+    return HexString.bufferToHex (md.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/21827619.java" startline="2" endline="9">
+public static String SHA1 (String text) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    MessageDigest md;
+    md = MessageDigest.getInstance ("SHA-1");
+    byte [] sha1hash = new byte [40];
+    md.update (text.getBytes ("iso-8859-1"), 0, text.length ());
+    sha1hash = md.digest ();
+    return convertToHex (sha1hash);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/6625074.java" startline="2" endline="14">
+public static String SHA1 (String text) {
+    byte [] sha1hash = new byte [40];
+    try {
+        MessageDigest md = MessageDigest.getInstance ("SHA-1");
+        md.update (text.getBytes ("iso-8859-1"), 0, text.length ());
+        sha1hash = md.digest ();
+    } catch (UnsupportedEncodingException ex) {
+        Logger.getLogger (Converter.class.getName ()).log (Level.SEVERE, null, ex);
+    } catch (NoSuchAlgorithmException ex) {
+        Logger.getLogger (Converter.class.getName ()).log (Level.SEVERE, null, ex);
+    }
+    return convertToHex (sha1hash);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/8047989.java" startline="2" endline="18">
+protected byte [] getHashedID (String ID) {
+    try {
+        MessageDigest md5 = MessageDigest.getInstance ("MD5");
+        md5.reset ();
+        md5.update (ID.getBytes ());
+        byte [] digest = md5.digest ();
+        byte [] bytes = new byte [WLDB_ID_SIZE];
+        for (int i = 0; i < bytes.length; i ++) {
+            bytes [i] = digest [i];
+        }
+        return bytes;
+    } catch (NoSuchAlgorithmException exception) {
+        System.err.println ("Java VM is not compatible");
+        exit ();
+        return null;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/10391753.java" startline="2" endline="22">
+public static String encrypt (String text) {
+    char [] toEncrypt = text.toCharArray ();
+    StringBuffer hexString = new StringBuffer ();
+    try {
+        MessageDigest dig = MessageDigest.getInstance ("MD5");
+        dig.reset ();
+        String pw = "";
+        for (int i = 0; i < toEncrypt.length; i ++) {
+            pw += toEncrypt [i];
+        }
+        dig.update (pw.getBytes ());
+        byte [] digest = dig.digest ();
+        int digestLength = digest.length;
+        for (int i = 0; i < digestLength; i ++) {
+            hexString.append (hexDigit (digest [i]));
+        }
+    } catch (java.security.NoSuchAlgorithmException ae) {
+        ae.printStackTrace ();
+    }
+    return hexString.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/15351863.java" startline="2" endline="9">
+public static String generate (String text) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    MessageDigest md;
+    md = MessageDigest.getInstance ("SHA-1");
+    byte [] sha1hash = new byte [40];
+    md.update (text.getBytes ("iso-8859-1"), 0, text.length ());
+    sha1hash = md.digest ();
+    return convertToHex (sha1hash);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/3745402.java" startline="2" endline="15">
+static Cipher createCipher (String passwd, int mode) throws Exception {
+    PBEKeySpec keySpec = new PBEKeySpec (passwd.toCharArray ());
+    SecretKeyFactory keyFactory = SecretKeyFactory.getInstance ("PBEWithMD5AndDES");
+    SecretKey key = keyFactory.generateSecret (keySpec);
+    MessageDigest md = MessageDigest.getInstance ("MD5");
+    md.update ("input".getBytes ());
+    byte [] digest = md.digest ();
+    byte [] salt = new byte [8];
+    for (int i = 0; i < 8; ++ i) salt [i] = digest [i];
+    PBEParameterSpec paramSpec = new PBEParameterSpec (salt, 20);
+    Cipher cipher = Cipher.getInstance ("PBEWithMD5AndDES");
+    cipher.init (mode, key, paramSpec);
+    return cipher;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/8029335.java" startline="2" endline="7">
+public static String getMD5 (String str) throws NoSuchAlgorithmException {
+    MessageDigest md = MessageDigest.getInstance ("MD5");
+    md.reset ();
+    md.update (str.getBytes ());
+    return bytesToString (md.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/8372228.java" startline="2" endline="6">
+public static String MD5 (String val) throws NoSuchAlgorithmException {
+    MessageDigest mdEnc = MessageDigest.getInstance ("MD5");
+    mdEnc.update (val.getBytes (), 0, val.length ());
+    return (new BigInteger (1, mdEnc.digest ()).toString (16));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/10214218.java" startline="2" endline="17">
+public synchronized String encrypt (String plaintext) {
+    MessageDigest md = null;
+    try {
+        md = MessageDigest.getInstance ("MD5");
+    } catch (NoSuchAlgorithmException e) {
+        e.printStackTrace ();
+    }
+    try {
+        md.update (plaintext.getBytes ("UTF-8"));
+    } catch (UnsupportedEncodingException e) {
+        e.printStackTrace ();
+    }
+    byte raw [] = md.digest ();
+    String hash = (new BASE64Encoder ()).encode (raw);
+    return hash;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/16171447.java" startline="2" endline="7">
+public static byte [] hash (String s) throws GeneralSecurityException {
+    MessageDigest d = MessageDigest.getInstance ("SHA-1");
+    d.reset ();
+    d.update (s.getBytes ());
+    return d.digest ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/9446690.java" startline="2" endline="6">
+public static String getMd5 (String message) throws NoSuchAlgorithmException {
+    MessageDigest digest = MessageDigest.getInstance ("MD5");
+    digest.update (message.getBytes (), 0, message.length ());
+    return new BigInteger (1, digest.digest ()).toString (16);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/19784131.java" startline="2" endline="23">
+public static String getMD5Hash (String original) {
+    StringBuffer sb = new StringBuffer ();
+    try {
+        StringReader sr = null;
+        int crypt_byte = 0;
+        MessageDigest md = MessageDigest.getInstance ("MD5");
+        md.reset ();
+        md.update (original.getBytes ());
+        byte [] digest = md.digest ();
+        sr = new StringReader (new String (digest, "ISO8859_1"));
+        while ((crypt_byte = sr.read ()) != - 1) {
+            String hexString = Integer.toHexString (crypt_byte);
+            if (crypt_byte < 16) {
+                hexString = "0" + hexString;
+            }
+            sb.append (hexString);
+        }
+    } catch (NoSuchAlgorithmException nsae) {
+    } catch (IOException ioe) {
+    }
+    return sb.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/16760971.java" startline="2" endline="21">
+public static String generateHash (String key) {
+    key += "use_your_key_here";
+    MessageDigest md;
+    try {
+        md = java.security.MessageDigest.getInstance ("MD5");
+        md.reset ();
+        md.update (key.getBytes ());
+        byte [] bytes = md.digest ();
+        StringBuffer buff = new StringBuffer ();
+        for (int l = 0; l < bytes.length; l ++) {
+            String hx = Integer.toHexString (0xFF & bytes [l]);
+            if (hx.length () == 1) buff.append ("0");
+            buff.append (hx);
+        }
+        return buff.toString ().trim ();
+    } catch (NoSuchAlgorithmException e) {
+        e.printStackTrace ();
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/19206412.java" startline="2" endline="19">
+public static String md5String (String str) {
+    try {
+        MessageDigest md;
+        md = MessageDigest.getInstance ("MD5");
+        md.update (str.getBytes ());
+        byte [] hash = md.digest ();
+        final char [] hexChars = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+        StringBuffer res = new StringBuffer ();
+        for (int i = 0; i < hash.length; i ++) {
+            res.append (hexChars [(0xF0 & hash [i])>> 4]);
+            res.append (hexChars [0x0F & hash [i]]);
+        }
+        return res.toString ();
+    } catch (NoSuchAlgorithmException e) {
+        e.printStackTrace ();
+        return null;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/14324112.java" startline="2" endline="54">
+protected void innerProcess (CrawlURI curi) throws InterruptedException {
+    if (! curi.isHttpTransaction ()) {
+        return;
+    }
+    if (! TextUtils.matches ("^text.*$", curi.getContentType ())) {
+        return;
+    }
+    long maxsize = DEFAULT_MAX_SIZE_BYTES.longValue ();
+    try {
+        maxsize = ((Long) getAttribute (curi, ATTR_MAX_SIZE_BYTES)).longValue ();
+    } catch (AttributeNotFoundException e) {
+        logger.severe ("Missing max-size-bytes attribute when processing " + curi.getURIString ());
+    }
+    if (maxsize < curi.getContentSize () && maxsize > - 1) {
+        return;
+    }
+    String regexpr = "";
+    try {
+        regexpr = (String) getAttribute (curi, ATTR_STRIP_REG_EXPR);
+    } catch (AttributeNotFoundException e2) {
+        logger.severe ("Missing strip-reg-exp when processing " + curi.getURIString ());
+        return;
+    }
+    ReplayCharSequence cs = null;
+    try {
+        cs = curi.getHttpRecorder ().getReplayCharSequence ();
+    } catch (Exception e) {
+        curi.addLocalizedError (this.getName (), e, "Failed get of replay char sequence " + curi.toString () + " " + e.getMessage ());
+        logger.warning ("Failed get of replay char sequence " + curi.toString () + " " + e.getMessage () + " " + Thread.currentThread ().getName ());
+        return;
+    }
+    MessageDigest digest = null;
+    try {
+        digest = MessageDigest.getInstance ("SHA1");
+    } catch (NoSuchAlgorithmException e1) {
+        e1.printStackTrace ();
+        return;
+    }
+    digest.reset ();
+    String s = null;
+    if (regexpr.length () == 0) {
+        s = cs.toString ();
+    }
+    else {
+        Matcher m = TextUtils.getMatcher (regexpr, cs);
+        s = m.replaceAll (" ");
+    }
+    digest.update (s.getBytes ());
+    byte [] newDigestValue = digest.digest ();
+    if (logger.isLoggable (Level.FINEST)) {
+        logger.finest ("Recalculated content digest for " + curi.getURIString () + " old: " + Base32.encode ((byte []) curi.getContentDigest ()) + ", new: " + Base32.encode (newDigestValue));
+    }
+    curi.setContentDigest (newDigestValue);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/23517481.java" startline="2" endline="19">
+private String md5 (String uri) throws ConnoteaRuntimeException {
+    try {
+        MessageDigest messageDigest = MessageDigest.getInstance ("MD5");
+        messageDigest.update (uri.getBytes ());
+        byte [] bytes = messageDigest.digest ();
+        StringBuffer stringBuffer = new StringBuffer ();
+        for (byte b : bytes) {
+            String hex = Integer.toHexString (0xff & b);
+            if (hex.length () == 1) {
+                stringBuffer.append ('0');
+            }
+            stringBuffer.append (hex);
+        }
+        return stringBuffer.toString ();
+    } catch (NoSuchAlgorithmException e) {
+        throw new ConnoteaRuntimeException (e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/22560224.java" startline="2" endline="17">
+public static String hashStringMD5 (String string) throws NoSuchAlgorithmException {
+    MessageDigest md = MessageDigest.getInstance ("MD5");
+    md.update (string.getBytes ());
+    byte byteData [] = md.digest ();
+    StringBuffer sb = new StringBuffer ();
+    for (int i = 0; i < byteData.length; i ++) {
+        sb.append (Integer.toString ((byteData [i] & 0xff) + 0x100, 16).substring (1));
+    }
+    StringBuffer hexString = new StringBuffer ();
+    for (int i = 0; i < byteData.length; i ++) {
+        String hex = Integer.toHexString (0xff & byteData [i]);
+        if (hex.length () == 1) hexString.append ('0');
+        hexString.append (hex);
+    }
+    return hexString.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/15904772.java" startline="2" endline="35">
+public static byte [] getSystemStateHash () {
+    MessageDigest sha1;
+    try {
+        sha1 = MessageDigest.getInstance ("SHA1");
+    } catch (Exception e) {
+        throw new Error ("Error in RandomSeed, no sha1 hash");
+    }
+    sha1.update ((byte) System.currentTimeMillis ());
+    sha1.update ((byte) Runtime.getRuntime ().totalMemory ());
+    sha1.update ((byte) Runtime.getRuntime ().freeMemory ());
+    sha1.update (stackDump (new Throwable ()));
+    try {
+        Properties props = System.getProperties ();
+        Enumeration names = props.propertyNames ();
+        while (names.hasMoreElements ()) {
+            String name = (String) names.nextElement ();
+            sha1.update (name.getBytes ());
+            sha1.update (props.getProperty (name).getBytes ());
+        }
+    } catch (Throwable t) {
+        sha1.update (stackDump (t));
+    }
+    sha1.update ((byte) System.currentTimeMillis ());
+    try {
+        sha1.update (InetAddress.getLocalHost ().toString ().getBytes ());
+    } catch (Throwable t) {
+        sha1.update (stackDump (t));
+    }
+    sha1.update ((byte) System.currentTimeMillis ());
+    Runtime.getRuntime ().gc ();
+    sha1.update ((byte) Runtime.getRuntime ().freeMemory ());
+    sha1.update ((byte) System.currentTimeMillis ());
+    return sha1.digest ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/17161805.java" startline="2" endline="13">
+private String encode (String plaintext) {
+    try {
+        MessageDigest md = MessageDigest.getInstance ("SHA");
+        md.update (plaintext.getBytes ("UTF-8"));
+        byte raw [] = md.digest ();
+        return (new BASE64Encoder ()).encode (raw);
+    } catch (NoSuchAlgorithmException e) {
+        throw new IllegalStateException ("Error encoding: " + e);
+    } catch (UnsupportedEncodingException e) {
+        throw new IllegalStateException ("Error encoding: " + e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/1097146.java" startline="2" endline="17">
+public static String getMessageDigest (String input) {
+    if (input == null) {
+        log.warn ("Returning SHA-1 null value for null input");
+        return null;
+    }
+    try {
+        MessageDigest md = MessageDigest.getInstance ("SHA-1");
+        md.update (input.getBytes ("UTF-8"));
+        byte [] bytes = md.digest ();
+        return new BASE64Encoder ().encode (bytes);
+    } catch (NoSuchAlgorithmException e) {
+        throw new IllegalStateException (e.getMessage ());
+    } catch (UnsupportedEncodingException e) {
+        throw new IllegalStateException (e.getMessage ());
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/15202804.java" startline="2" endline="23">
+public static String getDigest (String user, String realm, String password, String method, String uri, String nonce) {
+    String digest1 = user + ":" + realm + ":" + password;
+    String digest2 = method + ":" + uri;
+    try {
+        MessageDigest digestOne = MessageDigest.getInstance ("md5");
+        digestOne.update (digest1.getBytes ());
+        String hexDigestOne = getHexString (digestOne.digest ());
+        MessageDigest digestTwo = MessageDigest.getInstance ("md5");
+        digestTwo.update (digest2.getBytes ());
+        String hexDigestTwo = getHexString (digestTwo.digest ());
+        String digest3 = hexDigestOne + ":" + nonce + ":" + hexDigestTwo;
+        MessageDigest digestThree = MessageDigest.getInstance ("md5");
+        digestThree.update (digest3.getBytes ());
+        String hexDigestThree = getHexString (digestThree.digest ());
+        return hexDigestThree;
+    } catch (NoSuchAlgorithmException e) {
+        e.printStackTrace ();
+    } catch (Exception e) {
+        e.printStackTrace ();
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/18202328.java" startline="2" endline="40">
+public void register (MinecraftSession session, String username, String verificationKey) {
+    if (Configuration.getConfiguration ().isVerifyingNames ()) {
+        long salt = HeartbeatManager.getHeartbeatManager ().getSalt ();
+        String hash = new StringBuilder ().append (String.valueOf (salt)).append (username).toString ();
+        MessageDigest digest;
+        try {
+            digest = MessageDigest.getInstance ("MD5");
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException ("No MD5 algorithm!");
+        }
+        digest.update (hash.getBytes ());
+        if (! verificationKey.equals (new BigInteger (1, digest.digest ()).toString (16))) {
+            session.getActionSender ().sendLoginFailure ("Illegal name.");
+            return;
+        }
+    }
+    char [] nameChars = username.toCharArray ();
+    for (char nameChar : nameChars) {
+        if (nameChar < ' ' || nameChar > '\177') {
+            session.getActionSender ().sendLoginFailure ("Invalid name!");
+            return;
+        }
+    }
+    for (Player p : playerList.getPlayers ()) {
+        if (p.getName ().equalsIgnoreCase (username)) {
+            p.getSession ().getActionSender ().sendLoginFailure ("Logged in from another computer.");
+            break;
+        }
+    }
+    final Player player = new Player (session, username);
+    if (! playerList.add (player)) {
+        player.getSession ().getActionSender ().sendLoginFailure ("Too many players online!");
+        return;
+    }
+    session.setPlayer (player);
+    final Configuration c = Configuration.getConfiguration ();
+    session.getActionSender ().sendLoginResponse (Constants.PROTOCOL_VERSION, c.getName (), c.getMessage (), false);
+    LevelGzipper.getLevelGzipper ().gzipLevel (session);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/2807585.java" startline="2" endline="14">
+private static String encodeMd5 (String key) {
+    try {
+        MessageDigest md = MessageDigest.getInstance ("MD5");
+        md.reset ();
+        md.update (key.getBytes ());
+        byte [] bytes = md.digest ();
+        String result = toHexString (bytes);
+        return result;
+    } catch (Exception e) {
+        e.printStackTrace ();
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/15085673.java" startline="2" endline="6">
+public static String toMD5 (String s) throws Exception {
+    MessageDigest m = MessageDigest.getInstance ("MD5");
+    m.update (s.getBytes (), 0, s.length ());
+    return new BigInteger (1, m.digest ()).toString (16);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/5723876.java" startline="2" endline="20">
+public static final String calculate (File f) {
+    MessageDigest md;
+    BufferedReader rd;
+    StringBuffer buffer = new StringBuffer ("");
+    try {
+        rd = new BufferedReader (new FileReader (f));
+        md = MessageDigest.getInstance ("SHA");
+        String line = "";
+        while ((line = rd.readLine ()) != null) buffer.append (line);
+        md.update (buffer.toString ().getBytes ());
+        byte [] digest = md.digest ();
+        String result = "";
+        for (byte b : digest) result += String.format ("%h", b & 0xFF);
+        return result;
+    } catch (Exception ex) {
+        ex.printStackTrace ();
+        return "";
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/8667872.java" startline="2" endline="13">
+public static final synchronized String hash (String data) {
+    if (digest == null) {
+        try {
+            digest = MessageDigest.getInstance ("MD5");
+        } catch (NoSuchAlgorithmException nsae) {
+            System.err.println ("Failed to load the MD5 MessageDigest. " + "unable to function normally.");
+            nsae.printStackTrace ();
+        }
+    }
+    digest.update (data.getBytes ());
+    return encodeHex (digest.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/22126765.java" startline="2" endline="6">
+public static boolean verifyMessageDigest (String message, String algorithm, byte [] digest) throws NoSuchAlgorithmException {
+    MessageDigest alg = MessageDigest.getInstance (algorithm);
+    alg.update (message.getBytes ());
+    return MessageDigest.isEqual (digest, alg.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/11005804.java" startline="2" endline="19">
+public String kodetu (String testusoila) {
+    MessageDigest md = null;
+    try {
+        md = MessageDigest.getInstance ("SHA");
+    } catch (NoSuchAlgorithmException e) {
+        new MezuLeiho ("Ez da zifraketa algoritmoa aurkitu", "Ados", "Zifraketa Arazoa", JOptionPane.ERROR_MESSAGE);
+        e.printStackTrace ();
+    }
+    try {
+        md.update (testusoila.getBytes ("UTF-8"));
+    } catch (UnsupportedEncodingException e) {
+        new MezuLeiho ("Errorea kodetzerakoan", "Ados", "Kodeketa Errorea", JOptionPane.ERROR_MESSAGE);
+        e.printStackTrace ();
+    }
+    byte raw [] = md.digest ();
+    String hash = (new BASE64Encoder ()).encode (raw);
+    return hash;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/11049257.java" startline="2" endline="44">
+public static String generate (boolean secure, boolean sep) throws UnknownHostException {
+    MessageDigest messagedigest;
+    StringBuilder stringbuffer = new StringBuilder ();
+    try {
+        messagedigest = MessageDigest.getInstance ("MD5");
+    } catch (NoSuchAlgorithmException nosuchalgorithmexception) {
+        throw new RuntimeException (nosuchalgorithmexception);
+    }
+    StringBuffer stringbuffer2;
+    InetAddress inetaddress = InetAddress.getLocalHost ();
+    long l = System.currentTimeMillis ();
+    long l1 = 0L;
+    if (secure) l1 = _secureRand.nextLong ();
+    else l1 = _rand.nextLong ();
+    stringbuffer.append (inetaddress.toString ());
+    stringbuffer.append (":");
+    stringbuffer.append (Long.toString (l));
+    stringbuffer.append (":");
+    stringbuffer.append (Long.toString (l1));
+    messagedigest.update (stringbuffer.toString ().getBytes ());
+    byte abyte0 [] = messagedigest.digest ();
+    StringBuffer stringbuffer1 = new StringBuffer ();
+    for (int i = 0; i < abyte0.length; i ++) {
+        int j = abyte0 [i] & 0xff;
+        if (j < 16) stringbuffer1.append ('0');
+        stringbuffer1.append (Integer.toHexString (j));
+    }
+    String s = stringbuffer1.toString ();
+    stringbuffer2 = new StringBuffer ();
+    if (sep) {
+        stringbuffer2.append (s.substring (0, 8));
+        stringbuffer2.append ("-");
+        stringbuffer2.append (s.substring (8, 12));
+        stringbuffer2.append ("-");
+        stringbuffer2.append (s.substring (12, 16));
+        stringbuffer2.append ("-");
+        stringbuffer2.append (s.substring (16, 20));
+        stringbuffer2.append ("-");
+        stringbuffer2.append (s.substring (20));
+        return stringbuffer2.toString ();
+    }
+    else {
+        return s;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/18631594.java" startline="2" endline="18">
+public static synchronized String getMD5_Base64 (String input) {
+    MessageDigest msgDigest = null;
+    try {
+        msgDigest = MessageDigest.getInstance ("MD5");
+    } catch (NoSuchAlgorithmException e) {
+        throw new IllegalStateException ("System doesn't support MD5 algorithm.");
+    }
+    try {
+        msgDigest.update (input.getBytes ("UTF-8"));
+    } catch (java.io.UnsupportedEncodingException ex) {
+        throw new IllegalStateException ("System doesn't support your  EncodingException.");
+    }
+    byte [] rawData = msgDigest.digest ();
+    byte [] encoded = Base64.encode (rawData);
+    String retValue = new String (encoded);
+    return retValue;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/7372311.java" startline="2" endline="19">
+private void generateDeviceUUID () {
+    try {
+        MessageDigest md5 = MessageDigest.getInstance ("MD5");
+        md5.update (deviceType.getBytes ());
+        md5.update (internalId.getBytes ());
+        md5.update (bindAddress.getHostName ().getBytes ());
+        StringBuffer hexString = new StringBuffer ();
+        byte [] digest = md5.digest ();
+        for (int i = 0; i < digest.length; i ++) {
+            hexString.append (Integer.toHexString (0xFF & digest [i]));
+        }
+        uuid = hexString.toString ().toUpperCase ();
+    } catch (Exception ex) {
+        RuntimeException runTimeEx = new RuntimeException ("Unexpected error during MD5 hash creation, check your JRE");
+        runTimeEx.initCause (ex);
+        throw runTimeEx;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/4398382.java" startline="2" endline="15">
+public static String digest (String algorithm, String text) {
+    MessageDigest mDigest = null;
+    try {
+        mDigest = MessageDigest.getInstance (algorithm);
+        mDigest.update (text.getBytes (ENCODING));
+    } catch (NoSuchAlgorithmException nsae) {
+        _log.error (nsae, nsae);
+    } catch (UnsupportedEncodingException uee) {
+        _log.error (uee, uee);
+    }
+    byte [] raw = mDigest.digest ();
+    BASE64Encoder encoder = new BASE64Encoder ();
+    return encoder.encode (raw);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/9081749.java" startline="2" endline="20">
+private static String encrypt (String password, String encryptType) {
+    try {
+        MessageDigest md = MessageDigest.getInstance (encryptType);
+        md.update (password.getBytes ());
+        byte [] hash = md.digest ();
+        StringBuffer hexString = new StringBuffer ();
+        for (int i = 0; i < hash.length; i ++) {
+            if ((0xff & hash [i]) < 0x10) {
+                hexString.append ("0" + Integer.toHexString ((0xFF & hash [i])));
+            }
+            else {
+                hexString.append (Integer.toHexString (0xFF & hash [i]));
+            }
+        }
+        password = hexString.toString ();
+    } catch (NoSuchAlgorithmException e) {
+        e.printStackTrace ();
+    }
+    return password.toUpperCase ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/12744653.java" startline="2" endline="38">
+private void getRandomGUID (boolean secure) {
+    MessageDigest md5 = null;
+    StringBuffer sbValueBeforeMD5 = new StringBuffer ();
+    try {
+        md5 = MessageDigest.getInstance ("MD5");
+    } catch (NoSuchAlgorithmException e) {
+        System.out.println ("Error: " + e);
+    }
+    try {
+        long time = System.currentTimeMillis ();
+        long rand = 0;
+        if (secure) {
+            rand = mySecureRand.nextLong ();
+        }
+        else {
+            rand = myRand.nextLong ();
+        }
+        sbValueBeforeMD5.append (s_id);
+        sbValueBeforeMD5.append (":");
+        sbValueBeforeMD5.append (Long.toString (time));
+        sbValueBeforeMD5.append (":");
+        sbValueBeforeMD5.append (Long.toString (rand));
+        valueBeforeMD5 = sbValueBeforeMD5.toString ();
+        md5.update (valueBeforeMD5.getBytes ());
+        byte [] array = md5.digest ();
+        StringBuffer sb = new StringBuffer ();
+        for (int j = 0; j < array.length; ++ j) {
+            int b = array [j] & 0xFF;
+            if (b < 0x10) {
+                sb.append ('0');
+            }
+            sb.append (Integer.toHexString (b));
+        }
+        valueAfterMD5 = sb.toString ();
+    } catch (Exception e) {
+        System.out.println ("Error:" + e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/14733078.java" startline="2" endline="22">
+private static String encrypt (String algorithm, String password, Long digestSeed) {
+    try {
+        MessageDigest digest = MessageDigest.getInstance (algorithm);
+        digest.reset ();
+        digest.update (password.getBytes ("UTF-8"));
+        digest.update (digestSeed.toString ().getBytes ("UTF-8"));
+        byte [] messageDigest = digest.digest ();
+        StringBuffer hexString = new StringBuffer ();
+        for (int i = 0; i < messageDigest.length; i ++) {
+            hexString.append (Integer.toHexString ((0xf0 & messageDigest [i])>> 4));
+            hexString.append (Integer.toHexString (0x0f & messageDigest [i]));
+        }
+        return hexString.toString ();
+    } catch (NoSuchAlgorithmException e) {
+        throw new RuntimeException (e);
+    } catch (UnsupportedEncodingException e) {
+        throw new RuntimeException (e);
+    } catch (NullPointerException e) {
+        return new StringBuffer ().toString ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/10472751.java" startline="2" endline="6">
+private static String encrypt (String s, String alg, String enc) throws Exception {
+    MessageDigest md = (MessageDigest) MessageDigest.getInstance (alg).clone ();
+    md.update (s.getBytes (enc));
+    return (new BASE64Encoder ()).encode (md.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/22126763.java" startline="2" endline="6">
+public static byte [] getMessageDigest (String message, String algorithm) throws NoSuchAlgorithmException {
+    MessageDigest alg = MessageDigest.getInstance (algorithm);
+    alg.update (message.getBytes ());
+    return alg.digest ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/17724879.java" startline="2" endline="21">
+public byte [] getDigest (OMAttribute attribute, String digestAlgorithm) throws OMException {
+    byte [] digest = new byte [0];
+    if (! (attribute.getLocalName ().equals ("xmlns") || attribute.getLocalName ().startsWith ("xmlns:"))) try {
+        MessageDigest md = MessageDigest.getInstance (digestAlgorithm);
+        md.update ((byte) 0);
+        md.update ((byte) 0);
+        md.update ((byte) 0);
+        md.update ((byte) 2);
+        md.update (getExpandedName (attribute).getBytes ("UnicodeBigUnmarked"));
+        md.update ((byte) 0);
+        md.update ((byte) 0);
+        md.update (attribute.getAttributeValue ().getBytes ("UnicodeBigUnmarked"));
+        digest = md.digest ();
+    } catch (NoSuchAlgorithmException e) {
+        throw new OMException (e);
+    } catch (UnsupportedEncodingException e) {
+        throw new OMException (e);
+    }
+    return digest;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/4798332.java" startline="2" endline="15">
+public static String SHA (String source) {
+    logger.info (source);
+    String result = null;
+    try {
+        MessageDigest digest = MessageDigest.getInstance ("SHA");
+        digest.update (source.getBytes ());
+        byte [] bytes = digest.digest ();
+        result = EncodeUtils.hexEncode (bytes);
+    } catch (NoSuchAlgorithmException e) {
+        e.printStackTrace ();
+    }
+    logger.info (result);
+    return result;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/8064604.java" startline="2" endline="73">
+public void init (ConnectionManager mgr, Hashtable cfg, Socket sock) throws RemoteException {
+    _cman = mgr;
+    _sock = sock;
+    for (int i = 0; i < 256; i ++) {
+        String key = Integer.toHexString (i);
+        if (key.length () < 2) key = "0" + key;
+        availcmd.push (key);
+        commands.put (key, null);
+    }
+    try {
+        _sout = new PrintWriter (_sock.getOutputStream (), true);
+        _sinp = new BufferedReader (new InputStreamReader (_sock.getInputStream ()));
+        String seed = "";
+        Random rand = new Random ();
+        for (int i = 0; i < 16; i ++) {
+            String hex = Integer.toHexString (rand.nextInt (256));
+            if (hex.length () < 2) hex = "0" + hex;
+            seed += hex.substring (hex.length () - 2);
+        }
+        String pass = _mpsw + seed + _spsw;
+        MessageDigest md5 = MessageDigest.getInstance ("MD5");
+        md5.reset ();
+        md5.update (pass.getBytes ());
+        String hash = hash2hex (md5.digest ()).toLowerCase ();
+        String banner = "INIT " + "servername" + " " + hash + " " + seed;
+        sendLine (banner);
+        String txt = readLine (5);
+        if (txt == null) {
+            throw new IOException ("Slave did not send banner !!");
+        }
+        String sname = "";
+        String spass = "";
+        String sseed = "";
+        try {
+            String [] items = txt.split (" ");
+            sname = items [1].trim ();
+            spass = items [2].trim ();
+            sseed = items [3].trim ();
+        } catch (Exception e) {
+            AsyncSlaveListener.invalidSlave ("INITFAIL BadKey", _sock);
+        }
+        pass = _spsw + sseed + _mpsw;
+        md5 = MessageDigest.getInstance ("MD5");
+        md5.reset ();
+        md5.update (pass.getBytes ());
+        hash = hash2hex (md5.digest ()).toLowerCase ();
+        if (! sname.equals (_name)) {
+            AsyncSlaveListener.invalidSlave ("INITFAIL Unknown", _sock);
+        }
+        if (! spass.toLowerCase ().equals (hash.toLowerCase ())) {
+            AsyncSlaveListener.invalidSlave ("INITFAIL BadKey", _sock);
+        }
+        _cman.getSlaveManager ().addSlave (_name, this, getSlaveStatus (), - 1);
+        start ();
+    } catch (IOException e) {
+        if (e instanceof ConnectIOException && e.getCause () instanceof EOFException) {
+            logger.info ("Check slaves.xml on the master that you are allowed to connect.");
+        }
+        logger.info ("IOException: " + e.toString ());
+        try {
+            sock.close ();
+        } catch (Exception e1) {
+        }
+    } catch (Exception e) {
+        logger.warn ("Exception: " + e.toString ());
+        try {
+            sock.close ();
+        } catch (Exception e2) {
+        }
+    }
+    System.gc ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/22752444.java" startline="2" endline="24">
+public synchronized String encrypt (String plainText) {
+    String hash = null;
+    try {
+        MessageDigest md = null;
+        try {
+            md = MessageDigest.getInstance ("SHA");
+        } catch (NoSuchAlgorithmException e) {
+            throw new NoSuchAlgorithmException ();
+        }
+        try {
+            if (plainText != null) md.update (plainText.getBytes ("UTF-8"));
+        } catch (UnsupportedEncodingException e) {
+            throw new UnsupportedEncodingException ();
+        }
+        byte raw [] = md.digest ();
+        hash = (new BASE64Encoder ()).encode (raw);
+    } catch (NoSuchAlgorithmException e) {
+        MessageLog.writeErrorMessage (e, this);
+    } catch (UnsupportedEncodingException e) {
+        MessageLog.writeErrorMessage (e, this);
+    }
+    return Util.stripChars (hash);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/7761195.java" startline="2" endline="18">
+public synchronized String encrypt (String plaintext) throws Exception {
+    StringBuffer sb = new StringBuffer ();
+    MessageDigest md = null;
+    try {
+        md = MessageDigest.getInstance ("SHA-512");
+    } catch (NoSuchAlgorithmException e) {
+        throw new Exception (e.getMessage ());
+    }
+    try {
+        md.update (plaintext.getBytes ("UTF-8"));
+    } catch (UnsupportedEncodingException e) {
+        throw new Exception (e.getMessage ());
+    }
+    byte raw [] = md.digest ();
+    String hash = (new BASE64Encoder ()).encode (raw);
+    return hash;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/14548505.java" startline="2" endline="6">
+private static byte [] SHA1 (final String in) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    MessageDigest md = MessageDigest.getInstance ("SHA-1");
+    md.update (in.getBytes ("iso-8859-1"), 0, in.length ());
+    return md.digest ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/4710436.java" startline="2" endline="6">
+public static String createMD5Hash (String passwd) throws GeneralSecurityException {
+    MessageDigest messageDigest = MessageDigest.getInstance ("MD5");
+    messageDigest.update (passwd.getBytes (), 0, passwd.length ());
+    return new BigInteger (1, messageDigest.digest ()).toString (16);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/22022715.java" startline="2" endline="13">
+protected static final byte [] digest (String s) {
+    byte [] ret = null;
+    try {
+        MessageDigest md = MessageDigest.getInstance ("MD5");
+        md.update (s.getBytes ());
+        ret = md.digest ();
+    } catch (NoSuchAlgorithmException e) {
+        System.err.println ("no message digest algorithm available!");
+        System.exit (1);
+    }
+    return ret;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/6906419.java" startline="2" endline="24">
+public static String encryptPassword (String password) {
+    try {
+        MessageDigest digest = java.security.MessageDigest.getInstance ("SHA1");
+        digest.update (password.getBytes ("UTF-8"));
+        byte [] hash = digest.digest ();
+        StringBuffer buf = new StringBuffer ();
+        for (int i = 0; i < hash.length; i ++) {
+            int halfbyte = (hash [i]>>> 4) & 0x0F;
+            int two_halfs = 0;
+            do {
+                if ((0 <= halfbyte) && (halfbyte <= 9)) {
+                    buf.append ((char) ('0' + halfbyte));
+                }
+                else {
+                    buf.append ((char) ('a' + (halfbyte - 10)));
+                }
+                halfbyte = hash [i] & 0x0F;
+            }
+            while (two_halfs ++ < 1);
+        }
+        return buf.toString ();
+    } catch (Exception e) {
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/7356710.java" startline="2" endline="6">
+public static String toSHA (String message) throws NoSuchAlgorithmException {
+    MessageDigest digest = MessageDigest.getInstance ("SHA-512");
+    digest.update (message.getBytes ());
+    return DHKeyExchange.toHexString (digest.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/10361370.java" startline="2" endline="13">
+public static byte [] hash (final byte [] saltBefore, final String content, final byte [] saltAfter, final int repeatedHashingCount) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    if (content == null) return null;
+    final MessageDigest digest = MessageDigest.getInstance (DIGEST);
+    if (digestLength == - 1) digestLength = digest.getDigestLength ();
+    for (int i = 0; i < repeatedHashingCount; i ++) {
+        if (i > 0) digest.update (digest.digest ());
+        digest.update (saltBefore);
+        digest.update (content.getBytes (WebCastellumFilter.DEFAULT_CHARACTER_ENCODING));
+        digest.update (saltAfter);
+    }
+    return digest.digest ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/14794404.java" startline="2" endline="16">
+private String encryptPassword (String password) throws NoSuchAlgorithmException {
+    StringBuffer encryptedPassword = new StringBuffer ();
+    MessageDigest md5 = MessageDigest.getInstance ("MD5");
+    md5.reset ();
+    md5.update (password.getBytes ());
+    byte digest [] = md5.digest ();
+    for (int i = 0; i < digest.length; i ++) {
+        String hex = Integer.toHexString (0xFF & digest [i]);
+        if (hex.length () == 1) {
+            encryptedPassword.append ('0');
+        }
+        encryptedPassword.append (hex);
+    }
+    return encryptedPassword.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/9550506.java" startline="2" endline="13">
+private String cookieString (String url, String ip) {
+    MessageDigest md = null;
+    try {
+        md = MessageDigest.getInstance ("SHA-1");
+        md.update ((url + "&&" + ip + "&&" + salt.toString ()).getBytes ());
+        java.math.BigInteger hash = new java.math.BigInteger (1, md.digest ());
+        return hash.toString (16);
+    } catch (NoSuchAlgorithmException e) {
+        filterConfig.getServletContext ().log (this.getClass ().getName () + " error " + e);
+        return null;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/15896098.java" startline="2" endline="26">
+public String getSHA256Checksum (String source) {
+    String checksum = "";
+    try {
+        MessageDigest md = MessageDigest.getInstance ("SHA-256");
+        md.update (source.getBytes ());
+        byte [] byteData = md.digest ();
+        StringBuffer sb = new StringBuffer ();
+        for (int i = 0; i < byteData.length; i ++) {
+            sb.append (Integer.toString ((byteData [i] & 0xff) + 0x100, 16).substring (1));
+        }
+        System.out.println ("Hex format : " + sb.toString ());
+        StringBuffer hexString = new StringBuffer ();
+        for (int i = 0; i < byteData.length; i ++) {
+            String hex = Integer.toHexString (0xff & byteData [i]);
+            if (hex.length () == 1) {
+                hexString.append ('0');
+            }
+            hexString.append (hex);
+        }
+        checksum = hexString.toString ();
+    } catch (NoSuchAlgorithmException ex) {
+        Logger.getLogger (CMessageDigestFile.class.getName ()).log (Level.SEVERE, null, ex);
+    }
+    return checksum;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/14020152.java" startline="2" endline="6">
+private byte [] MD5Digest (String input) throws GeneralSecurityException {
+    MessageDigest md = MessageDigest.getInstance ("MD5");
+    md.update (input.getBytes ());
+    return md.digest ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/1235538.java" startline="2" endline="10">
+public static String encrypt (final String pass) {
+    try {
+        final MessageDigest md = MessageDigest.getInstance ("SHA");
+        md.update (pass.getBytes ("UTF-8"));
+        return new String (Base64.encodeBase64 (md.digest ()));
+    } catch (final Exception e) {
+        throw new RuntimeException ("No se pudo encriptar el password.", e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/9371421.java" startline="2" endline="16">
+public static String eventHash (String eventstr) {
+    try {
+        if (md == null) {
+            md = MessageDigest.getInstance ("MD5");
+        }
+        md.update (eventstr.getBytes ("utf-8"));
+        byte [] theDigest = md.digest ();
+        return new BASE64Encoder ().encode (theDigest);
+    } catch (NoSuchAlgorithmException e) {
+        e.printStackTrace ();
+    } catch (UnsupportedEncodingException e) {
+        e.printStackTrace ();
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/16820041.java" startline="2" endline="15">
+public static String encodePassword (String _originalPassword) {
+    MessageDigest md = null;
+    String encodedPassword = null;
+    try {
+        md = MessageDigest.getInstance ("SHA-1");
+        md.update (_originalPassword.getBytes ("UTF-8"));
+        encodedPassword = (new BASE64Encoder ()).encode (md.digest ());
+    } catch (NoSuchAlgorithmException _e) {
+        _e.printStackTrace ();
+    } catch (UnsupportedEncodingException _e) {
+        _e.printStackTrace ();
+    }
+    return encodedPassword;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/21489105.java" startline="2" endline="22">
+public static String md5 (String message, boolean base64) {
+    MessageDigest md5 = null;
+    String digest = message;
+    try {
+        md5 = MessageDigest.getInstance ("MD5");
+        md5.update (message.getBytes ());
+        byte [] digestData = md5.digest ();
+        if (base64) {
+            Base64Encoder enc = new Base64Encoder ();
+            enc.translate (digestData);
+            digest = new String (enc.getCharArray ());
+        }
+        else {
+            digest = byteArrayToHex (digestData);
+        }
+    } catch (NoSuchAlgorithmException e) {
+        LOG.warn ("MD5 not supported. Using plain string as password!");
+    } catch (Exception e) {
+        LOG.warn ("Digest creation failed. Using plain string as password!");
+    }
+    return digest;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/15018553.java" startline="2" endline="13">
+public static String encrypt (String text) throws NoSuchAlgorithmException {
+    MessageDigest md;
+    md = MessageDigest.getInstance ("MD5");
+    byte [] md5hash = new byte [32];
+    try {
+        md.update (text.getBytes ("iso-8859-1"), 0, text.length ());
+    } catch (UnsupportedEncodingException e) {
+        e.printStackTrace ();
+    }
+    md5hash = md.digest ();
+    return convertToHex (md5hash);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/8416639.java" startline="2" endline="6">
+public static BigInteger getSHA (String str) throws NoSuchAlgorithmException {
+    MessageDigest sha = MessageDigest.getInstance ("SHA");
+    sha.update (str.getBytes ());
+    return new BigInteger (sha.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/22479286.java" startline="2" endline="15">
+public String md5 (String plainText) throws NoSuchAlgorithmException {
+    MessageDigest md = MessageDigest.getInstance ("MD5");
+    md.update (plainText.getBytes ());
+    byte [] digest = md.digest ();
+    StringBuffer hexString = new StringBuffer ();
+    for (int i = 0; i < digest.length; i ++) {
+        plainText = Integer.toHexString (0xFF & digest [i]);
+        if (plainText.length () < 2) {
+            plainText = "0" + plainText;
+        }
+        hexString.append (plainText);
+    }
+    return hexString.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/23118425.java" startline="2" endline="15">
+public synchronized String encrypt (String plaintext) throws Exception {
+    MessageDigest md = null;
+    try {
+        md = MessageDigest.getInstance ("MD5");
+    } catch (Exception e) {
+    }
+    try {
+        md.update (plaintext.getBytes ("UTF-8"));
+    } catch (Exception e) {
+    }
+    byte raw [] = md.digest ();
+    String hash = (new BASE64Encoder ()).encode (raw);
+    return hash;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/20751378.java" startline="2" endline="10">
+private String hashPassword (String password) throws NoSuchAlgorithmException {
+    String hash = null;
+    MessageDigest md = MessageDigest.getInstance ("SHA");
+    log.debug ("secure hash on password " + password);
+    md.update (password.getBytes ());
+    hash = new String (Base64.encodeBase64 (md.digest ()));
+    log.debug ("returning hash " + hash);
+    return hash;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/4531653.java" startline="2" endline="10">
+public static String md5 (String data) {
+    try {
+        MessageDigest md = MessageDigest.getInstance (MD);
+        md.update (data.getBytes (UTF8));
+        return encodeHex (md.digest ());
+    } catch (Exception e) {
+        throw new RuntimeException (e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/14303294.java" startline="2" endline="15">
+public String getServerHash (String passwordHash, String PasswordSalt) throws PasswordHashingException {
+    byte [] hash;
+    try {
+        MessageDigest digest = MessageDigest.getInstance ("SHA-256");
+        digest.reset ();
+        digest.update (PasswordSalt.getBytes ("UTF-16"));
+        hash = digest.digest (passwordHash.getBytes ("UTF-16"));
+        return bytesToHex (hash);
+    } catch (NoSuchAlgorithmException ex) {
+        throw new PasswordHashingException ("Current environment does not supply needed security algorithms. Please update Java");
+    } catch (UnsupportedEncodingException ex) {
+        throw new PasswordHashingException ("Current environment does not supply needed character encoding. Please update Java");
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/3046085.java" startline="2" endline="25">
+public Song (String s) {
+    StringTokenizer tokenizer = new StringTokenizer (s, ";");
+    free = false;
+    title = tokenizer.nextToken ();
+    artist = tokenizer.nextToken ();
+    location = tokenizer.nextToken ();
+    rating = Integer.parseInt (tokenizer.nextToken ());
+    overplay = Integer.parseInt (tokenizer.nextToken ());
+    String temp = tokenizer.nextToken ();
+    tokenizer = new StringTokenizer (temp, ",[] ");
+    tags = new ArrayList < String > ();
+    while (tokenizer.hasMoreTokens ()) {
+        tags.add (tokenizer.nextToken ());
+    }
+    byte [] bytes = new byte [40];
+    try {
+        MessageDigest hasher = MessageDigest.getInstance ("SHA-1");
+        hasher.update (title.getBytes ());
+        hasher.update (artist.getBytes ());
+        bytes = hasher.digest ();
+    } catch (Exception e) {
+        System.out.println (e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/5620792.java" startline="2" endline="9">
+public static String SHA1 (String text, int HASH_VALUE_SIZE) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    MessageDigest md;
+    md = MessageDigest.getInstance ("SHA-1");
+    byte [] sha1hash = new byte [HASH_VALUE_SIZE];
+    md.update (text.getBytes ("iso-8859-1"), 0, text.length ());
+    sha1hash = md.digest ();
+    return convertToHex (sha1hash);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/17716716.java" startline="2" endline="18">
+public static String plainToMD (LoggerCollection loggerCol, String input) {
+    byte [] byteHash = null;
+    MessageDigest md = null;
+    StringBuilder md5result = new StringBuilder ();
+    try {
+        md = MessageDigest.getInstance ("MD5");
+        md.reset ();
+        md.update (input.getBytes ());
+        byteHash = md.digest ();
+        for (int i = 0; i < byteHash.length; i ++) {
+            md5result.append (Integer.toHexString (0xFF & byteHash [i]));
+        }
+    } catch (NoSuchAlgorithmException ex) {
+        loggerCol.logException (CLASSDEBUG, "de.searchworkorange.lib.misc.hash.MD5Hash", Level.FATAL, ex);
+    }
+    return (md5result.toString ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/1097147.java" startline="2" endline="23">
+public static String getMessageDigest (String [] inputs) {
+    if (inputs.length == 0) return null;
+    try {
+        MessageDigest sha = MessageDigest.getInstance ("SHA-1");
+        for (String input : inputs) sha.update (input.getBytes ());
+        byte [] hash = sha.digest ();
+        String CPass = "";
+        int h = 0;
+        String s = "";
+        for (int i = 0; i < 20; i ++) {
+            h = hash [i];
+            if (h < 0) h += 256;
+            s = Integer.toHexString (h);
+            if (s.length () < 2) CPass = CPass.concat ("0");
+            CPass = CPass.concat (s);
+        }
+        CPass = CPass.toUpperCase ();
+        return CPass;
+    } catch (NoSuchAlgorithmException e) {
+        throw new IllegalStateException (e.getMessage ());
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/8087001.java" startline="2" endline="23">
+public static String generateStackHashKey () {
+    Exception e = null;
+    try {
+        throw new Exception ();
+    } catch (Exception ex) {
+        e = ex;
+    }
+    MessageDigest digest;
+    try {
+        digest = java.security.MessageDigest.getInstance ("MD5");
+        digest.update (getStackTrace (e).getBytes ());
+        byte [] hash = digest.digest ();
+        String rtn = Base64.encode (new String (hash));
+        if (keys.contains (rtn)) {
+            return generatedIterStackHashKey (rtn);
+        }
+        keys.add (rtn);
+        return rtn;
+    } catch (NoSuchAlgorithmException ex) {
+        throw new RuntimeException (ex);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/15051083.java" startline="3" endline="22">
+public String getMessageDigest () throws SarasvatiLoadException {
+    if (messageDigest == null) {
+        Collections.sort (nodes);
+        Collections.sort (externals);
+        try {
+            MessageDigest digest = MessageDigest.getInstance ("SHA1");
+            digest.update (name.getBytes ());
+            for (XmlNode node : nodes) {
+                node.addToDigest (digest);
+            }
+            for (XmlExternal external : externals) {
+                external.addToDigest (digest);
+            }
+            messageDigest = SvUtil.getHexString (digest.digest ());
+        } catch (NoSuchAlgorithmException nsae) {
+            throw new SarasvatiException ("Unable to load SHA1 algorithm", nsae);
+        }
+    }
+    return messageDigest;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/13024538.java" startline="2" endline="11">
+public static String getHash (String uri) throws NoSuchAlgorithmException {
+    MessageDigest mDigest = MessageDigest.getInstance ("MD5");
+    mDigest.update (uri.getBytes ());
+    byte d [] = mDigest.digest ();
+    StringBuffer hash = new StringBuffer ();
+    for (int i = 0; i < d.length; i ++) {
+        hash.append (Integer.toHexString (0xFF & d [i]));
+    }
+    return hash.toString ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/19934218.java" startline="2" endline="9">
+public static String doCrypt (String text) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    MessageDigest md;
+    md = MessageDigest.getInstance ("SHA-1");
+    byte [] sha1hash = new byte [40];
+    md.update (text.getBytes ("UTF-8"), 0, text.length ());
+    sha1hash = md.digest ();
+    return convertToHex (sha1hash);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/11183087.java" startline="2" endline="23">
+protected void doPost (HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    String senha = "";
+    String email = request.getParameter ("EmailLogin");
+    try {
+        MessageDigest messageDigest = MessageDigest.getInstance ("MD5");
+        messageDigest.update (request.getParameter ("SenhaLogin").getBytes (), 0, request.getParameter ("SenhaLogin").length ());
+        senha = new BigInteger (1, messageDigest.digest ()).toString (16);
+    } catch (NoSuchAlgorithmException e) {
+        e.printStackTrace ();
+    }
+    Usuario usuario = UsuarioBll.getUsuarioByEmailAndSenha (email, senha);
+    String redirect = request.getHeader ("REFERER").replace ("?msg=3", "").replace ("&msg=3", "") + "?&msg=3";
+    if (request.getHeader ("REFERER").indexOf ("?") != - 1) {
+        redirect = request.getHeader ("REFERER").replace ("?msg=3", "").replace ("&msg=3", "") + "&msg=3";
+    }
+    if (usuario.getNome () != null) {
+        HttpSession session = request.getSession ();
+        session.setAttribute ("usuario", usuario);
+        redirect = "index.jsp";
+    }
+    response.sendRedirect (redirect);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/5468688.java" startline="2" endline="6">
+private final String encrypt (String str) throws NoSuchAlgorithmException {
+    MessageDigest md = MessageDigest.getInstance ("MD5");
+    md.update (str.getBytes ());
+    return asHexString (md.digest ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/10715601.java" startline="2" endline="17">
+public static synchronized String toSHA1 (String str) {
+    Nulls.failIfNull (str, "Cannot create an SHA1 encryption form a NULL string");
+    try {
+        MessageDigest md;
+        md = MessageDigest.getInstance (SHA1);
+        byte [] sha1hash = new byte [40];
+        md.update (str.getBytes (ISO_CHARSET), 0, str.length ());
+        sha1hash = md.digest ();
+        return convertToHex (sha1hash);
+    } catch (NoSuchAlgorithmException ex) {
+        ex.printStackTrace ();
+    } catch (UnsupportedEncodingException ex) {
+        ex.printStackTrace ();
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/10728243.java" startline="2" endline="24">
+private byte [] scramble411 (String password, String seed) {
+    MessageDigest md;
+    try {
+        md = MessageDigest.getInstance ("SHA-1");
+        byte [] passwordHashStage1 = md.digest (password.getBytes ());
+        md.reset ();
+        byte [] passwordHashStage2 = md.digest (passwordHashStage1);
+        md.reset ();
+        md.update (seed.getBytes ());
+        md.update (passwordHashStage2);
+        byte [] toBeXord = md.digest ();
+        int numToXor = toBeXord.length;
+        for (int i = 0; i < numToXor; i ++) {
+            toBeXord [i] = (byte) (toBeXord [i] ^ passwordHashStage1 [i]);
+        }
+        return toBeXord;
+    } catch (NoSuchAlgorithmException e) {
+        if (logger.isLoggable (Level.SEVERE)) {
+            logger.log (Level.SEVERE, e.getMessage (), e);
+        }
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/3/9796161.java" startline="2" endline="11">
+public static String getMD5 (String s) {
+    try {
+        MessageDigest m = MessageDigest.getInstance ("MD5");
+        m.update (s.getBytes (), 0, s.length ());
+        return "" + new BigInteger (1, m.digest ()).toString (16);
+    } catch (NoSuchAlgorithmException e) {
+        logger.error ("MD5 is not supported !!!");
+    }
+    return s;
+}
+</source>

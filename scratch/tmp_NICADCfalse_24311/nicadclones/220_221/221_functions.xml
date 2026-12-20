@@ -1,0 +1,14 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/221/19418859.java" startline="2" endline="4">
+public void createScreenCapture (Rectangle screenRect, File destFile) {
+    commandsToRun.add (new RobotCommand (RobotMethod.CREATE_SCREEN_CAPTURE, screenRect, destFile));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/221/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

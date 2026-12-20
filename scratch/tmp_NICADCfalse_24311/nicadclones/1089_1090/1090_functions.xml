@@ -1,0 +1,14 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1090/2839332.java" startline="2" endline="8">
+public boolean isReadWrite (String entityTag) {
+    boolean isReadWrite = _modifiedEntities.containsKey (entityTag);
+    if (_logger.isDebugEnabled ()) {
+        _logger.debug ("Checking txn entity tag '" + entityTag + "' for read/write access. Returning: " + isReadWrite);
+    }
+    return isReadWrite;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1090/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

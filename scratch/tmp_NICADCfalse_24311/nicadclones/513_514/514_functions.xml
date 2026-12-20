@@ -1,0 +1,19 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/514/6324181.java" startline="2" endline="12">
+public void exec (Command command) throws IOException {
+    if (command.getChannel () == FlapConstants.FLAP_CHANNEL_SNAC) {
+        if (command.getFamily () == SNACConstants.SNAC_FAMILY_GENERIC_SERVICE_CONTROLS) {
+            if (command.getSubType () == SNACConstants.MSG_OF_THE_DAY) {
+                log.info ("ignoring the MSG OF THE DAY");
+            }
+            else if (command.getSubType () == SNACConstants.SRV_SVC_VERSIONS) {
+                listeners.eventHappened (new IMEvent (this, OscarEventName.bosServiceList));
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/514/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

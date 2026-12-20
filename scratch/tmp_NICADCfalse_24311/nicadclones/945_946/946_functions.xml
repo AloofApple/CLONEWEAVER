@@ -1,0 +1,22 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/946/12927800.java" startline="2" endline="16">
+public void run () {
+    try {
+        byte buf [] = new byte [1000];
+        while (! piperThread.isInterrupted ()) {
+            int readCount = in.read (buf);
+            if (readCount == - 1) {
+                notifyListener ();
+                break;
+            }
+            if (readCount != 0) out.write (buf, 0, readCount);
+        }
+    } catch (Exception exception) {
+        exception.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/946/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

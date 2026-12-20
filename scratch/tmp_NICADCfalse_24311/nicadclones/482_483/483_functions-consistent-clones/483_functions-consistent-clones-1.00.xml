@@ -1,0 +1,61 @@
+<clones>
+<systeminfo processor="nicad6" system="483" granularity="functions-consistent" threshold="100%" minlines="1" maxlines="5000"/>
+<cloneinfo npcs="7" npairs="11"/>
+<runinfo ncompares="21" cputime="28713"/>
+
+<clone nlines="40" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/23677228.java" startline="2" endline="17" pcid="7"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="2" endline="68" pcid="1"></source>
+</clone>
+
+<clone nlines="12" similarity="9">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="26" endline="39" pcid="4"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="54" endline="63" pcid="6"></source>
+</clone>
+
+<clone nlines="10" similarity="9">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="26" endline="39" pcid="4"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="44" endline="49" pcid="5"></source>
+</clone>
+
+<clone nlines="10" similarity="9">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="16" endline="20" pcid="3"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="26" endline="39" pcid="4"></source>
+</clone>
+
+<clone nlines="9" similarity="9">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="9" endline="11" pcid="2"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="26" endline="39" pcid="4"></source>
+</clone>
+
+<clone nlines="8" similarity="42">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="44" endline="49" pcid="5"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="54" endline="63" pcid="6"></source>
+</clone>
+
+<clone nlines="8" similarity="14">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="16" endline="20" pcid="3"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="54" endline="63" pcid="6"></source>
+</clone>
+
+<clone nlines="7" similarity="14">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="9" endline="11" pcid="2"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="54" endline="63" pcid="6"></source>
+</clone>
+
+<clone nlines="6" similarity="25">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="16" endline="20" pcid="3"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="44" endline="49" pcid="5"></source>
+</clone>
+
+<clone nlines="5" similarity="25">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="9" endline="11" pcid="2"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="44" endline="49" pcid="5"></source>
+</clone>
+
+<clone nlines="4" similarity="25">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="9" endline="11" pcid="2"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/483/1570113.java" startline="16" endline="20" pcid="3"></source>
+</clone>
+
+</clones>

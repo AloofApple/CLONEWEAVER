@@ -1,0 +1,32 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/463/1672809.java" startline="2" endline="16">
+protected void addCyclicFunction (String functionRef, double [] c0, double [] c1, double [] dom) throws IOException {
+    PDFStream function = pdf.openStream (functionRef);
+    function.entry ("FunctionType", 4);
+    function.entry ("Domain", dom);
+    function.entry ("Range", new double [] {0., 1., 0., 1., 0., 1.});
+    function.println ("{");
+    for (int i = 0; i < 3; i ++) {
+        if (i < 2) function.println ("dup");
+        function.println ((c1 [i] - c0 [i]) + " mul");
+        function.println (c0 [i] + " add");
+        if (i < 2) function.println ("exch");
+    }
+    function.println ("}");
+    pdf.close (function);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/463/23677228.java" startline="2" endline="17">
+public static void main (String [] args) {
+    Document document = new Document ();
+    try {
+        PdfWriter.getInstance (document, new FileOutputStream ("HelloWorld.pdf"));
+        document.open ();
+        document.add (new Paragraph ("A Hello World PDF document."));
+        document.close ();
+    } catch (DocumentException e) {
+        e.printStackTrace ();
+    } catch (FileNotFoundException e) {
+        e.printStackTrace ();
+    }
+}
+</source>

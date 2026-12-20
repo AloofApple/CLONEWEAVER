@@ -1,0 +1,28 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/203/12189308.java" startline="2" endline="18">
+public static void main (String [] args) throws IOException, AWTException, InterruptedException {
+    JRfbServer server = new JRfbServer (10, 400, 400, "Robot");
+    server.start ();
+    Graphics g = server.getGraphics ();
+    Robot robot = new Robot ();
+    while (true) {
+        BufferedImage img = robot.createScreenCapture (new Rectangle (400, 400));
+        g.drawImage (img, 0, 0, null);
+        PointerInfo a = MouseInfo.getPointerInfo ();
+        Point b = a.getLocation ();
+        int x = (int) b.getX ();
+        int y = (int) b.getY ();
+        g.fillRect (x, y, 10, 10);
+        server.imageUpdated ();
+        Thread.sleep (1000);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/203/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

@@ -1,0 +1,25 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/67/18741138.java" startline="2" endline="13">
+public synchronized BufferedImage createScreenCapture (boolean drawPointer) {
+    if (! isScreenCaptureInitialized ()) {
+        initializeScreenCapture ();
+    }
+    if (colorQuality == SAW_COLOR_QUALITY_HIGH) {
+        return createHighQualityScreenCapture (drawPointer);
+    }
+    else if (colorQuality == SAW_COLOR_QUALITY_MEDIUM) {
+        return createMediumQualityScreenCapture (drawPointer);
+    }
+    else {
+        return createLowQualityScreenCapture (drawPointer);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/67/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

@@ -1,0 +1,14 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/498/14378003.java" startline="2" endline="8">
+public static void copy (InputStream in, OutputStream out) throws IOException {
+    byte [] b = new byte [IO_BUFFER_SIZE];
+    int read;
+    while ((read = in.read (b)) != - 1) {
+        out.write (b, 0, read);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/498/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

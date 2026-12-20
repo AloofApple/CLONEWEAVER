@@ -1,0 +1,29 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/434/4426358.java" startline="2" endline="13">
+public static void createStationary (String filename) throws IOException, DocumentException {
+    Document document = new Document ();
+    PdfWriter writer = PdfWriter.getInstance (document, new FileOutputStream (filename));
+    document.open ();
+    PdfPTable table = new PdfPTable (1);
+    table.getDefaultCell ().setHorizontalAlignment (Element.ALIGN_CENTER);
+    table.addCell (new Phrase ("FOOBAR FILM FESTIVAL", FilmFonts.BOLD));
+    document.add (table);
+    Font font = new Font (FontFamily.HELVETICA, 52, Font.BOLD, new GrayColor (0.75f));
+    ColumnText.showTextAligned (writer.getDirectContentUnder (), Element.ALIGN_CENTER, new Phrase ("FOOBAR FILM FESTIVAL", font), 297.5f, 421, 45);
+    document.close ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/434/23677228.java" startline="2" endline="17">
+public static void main (String [] args) {
+    Document document = new Document ();
+    try {
+        PdfWriter.getInstance (document, new FileOutputStream ("HelloWorld.pdf"));
+        document.open ();
+        document.add (new Paragraph ("A Hello World PDF document."));
+        document.close ();
+    } catch (DocumentException e) {
+        e.printStackTrace ();
+    } catch (FileNotFoundException e) {
+        e.printStackTrace ();
+    }
+}
+</source>

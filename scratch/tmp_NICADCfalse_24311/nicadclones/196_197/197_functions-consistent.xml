@@ -1,0 +1,52 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/197/19041174.java" startline="2" endline="38">
+private x1 x2 (final x3 x4, final x5 x6, final x1 x7) {
+    if (x8.x9 (x10)) {
+        final x5 x11 = x4.x12 ().x13 ().x14 (x15.class);
+        return x16.x17 (x7.x18 (x19.x20 ()), x19.x20 (), x11.x21 ("x").x22 (x7).x22 (x7.x14 ("x")));
+    }
+    final x5 x23 = x4.x12 ().x13 ().x14 (x24.class);
+    final x5 x25 = x4.x12 ().x13 ().x14 (x26.class);
+    final int x27 = x8.x28 ();
+    final x29 x30 = "x";
+    final x31 [] x32 = new x31 [] {x6};
+    if (x27 != x33.x34) {
+        for (x35 x36 : x4.x37 ().x38 ().x39 ()) {
+            if (x36.x40 ().x41 (x30) && x36.x42 (x32)) {
+                return x4.x37 ().x38 ().x21 (x36).x22 (x7);
+            }
+        }
+    }
+    else {
+        for (x35 x36 : x4.x43.x39 ()) {
+            if (x36.x40 ().x41 (x30) && x36.x42 (x32)) {
+                return x19.x44 (x36).x22 (x7);
+            }
+        }
+    }
+    final x35 x36 = (x27 != x33.x34 ? x4.x37 ().x38 ().x45 (x33.x46 | x27, x6, x30) : x4.x43.x45 (x33.x46 | x27, x6, x30));
+    final x47 x48 = x36.x49 (x33.x50, x6, "x");
+    x36.x51 ().x52 ("x");
+    x36.x51 ().x53 (x48).x52 ("x");
+    x36.x51 ().x54 ().x52 ("x");
+    x36.x55 ().x56 ("x" + x57 ("x"));
+    final x58 x59 = x36.x55 ().x60 (x48.x61 (x19.x20 ()));
+    final x47 x62 = x59.x63 ().x64 (x33.x50, x6, "x", x19.x65 (x6, x23.x21 ("x").x22 (x48.x44 ("x").x44 ("x")).x22 (x48.x14 ("x"))));
+    x59.x63 ().x66 (x25.x21 ("x").x22 (x48).x22 (x19.x67 (1)).x22 (x62).x22 (x19.x67 (1)).x22 (x48.x14 ("x")));
+    x59.x63 ().x68 (x62);
+    x36.x55 ().x68 (x19.x20 ());
+    x8.x69 = x8.x69.x66 (x70.x71);
+    return (x27 != x33.x34 ? x4.x37 ().x38 ().x21 (x36).x22 (x7) : x19.x44 (x36).x22 (x7));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/197/23677178.java" startline="2" endline="14">
+public static x1 [] x2 (x1 [] x3, int x4) {
+    int x5 = x3.x6;
+    x7 < ? > x8 = x3.x9 ().x10 ();
+    x1 x11 = x12.x13.x14.x15.x16 (x8, x4);
+    int x17 = x18.x19 (x5, x4);
+    if (x17 > 1) {
+        x20.x21 (x3, 1, x11, 1, x17);
+    }
+    return (x1 []) x11;
+}
+</source>

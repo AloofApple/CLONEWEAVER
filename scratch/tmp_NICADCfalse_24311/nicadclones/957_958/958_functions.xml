@@ -1,0 +1,23 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/958/11625586.java" startline="2" endline="17">
+public void execUpSql () {
+    String name = getClass ().getCanonicalName ().replace (".", "/");
+    InputStream in = getClass ().getResourceAsStream (name + ".sql");
+    try {
+        StringWriter writer = new StringWriter ();
+        BufferedReader reader = new BufferedReader (new InputStreamReader (in));
+        while (reader.ready ()) {
+            writer.write (reader.readLine ());
+        }
+        reader.close ();
+        Statement statement = DbManager.instance ().getConnection ().createStatement ();
+        statement.execute (writer.toString ());
+    } catch (Exception e) {
+        e.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/958/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

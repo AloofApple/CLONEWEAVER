@@ -1,0 +1,65 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/176/19211237.java" startline="2" endline="52">
+public void shareScreen (double projW, double projH) {
+    Robot robot;
+    try {
+        robot = new Robot ();
+        Toolkit toolkit = Toolkit.getDefaultToolkit ();
+        Dimension screenSize = toolkit.getScreenSize ();
+        Rectangle screenRect = new Rectangle (screenSize);
+        BufferedImage img = robot.createScreenCapture (screenRect);
+        BufferedImage dst;
+        double thisScrH = screenSize.height;
+        double thisScrW = screenSize.width;
+        double ratio = projW / projH;
+        if (projW == thisScrW && projH == thisScrH) {
+            dst = img;
+        }
+        else if ((ratio) == (thisScrH / thisScrW)) {
+            double scaleW = projW / thisScrW;
+            double scaleH = projH / thisScrH;
+            BufferedImageOp op = new AffineTransformOp (AffineTransform.getScaleInstance (scaleW, scaleH), new RenderingHints (RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC));
+            dst = op.filter (img, null);
+        }
+        else {
+            double h, w;
+            if (Math.max (projW, projH) == projW) {
+                h = projW / ratio;
+                w = projW;
+            }
+            else {
+                w = projW * ratio;
+                h = projH;
+            }
+            double scaleW = w / thisScrW;
+            double scaleH = h / thisScrH;
+            BufferedImageOp op = new AffineTransformOp (AffineTransform.getScaleInstance (scaleW, scaleH), new RenderingHints (RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC));
+            dst = op.filter (img, null);
+        }
+        ByteArrayOutputStream baos = new ByteArrayOutputStream ();
+        try {
+            ImageIO.write (dst, "gif", baos);
+        } catch (IOException e) {
+            throw new IllegalStateException (e.toString ());
+        }
+        byte [] b = baos.toByteArray ();
+        baos.flush ();
+        new RoomProjectorService ().displayScreen (b, "Perumal");
+        sendScreenImage (b, new PSWProjCallbackListener (projRemCtrl));
+    } catch (AWTException e) {
+        System.out.println ("AWTException while capturing screen");
+        e.printStackTrace ();
+    } catch (Exception e) {
+        System.out.println ("Exception while capturing screen");
+        e.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/176/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

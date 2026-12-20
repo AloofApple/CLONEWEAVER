@@ -1,0 +1,37 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/319/9954452.java" startline="2" endline="27">
+public MySplashScreen (String path) throws IOException, AWTException {
+    final URL url = this.getClass ().getResource (path);
+    image = ImageIO.read (url);
+    currentImage = GraphicsEnvironment.getLocalGraphicsEnvironment ().getDefaultScreenDevice ().getDefaultConfiguration ().createCompatibleImage (image.getWidth (null), image.getHeight (null));
+    final Dimension screenDimension = Toolkit.getDefaultToolkit ().getScreenSize ();
+    final int x = (int) (screenDimension.getWidth () / 2 - image.getWidth (null) / 2);
+    final int y = (int) (screenDimension.getHeight () / 2 - image.getHeight (null) / 2);
+    final int w = image.getWidth (null);
+    final int h = image.getHeight (null);
+    final Robot robot = new Robot ();
+    final Rectangle rectangle = new Rectangle (x, y, w, h);
+    background = robot.createScreenCapture (rectangle);
+    drawImage (0f);
+    label = new SplashPainter ();
+    label.setImage (background);
+    final JWindow f = new JWindow (new JFrame ());
+    f.getContentPane ().add (label);
+    f.pack ();
+    f.setLocationRelativeTo (null);
+    timer = new Timer (speed, this);
+    timer.setCoalesce (true);
+    timer.start ();
+    startTime = System.currentTimeMillis ();
+    f.setAlwaysOnTop (true);
+    f.setVisible (true);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/319/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

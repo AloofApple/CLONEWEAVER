@@ -1,0 +1,21 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/699/8711678.java" startline="2" endline="15">
+private Event getDefaultEvent (String textReply) {
+    String [] parts = textReply.split (" :");
+    String channelName = host;
+    String userName = null;
+    String [] temp = parts [0].split (" ");
+    if (parts [0].contains ("PRIVMSG")) {
+        channelName = temp [2];
+        userName = temp [0].substring (1, temp [0].indexOf ('!'));
+        textReply = String.format ("%s: %s", userName, parts [1]);
+    }
+    Room room = state.getChannel (channelName);
+    room.updateText (textReply);
+    return new UpdateChatEvent (channelName, textReply);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/699/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

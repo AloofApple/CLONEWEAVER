@@ -1,0 +1,19 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/993/7690570.java" startline="2" endline="13">
+public void run () {
+    try {
+        int read;
+        while ((read = rDriverInput.read ()) != - 1) {
+            process.getOutputStream ().write (read);
+        }
+        process.getOutputStream ().close ();
+    } catch (IOException iop) {
+        exceptionArray [0] = iop;
+        throw new RuntimeException ("Problem with reading R Script, or writing to process", iop);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/993/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

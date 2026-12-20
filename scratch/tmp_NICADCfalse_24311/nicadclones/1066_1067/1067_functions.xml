@@ -1,0 +1,23 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1067/5356334.java" startline="2" endline="17">
+protected String slurp (final File lsb) {
+    if (lsb != null && lsb.exists ()) {
+        FileInputStream stream = null;
+        try {
+            stream = new FileInputStream (lsb);
+            FileChannel fc = stream.getChannel ();
+            MappedByteBuffer bb = fc.map (FileChannel.MapMode.READ_ONLY, 0, fc.size ());
+            return Charset.defaultCharset ().decode (bb).toString ().replace ("[\\r\\n]*$", "");
+        } catch (final Exception e) {
+            LogUtils.debugf (this, e, "Unable to read from file '%s'", lsb.getPath ());
+        } finally {
+            IOUtils.closeQuietly (stream);
+        }
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1067/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

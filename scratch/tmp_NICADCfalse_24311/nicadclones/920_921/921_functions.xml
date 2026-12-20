@@ -1,0 +1,17 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/921/15777193.java" startline="3" endline="12">
+public boolean exists () throws ExistsException {
+    try {
+        getChannel ().lstat (escape (slashPath));
+        return true;
+    } catch (SftpException e) {
+        return noSuchFile (e);
+    } catch (JSchException e) {
+        return noSuchFile (e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/921/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

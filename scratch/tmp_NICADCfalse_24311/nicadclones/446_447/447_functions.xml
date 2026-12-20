@@ -1,0 +1,41 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/447/4158231.java" startline="2" endline="25">
+public void mergeAndStampPdf (boolean resetStampEachPage, String [] in, String out, String stamp) throws Exception {
+    Document document = new Document ();
+    ByteArrayOutputStream baos = new ByteArrayOutputStream ();
+    PdfCopy writer = new PdfSmartCopy (document, baos);
+    document.open ();
+    int stampPageNum = 1;
+    PdfReader stampReader = new PdfReader (pdfContent.get (stamp));
+    for (String element : in) {
+        PdfReader documentReader = new PdfReader (pdfContent.get (element));
+        for (int pageNum = 1; pageNum <= documentReader.getNumberOfPages (); pageNum ++) {
+            PdfImportedPage mainPage = writer.getImportedPage (documentReader, pageNum);
+            PdfCopy.PageStamp pageStamp = writer.createPageStamp (mainPage);
+            if (resetStampEachPage) stampReader = new PdfReader (pdfContent.get (stamp));
+            PdfImportedPage stampPage = writer.getImportedPage (stampReader, stampPageNum ++);
+            pageStamp.getOverContent ().addTemplate (stampPage, 0, 0);
+            pageStamp.alterContents ();
+            writer.addPage (mainPage);
+            if (stampPageNum > stampReader.getNumberOfPages ()) stampPageNum = 1;
+        }
+    }
+    writer.close ();
+    document.close ();
+    pdfContent.put (out, baos.toByteArray ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/447/23677228.java" startline="2" endline="17">
+public static void main (String [] args) {
+    Document document = new Document ();
+    try {
+        PdfWriter.getInstance (document, new FileOutputStream ("HelloWorld.pdf"));
+        document.open ();
+        document.add (new Paragraph ("A Hello World PDF document."));
+        document.close ();
+    } catch (DocumentException e) {
+        e.printStackTrace ();
+    } catch (FileNotFoundException e) {
+        e.printStackTrace ();
+    }
+}
+</source>

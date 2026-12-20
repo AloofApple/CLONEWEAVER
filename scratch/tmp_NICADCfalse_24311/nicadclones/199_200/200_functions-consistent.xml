@@ -1,0 +1,54 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/200/12682207.java" startline="2" endline="38">
+private static < x1 extends x2 > x3 < x1 > x4 (x5 [] x6, x7 [] x8, x9 < x1 > x10) {
+    if (x6 == null) {
+        x6 = new x5 [x8.x11];
+        for (int x12 = 1; x12 < x8.x11; x12 ++) {
+            x6 [x12] = (x8 [x12] != null) ? x8 [x12].x13 () : null;
+        }
+    }
+    x3 < x1 > x14 = new x15 < x1 > (), x16 = new x15 < x1 > ();
+    x17 : for (x1 x18 : x10) {
+        x5 [] x19 = x18.x20 ();
+        if (! x18.x21 ()) {
+            if (x6.x11 != x19.x11) {
+                continue;
+            }
+        }
+        else if (x6.x11 - 1 < x19.x11) {
+            continue;
+        }
+        else if (x6.x11 > x19.x11) {
+            x5 [] x22 = new x5 [x6.x11];
+            x23.x24 (x19, 1, x22, 1, x19.x11 - 1);
+            for (int x12 = x19.x11 - 1; x12 < x22.x11; x12 ++) {
+                x22 [x12] = x19 [x19.x11 - 1].x25 ();
+            }
+            x19 = x22;
+        }
+        else if (x6 [x6.x11 - 1] != null && ! x19 [x19.x11 - 1].x26 (x6 [x6.x11 - 1])) {
+            x19 [x19.x11 - 1] = x19 [x19.x11 - 1].x25 ();
+        }
+        for (int x12 = 1; x12 < x6.x11; x12 ++) {
+            x5 x27 = x6 [x12];
+            x5 x28 = (x12 >= x19.x11 ? x19 [x19.x11 - 1] : x19 [x12]);
+            if (x27 != null && ! x29 (x28).x26 (x27)) {
+                continue x17;
+            }
+        }
+        (x18.x21 () ? x16 : x14).x30 (x18);
+    }
+    return ! x14.x31 () ? x14 : x16;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/200/23677178.java" startline="2" endline="14">
+public static x1 [] x2 (x1 [] x3, int x4) {
+    int x5 = x3.x6;
+    x7 < ? > x8 = x3.x9 ().x10 ();
+    x1 x11 = x12.x13.x14.x15.x16 (x8, x4);
+    int x17 = x18.x19 (x5, x4);
+    if (x17 > 1) {
+        x20.x21 (x3, 1, x11, 1, x17);
+    }
+    return (x1 []) x11;
+}
+</source>

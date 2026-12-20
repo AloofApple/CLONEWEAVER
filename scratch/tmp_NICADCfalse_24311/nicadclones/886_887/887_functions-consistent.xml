@@ -1,0 +1,15 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/887/22543940.java" startline="2" endline="9">
+public void x1 (x2 x3) {
+    x3.x4 [1] = (byte) (1 + x5 () - 1);
+    try {
+        x6 (x3.x4);
+    } catch (x7 x8) {
+        x9.x10 (x8);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/887/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

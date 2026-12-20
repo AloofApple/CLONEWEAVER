@@ -1,0 +1,24 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/182/11059995.java" startline="2" endline="14">
+private x1.x2.x3.x4 x5 () {
+    x1.x2.x6 x7;
+    try {
+        x7 = new x1.x2.x6 ();
+    } catch (x1.x2.x8 x9) {
+        throw new x10 (x9);
+    }
+    x1.x2.x11 x12 = x13.x14 ().x15 ();
+    x1.x2.x16 x17 = x12.x18 ();
+    x19.x20 (x17, x13.x14 ());
+    x12.x21 (x17);
+    return x7.x22 (x12);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/182/23677173.java" startline="2" endline="8">
+public static void x1 (x2 x3) throws x4, x5 {
+    x6 x7 = x8.x9 ().x10 ();
+    x11 x12 = new x11 (x7);
+    x13 x14 = new x13 ();
+    x15 x16 = x14.x17 (x12);
+    x18.x19 (x16, "x", x3);
+}
+</source>

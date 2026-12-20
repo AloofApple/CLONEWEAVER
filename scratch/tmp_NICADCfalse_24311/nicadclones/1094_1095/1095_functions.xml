@@ -1,0 +1,16 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1095/18260984.java" startline="2" endline="10">
+public void addTochannels (CmsChannel chnl) {
+    Set < CmsChannel > set = getChannels ();
+    if (set == null) {
+        set = new HashSet < CmsChannel > ();
+        setChannels (set);
+    }
+    chnl.addToAdmins (this);
+    set.add (chnl);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1095/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

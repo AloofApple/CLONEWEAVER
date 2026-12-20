@@ -1,0 +1,33 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/378/3198204.java" startline="2" endline="17">
+public RupsMenuBar (Observable observable) {
+    this.observable = observable;
+    items = new HashMap < String, JMenuItem > ();
+    fileChooserAction = new FileChooserAction (observable, "Open", PdfFilter.INSTANCE, false);
+    MessageAction message = new MessageAction ();
+    JMenu file = new JMenu (FILE_MENU);
+    addItem (file, OPEN, fileChooserAction);
+    addItem (file, CLOSE, new FileCloseAction (observable));
+    add (file);
+    add (Box.createGlue ());
+    JMenu help = new JMenu (HELP_MENU);
+    addItem (help, ABOUT, message);
+    addItem (help, VERSIONS, message);
+    add (help);
+    enableItems (false);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/378/23677228.java" startline="2" endline="17">
+public static void main (String [] args) {
+    Document document = new Document ();
+    try {
+        PdfWriter.getInstance (document, new FileOutputStream ("HelloWorld.pdf"));
+        document.open ();
+        document.add (new Paragraph ("A Hello World PDF document."));
+        document.close ();
+    } catch (DocumentException e) {
+        e.printStackTrace ();
+    } catch (FileNotFoundException e) {
+        e.printStackTrace ();
+    }
+}
+</source>

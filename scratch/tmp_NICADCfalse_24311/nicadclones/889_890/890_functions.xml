@@ -1,0 +1,41 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/890/11692964.java" startline="3" endline="21">
+public void process (final CompetitionDatas competitionDatas) {
+    SwingUtilities.invokeLater (new Runnable () {
+        @Override
+        public void run () {
+            exportLabel.setForeground (Color.black);
+            final File sourceFile = new File (OjtConstants.SOURCE_DIRECTORY, FileNameComposer.composeFileName (competitionDatas.getCompetitionDescriptor (), competitionDatas.getCompetitionFile ().getName ().substring (competitionDatas.getCompetitionFile ().getName ().lastIndexOf ('.'))));
+            try {
+                FileUtils.copyFile (competitionDatas.getCompetitionFile (), sourceFile);
+                exportLabel.setText ("Fichier source enregistr� dans le fichier : " + sourceFile.getAbsolutePath ());
+            } catch (final Exception ex) {
+                logger.error ("Erreur lors de la cr�ation du fichier source : " + sourceFile, ex);
+                exportLabel.setForeground (Color.red);
+                exportLabel.setText ("Erreur lors du fichier source.");
+            }
+            stepFinish ();
+        }
+    }
+    );
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/890/11692964.java" startline="7" endline="19">
+public void run () {
+    exportLabel.setForeground (Color.black);
+    final File sourceFile = new File (OjtConstants.SOURCE_DIRECTORY, FileNameComposer.composeFileName (competitionDatas.getCompetitionDescriptor (), competitionDatas.getCompetitionFile ().getName ().substring (competitionDatas.getCompetitionFile ().getName ().lastIndexOf ('.'))));
+    try {
+        FileUtils.copyFile (competitionDatas.getCompetitionFile (), sourceFile);
+        exportLabel.setText ("Fichier source enregistr� dans le fichier : " + sourceFile.getAbsolutePath ());
+    } catch (final Exception ex) {
+        logger.error ("Erreur lors de la cr�ation du fichier source : " + sourceFile, ex);
+        exportLabel.setForeground (Color.red);
+        exportLabel.setText ("Erreur lors du fichier source.");
+    }
+    stepFinish ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/890/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

@@ -1,0 +1,37 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/196/3636252.java" startline="2" endline="26">
+public boolean execute (IContext context) {
+    if (! super.execute (context)) {
+        return false;
+    }
+    while (true) {
+        ActionScript a = new ActionScript ();
+        a.setType (ActionFactory.MAXPAGEACTION);
+        ActionFactory.createAction (a).execute (context);
+        java.awt.image.BufferedImage image = robot.createScreenCapture (new Rectangle (5, 5, 10, 10));
+        robot.delay (Util.getDelayTime (Util.DELAY300));
+        boolean flag = true;
+        if (flag) {
+            ActionScript b = new ActionScript ();
+            b.setType (ActionFactory.CLOSEPAGEACTION);
+            ActionFactory.createAction (b).execute (context);
+            robot.delay (1000);
+        }
+        else {
+            ActionScript c = new ActionScript ();
+            c.setType (ActionFactory.MINPAGEACTION);
+            ActionFactory.createAction (c).execute (context);
+            break;
+        }
+    }
+    return true;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/196/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

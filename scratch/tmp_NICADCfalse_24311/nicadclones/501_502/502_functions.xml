@@ -1,0 +1,32 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/502/2290757.java" startline="3" endline="26">
+public void beginProcessing (SafletContext context) throws ActionStepException {
+    super.beginProcessing (context);
+    if (call1 == null) {
+        handleException (context, new ActionStepException ("No current call found"));
+        return;
+    }
+    else if (! (call1 instanceof Call)) {
+        handleException (context, new ActionStepException ("Call isn't isn't an Asterisk call: " + call1.getClass ().getName ()));
+        return;
+    }
+    if (((Call) call1).getChannel () == null) {
+        handleException (context, new ActionStepException ("No channel found in current context"));
+        return;
+    }
+    AgiChannel channel = ((Call) call1).getChannel ();
+    try {
+        String valueStr = (String) VariableTranslator.translateValue (VariableType.TEXT, resolveDynamicValue (value, context));
+        String varStr = (String) VariableTranslator.translateValue (VariableType.TEXT, variable);
+        channel.exec ("Set", varStr + "=" + valueStr + "|g");
+    } catch (Exception e) {
+        handleException (context, e);
+        return;
+    }
+    handleSuccess (context);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/502/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

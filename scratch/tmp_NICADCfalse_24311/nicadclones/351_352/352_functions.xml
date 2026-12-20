@@ -1,0 +1,34 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/352/14376560.java" startline="2" endline="24">
+public void takeAndSaveImage (Robot rt, float compressionQuality, int colorQuality, double scaleAbsolute, Rectangle screenRect) throws IOException {
+    if (screenRect.equals (Commons.emptyRect)) screenRect = new Rectangle (Toolkit.getDefaultToolkit ().getScreenSize ());
+    BufferedImage screenImage = rt.createScreenCapture (screenRect);
+    int pieceWidth = (int) screen.getScreenBlockWidth ();
+    int pieceHeight = (int) screen.getScreenBlockHeight ();
+    int newW = (int) (pieceWidth * scaleAbsolute);
+    int newH = (int) (pieceHeight * scaleAbsolute);
+    BufferedImage subImage = new BufferedImage (newW, newH, colorQuality);
+    screen.getChangedScreenBlocks ().clear ();
+    modified = 0;
+    for (int y = 0; y < screen.getRowScreenBlocks (); y ++) for (int x = 0; x < screen.getColumnScreenBlocks (); x ++) {
+        String name = screen.getScreenBlockName (y, x);
+        int startx = pieceWidth * x;
+        int starty = pieceHeight * y;
+        Graphics2D subImageGraphics = subImage.createGraphics ();
+        subImageGraphics.setRenderingHint (RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        subImageGraphics.drawImage (screenImage, 0, 0, newW, newH, startx, starty, startx + pieceWidth, starty + pieceHeight, null);
+        if (screen.getScreenBlockImage (name).isModified (ImageUtility.toByteArray (subImage, compressionQuality), ScreenBlock.COMPARE_LENGTH)) {
+            screen.getChangedScreenBlocks ().addElement (name);
+            modified ++;
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/352/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

@@ -1,0 +1,10 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/819/3062606.java" startline="3" endline="5">
+public x1 x2 () {
+    return "x" + x3 + "x" + x4 + "x" + x5.x6 + "x";
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/819/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

@@ -1,0 +1,10 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/880/14748175.java" startline="2" endline="4">
+public String helpString () {
+    return "Updates sharing info." + "\n\t--id <id>\t; the id of the entry whose acl needs updation" + "\n\t--list\t; just list the current collaborators, no " + "updation" + "\n\t--changetype <type>\t; one of 'add', 'change', 'remove'" + "\n\t--email <emailid>\t; email id of user who acl is to be " + "updated" + "\n\t--role <role>\t; one of 'owner', 'reader', 'writer', " + "'commenter'";
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/880/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

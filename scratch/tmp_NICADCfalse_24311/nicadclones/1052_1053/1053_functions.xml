@@ -1,0 +1,20 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1053/7960016.java" startline="2" endline="14">
+public void sendMessage (Message message, String channelId) throws MessageException {
+    Channel channel = channelManager.getChannel (channelId);
+    if (channel == null) {
+        throw new MessageException ("Channnel '" + channelId + "' not found.");
+    }
+    MessageProducer messageProducer = messageProducers.get (channelId);
+    if (messageProducer == null) {
+        messageProducer = messageProducerFactory.createMessageProducer ();
+        messageProducers.put (channelId, messageProducer);
+    }
+    message.setDestination (channelId);
+    messageProducer.produceMessage (message);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1053/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

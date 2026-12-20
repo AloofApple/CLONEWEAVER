@@ -1,0 +1,41 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1046/12304007.java" startline="3" endline="34">
+protected void readHelpFiles () {
+    File helpFile = new File (helpLocation);
+    if (helpFile.exists ()) {
+        term.writeTo ("\nLoading adventure help...");
+        try {
+            FileReader reader = new FileReader (helpFile);
+            BufferedReader in = new BufferedReader (reader);
+            String line;
+            StringTokenizer lntkns;
+            HelpEntry entry = null;
+            while ((line = in.readLine ()) != null) {
+                if (line.length () == 0) {
+                    entry = readLine (entry);
+                }
+                else {
+                    lntkns = new StringTokenizer (line);
+                    if (lntkns.hasMoreTokens ()) {
+                        entry = readLine (lntkns, entry);
+                    }
+                }
+            }
+            entries.add (entry);
+            term.writeTo ("\nFinished reading " + entries.size () + " entries.");
+            helpRead = true;
+            reader.close ();
+            in.close ();
+        } catch (IOException e) {
+            e.printStackTrace ();
+        }
+    }
+    else {
+        term.writeTo ("\nERROR: Adventure help file not found.");
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1046/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

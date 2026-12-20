@@ -1,0 +1,30 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1104/12537374.java" startline="3" endline="25">
+protected byte [] x1 (x2 x3) throws x4 {
+    if (x5 == null || ! x5.x6 ()) {
+        try {
+            x5 = (x7) x8 ();
+        } catch (x9 x10) {
+            x11.x12 ("x", x10);
+        }
+    }
+    x13 x14 = x15.x16 (x17 ());
+    x5.x18 (x14);
+    if (! x19 ()) {
+        x3.x20 ();
+        x3.x21 ();
+        return new byte [1];
+    }
+    try {
+        x22 x23 = x24 (x3);
+        return x15.x25 (x23.x26 ());
+    } catch (x9 x10) {
+        x5.x27 ();
+        throw x10;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1104/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

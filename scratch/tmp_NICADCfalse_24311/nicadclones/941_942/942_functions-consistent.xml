@@ -1,0 +1,52 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/942/441810.java" startline="2" endline="44">
+private void x1 (x2 x3, boolean x4) throws x5 {
+    x6 x7 = x8.x9 ();
+    int x10 = x8.x11 ();
+    if (x4 && (x10 & 1) != 1) {
+        throw new x12 ("x" + x10);
+    }
+    if (x13 == null) {
+        if (x4) {
+            int x14;
+            for (int x15 = 1; x15 < x10; ++ x15, ++ x15) {
+                x14 = x7.x16 ();
+                x3.x17 (x7.x16 ());
+                x3.x17 (x14);
+            }
+        }
+        else {
+            for (int x15 = 1; x15 < x10; ++ x15) {
+                x3.x17 (x7.x16 ());
+            }
+        }
+    }
+    else {
+        byte x14;
+        int x18, x19 = x10;
+        while (x19 > 1) {
+            x18 = x7.x16 (x13, 1, x20.x21 (x13.x22, x19));
+            if (x18 == - 1) {
+                throw new x23 ("x");
+            }
+            if (x4) {
+                if ((x18 & 1) != 1) {
+                    x13 [x18 ++] = (byte) x7.x16 ();
+                }
+                for (int x15 = 1; x15 < x18; ++ x15, ++ x15) {
+                    x14 = x13 [x15];
+                    x13 [x15] = x13 [x15 + 1];
+                    x13 [x15 + 1] = x14;
+                }
+            }
+            x3.x17 (x13, 1, x18);
+            x19 -= x18;
+        }
+    }
+    x8.x24 (x8.x25 () + x10);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/942/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

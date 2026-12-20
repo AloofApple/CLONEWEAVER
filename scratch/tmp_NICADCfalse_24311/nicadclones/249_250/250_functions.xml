@@ -1,0 +1,31 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/250/20787222.java" startline="2" endline="21">
+private void prepareAnimation (Point location) {
+    if (animationImage != null) {
+        return;
+    }
+    pack ();
+    Dimension size = getSize ();
+    if (mode.needsBackgroundImage () && backgroundImage == null) {
+        try {
+            Robot robot = new Robot ();
+            backgroundImage = robot.createScreenCapture (new Rectangle (location, size));
+        } catch (AWTException e) {
+            LOG.warn ("Could not capture background image", e);
+            backgroundImage = null;
+        }
+    }
+    animationImage = getGraphicsConfiguration ().createCompatibleImage (size.width, size.height);
+    Graphics grahpics = animationImage.getGraphics ();
+    getContentPane ().paint (grahpics);
+    grahpics.dispose ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/250/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

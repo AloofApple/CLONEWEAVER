@@ -1,0 +1,37 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/341/173339.java" startline="2" endline="27">
+boolean quickRebuidMatrix () {
+    if (matrix == null) {
+        return false;
+    }
+    Dimension d = Toolkit.getDefaultToolkit ().getScreenSize ();
+    BufferedImage screen = r.createScreenCapture (new Rectangle (0, 0, (int) d.getWidth (), (int) d.getHeight ()));
+    int totalRow = getTotalRows ();
+    int totalCol = getTotalColumns ();
+    for (int row = 0; row < totalRow; row ++) {
+        for (int col = 0; col < totalCol; col ++) {
+            Block b = getBlock (row, col);
+            Icon icon = whichIcon (screen, b.x, b.y, b.getIcon ());
+            if (icon == null) {
+                return false;
+            }
+            if (icon != b.getIcon ()) {
+                b.setIcon (icon);
+                b.setState (getInitState (icon));
+                if (b.getState () == State.S_UNSOLVED) {
+                    addToBeCheckedBlocks (b);
+                }
+            }
+        }
+    }
+    return true;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/341/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

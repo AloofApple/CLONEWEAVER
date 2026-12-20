@@ -1,0 +1,11 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/938/1740820.java" startline="3" endline="6">
+public SocketChannel getChannel () {
+    final Socket sock = getSocket ();
+    return (null == sock) ? null : sock.getChannel ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/938/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

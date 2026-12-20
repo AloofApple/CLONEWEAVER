@@ -1,0 +1,86 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/842/2606985.java" startline="2" endline="51">
+public void file_save () {
+    loadProperties ();
+    String P_BROWSE_LOCATION = "browse.location";
+    if (! c.getlayer ().isEmpty ()) {
+        JFileChooser fileChooser = new JFileChooser () {
+            private static final long serialVersionUID = 1L;
+            @Override
+            public void approveSelection () {
+                File f = getSelectedFile ();
+                if (! f.getName ().endsWith ("map")) {
+                    f = new File (f.toString () + ".map");
+                }
+                if (f.exists () && getDialogType () == SAVE_DIALOG) {
+                    int result = JOptionPane.showConfirmDialog (getTopLevelAncestor (), "The selected file already exists. " + "Do you want to overwrite it?", "The file already exists", JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+                    switch (result) {
+                        case JOptionPane.YES_OPTION :
+                            super.approveSelection ();
+                            return;
+                        case JOptionPane.NO_OPTION :
+                            return;
+                        case JOptionPane.CANCEL_OPTION :
+                            cancelSelection ();
+                            return;
+                    }
+                }
+                super.approveSelection ();
+            }
+        }
+        ;
+        fileChooser.setFileFilter (new FileFilter () {
+            public boolean accept (File file) {
+                return file.getName ().toLowerCase ().endsWith (".map") || file.isDirectory ();
+            } public String getDescription () {
+                return "Map (*.map)";
+            }
+        }
+        );
+        if (properties.containsKey (P_BROWSE_LOCATION)) {
+            fileChooser.setCurrentDirectory (new File (properties.getProperty (P_BROWSE_LOCATION)));
+        }
+        if (fileChooser.showSaveDialog (null) == JFileChooser.APPROVE_OPTION) {
+            String filename = fileChooser.getSelectedFile ().getName ();
+            String path = fileChooser.getCurrentDirectory ().toString ();
+            write_map (path, filename);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/842/2606985.java" startline="11" endline="30">
+public void approveSelection () {
+    File f = getSelectedFile ();
+    if (! f.getName ().endsWith ("map")) {
+        f = new File (f.toString () + ".map");
+    }
+    if (f.exists () && getDialogType () == SAVE_DIALOG) {
+        int result = JOptionPane.showConfirmDialog (getTopLevelAncestor (), "The selected file already exists. " + "Do you want to overwrite it?", "The file already exists", JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+        switch (result) {
+            case JOptionPane.YES_OPTION :
+                super.approveSelection ();
+                return;
+            case JOptionPane.NO_OPTION :
+                return;
+            case JOptionPane.CANCEL_OPTION :
+                cancelSelection ();
+                return;
+        }
+    }
+    super.approveSelection ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/842/2606985.java" startline="34" endline="36">
+public boolean accept (File file) {
+    return file.getName ().toLowerCase ().endsWith (".map") || file.isDirectory ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/842/2606985.java" startline="38" endline="40">
+public String getDescription () {
+    return "Map (*.map)";
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/842/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

@@ -1,0 +1,18 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/123/20750339.java" startline="2" endline="8">
+private void takeScreenshot (Point locationOnScreen) {
+    Color pickedColor = robot.getPixelColor (locationOnScreen.x, locationOnScreen.y);
+    A03ColorPicker.this.chooser.setColor (pickedColor);
+    locationOnScreen.x -= 5;
+    locationOnScreen.y -= 5;
+    screenshotAreaImage = robot.createScreenCapture (new Rectangle (locationOnScreen, new Dimension (11, 11)));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/123/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

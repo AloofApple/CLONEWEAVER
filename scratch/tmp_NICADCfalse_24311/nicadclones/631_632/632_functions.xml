@@ -1,0 +1,20 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/632/21392031.java" startline="2" endline="14">
+public void put (Runnable o) throws InterruptedException {
+    lock.lockInterruptibly ();
+    try {
+        while (queue.remainingCapacity () <= 0) {
+            queueNotFull.await ();
+        }
+        queue.put (o);
+        ChannelsRunnable r = (ChannelsRunnable) o;
+        if (! runningChannels.contains (r.getChannel ())) hasAvailableRunnable.signal ();
+    } finally {
+        lock.unlock ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/632/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

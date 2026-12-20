@@ -1,0 +1,49 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/115/14480546.java" startline="2" endline="32">
+public ResizablePopeyeFrame () {
+    super ();
+    propertySupport = new PropertyChangeSupport (this);
+    setUndecorated (true);
+    setXBorderThreshold (10);
+    setYBorderThreshold (10);
+    try {
+        r = new Robot ();
+        transparent = r.createScreenCapture (rect);
+    } catch (AWTException awe) {
+        awe.printStackTrace ();
+        System.out.println ("error reading screen");
+        System.exit (0);
+    }
+    jpl = new ResizablePopeyeFrameBackgroundPanel (transparent, scaledBitmap, this);
+    jpl.setOpaque (false);
+    setContentPane (jpl);
+    requestFocus ();
+    addFocusListener (new FocusAdapter () {
+        public void focusLost (FocusEvent fe) {
+            transparent = null;
+        } public void focusGained (FocusEvent fe) {
+        }
+    }
+    );
+    this.FrameMover = new RszFrameMover (this);
+    this.addMouseListener (FrameMover);
+    this.addMouseMotionListener (FrameMover);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/115/14480546.java" startline="22" endline="24">
+public void focusLost (FocusEvent fe) {
+    transparent = null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/115/14480546.java" startline="26" endline="27">
+public void focusGained (FocusEvent fe) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/115/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

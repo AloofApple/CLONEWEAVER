@@ -1,0 +1,38 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/428/3017286.java" startline="3" endline="23">
+protected void x1 (x2 x3, x4 x5) {
+    final x6 x7 = new x6 (x3);
+    x5.x8 (x9.x10, x7.x11 (x12.x13));
+    x5.x8 (x9.x14, x7.x11 (x12.x15));
+    x5.x8 (x9.x16, x7.x11 (x12.x17));
+    x5.x8 (x9.x18, x7.x11 (x12.x19));
+    x5.x8 (x9.x20, x7.x11 (x12.x21));
+    x5.x8 (x9.x22, x7.x11 (x12.x23));
+    if (x12.x24 != null && x3.x25 (x26.x27)) {
+        x5.x8 (x9.x28, x7.x11 (x12.x24));
+    }
+    if (x12.x29 != null && x3.x25 (x26.x27)) {
+        x5.x8 (x9.x30, x7.x11 (x12.x29));
+    }
+    if (x12.x31 != null && x3.x25 (x26.x27)) {
+        x5.x8 (x9.x32, x7.x11 (x12.x31));
+    }
+    if (x12.x33 != null && x3.x25 (x26.x27)) {
+        x5.x8 (x9.x34, x7.x11 (x12.x33));
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/428/23677228.java" startline="2" endline="17">
+public static void x1 (x2 [] x3) {
+    x4 x5 = new x4 ();
+    try {
+        x6.x7 (x5, new x8 ("x"));
+        x5.x9 ();
+        x5.x10 (new x11 ("x"));
+        x5.x12 ();
+    } catch (x13 x14) {
+        x14.x15 ();
+    } catch (x16 x14) {
+        x14.x15 ();
+    }
+}
+</source>

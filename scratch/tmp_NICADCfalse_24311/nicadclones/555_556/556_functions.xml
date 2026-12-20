@@ -1,0 +1,22 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/556/8319343.java" startline="2" endline="16">
+public void setChannelPosition (Block b, BlockWriteStreams streams, long dataOffset, long ckOffset) throws IOException {
+    long size = 0;
+    synchronized (this) {
+        FSVolume vol = volumeMap.get (b).getVolume ();
+        size = vol.getTmpFile (b).length ();
+    }
+    if (size < dataOffset) {
+        String msg = "Trying to change block file offset of block " + b + " to " + dataOffset + " but actual size of file is " + size;
+        throw new IOException (msg);
+    }
+    FileOutputStream file = (FileOutputStream) streams.dataOut;
+    file.getChannel ().position (dataOffset);
+    file = (FileOutputStream) streams.checksumOut;
+    file.getChannel ().position (ckOffset);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/556/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

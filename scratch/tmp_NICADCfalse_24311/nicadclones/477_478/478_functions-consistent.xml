@@ -1,0 +1,36 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/478/4208997.java" startline="2" endline="20">
+public void x1 (x2 x3) throws x4, x5 {
+    x6.x7 (x8);
+    x9 x10 = x6.x11 ();
+    x12 x13 = x14.x15.x16 (x17.x18, x19.x20);
+    x3.x21 (x13.x22 ("x"), x10.x23 ());
+    x24 < x25 > x26 = x27.x28 ();
+    x24 < x29 > x30 = new x31 < x29 > ();
+    for (x25 x32 : x26) {
+        if (x32 instanceof x29) x30.x33 ((x29) x32);
+    }
+    x34 x35 = new x34 (x10, x6);
+    try {
+        x35.x36 (x30, x3);
+    } catch (x5 x37) {
+        x6.x38 ();
+        throw new x5 (x13.x22 ("x"));
+    }
+    x3.x39 ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/478/23677228.java" startline="2" endline="17">
+public static void x1 (x2 [] x3) {
+    x4 x5 = new x4 ();
+    try {
+        x6.x7 (x5, new x8 ("x"));
+        x5.x9 ();
+        x5.x10 (new x11 ("x"));
+        x5.x12 ();
+    } catch (x13 x14) {
+        x14.x15 ();
+    } catch (x16 x14) {
+        x14.x15 ();
+    }
+}
+</source>

@@ -1,0 +1,11 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/593/15571240.java" startline="2" endline="5">
+private boolean isChannelsOK (AudioFormat format, boolean notSpecifiedOK) {
+    int channels = format.getChannels ();
+    return (notSpecifiedOK && (channels == AudioSystem.NOT_SPECIFIED)) || (channels == 1) || (channels == 2);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/593/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

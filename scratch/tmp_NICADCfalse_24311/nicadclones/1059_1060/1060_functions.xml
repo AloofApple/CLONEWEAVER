@@ -1,0 +1,19 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1060/16528108.java" startline="2" endline="13">
+public int processAudio (AudioBuffer buffer) {
+    int n = buffer.getSampleCount ();
+    int nchan = buffer.getChannelCount ();
+    float Fs = buffer.getSampleRate ();
+    for (int i = 0; i < n; i ++) {
+        float val = (float) Math.sin ((2 * Math.PI * freq * i) / Fs);
+        for (int chan = 0; chan < nchan; chan ++) {
+            buffer.getChannel (chan) [i] = val;
+        }
+    }
+    return AUDIO_OK;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1060/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

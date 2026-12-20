@@ -1,0 +1,11 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/578/2688548.java" startline="2" endline="5">
+private static Query rewrite (MultiTermQuery query, IndexReader reader) throws IOException {
+    query.setRewriteMethod (PrefixQuery.SCORING_BOOLEAN_QUERY_REWRITE);
+    return query.rewrite (reader);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/578/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

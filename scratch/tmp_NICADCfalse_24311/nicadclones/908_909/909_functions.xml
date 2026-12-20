@@ -1,0 +1,15 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/909/23107244.java" startline="2" endline="9">
+public static void copy (File source, File target) throws IOException {
+    FileInputStream fis = new FileInputStream (source);
+    FileOutputStream fos = new FileOutputStream (target);
+    fis.getChannel ().transferTo (0, source.length (), fos.getChannel ());
+    fis.close ();
+    fos.flush ();
+    fos.close ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/909/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

@@ -1,0 +1,26 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/172/7090572.java" startline="2" endline="16">
+public void paint (Graphics g) {
+    if (image.getColorModel ().hasAlpha ()) {
+        try {
+            Robot robot = new Robot ();
+            BufferedImage fond = robot.createScreenCapture (getBounds ());
+            MediaTracker tracker = new MediaTracker (this);
+            tracker.addImage (fond, 0);
+            tracker.waitForAll ();
+            g.drawImage (fond, 0, 0, null);
+        } catch (Exception e) {
+            e.printStackTrace ();
+        }
+    }
+    g.drawImage (image, 0, 0, null);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/172/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

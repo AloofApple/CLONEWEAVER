@@ -1,0 +1,32 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/95/22969382.java" startline="2" endline="22">
+public void dissolveExit (JFrame frame) {
+    try {
+        this.frame = frame;
+        Robot robot = new Robot ();
+        Rectangle frame_rect = frame.getBounds ();
+        frame_buffer = robot.createScreenCapture (frame_rect);
+        frame.setVisible (false);
+        Dimension screensize = Toolkit.getDefaultToolkit ().getScreenSize ();
+        Rectangle screen_rect = new Rectangle (0, 0, screensize.width, screensize.height);
+        screen_buffer = robot.createScreenCapture (screen_rect);
+        fullscreen = new Window (new JFrame ());
+        fullscreen.setSize (screensize);
+        fullscreen.add (this);
+        this.setSize (screensize);
+        fullscreen.setVisible (true);
+        new Thread (this).start ();
+    } catch (Exception ex) {
+        System.out.println (ex);
+        ex.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/95/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

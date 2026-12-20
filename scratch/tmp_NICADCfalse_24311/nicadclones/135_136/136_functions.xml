@@ -1,0 +1,44 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/136/18741127.java" startline="2" endline="32">
+private BufferedImage createLowQualityScreenCapture (boolean drawPointer) {
+    if (changedLowSettings ()) {
+        refreshLowSettings ();
+    }
+    BufferedImage screenCapture = screenCaptureRobot.createScreenCapture (new Rectangle (0, 0, lowWidth, lowHeight));
+    int pixelDataLength = (screenCapture.getWidth () * screenCapture.getHeight ());
+    if (sectionPixelBufferInt != null && sectionPixelBufferInt.length >= pixelDataLength) {
+        sectionPixelBufferInt = new SAWARGBPixelGrabber (screenCapture).getPixels (sectionPixelBufferInt);
+    }
+    else {
+        sectionPixelBufferInt = new SAWARGBPixelGrabber (screenCapture).getPixels ();
+    }
+    lowQualityPixelBufferByte = ((DataBufferByte) lowQualityImage.getRaster ().getDataBuffer ()).getData ();
+    for (i = 0; i < pixelDataLength; i ++) {
+        lowRed = (((((sectionPixelBufferInt [i]>> 16) & 0xFF) + 26) / 51) * 36);
+        lowGreen = (((((sectionPixelBufferInt [i]>> 8) & 0xFF) + 26) / 51) * 6);
+        lowBlue = ((((sectionPixelBufferInt [i]) & 0xFF) + 26) / 51);
+        lowQualityPixelBufferByte [i] = (byte) (lowRed + lowGreen + lowBlue);
+    }
+    screenCapture.flush ();
+    screenCapture = null;
+    lowQualityPixelBufferByte = null;
+    if (changedLowSettings ()) {
+        refreshLowSettings ();
+        return null;
+    }
+    else {
+        if (drawPointer) {
+            drawPointer (lowQualityImage);
+        }
+        return lowQualityImage;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/136/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

@@ -1,0 +1,73 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/247/14042010.java" startline="2" endline="45">
+public void x1 (x2 x3) {
+    if (x4.x5 ()) {
+        x6.x7 (x8.x9);
+    }
+    try {
+        x10.x11 (1);
+        x12 x13 = new x12 ();
+        x14 x15 = x14.x16 ();
+        x17 x18 = x15.x19 ();
+        x20 x21 = new x20 (1, 1, x18.x22, x18.x23);
+        x24 x25 = x13.x26 (x21);
+        final x27 x28 = new x27 (x6, true);
+        x28.x29 (new x30 () {
+
+            public void x31 (x32 x33) {
+                int x34 = x33.x35 ();
+                if (x34 == x32.x36) {
+                    x28.x37 ();
+                }
+            }
+
+            public void x38 (x32 x3) {
+            }
+
+            public void x39 (x32 x3) {
+            }
+
+        }
+        );
+        x40 x41 = new x40 (x28, x25, x18.x22, x18.x23);
+        x28.x42 ().x43 (x41, x44.x45);
+        x28.x46 (true);
+        x28.x47 (x18);
+        x28.x48 (true);
+        x28.x49 (true);
+        x6.x7 (x8.x50);
+        x25 = x41.x51 ();
+        if (x25 != null) {
+        }
+        else {
+            x52.x53.x54 ("x");
+        }
+    } catch (x55 x56) {
+        x56.x57 ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/247/14042010.java" startline="16" endline="21">
+public void x1 (x2 x3) {
+    int x4 = x3.x5 ();
+    if (x4 == x2.x6) {
+        x7.x8 ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/247/14042010.java" startline="23" endline="24">
+public void x1 (x2 x3) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/247/14042010.java" startline="26" endline="27">
+public void x1 (x2 x3) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/247/23677173.java" startline="2" endline="8">
+public static void x1 (x2 x3) throws x4, x5 {
+    x6 x7 = x8.x9 ().x10 ();
+    x11 x12 = new x11 (x7);
+    x13 x14 = new x13 ();
+    x15 x16 = x14.x17 (x12);
+    x18.x19 (x16, "x", x3);
+}
+</source>

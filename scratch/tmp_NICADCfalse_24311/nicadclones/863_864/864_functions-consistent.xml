@@ -1,0 +1,82 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/864/16340840.java" startline="2" endline="76">
+public void x1 (x2 x3, int x4, x5 x6, x7 x8) {
+    x9 x10 = (x9) x6.x11 (x9.class.x12 ());
+    x13 x14 = x8.x15 (x10);
+    x16 x17 = (x16) x18.x19 ().x11 (x16.class.x12 ());
+    x20 x21 = x3.x22 ("x");
+    x20 x23 = x3.x22 ("x");
+    x24 x25 = x17.x26 (x21, x23);
+    x20 x27 = "x";
+    x20 x28 = x29.x30 ("x");
+    if (x31 (x14, x25, new x32 (x21), x17)) {
+        x28 = x29.x30 ("x");
+    }
+    x33 x34 = x35.x36 ();
+    x34.x37 ("x" + x29.x30 ("x") + "x" + x28 + "x" + x27 + "x");
+    x34.x38 (x33.x39.x40);
+    x34.x41 ("x", x21);
+    x34.x41 ("x", x23);
+    x33 x42 = x43.x36 ();
+    x42.x37 ("x" + x29.x30 ("x") + "x" + x29.x30 ("x") + "x" + x27 + "x");
+    x42.x38 (x33.x39.x40);
+    x42.x41 ("x", x21);
+    x42.x41 ("x", x23);
+    x42.x41 ("x", true);
+    x20 x44 = "x";
+    x33 x45 = x18.x36 ();
+    x45.x37 ("x" + x44 + "x" + x4 + "x" + x27 + "x");
+    x45.x41 ("x", x17.x46 (x25.x47 ()));
+    x45.x41 ("x", x25.x48 ().x49 ());
+    x45.x41 ("x", true);
+    x45.x38 (x33.x39.x40);
+    x50 x51 = new x50 ();
+    x51.x52 ("x");
+    x51.x53 ("x");
+    x51.x54 (x4);
+    x6.x55 (x44);
+    x6.x56 (x44, x51);
+    x44 = "x";
+    int x57;
+    try {
+        x58 x59 = x8.x60 (x25.x61 ());
+        x57 = x59.x62 ().x63 ();
+    } catch (x64 x65) {
+        x57 = 1;
+    }
+    x33 x66 = x67.x36 ();
+    x66.x37 ("x" + x44 + "x" + x57 + "x" + x27 + "x");
+    x66.x41 ("x", x17.x46 (x25.x47 ()));
+    x66.x41 ("x", x25.x48 ().x49 ());
+    x66.x38 (x33.x39.x40);
+    x51 = new x50 ();
+    x51.x52 ("x");
+    x51.x53 ("x");
+    x51.x54 (x57);
+    x6.x55 (x44);
+    x6.x56 (x44, x51);
+    x68 x69 = new x68 ();
+    x69.x70 (x25.x71 () + "x");
+    x69.x70 ("x" + x25.x61 () + "x");
+    x69.x70 (x72.x73 (x25.x48 ()) + "x" + x72.x74 (x25.x48 ()) + "x" + x72.x74 (x25.x75 ()) + "x");
+    x76 x77 = new x76 (x69.x78 ());
+    x68 x79 = new x68 ();
+    x79.x70 (x34.x80 ());
+    x79.x70 (x42.x80 ());
+    x79.x70 (x45.x80 ());
+    x79.x70 (x66.x80 ());
+    x76 x81 = new x76 (x79.x78 ());
+    x82 x83 = new x82 (x82.x84.x85);
+    x83.x86 (x87 () + "x");
+    x88.x89 (x83);
+    x82 x90 = new x82 (x82.x84.x91);
+    x90.x92 (x77);
+    x90.x92 (x81);
+    x90.x92 (new x76 (x25.x93 ()));
+    x88.x89 (x90);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/864/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

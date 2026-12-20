@@ -1,0 +1,24 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/606/3206979.java" startline="2" endline="18">
+public static void writeStreamToFile (InputStream srcStream, File destFile) throws IOException {
+    OutputStream output;
+    InputStream input = null;
+    output = null;
+    try {
+        input = new BufferedInputStream (srcStream);
+        output = new BufferedOutputStream (new FileOutputStream (destFile));
+        int ch;
+        while ((ch = input.read ()) != - 1) output.write (ch);
+    } catch (IOException e) {
+        log.error ("Error writing stream to file: " + destFile.getAbsolutePath ());
+        throw e;
+    } finally {
+        input.close ();
+    }
+    output.close ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/606/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

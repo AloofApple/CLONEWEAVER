@@ -1,0 +1,38 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/301/15971520.java" startline="2" endline="21">
+private static void hideDesktop () {
+    try {
+        Dimension size = Toolkit.getDefaultToolkit ().getScreenSize ();
+        Robot robot = new Robot ();
+        final BufferedImage screenImage = robot.createScreenCapture (new Rectangle (0, 0, size.width, size.height));
+        final Color overlay = new Color (0.5f, 0.5f, 0.5f, 0.9f);
+        Window w = new Window (new Frame ()) {
+            public void paint (Graphics g) {
+                g.drawImage (screenImage, 0, 0, null);
+                g.setColor (overlay);
+                g.fillRect (0, 0, getWidth (), getHeight ());
+            }
+        }
+        ;
+        w.setSize (size);
+        w.setVisible (true);
+    } catch (Exception exp) {
+        exp.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/301/15971520.java" startline="10" endline="14">
+public void paint (Graphics g) {
+    g.drawImage (screenImage, 0, 0, null);
+    g.setColor (overlay);
+    g.fillRect (0, 0, getWidth (), getHeight ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/301/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

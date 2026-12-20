@@ -1,0 +1,13 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/529/7500232.java" startline="2" endline="7">
+public SMAPRequestEnvelope (SMAPParsedEnvelope packet) {
+    this.header = packet.getHeader ();
+    this.credentials = packet.getCredentials ();
+    this.messages = packet.getMessages ();
+    this.channel = packet.getChannel ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/529/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

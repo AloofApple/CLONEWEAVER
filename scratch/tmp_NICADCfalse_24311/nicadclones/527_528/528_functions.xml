@@ -1,0 +1,18 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/528/3296317.java" startline="2" endline="12">
+protected void writeTo (WcOutputStream out) throws IOException {
+    super.writeTo (out);
+    out.writeInt (Conf);
+    out.writeInt (HiMsg);
+    out.writeInt (HiMsgId);
+    out.writeInt (LoMsg);
+    out.writeInt (LoMsgId);
+    out.writeInt (LastRead);
+    out.writeInt (FirstUnread);
+    out.writeInt (ReadFlags);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/528/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

@@ -1,0 +1,27 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1031/15844164.java" startline="2" endline="21">
+protected x1 x2 (x3 x4, x5 x6, x5 x7, boolean x8, boolean x9, boolean x10, boolean x11, int x12, x5 x13, x5 x14) {
+    x1 x15;
+    @x16 ("x") x17 < x3 > x18 = x4.x19 ("x");
+    x20 x21 = new x20 (x6, x7, "x", x8, x9, x10, x11, x12, x13, 1, x18.x22 () - 1, x23.x24 (), x25, x14);
+    x15 = x21;
+    for (int x26 = 1; x26 < x18.x22 (); x26 ++) {
+        x3 x27 = x18.x28 (x26);
+        x5 x29 = x30.x31 (x27, "x");
+        x21.x32 (x29);
+        @x16 ("x") x17 < x3 > x33 = x27.x19 ("x");
+        for (int x34 = 1; x34 < x33.x22 (); x34 ++) {
+            x3 x35 = x33.x28 (x34);
+            x5 x36 = x30.x31 (x35, "x");
+            x5 x37 = x35.x31 ("x").x38 ();
+            x21.x39 (x29, x36, x40 (x36), x37);
+        }
+    }
+    x21.x41 ();
+    return x15;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1031/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

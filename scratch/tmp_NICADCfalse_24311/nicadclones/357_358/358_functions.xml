@@ -1,0 +1,20 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/358/3091700.java" startline="2" endline="10">
+public void captureImageBackground (GraphicsDevice grafica) {
+    try {
+        Robot rbt = new Robot ();
+        Rectangle bounds = grafica.getDefaultConfiguration ().getBounds ();
+        imageBackground = rbt.createScreenCapture (bounds);
+    } catch (Exception ex) {
+        ex.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/358/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

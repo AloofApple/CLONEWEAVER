@@ -1,0 +1,16 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/788/7978632.java" startline="2" endline="10">
+public void invoke (DPWSContextImpl context) throws DPWSFault {
+    try {
+        Channel channel = context.getExchange ().getOutMessage ().getChannel ();
+        OutMessage message = context.getExchange ().getOutMessage ();
+        channel.send (context, message);
+    } catch (DPWSException e) {
+        throw DPWSFault.createFault (e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/788/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

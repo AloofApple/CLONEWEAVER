@@ -1,0 +1,17 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/805/13220297.java" startline="2" endline="11">
+private void sendResource () throws IOException {
+    out.print (EOL);
+    out.print (EOL);
+    InputStream in = resource.openStream ();
+    byte [] buffer = new byte [4 * 1024];
+    int read = - 1;
+    while ((read = in.read (buffer)) > - 1) {
+        out.write (buffer, 0, read);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/805/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

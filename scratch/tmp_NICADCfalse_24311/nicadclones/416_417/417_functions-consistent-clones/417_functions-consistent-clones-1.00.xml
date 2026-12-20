@@ -1,0 +1,11 @@
+<clones>
+<systeminfo processor="nicad6" system="417" granularity="functions-consistent" threshold="100%" minlines="1" maxlines="5000"/>
+<cloneinfo npcs="2" npairs="1"/>
+<runinfo ncompares="1" cputime="29675"/>
+
+<clone nlines="22" similarity="7">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/417/23677228.java" startline="2" endline="17" pcid="2"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/417/4278453.java" startline="2" endline="31" pcid="1"></source>
+</clone>
+
+</clones>

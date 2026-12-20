@@ -1,0 +1,14 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1063/6449937.java" startline="2" endline="8">
+private void x1 (x2 x3, x4 x5) throws x6 {
+    byte [] x7 = new byte [1];
+    int x8;
+    while ((x8 = x3.x8 (x7)) != - 1) {
+        x5.x9 (x7, 1, x8);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1063/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

@@ -1,0 +1,35 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/56/2177702.java" startline="2" endline="25">
+public void replaceOriginalByObfuscated (Set < String > directoriesToDelete) throws ObclipseException {
+    File obfPluginDir = new File (ObclipseProps.get (ObclipseProps.APP_PLUGIN_DIR) + ObclipseProps.get (ObclipseProps.OBFUSCATED_TEMP_DIR));
+    if (obfPluginDir.exists ()) {
+        File [] obfPlugins = obfPluginDir.listFiles ();
+        for (File obfPlugin : obfPlugins) {
+            for (String dirToDelete : directoriesToDelete) {
+                File orgFile = new File (ObclipseProps.get (ObclipseProps.APP_PLUGIN_DIR) + obfPlugin.getName () + File.separator + dirToDelete);
+                FileOperations.deleteDir (orgFile);
+            }
+            File [] obfFiles = obfPlugin.listFiles ();
+            for (File obfFile : obfFiles) {
+                File orgFile = new File (ObclipseProps.get (ObclipseProps.APP_PLUGIN_DIR) + obfPlugin.getName () + File.separator + obfFile.getName ());
+                if (obfFile.isDirectory ()) {
+                    FileOperations.copyDir (obfFile, orgFile);
+                }
+                else {
+                    FileOperations.copyFile (obfFile, orgFile);
+                }
+            }
+        }
+        if (! FileOperations.deleteDir (obfPluginDir)) {
+            Msg.error ("Cannot delete obfuscation temp directory ''{0}''!", obfPluginDir);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/56/23677214.java" startline="2" endline="8">
+public static void deleteRecursively1 (File file) {
+    if (file.isDirectory ()) {
+        for (File f : file.listFiles ()) deleteRecursively1 (f);
+    }
+    file.delete ();
+}
+</source>

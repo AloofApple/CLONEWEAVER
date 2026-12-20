@@ -1,0 +1,24 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1079/8944707.java" startline="2" endline="18">
+public static x1 x2 (x1 x3, int x4) {
+    long x5 = x6.x7 (x3);
+    x8 x9 = x10.x11 ().x12 ();
+    if (x9.x13 ("x")) {
+        int x14 = x15.x16 (x9.x17 ("x"));
+        for (int x18 = 1; x18 < x14; x18 ++) {
+            x1 [] x19 = x9.x17 ("x" + x18).x20 ("x");
+            long x21 = x6.x7 (x19 [1]);
+            long x22 = x6.x7 (x19 [1]);
+            int x23 = x15.x16 (x19 [1]);
+            if (((x5 & x21) == (x22 & x21)) && (x4 == x23)) {
+                return x19 [1];
+            }
+        }
+    }
+    return "x";
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1079/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

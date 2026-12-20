@@ -1,0 +1,41 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/416/4518953.java" startline="2" endline="25">
+public InputStream addBackground (InputStream mainDocument, InputStream backgroundDocument, int [] pages) throws Exception {
+    log.debug ("Adding a background.");
+    PdfReader mainReader = new PdfReader (mainDocument);
+    PdfReader backgroundReader = new PdfReader (backgroundDocument);
+    com.lowagie.text.Document document = new com.lowagie.text.Document (backgroundReader.getPageSizeWithRotation (1));
+    ByteArrayOutputStream out = new ByteArrayOutputStream ();
+    PdfWriter writer = PdfWriter.getInstance (document, out);
+    document.open ();
+    PdfContentByte cb = writer.getDirectContent ();
+    PdfImportedPage backgroundPage = writer.getImportedPage (backgroundReader, 1);
+    int numMainPages = mainReader.getNumberOfPages ();
+    boolean [] include = getIncludeBackground (pages, numMainPages);
+    for (int i = 1; i <= numMainPages; i ++) {
+        document.newPage ();
+        if (include [i - 1]) cb.addTemplate (backgroundPage, 0, 0);
+        PdfImportedPage mainPage = writer.getImportedPage (mainReader, i);
+        cb.addTemplate (mainPage, 0, 0);
+    }
+    document.close ();
+    backgroundReader.close ();
+    mainReader.close ();
+    out.flush ();
+    return new ByteArrayInputStream (out.toByteArray ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/416/23677228.java" startline="2" endline="17">
+public static void main (String [] args) {
+    Document document = new Document ();
+    try {
+        PdfWriter.getInstance (document, new FileOutputStream ("HelloWorld.pdf"));
+        document.open ();
+        document.add (new Paragraph ("A Hello World PDF document."));
+        document.close ();
+    } catch (DocumentException e) {
+        e.printStackTrace ();
+    } catch (FileNotFoundException e) {
+        e.printStackTrace ();
+    }
+}
+</source>

@@ -1,0 +1,10 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/886/12705479.java" startline="2" endline="4">
+public void setLongFieldAbs (int absFieldNo, long newValue) {
+    throw BindingSupportImpl.getInstance ().invalidOperation ("Not allowed to read/write to a instance marked for deletion");
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/886/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

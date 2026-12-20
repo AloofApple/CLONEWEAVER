@@ -1,0 +1,4494 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/16193686.java" startline="2" endline="10">
+public void actionPerformed (final ActionEvent e) {
+    if (Desktop.isDesktopSupported () && Desktop.getDesktop ().isSupported (Desktop.Action.OPEN)) {
+        try {
+            java.awt.Desktop.getDesktop ().open (new File ("auftraege/test.pdf"));
+        } catch (final IOException ex) {
+            System.err.println ("Der Auftrag konnte nicht angezeigt werden.");
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23677180.java" startline="2" endline="9">
+public static void openFileInDesktopApp (File file) throws IOException {
+    Desktop desktop = Desktop.getDesktop ();
+    if (Desktop.isDesktopSupported ()) {
+        desktop.open (file);
+    }
+    else {
+        throw new UnsupportedOperationException ("Not supported on this platform.");
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/1292237.java" startline="2" endline="29">
+public void mouseClicked (java.awt.event.MouseEvent e) {
+    if (e.getClickCount () >= 2) {
+        int index = tabla.getSelectedRow ();
+        index = tabla.convertRowIndexToModel (index);
+        Pdf p = listado.getPdf (index);
+        File f = new File (clienteActual.getIdCliente () + clienteActual.getNomSinEspacios () + clienteActual.getApelSinEspacios () + "/" + p.getName ());
+        if (System.getProperty ("os.name").equals ("Linux") && ! Desktop.isDesktopSupported ()) {
+            Runtime obj = Runtime.getRuntime ();
+            try {
+                obj.exec ("okular " + f.toString ());
+                cargarPdf ();
+            } catch (IOException e1) {
+                JOptionPane.showMessageDialog (null, e1.getMessage ());
+            }
+        }
+        else {
+            try {
+                Desktop.getDesktop ().open (f);
+                cargarPdf ();
+            } catch (IOException e1) {
+                JOptionPane.showMessageDialog (null, e1.getMessage ());
+            }
+        }
+    }
+    else {
+        int index = tabla.getSelectedRow ();
+        index = tabla.convertRowIndexToModel (index);
+        previsualizarPdf (index);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/18334481.java" startline="3" endline="15">
+public void open (OpenEvent event) {
+    IStructuredSelection selection = (IStructuredSelection) event.getSelection ();
+    File file = (File) selection.getFirstElement ();
+    if (Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        if (desktop.isSupported (Desktop.Action.OPEN)) {
+            try {
+                desktop.open (file);
+            } catch (IOException e) {
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/8267316.java" startline="3" endline="19">
+public void mouseClicked (int id) {
+    File licenseFile = new File ("." + File.separator + "license.txt");
+    if (! licenseFile.exists ()) {
+        licenseFile = new File ("." + File.separator + "deploy" + File.separator + "license.txt");
+    }
+    if (licenseFile.exists ()) {
+        if (Desktop.isDesktopSupported ()) {
+            try {
+                Desktop.getDesktop ().open (licenseFile);
+            } catch (IOException e) {
+                MessageUtil.addMessage ("Unable to open the license file: " + e.getMessage ());
+            }
+        }
+    }
+    else {
+        MessageUtil.addMessage ("Unable to locate the license file: " + licenseFile.getAbsolutePath ());
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/537383.java" startline="2" endline="12">
+public void actionPerformed (ActionEvent actionEvent) {
+    Desktop desktop = null;
+    if (Desktop.isDesktopSupported ()) {
+        desktop = Desktop.getDesktop ();
+        try {
+            desktop.open (XDCCConnectionManager.completedFiles.get (finishedFiles.getSelectedRow ()).getParentFile ());
+        } catch (IOException e) {
+            DialogBuilder.showErrorDialog ("Error", "Could not open folder!");
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/1403564.java" startline="2" endline="14">
+public void actionPerformed (ActionEvent e) {
+    String filename = StaticConfiguration.TEST_API_DOC_DIR + File.separator + "index.html";
+    File resultsFile = new File (filename);
+    try {
+        if (Desktop.isDesktopSupported ()) {
+            Desktop.getDesktop ().open (resultsFile);
+        }
+        else {
+            logger.error ("Feature not supported by this platform");
+        }
+    } catch (IOException ex) {
+        logger.error ("Could not open " + filename);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3501193.java" startline="2" endline="17">
+public void actionPerformed (ActionEvent e) {
+    boolean showTestSuiteReport = resultsPane.getCurrentRunName ().equals ("Run1");
+    String resDir = TestEngineConfiguration.getInstance ().getString ("reporting.generated_report_path");
+    String baseDir = System.getProperty ("user.dir");
+    String filename = baseDir + File.separator + resDir + File.separator + (showTestSuiteReport ? "index.html" : "campaign.html");
+    File resultsFile = new File (filename);
+    try {
+        if (Desktop.isDesktopSupported ()) {
+            Desktop.getDesktop ().open (resultsFile);
+        }
+        else {
+            logger.error ("Feature not supported by this platform");
+        }
+    } catch (IOException ex) {
+        logger.error ("Could not open " + filename);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/16193685.java" startline="2" endline="10">
+public void actionPerformed (final ActionEvent e) {
+    if (Desktop.isDesktopSupported () && Desktop.getDesktop ().isSupported (Desktop.Action.BROWSE)) {
+        try {
+            java.awt.Desktop.getDesktop ().open (new File ("resources/hilfe/index.html"));
+        } catch (final IOException ex) {
+            System.err.println ("Die Hilfeseite von BAUS! konnte nicht gefunden werden");
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885832.java" startline="2" endline="9">
+private void open (File file) throws IOException {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        if (desktop.isSupported (Desktop.Action.OPEN)) {
+            desktop.open (file);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/14741621.java" startline="2" endline="32">
+public void mouseClicked (MouseEvent evt) {
+    if (evt.getClickCount () == 2) {
+        TreePath tp = arborescence.getClosestPathForLocation (evt.getX (), evt.getY ());
+        String path = tp.toString ();
+        String name = path.substring (path.indexOf (',') + 2);
+        if (name.contains (" (")) {
+            name = name.substring (0, name.indexOf (" ("));
+        }
+        path = path.substring (path.indexOf (',') + 1, path.length ());
+        path = path.replaceAll ("\\([^,]*,", "/");
+        path = path.replaceAll (",", "/");
+        path = path.replaceAll (" ", "");
+        path = path.replaceAll ("\\]", "");
+        Site site = siteListH.getList ().getSite (name);
+        if (site != null) {
+            path = site.getTarget () + "\\" + path;
+        }
+        try {
+            File file = new File (path);
+            if (file.isFile ()) {
+                if (Desktop.isDesktopSupported ()) {
+                    Desktop desktop = Desktop.getDesktop ();
+                    if (desktop.isSupported (Desktop.Action.OPEN)) {
+                        desktop.open (file);
+                    }
+                }
+            }
+        } catch (Exception rex) {
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/11520258.java" startline="3" endline="16">
+public void run () {
+    try {
+        if (Desktop.isDesktopSupported ()) {
+            String name = file.getName ().toLowerCase ();
+            if (name.endsWith (".html") || name.endsWith (".htm")) {
+                Desktop.getDesktop ().browse (file.toURI ());
+            }
+            else {
+                Desktop.getDesktop ().open (file);
+            }
+        }
+    } catch (Exception e) {
+        log.error ("Error while launching file", e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/8267317.java" startline="3" endline="19">
+public void mouseClicked (int id) {
+    File readmeFile = new File ("." + File.separator + "readme.txt");
+    if (! readmeFile.exists ()) {
+        readmeFile = new File ("." + File.separator + "deploy" + File.separator + "readme.txt");
+    }
+    if (readmeFile.exists ()) {
+        if (Desktop.isDesktopSupported ()) {
+            try {
+                Desktop.getDesktop ().open (readmeFile);
+            } catch (IOException e) {
+                MessageUtil.addMessage ("Unable to open the readme file: " + e.getMessage ());
+            }
+        }
+    }
+    else {
+        MessageUtil.addMessage ("Unable to locate the readme file: " + readmeFile.getAbsolutePath ());
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/537382.java" startline="2" endline="12">
+public void actionPerformed (ActionEvent actionEvent) {
+    Desktop desktop = null;
+    if (Desktop.isDesktopSupported ()) {
+        desktop = Desktop.getDesktop ();
+        try {
+            desktop.open (XDCCConnectionManager.completedFiles.get (finishedFiles.getSelectedRow ()));
+        } catch (IOException e) {
+            DialogBuilder.showErrorDialog ("Error", "Could not open file!");
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/15341709.java" startline="2" endline="26">
+public static void open (File file) {
+    try {
+        if (Desktop.isDesktopSupported () && (SecurityManager.isFileLaunchable (file.getName ()) || file.isDirectory ())) {
+            logger.info ("Launching file: " + file.getAbsolutePath ());
+            if (isJDIC) {
+                try {
+                    org.jdesktop.jdic.desktop.Desktop.open (file);
+                    isJDIC = true;
+                    logger.info ("File Opened Successfully using JDIC: " + file.getAbsolutePath ());
+                } catch (Throwable e) {
+                    logger.warn ("JDIC not available, will try ti use JDK's Desktop: " + e);
+                    isJDIC = false;
+                }
+            }
+            if (! isJDIC) {
+                Desktop.getDesktop ().open (file);
+                logger.info ("File Opened Successfully using JDK: " + file.getAbsolutePath ());
+            }
+        }
+        else {
+            logger.warn ("Launching File: " + file.getName () + "is disabled");
+        }
+    } catch (IOException e) {
+        logger.fatal ("Err in opening the file: " + e, e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/1403563.java" startline="2" endline="23">
+private void genUI () {
+    showTestAPIButton.setIcon (ResourceManager.getInstance ().getImageIcon ("icons/testAPIDoc"));
+    showTestAPIButton.setToolTipText ("Show test API documentation");
+    showTestAPIButton.setVisible (true);
+    showTestAPIButton.addActionListener (new ActionListener () {
+        public void actionPerformed (ActionEvent e) {
+            String filename = StaticConfiguration.TEST_API_DOC_DIR + File.separator + "index.html";
+            File resultsFile = new File (filename);
+            try {
+                if (Desktop.isDesktopSupported ()) {
+                    Desktop.getDesktop ().open (resultsFile);
+                }
+                else {
+                    logger.error ("Feature not supported by this platform");
+                }
+            } catch (IOException ex) {
+                logger.error ("Could not open " + filename);
+            }
+        }
+    }
+    );
+    this.add (showTestAPIButton);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/1403563.java" startline="8" endline="20">
+public void actionPerformed (ActionEvent e) {
+    String filename = StaticConfiguration.TEST_API_DOC_DIR + File.separator + "index.html";
+    File resultsFile = new File (filename);
+    try {
+        if (Desktop.isDesktopSupported ()) {
+            Desktop.getDesktop ().open (resultsFile);
+        }
+        else {
+            logger.error ("Feature not supported by this platform");
+        }
+    } catch (IOException ex) {
+        logger.error ("Could not open " + filename);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/15215124.java" startline="2" endline="28">
+public static void main (String [] args) {
+    try {
+        JasperReport report = JasperCompileManager.compileReport ("/home/jose/Projects/telmma/Documents/Code/testParameters.jrxml");
+        System.out.println ("Query en el jasper: " + report.getQuery ().getText ());
+        for (JRParameter param : report.getParameters ()) {
+            if (! param.isSystemDefined ()) System.out.println (param.getName ());
+        }
+        Map < String, Object > parameters = new HashMap < String, Object > ();
+        parameters.put ("NombreCiudad", "Huelva");
+        JasperPrint jasperPrint = JasperFillManager.fillReport (report, parameters, new JREmptyDataSource ());
+        byte [] reportBin = JasperExportManager.exportReportToPdf (jasperPrint);
+        if (Desktop.isDesktopSupported ()) {
+            Desktop desktop = Desktop.getDesktop ();
+            File outputFile;
+            try {
+                outputFile = File.createTempFile ("simple_report", ".pdf");
+                FileUtils.writeByteArrayToFile (outputFile, reportBin);
+                System.out.println ("OutputFile -> " + outputFile.getName () + " " + outputFile.getTotalSpace ());
+                desktop.open (outputFile);
+            } catch (IOException e) {
+                e.printStackTrace ();
+            }
+        }
+    } catch (JRException e) {
+        e.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/2715258.java" startline="2" endline="66">
+public void openSelected () {
+    if (Desktop.isDesktopSupported () == false) return;
+    TableSorter ts = (TableSorter) table.getModel ();
+    int [] indices = table.getSelectedRows ();
+    for (int i = 0; i < indices.length; ++ i) {
+        int index = indices [i];
+        try {
+            Integer key = (Integer) ts.getValueAt (index, 1);
+            Link at = LinkModel.getReference ().getLink (key.intValue ());
+            if (at.getLinkType ().equals (LinkModel.FILELINK.toString ())) {
+                File file = new File (at.getPath ());
+                if (! file.exists ()) {
+                    Errmsg.notice (Resource.getPlainResourceString ("att_not_found"));
+                    return;
+                }
+                Desktop.getDesktop ().open (file);
+            }
+            else if (at.getLinkType ().equals (LinkModel.ATTACHMENT.toString ())) {
+                File file = new File (LinkModel.attachmentFolder () + "/" + at.getPath ());
+                if (! file.exists ()) {
+                    Errmsg.notice (Resource.getPlainResourceString ("att_not_found"));
+                    return;
+                }
+                Desktop.getDesktop ().open (file);
+            }
+            else if (at.getLinkType ().equals (LinkModel.URL.toString ())) {
+                Desktop.getDesktop ().browse (new URI (at.getPath ()));
+            }
+            else if (at.getLinkType ().equals (LinkModel.APPOINTMENT.toString ())) {
+                Appointment ap = AppointmentModel.getReference ().getAppt (Integer.parseInt (at.getPath ()));
+                if (ap == null) {
+                    Errmsg.notice (Resource.getPlainResourceString ("att_not_found"));
+                    return;
+                }
+                GregorianCalendar cal = new GregorianCalendar ();
+                cal.setTime (ap.getDate ());
+                AppointmentListView ag = new AppointmentListView (cal.get (Calendar.YEAR), cal.get (Calendar.MONTH), cal.get (Calendar.DATE));
+                ag.showApp (ap.getKey ());
+                MultiView.getMainView ().addView (ag);
+            }
+            else if (at.getLinkType ().equals (LinkModel.PROJECT.toString ())) {
+                Project ap = TaskModel.getReference ().getProject (Integer.parseInt (at.getPath ()));
+                if (ap == null) {
+                    Errmsg.notice (Resource.getPlainResourceString ("att_not_found"));
+                    return;
+                }
+                MultiView.getMainView ().addView (new ProjectView (ap, ProjectView.T_CHANGE, null));
+            }
+            else if (at.getLinkType ().equals (LinkModel.TASK.toString ())) {
+                Task ap = TaskModel.getReference ().getTask (Integer.parseInt (at.getPath ()));
+                if (ap == null) {
+                    Errmsg.notice (Resource.getPlainResourceString ("att_not_found"));
+                    return;
+                }
+                MultiView.getMainView ().addView (new TaskView (ap, TaskView.T_CHANGE, null));
+            }
+            else if (at.getLinkType ().equals (LinkModel.ADDRESS.toString ())) {
+                Address ap = AddressModel.getReference ().getAddress (Integer.parseInt (at.getPath ()));
+                if (ap == null) {
+                    Errmsg.notice (Resource.getPlainResourceString ("att_not_found"));
+                    return;
+                }
+                MultiView.getMainView ().addView (new AddressView (ap));
+            }
+            else if (at.getLinkType ().equals (LinkModel.MEMO.toString ())) {
+                MultiView.getMainView ().showMemos (at.getPath ());
+            }
+        } catch (Exception e) {
+            Errmsg.errmsg (e);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/22386108.java" startline="2" endline="82">
+public void run () {
+    if (! Desktop.isDesktopSupported ()) {
+        message = Globals.lang ("Error creating email");
+        return;
+    }
+    BasePanel panel = frame.basePanel ();
+    if (panel == null) return;
+    if (panel.getSelectedEntries ().length == 0) {
+        message = Globals.lang ("No entries selected") + ".";
+        return;
+    }
+    StringWriter sw = new StringWriter ();
+    BibtexEntry [] bes = panel.getSelectedEntries ();
+    LatexFieldFormatter ff = new LatexFieldFormatter ();
+    ArrayList < String > attachments = new ArrayList < String > ();
+    HashSet < File > directories = new HashSet < File > ();
+    boolean openFolders = JabRefPreferences.getInstance ().getBoolean ("openFoldersOfAttachedFiles");
+    String osName = System.getProperty ("os.name");
+    boolean isWindows = osName.startsWith ("Windows");
+    for (BibtexEntry entry : bes) {
+        try {
+            entry.write (sw, ff, true);
+            FileListTableModel tm = new FileListTableModel ();
+            tm.setContent (entry.getField ("file"));
+            for (int i = 0; i < tm.getRowCount (); i ++) {
+                FileListEntry flEntry = tm.getEntry (i);
+                File f = Util.expandFilename (flEntry.getLink (), frame.basePanel ().metaData ().getFileDirectory (GUIGlobals.FILE_FIELD));
+                if (f != null) {
+                    attachments.add (f.getPath ());
+                    if (openFolders) {
+                        if (isWindows) {
+                            String command = "explorer.exe /select,\"".concat (f.getAbsolutePath ().concat ("\""));
+                            Runtime.getRuntime ().exec (command);
+                        }
+                        else {
+                            directories.add (f.getParentFile ());
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace ();
+            message = Globals.lang ("Error creating email");
+            return;
+        }
+    }
+    String mailTo = "?Body=".concat (sw.getBuffer ().toString ());
+    mailTo = mailTo.concat ("&Subject=");
+    mailTo = mailTo.concat (JabRefPreferences.getInstance ().get (JabRefPreferences.EMAIL_SUBJECT));
+    for (String path : attachments) {
+        mailTo = mailTo.concat ("&Attachment=\"").concat (path);
+        mailTo = mailTo.concat ("\"");
+    }
+    URI uriMailTo = null;
+    try {
+        uriMailTo = new URI ("mailto", mailTo, null);
+    } catch (URISyntaxException e1) {
+        e1.printStackTrace ();
+        message = Globals.lang ("Error creating email");
+        return;
+    }
+    Desktop desktop = Desktop.getDesktop ();
+    try {
+        desktop.mail (uriMailTo);
+    } catch (IOException e) {
+        e.printStackTrace ();
+        message = Globals.lang ("Error creating email");
+        return;
+    }
+    if (openFolders) {
+        for (File d : directories) {
+            try {
+                desktop.open (d);
+            } catch (IOException e) {
+                e.printStackTrace ();
+                message = String.format ("%s: %s", Globals.lang ("Could not open directory"), d.getAbsolutePath ());
+                return;
+            }
+        }
+    }
+    message = String.format ("%s: %d", Globals.lang ("Entries added to an email"), bes.length);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/2859255.java" startline="2" endline="90">
+private void download () throws IOException, ENTUnauthenticatedUserException {
+    ENTDownloader entd = ENTDownloader.getInstance ();
+    boolean isThereDirectories = isThereDirectories ();
+    boolean isMultiple = downList.size () > 1;
+    boolean isDownloadAll = (isMultiple && downList.size () == entd.getDirectoryContent ().size ());
+    if (downList == null || downList.isEmpty ()) return;
+    if (isMultiple || isThereDirectories) {
+        fileChooser.setFileSelectionMode (JFileChooser.DIRECTORIES_ONLY);
+        downloadFrame.setOpenWhenFinishedText ("Ouvrir le dossier à la fin du téléchargement");
+    }
+    else {
+        fileChooser.setFileSelectionMode (JFileChooser.FILES_ONLY);
+        downloadFrame.setOpenWhenFinishedText ("Ouvrir le fichier à la fin du téléchargement");
+        if (! isThereDirectories) {
+            fileChooser.setSelectedFile (new File (fileChooser.getSelectedFile (), downList.get (0).getName ()));
+        }
+    }
+    LookAndFeel lookfeel = null;
+    if (! System.getProperty ("os.name").contains ("Linux")) {
+        lookfeel = javax.swing.UIManager.getLookAndFeel ();
+        try {
+            javax.swing.UIManager.setLookAndFeel (javax.swing.UIManager.getSystemLookAndFeelClassName ());
+            SwingUtilities.updateComponentTreeUI (fileChooser);
+        } catch (Exception e) {
+        }
+    }
+    int saveResult = fileChooser.showSaveDialog (parent);
+    if (lookfeel != null) {
+        try {
+            javax.swing.UIManager.setLookAndFeel (lookfeel);
+        } catch (Exception e) {
+        }
+    }
+    if (saveResult != JFileChooser.APPROVE_OPTION) return;
+    File saveas = fileChooser.getSelectedFile ();
+    if (! isThereDirectories) {
+        long totalsize = 0;
+        int nbFiles = 0;
+        for (Iterator < FS_Element > file = downList.iterator (); file.hasNext ();) {
+            totalsize += ((FS_File) file.next ()).getSize ();
+            nbFiles ++;
+        }
+        downloadFrame.setTotalInfos (nbFiles, totalsize);
+    }
+    else {
+        downloadFrame.setTotalInfos (DownloadFrame.UNKNOWN, DownloadFrame.UNKNOWN);
+    }
+    downloadFrame.setTotalDownloaded (0, 0);
+    downloadFrame.setOpenWhenFinishedVisible (Desktop.isDesktopSupported () && Desktop.getDesktop ().isSupported (java.awt.Desktop.Action.BROWSE) && Desktop.getDesktop ().isSupported (java.awt.Desktop.Action.OPEN));
+    downloadFrame.setVisible (true);
+    Broadcaster.addDownloadedBytesListener (this);
+    Broadcaster.addStartDownloadListener (this);
+    Broadcaster.addEndDownloadListener (this);
+    Broadcaster.addFileAlreadyExistsListener (this);
+    totalSizeDownloaded = nbFilesDownloaded = 0;
+    String savePath = saveas.getPath ();
+    if (isMultiple && ! savePath.substring (savePath.length () - 1).equals (System.getProperty ("file.separator"))) {
+        savePath += System.getProperty ("file.separator");
+    }
+    if (isDownloadAll) {
+        entd.getAllFiles (savePath, - 1);
+    }
+    else {
+        for (Iterator < FS_Element > it = downList.iterator (); it.hasNext ();) {
+            FS_Element el = it.next ();
+            if (el.isFile ()) {
+                entd.getFile (el.getName (), savePath);
+            }
+            else {
+                try {
+                    entd.changeDirectory (el.getName ());
+                    entd.getAllFiles (new File (saveas, el.getName ()).getPath (), - 1);
+                    entd.changeDirectory ("..");
+                } catch (ParseException e) {
+                    e.printStackTrace ();
+                }
+            }
+        }
+    }
+    downloadFrame.setVisible (false);
+    if (downloadFrame.openWhenFinished ()) {
+        try {
+            if (isMultiple || isThereDirectories) {
+                java.awt.Desktop.getDesktop ().browse (saveas.toURI ());
+            }
+            else {
+                java.awt.Desktop.getDesktop ().open (saveas);
+            }
+        } catch (Exception e) {
+            System.err.println ("Impossible d'ouvrir " + saveas.getPath ());
+        }
+    }
+    dispose ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/6409498.java" startline="2" endline="33">
+private void maybeOpenFile (File file) {
+    UIPropertyContext context = UIPropertyContext.getInstance ();
+    String value = context.getProperty (UIPropertyContext.ALWAYS_OPEN_EXPORT_FILE);
+    Boolean openFile = StringUtils.isEmpty (value) ? null : Boolean.valueOf (value);
+    if (openFile == null) {
+        JCheckBox checkbox = new JCheckBox ();
+        checkbox.setText ("Always perform this action");
+        JPanel message = PCGenFrame.buildMessageLabelPanel ("Do you want to open " + file.getName () + "?", checkbox);
+        int ret = JOptionPane.showConfirmDialog (this, message, "Select an Option", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        if (ret == JOptionPane.CLOSED_OPTION) {
+            return;
+        }
+        openFile = BooleanUtils.toBoolean (ret, JOptionPane.YES_OPTION, JOptionPane.NO_OPTION);
+        if (checkbox.isSelected ()) {
+            context.setBoolean (UIPropertyContext.ALWAYS_OPEN_EXPORT_FILE, openFile);
+        }
+    }
+    if (! openFile) {
+        return;
+    }
+    if (! Desktop.isDesktopSupported () || ! Desktop.getDesktop ().isSupported (Desktop.Action.OPEN)) {
+        pcgenFrame.showErrorMessage ("Cannot Open " + file.getName (), "Operating System does not support this operation");
+        return;
+    }
+    try {
+        Desktop.getDesktop ().open (file);
+    } catch (IOException ex) {
+        String message = "Failed to open " + file.getName ();
+        pcgenFrame.showErrorMessage (Constants.APPLICATION_NAME, message);
+        Logging.errorPrint (message, ex);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/22801706.java" startline="2" endline="14">
+public void openFile (File file) {
+    int val = JOptionPane.showConfirmDialog (null, "Would You Like To View The File Right Now?", "View File", JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.INFORMATION_MESSAGE);
+    try {
+        if (val == JOptionPane.YES_OPTION) {
+            if (Desktop.isDesktopSupported ()) {
+                Desktop.getDesktop ().open (file);
+            }
+            else {
+            }
+        }
+    } catch (IOException ioe) {
+        JOptionPane.showMessageDialog (null, "Failed to Open File", "Error", JOptionPane.ERROR_MESSAGE);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/12394770.java" startline="2" endline="13">
+public static void openFile (File f) throws IOException {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop d = Desktop.getDesktop ();
+        if (d.isSupported (Desktop.Action.OPEN)) {
+            d.open (f.getCanonicalFile ());
+        }
+        else {
+            openNative (f);
+        }
+    }
+    else {
+        openNative (f);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/14817547.java" startline="2" endline="65">
+private boolean processFile () {
+    if (this.url != null) {
+        try {
+            boolean login = true, forceDialog = false;
+            while (login) {
+                try {
+                    login = false;
+                    if (! this.login (forceDialog)) {
+                        JOptionPane.showMessageDialog (this.frame, LC.tr ("The application was not able to login at the wiki"));
+                        boolean openDialog = true;
+                        boolean loggedin = false;
+                        while (openDialog && (loggedin = this.login (true)) == false) {
+                            openDialog = JOptionPane.showConfirmDialog (this.frame, LC.tr ("re-enter Benutzername/Passwort?"), LC.tr ("Question"), JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
+                        }
+                        if (! loggedin) {
+                            return false;
+                        }
+                    }
+                } catch (Exception e) {
+                    XExternalEditor._logger.error ("", e);
+                    JOptionPane.showMessageDialog (this.frame, e.getClass ().getSimpleName () + ": " + e.getMessage (), LC.tr ("Error at login"), JOptionPane.ERROR_MESSAGE);
+                    if (JOptionPane.showConfirmDialog (this.frame, LC.tr ("Do you wan't to change username, password and/or proxy?"), LC.tr ("Change settings?"), JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                        forceDialog = true;
+                        login = true;
+                    }
+                }
+            }
+            URL tempUrl = new URL (this.url);
+            String sTitleDocumentName = new File (this.getFileName (tempUrl)).getName ();
+            JPanel jPane = (JPanel) this.frame.getContentPane ();
+            jPane.setBorder (BorderFactory.createTitledBorder (sTitleDocumentName));
+            this.tmpFile = this.download (this.url);
+            if (this.frame == null || ! this.frame.isVisible ()) {
+                return false;
+            }
+            if (Desktop.isDesktopSupported ()) {
+                this.text.setText (LC.tr ("Opening file in external program"));
+                this.listenOnChanges (this.tmpFile);
+                try {
+                    Desktop.getDesktop ().open (this.tmpFile);
+                } catch (IOException e) {
+                    JOptionPane.showMessageDialog (this.frame, LC.tr ("The file has no application registered to launch it with!\nPleaser register an application for the file extension '" + this.extension + "'."));
+                }
+                this.text.setText (LC.tr ("Ready. You can now edit the file ..."));
+                this.bar.setVisible (false);
+                this.uploadBtn.setEnabled (! this.getUploadOnSaveButton ().isSelected ());
+                this.previewBtn.setEnabled (this.type.equalsIgnoreCase ("edit text"));
+                return true;
+            }
+            else {
+                JOptionPane.showMessageDialog (this.frame, LC.tr ("JAVA Desktop functions are not allowed!\nI have to stop the program!"));
+            }
+        } catch (IOException e) {
+            XExternalEditor._logger.error ("", e);
+            JOptionPane.showMessageDialog (this.frame, e.getClass ().getSimpleName () + ": " + e.getMessage (), LC.tr ("Error"), JOptionPane.ERROR_MESSAGE);
+        } catch (NotSupportedException e) {
+            XExternalEditor._logger.error ("", e);
+            JOptionPane.showMessageDialog (this.frame, e.getClass ().getSimpleName () + ": " + e.getMessage (), LC.tr ("Error"), JOptionPane.ERROR_MESSAGE);
+        } catch (Throwable e) {
+            XExternalEditor._logger.error ("", e);
+            JOptionPane.showMessageDialog (this.frame, e.getClass ().getSimpleName () + ": " + e.getMessage (), LC.tr ("Error"), JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    return false;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/11341222.java" startline="2" endline="12">
+protected void showRawData () {
+    StatDataset dataset = getDataset ((ListValue) datasetsList.getSelectedValue ());
+    if (Desktop.isDesktopSupported () && dataset != null) {
+        try {
+            Desktop.getDesktop ().open (dataset.getDataFile ());
+        } catch (IOException e) {
+            e.printStackTrace ();
+            JOptionPane.showMessageDialog (parentWindow, e.getMessage (), "File could not be opened", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+    else onDatasetsCleared ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/4721883.java" startline="2" endline="11">
+public void open (File file) {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        try {
+            desktop.open (file);
+        } catch (IOException e) {
+            logger.getLogger ().log (Level.WARNING, Application.getInstance (GreenTone.class).getContext ().getResourceMap ().getString ("ErrorMessage.cannotOpenURL") + " " + file.getPath (), e);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/22129664.java" startline="2" endline="65">
+public void exportTreeImage (String path, int dims []) {
+    float oldLineWidth = getLineWidthScale ();
+    int oldWidth = getWidth ();
+    int oldHeight = getHeight ();
+    double oldXScale = xscale;
+    double oldYScale = yscale;
+    double oldXStart = xstart;
+    double oldYStart = ystart;
+    try {
+        setLineWidthScale (oldLineWidth * (float) .2);
+        xstart = 0;
+        ystart = 0;
+        width = dims [0];
+        height = dims [1];
+        TREEMARGIN = 0;
+        if (drawExternalNodeLabels && zoomDrawNodeLabels) TREEMARGIN = textWidth (root.getLongestLabel ());
+        float usableWidth = 0;
+        float usableHeight = 0;
+        if (treeLayout.equals ("Rectangular") || treeLayout.equals ("Triangular")) {
+            usableWidth = dims [0] - TREEMARGIN - 5;
+            usableHeight = dims [1] - (float) MARGIN * 2 - 5;
+            xscale = usableWidth / root.depth ();
+            xstart = MARGIN;
+            yscale = usableHeight / root.getNumberOfLeaves ();
+            ystart = MARGIN;
+        }
+        else if (treeLayout.equals ("Radial") || treeLayout.equals ("Polar")) {
+            usableWidth = dims [0] - 2 * TREEMARGIN - 5;
+            usableHeight = dims [1] - 2 * TREEMARGIN - 5;
+            xscale = (Math.min (usableWidth, usableHeight) * 0.5) / root.depth ();
+            xstart = dims [0] * 0.5;
+            yscale = (Math.min (usableWidth, usableHeight) * 0.5) / root.depth ();
+            ystart = dims [1] * 0.5;
+        }
+        PGraphics canvas = createGraphics ((int) (dims [0]), (int) (dims [1]), PDF, path);
+        canvas.beginDraw ();
+        canvas.background (backgroundColor.getRed (), backgroundColor.getGreen (), backgroundColor.getBlue ());
+        canvas.pushMatrix ();
+        canvas.translate ((float) xstart, (float) ystart);
+        canvas.rotate ((float) (treerotation * Math.PI / 180.0));
+        canvas.translate ((float) - xstart, (float) - ystart);
+        canvas.textFont (nodeFont);
+        drawTree (root, canvas);
+        canvas.popMatrix ();
+        canvas.dispose ();
+        canvas.endDraw ();
+        if (Desktop.isDesktopSupported ()) {
+            try {
+                File myFile = new File (path);
+                Desktop.getDesktop ().open (myFile);
+            } catch (IOException ex) {
+            }
+        }
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog (null, "Unable to export pdf.\n" + e.getMessage (), "Error", JOptionPane.ERROR_MESSAGE);
+    }
+    setLineWidthScale (oldLineWidth);
+    xscale = oldXScale;
+    yscale = oldYScale;
+    xstart = oldXStart;
+    ystart = oldYStart;
+    width = oldWidth;
+    height = oldHeight;
+    redraw ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/14121999.java" startline="2" endline="13">
+public void actionPerformed (final ActionEvent arg0) {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        File file = new File ("UserGuide.htm");
+        try {
+            desktop.open (file);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog (mainFrame, "Help file \"UserGuide.htm\" can't be opened.", "Error", JOptionPane.ERROR_MESSAGE);
+            System.err.println ("Error: Help file \"UserGuide.htm\"" + "can't be opened.");
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/10491269.java" startline="3" endline="14">
+protected void done () {
+    progressBar.setValue (0);
+    progressBar.setString ("");
+    if (Desktop.isDesktopSupported ()) {
+        try {
+            Desktop.getDesktop ().open (croppedFile);
+        } catch (IOException e) {
+            e.printStackTrace ();
+        }
+    }
+    setCursor (Cursor.getPredefinedCursor (Cursor.DEFAULT_CURSOR));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21704757.java" startline="2" endline="36">
+public static void launchDirectory (String dir) {
+    boolean worked = false;
+    try {
+        if (Desktop.isDesktopSupported ()) {
+            Desktop.getDesktop ().open (new File (dir));
+            worked = true;
+        }
+    } catch (IOException ioe) {
+        worked = false;
+    }
+    if (worked) return;
+    if (Main.OS.startsWith ("Windows")) {
+        try {
+            Runtime.getRuntime ().exec (new String [] {"explorer", dir});
+        } catch (IOException ioe) {
+            System.out.println ("Got erroragain : " + ioe.getMessage ());
+        }
+    }
+    else {
+        String [] viewers = new String [] {"konqueror", "nautilus", "thunar", "emelfm", "rox-filer", "pcmanfm", "xnc", "mc"};
+        try {
+            for (int i = 0; i < viewers.length; i ++) {
+                try {
+                    if (Runtime.getRuntime ().exec (new String [] {"which", viewers [i]}).waitFor () == 0) {
+                        Runtime.getRuntime ().exec (new String [] {viewers [i], "file:" + dir});
+                        break;
+                    }
+                } catch (InterruptedException ie) {
+                    System.out.println ("Got error: " + ie.getMessage ());
+                }
+            }
+        } catch (IOException ioe) {
+            System.out.println ("Got error again: " + ioe.getMessage ());
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/4924820.java" startline="2" endline="17">
+public void open (File f) {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop d = Desktop.getDesktop ();
+        if (d.isSupported (Desktop.Action.OPEN)) {
+            try {
+                d.open (f.getCanonicalFile ());
+            } catch (IOException e) {
+                e.printStackTrace ();
+            }
+        }
+        else {
+            JOptionPane.showMessageDialog (null, "Cette action n'est pas supporté par votre système d'exploitation.");
+        }
+    }
+    else {
+        JOptionPane.showMessageDialog (null, "Votre système d'exploitation n'est pas supporté.");
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/1559943.java" startline="2" endline="25">
+private void jLabel1MouseClicked (java.awt.event.MouseEvent evt) {
+    String key = null;
+    org.unicef.doc.ibis.nut.persistence.File ifile = null;
+    java.io.File ofile = null;
+    java.io.FileOutputStream fout = null;
+    java.awt.Desktop theDesktop = null;
+    if (! java.awt.Desktop.isDesktopSupported () || this.image == null || ! image.isSetMedia () || ! image.getMedia ().isSetContent () || ! image.getMedia ().isSetName ()) {
+        return;
+    }
+    key = image.getMedia ().getName ();
+    try {
+        theDesktop = java.awt.Desktop.getDesktop ();
+        ofile = new java.io.File (System.getProperty ("java.io.tmpdir") + System.getProperty ("file.separator") + java.util.UUID.randomUUID ().toString () + key);
+        ofile.deleteOnExit ();
+        fout = new java.io.FileOutputStream (ofile);
+        ifile = image.getMedia ();
+        fout.write (ifile.getContent ());
+        fout.flush ();
+        fout.close ();
+        theDesktop.open (ofile);
+    } catch (IOException ioe) {
+        Logger.getLogger (ImageDisplayPanel.class.getName ()).log (Level.SEVERE, null, ioe);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/10517812.java" startline="3" endline="88">
+public void actionPerformed (ActionEvent e) {
+    if (e.getSource () == buttonPut) {
+        controller.clearGraph ();
+        int returnVal = fileChooser.showOpenDialog (structureWindow);
+        if (returnVal == JFileChooser.APPROVE_OPTION) {
+            Thread thread = new Thread (new Runnable () {
+                public void run () {
+                    LoadingBar loadingBar = LoadingBar.getInstance (frame);
+                    loadingBar.setConfiguration (true, 100);
+                    loadingBar.setValue (1, "Doing Put...");
+                    loadingBar.begin ();
+                    File fichero = fileChooser.getSelectedFile ();
+                    FileResource fileResource = new FileResource (fichero);
+                    try {
+                        getDHashNode ().put (fileResource);
+                        controller.setActionColor (true);
+                    } catch (StorageException e1) {
+                        loadingBar.end ();
+                        JOptionPane.showMessageDialog (frame, e1.getMessage () + " Velo aqui");
+                        e1.printStackTrace ();
+                    }
+                    loadingBar.end ();
+                }
+            }
+            );
+            thread.start ();
+        }
+    }
+    else {
+        if (e.getSource () == buttonGet) {
+            controller.clearGraph ();
+            final String a = JOptionPane.showInputDialog (null, "Please write the name of the file that you wish retrieve", "Insert a name file", JOptionPane.INFORMATION_MESSAGE);
+            if (a == null) return;
+            Thread thread = new Thread (new Runnable () {
+                public void run () {
+                    LoadingBar loadingBar = LoadingBar.getInstance (frame);
+                    loadingBar.setConfiguration (true, 100);
+                    loadingBar.setValue (1, "Doing Get...");
+                    loadingBar.begin ();
+                    try {
+                        Resource resource = getDHashNode ().get (a);
+                        if (resource instanceof FileResource) {
+                            FileResource fileResource = (FileResource) resource;
+                            Map < String, Object > params = new HashMap < String, Object > ();
+                            params.put (ResourceParams.MANAGER_NAME.name (), getDHashNode ().getName () + "/gets/");
+                            params.put (ResourceParams.PERSIST_TYPE.name (), "get");
+                            fileResource.persist (params);
+                        }
+                        controller.setActionColor (false);
+                    } catch (StorageException e1) {
+                        loadingBar.end ();
+                        JOptionPane.showMessageDialog (frame, e1.getMessage () + "\nPlease try again later", "ERROR", JOptionPane.INFORMATION_MESSAGE);
+                    }
+                    loadingBar.end ();
+                }
+            }
+            );
+            thread.start ();
+        }
+        else {
+            if (e.getSource () == buttonOpen) {
+                File file = new File ("dhash/" + EscapeChars.forHTML (getDHashNode ().getName (), true));
+                Desktop desktop = null;
+                if (Desktop.isDesktopSupported ()) {
+                    desktop = Desktop.getDesktop ();
+                }
+                try {
+                    desktop.open (file);
+                } catch (IOException e1) {
+                    JOptionPane.showMessageDialog (frame, "The save path is: " + file.getAbsolutePath () + File.separator + controller.getSelectedNode (), "ERROR", JOptionPane.INFORMATION_MESSAGE);
+                }
+            }
+            else {
+                Thread thread = new Thread (new Runnable () {
+                    public void run () {
+                        LoadingBar loadingBar = LoadingBar.getInstance (frame);
+                        loadingBar.setConfiguration (true, 100);
+                        loadingBar.setValue (1, "Leaving...");
+                        loadingBar.begin ();
+                        exit ();
+                        loadingBar.end ();
+                    }
+                }
+                );
+                thread.start ();
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/10517812.java" startline="10" endline="26">
+public void run () {
+    LoadingBar loadingBar = LoadingBar.getInstance (frame);
+    loadingBar.setConfiguration (true, 100);
+    loadingBar.setValue (1, "Doing Put...");
+    loadingBar.begin ();
+    File fichero = fileChooser.getSelectedFile ();
+    FileResource fileResource = new FileResource (fichero);
+    try {
+        getDHashNode ().put (fileResource);
+        controller.setActionColor (true);
+    } catch (StorageException e1) {
+        loadingBar.end ();
+        JOptionPane.showMessageDialog (frame, e1.getMessage () + " Velo aqui");
+        e1.printStackTrace ();
+    }
+    loadingBar.end ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/10517812.java" startline="37" endline="57">
+public void run () {
+    LoadingBar loadingBar = LoadingBar.getInstance (frame);
+    loadingBar.setConfiguration (true, 100);
+    loadingBar.setValue (1, "Doing Get...");
+    loadingBar.begin ();
+    try {
+        Resource resource = getDHashNode ().get (a);
+        if (resource instanceof FileResource) {
+            FileResource fileResource = (FileResource) resource;
+            Map < String, Object > params = new HashMap < String, Object > ();
+            params.put (ResourceParams.MANAGER_NAME.name (), getDHashNode ().getName () + "/gets/");
+            params.put (ResourceParams.PERSIST_TYPE.name (), "get");
+            fileResource.persist (params);
+        }
+        controller.setActionColor (false);
+    } catch (StorageException e1) {
+        loadingBar.end ();
+        JOptionPane.showMessageDialog (frame, e1.getMessage () + "\nPlease try again later", "ERROR", JOptionPane.INFORMATION_MESSAGE);
+    }
+    loadingBar.end ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/10517812.java" startline="75" endline="82">
+public void run () {
+    LoadingBar loadingBar = LoadingBar.getInstance (frame);
+    loadingBar.setConfiguration (true, 100);
+    loadingBar.setValue (1, "Leaving...");
+    loadingBar.begin ();
+    exit ();
+    loadingBar.end ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3862187.java" startline="3" endline="34">
+public void actionPerformed (ActionEvent e) {
+    String command = e.getActionCommand ();
+    if (command.equals ("Open File")) {
+        Desktop desktop = null;
+        if (Desktop.isDesktopSupported ()) {
+            desktop = Desktop.getDesktop ();
+            try {
+                File destfile = null;
+                destfile = Globals.getTransferModel ().getDestFile (index);
+                desktop.open (destfile);
+            } catch (Exception ex) {
+                ex.printStackTrace ();
+            }
+        }
+    }
+    else if (command.equals ("Open Directory")) {
+        Desktop desktop = null;
+        if (Desktop.isDesktopSupported ()) {
+            desktop = Desktop.getDesktop ();
+            try {
+                File destfile = null;
+                destfile = Globals.getTransferModel ().getDestFile (index).getParentFile ();
+                desktop.open (destfile);
+            } catch (Exception ex) {
+                ex.printStackTrace ();
+            }
+        }
+    }
+    else if (command.equals ("Remove transfer")) {
+        Globals.getTransferModel ().removeTransfer (index);
+    }
+    else if (command.equals ("Remove all inactive transfers")) {
+        Globals.getTransferModel ().removeAllEndedTransfers ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/7995706.java" startline="2" endline="30">
+protected void actionOpenFolder (ActionEvent evt) {
+    log.debug ("actionOpenFolder");
+    if (! Desktop.isDesktopSupported ()) {
+        log.info ("Open Folder is not supported by the OS.");
+        MessageBox.ok (this, resErrorMessages.getString ("MainWindow.File.Folder.CantOpenFolder"));
+    }
+    JFileChooser fc;
+    fc = createJFileChooser ();
+    fc.setDialogTitle (resources.getString ("Chooser.FileOpen.Title"));
+    int ret = fc.showOpenDialog (this);
+    switch (ret) {
+        case JFileChooser.CANCEL_OPTION :
+            break;
+        case JFileChooser.APPROVE_OPTION :
+            File file = fc.getSelectedFile ();
+            log.debug ("actionOpenFolder:" + file.getAbsolutePath ());
+            try {
+                Desktop.getDesktop ().open (file);
+            } catch (IOException e) {
+                log.error (e);
+                MessageBox.okError (this, "Can't open Folder '" + file.getAbsolutePath () + "'\nError:" + e.getMessage ());
+            }
+            break;
+        case JFileChooser.ERROR_OPTION :
+            break;
+        default :
+            log.warn ("File Chooser ends with wrong Return Code. Code=" + ret);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/4370779.java" startline="2" endline="10">
+public void openFile (final String url) {
+    try {
+        if (Desktop.isDesktopSupported ()) {
+            Desktop.getDesktop ().open (new File (url));
+        }
+    } catch (Exception ex) {
+        this.getLogger ().log (Level.SEVERE, null, ex);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3501185.java" startline="2" endline="173">
+protected void genUI () {
+    executeButton.setMnemonic (KeyEvent.VK_R);
+    saveButton.setMnemonic (KeyEvent.VK_C);
+    startExecutionButton.setMnemonic (KeyEvent.VK_N);
+    tcDocsPane.setEditable (false);
+    tcDocsPane.setContentType ("text/html");
+    TextAreaAppender.addTextArea (tcLogsPane);
+    tcDocsPane.setEditorKit (new HTMLEditorKit ());
+    tcDocsPane.addHyperlinkListener (new HyperlinkListener () {
+        public void hyperlinkUpdate (HyperlinkEvent e) {
+        }
+    }
+    );
+    ExecuteButtonAction buttonListener = new ExecuteButtonAction (this);
+    executeButton.addActionListener (buttonListener);
+    executeButton.setIcon (ResourceManager.getInstance ().getImageIcon ("icons/running_32"));
+    executeButton.setToolTipText ("Run Test(s)");
+    startExecutionButton.setIcon (ResourceManager.getInstance ().getImageIcon ("icons/start"));
+    startExecutionButton.setToolTipText ("Continue test case execution (F8)");
+    startExecutionButton.setVisible (false);
+    startExecutionButton.addActionListener (new ActionListener () {
+        public void actionPerformed (ActionEvent e) {
+            continueDebug ();
+        }
+    }
+    );
+    stepOverExecutionButton.setIcon (ResourceManager.getInstance ().getImageIcon ("icons/stepover"));
+    stepOverExecutionButton.setToolTipText ("Step over the script execution (F6)");
+    stepOverExecutionButton.setVisible (false);
+    stepOverExecutionButton.addActionListener (new ActionListener () {
+        public void actionPerformed (ActionEvent e) {
+            continueStep ();
+        }
+    }
+    );
+    stepIntoExecutionButton.setIcon (ResourceManager.getInstance ().getImageIcon ("icons/stepinto"));
+    stepIntoExecutionButton.setToolTipText ("Step into the script execution (F5)");
+    stepIntoExecutionButton.setVisible (false);
+    stepIntoExecutionButton.addActionListener (new ActionListener () {
+        public void actionPerformed (ActionEvent e) {
+            continueStepInto ();
+        }
+    }
+    );
+    stopExecutionButton.setIcon (ResourceManager.getInstance ().getImageIcon ("icons/stop"));
+    stopExecutionButton.setToolTipText ("Stop execution");
+    stopExecutionButton.setVisible (false);
+    stopExecutionButton.addActionListener (new ActionListener () {
+        public void actionPerformed (ActionEvent e) {
+            stopExecution ();
+        }
+    }
+    );
+    debugButton.setIcon (ResourceManager.getInstance ().getImageIcon ("icons/debug"));
+    debugButton.setToolTipText ("Debug Test(s)");
+    debugButton.addActionListener (new ActionListener () {
+        public void actionPerformed (ActionEvent e) {
+            {
+                runTestSuite (true, 1, false);
+            }
+        }
+    }
+    );
+    saveButton.setIcon (ResourceManager.getInstance ().getImageIcon ("icons/save_32"));
+    saveButton.setToolTipText ("Save and check script(s) syntax");
+    saveButton.setName ("save button");
+    saveButton.addActionListener (new ActionListener () {
+        public void actionPerformed (ActionEvent e) {
+            checkScriptsSyntax ();
+        }
+    }
+    );
+    resultsButton.addActionListener (new ActionListener () {
+        public void actionPerformed (ActionEvent e) {
+            boolean showTestSuiteReport = resultsPane.getCurrentRunName ().equals ("Run1");
+            String resDir = TestEngineConfiguration.getInstance ().getString ("reporting.generated_report_path");
+            String baseDir = System.getProperty ("user.dir");
+            String filename = baseDir + File.separator + resDir + File.separator + (showTestSuiteReport ? "index.html" : "campaign.html");
+            File resultsFile = new File (filename);
+            try {
+                if (Desktop.isDesktopSupported ()) {
+                    Desktop.getDesktop ().open (resultsFile);
+                }
+                else {
+                    logger.error ("Feature not supported by this platform");
+                }
+            } catch (IOException ex) {
+                logger.error ("Could not open " + filename);
+            }
+        }
+    }
+    );
+    resultsButton.setToolTipText ("View the HTML Test Run Summary Results");
+    resultsButton.setName ("test run results button");
+    JPanel northP = new JPanel (new SpringLayout ());
+    northP.add (executeButton);
+    northP.add (saveButton);
+    northP.add (debugButton);
+    northP.add (resultsButton);
+    northP.add (new CommonShortcutsPanel ());
+    northP.add (startExecutionButton);
+    northP.add (stepOverExecutionButton);
+    northP.add (stepIntoExecutionButton);
+    northP.add (stopExecutionButton);
+    SpringUtilities.makeCompactGrid (northP, 1, 9, 6, 6, 6, 6);
+    add (northP, BorderLayout.NORTH);
+    tabbedPane = new JTabbedPane (JTabbedPane.BOTTOM);
+    editorTabbedPane = new JTabbedPane (JTabbedPane.TOP);
+    editorTabbedPane.addMouseListener (new TabMouseListener ());
+    editorTabbedPane.setFocusable (false);
+    sourcePanel = new JSplitPane (JSplitPane.VERTICAL_SPLIT);
+    getTcSourcePane ().add (editorTabbedPane);
+    sourcePanel.setTopComponent (getTcSourcePane ());
+    sourcePanel.setFocusable (false);
+    sourcePanel.setDividerSize (4);
+    debugPanel = new DebugVariablePanel ();
+    debugPanel.setPreferredSize (new Dimension (100, 150));
+    sourcePanel.setResizeWeight (0.9);
+    sourcePanel.setBottomComponent (debugPanel);
+    debugPanel.setVisible (false);
+    tabbedPane.addChangeListener (new ChangeListener () {
+        @Override
+        public void stateChanged (ChangeEvent e) {
+            if (tabbedPane.getSelectedIndex () == SOURCE_INDEX) {
+                Component tab = editorTabbedPane.getSelectedComponent ();
+                if (tab != null && tab instanceof JScrollPane) {
+                    JScrollPane scrollPane = (JScrollPane) tab;
+                    tab = scrollPane.getViewport ().getView ();
+                    if (tab != null) {
+                        tab.requestFocusInWindow ();
+                    }
+                }
+            }
+            if (! isDocTabSelected ()) {
+                return;
+            }
+            NonWrappingTextPane tsPane = getTcSourceTextPane ();
+            if (tsPane != null) {
+                File tsFile = new File (tsPane.getFileName ());
+                PythonTestScript pScript = new PythonTestScript (tsFile, getTestSuiteDirectory ());
+                if (pScript.isDocSynchronized ()) {
+                    return;
+                }
+                parent.setCursor (Cursor.getPredefinedCursor (Cursor.WAIT_CURSOR));
+                pScript.generateDoc ();
+                HTMLDocumentLoader loader = new HTMLDocumentLoader ();
+                HTMLDocument doc;
+                try {
+                    File tcDoc = pScript.getTestcaseDoc ();
+                    if (tcDoc != null) {
+                        doc = loader.loadDocument (tcDoc.toURI ().toURL ());
+                        setTestCaseInfo (doc);
+                    }
+                    else {
+                        setTestCaseInfo (null);
+                    }
+                } catch (MalformedURLException e1) {
+                    logger.error (e1);
+                    setTestCaseInfo (null);
+                } catch (IOException e1) {
+                    logger.error (e1);
+                    setTestCaseInfo (null);
+                }
+                parent.setCursor (Cursor.getPredefinedCursor (Cursor.DEFAULT_CURSOR));
+            }
+        }
+    }
+    );
+    tabbedPane.add (DOC, new JScrollPane (tcDocsPane));
+    tabbedPane.add (SOURCE, sourcePanel);
+    tabbedPane.add (RESULTS, resultsPane);
+    tabbedPane.add (LOGS, tcLogsPane);
+    add (tabbedPane, BorderLayout.CENTER);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3501185.java" startline="12" endline="13">
+public void hyperlinkUpdate (HyperlinkEvent e) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3501185.java" startline="24" endline="26">
+public void actionPerformed (ActionEvent e) {
+    continueDebug ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3501185.java" startline="33" endline="35">
+public void actionPerformed (ActionEvent e) {
+    continueStep ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3501185.java" startline="42" endline="44">
+public void actionPerformed (ActionEvent e) {
+    continueStepInto ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3501185.java" startline="51" endline="53">
+public void actionPerformed (ActionEvent e) {
+    stopExecution ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3501185.java" startline="59" endline="63">
+public void actionPerformed (ActionEvent e) {
+    {
+        runTestSuite (true, 1, false);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3501185.java" startline="70" endline="72">
+public void actionPerformed (ActionEvent e) {
+    checkScriptsSyntax ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3501185.java" startline="76" endline="91">
+public void actionPerformed (ActionEvent e) {
+    boolean showTestSuiteReport = resultsPane.getCurrentRunName ().equals ("Run1");
+    String resDir = TestEngineConfiguration.getInstance ().getString ("reporting.generated_report_path");
+    String baseDir = System.getProperty ("user.dir");
+    String filename = baseDir + File.separator + resDir + File.separator + (showTestSuiteReport ? "index.html" : "campaign.html");
+    File resultsFile = new File (filename);
+    try {
+        if (Desktop.isDesktopSupported ()) {
+            Desktop.getDesktop ().open (resultsFile);
+        }
+        else {
+            logger.error ("Feature not supported by this platform");
+        }
+    } catch (IOException ex) {
+        logger.error ("Could not open " + filename);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3501185.java" startline="124" endline="166">
+public void stateChanged (ChangeEvent e) {
+    if (tabbedPane.getSelectedIndex () == SOURCE_INDEX) {
+        Component tab = editorTabbedPane.getSelectedComponent ();
+        if (tab != null && tab instanceof JScrollPane) {
+            JScrollPane scrollPane = (JScrollPane) tab;
+            tab = scrollPane.getViewport ().getView ();
+            if (tab != null) {
+                tab.requestFocusInWindow ();
+            }
+        }
+    }
+    if (! isDocTabSelected ()) {
+        return;
+    }
+    NonWrappingTextPane tsPane = getTcSourceTextPane ();
+    if (tsPane != null) {
+        File tsFile = new File (tsPane.getFileName ());
+        PythonTestScript pScript = new PythonTestScript (tsFile, getTestSuiteDirectory ());
+        if (pScript.isDocSynchronized ()) {
+            return;
+        }
+        parent.setCursor (Cursor.getPredefinedCursor (Cursor.WAIT_CURSOR));
+        pScript.generateDoc ();
+        HTMLDocumentLoader loader = new HTMLDocumentLoader ();
+        HTMLDocument doc;
+        try {
+            File tcDoc = pScript.getTestcaseDoc ();
+            if (tcDoc != null) {
+                doc = loader.loadDocument (tcDoc.toURI ().toURL ());
+                setTestCaseInfo (doc);
+            }
+            else {
+                setTestCaseInfo (null);
+            }
+        } catch (MalformedURLException e1) {
+            logger.error (e1);
+            setTestCaseInfo (null);
+        } catch (IOException e1) {
+            logger.error (e1);
+            setTestCaseInfo (null);
+        }
+        parent.setCursor (Cursor.getPredefinedCursor (Cursor.DEFAULT_CURSOR));
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/18712116.java" startline="2" endline="13">
+private void openStorageFolder () {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        if (desktop.isSupported (Desktop.Action.OPEN)) {
+            try {
+                desktop.open (new File (juicyGet.getStorageFolder ()));
+            } catch (IOException e) {
+                e.printStackTrace ();
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/18045475.java" startline="3" endline="13">
+public void actionPerformed (ActionEvent e) {
+    try {
+        if (Desktop.isDesktopSupported ()) {
+            if (workspace.getDataSource ().length () > 0) {
+                Desktop.getDesktop ().open (new File (workspace.getDataSource ()));
+            }
+        }
+    } catch (Exception ex) {
+        throw new RuntimeException (ex);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/7467341.java" startline="2" endline="53">
+private void showLog () {
+    String logFileDestination;
+    try {
+        logFileDestination = ((RollingFileAppender) org.apache.log4j.LogManager.getRootLogger ().getAppender ("FILE")).getFile ();
+    } catch (Exception e) {
+        showErrorDialog (Messages.getString ("GuiController.8"));
+        return;
+    }
+    if (Desktop.isDesktopSupported ()) {
+        try {
+            Desktop.getDesktop ().open (new File (logFileDestination));
+            return;
+        } catch (IOException e) {
+            log.error (e, e);
+        }
+    }
+    StringBuilder text = new StringBuilder ();
+    try {
+        BufferedReader bufferedReader = new BufferedReader (new FileReader (new File (logFileDestination)));
+        try {
+            while (bufferedReader.ready ()) {
+                text.append (bufferedReader.readLine ()).append ("\n");
+            }
+        } catch (IOException e2) {
+            e2.printStackTrace ();
+        } finally {
+            try {
+                bufferedReader.close ();
+            } catch (IOException e) {
+                log.error (e, e);
+            }
+        }
+    } catch (FileNotFoundException e) {
+        log.error (e, e);
+    }
+    JInternalFrame logwindow = new JInternalFrame (Messages.getString ("MainMenuBar.0"));
+    logwindow.setDefaultCloseOperation (JInternalFrame.DISPOSE_ON_CLOSE);
+    logwindow.setPreferredSize (new Dimension (900, 600));
+    logwindow.setClosable (true);
+    logwindow.setResizable (true);
+    logwindow.setMaximizable (true);
+    logwindow.setIconifiable (true);
+    JScrollPane scrollPane = new JScrollPane ();
+    JTextArea textArea = new JTextArea (text.toString ());
+    scrollPane.setViewportView (textArea);
+    logwindow.setContentPane (scrollPane);
+    logwindow.pack ();
+    textArea.setCaretPosition (textArea.getDocument ().getLength () - 1);
+    ossobookFrame.getDesktop ().add (logwindow);
+    logwindow.setVisible (true);
+    logwindow.moveToFront ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/20698107.java" startline="3" endline="54">
+public void run () throws CErrorException {
+    final String vProject = projectConfig.getOption (EProjectOptions.PROJECTNAME);
+    final IBlackboard vBlackboard = AbstractBlackboardFactory.getDefaultFactory ().getBlackboard ();
+    HashMap < String, String > vParams = new HashMap < String, String > ();
+    vParams.put ("workroot", new File (projectConfig.getWorkingPath (this)).getParentFile ().toURI ().toString ());
+    vParams.put ("sourcefolder", new File (projectConfig.getOption (EProjectOptions.SOURCEFOLDER)).toURI ().toString ());
+    vParams.put ("name", vProject);
+    vParams.put ("outfolder", new File (getOutputFile ()).getParentFile ().toURI ().toString ());
+    String vOutFile = getOutputFile ();
+    File vTargetFile = new File (vOutFile);
+    List < Thread > vThreads = new LinkedList < Thread > ();
+    CTransformationContext vJob = transformationContexts.pollFirst ();
+    while (vJob != null) {
+        while (vJobsRunning >= config.getIntOption (EConfigurationOptions.MAXTHREADS)) {
+            try {
+                Thread.sleep (2000);
+            } catch (InterruptedException e) {
+            }
+        }
+        logger.info ("Creating report part '" + vJob.getOutputFile ().getAbsolutePath () + "'");
+        InputStream vStream = new BufferedInputStream (vBlackboard.getAllInformationForAsStream (vProject));
+        Thread t = new Thread (new CJobRunner (vStream, vJob, config.getOption (EConfigurationOptions.TRANSFORMATIONSTRATEGY), config.getOption (EConfigurationOptions.ARCHIVEDIR) + File.separator + projectConfig.getOption (EProjectOptions.PROJECTNAME) + File.separator, this, vParams));
+        t.setName ("Generating " + vJob.getOutputFile ());
+        t.start ();
+        vThreads.add (t);
+        vJobsRunning ++;
+        vJob = transformationContexts.pollFirst ();
+    }
+    for (Thread t : vThreads) {
+        try {
+            t.join ();
+        } catch (InterruptedException e) {
+            e.printStackTrace ();
+        }
+    }
+    try {
+        File vReportDefinition = new File (config.getOption (EConfigurationOptions.REPORTDEFINITION));
+        logger.info ("Integrating report parts");
+        integrationContext.runXSLT (new FileInputStream (vReportDefinition), vParams);
+    } catch (FileNotFoundException e1) {
+        throw new CErrorException (EErrorMessages.COULDNOTOPEN, e1, config.getOption (EConfigurationOptions.REPORTDEFINITION));
+    }
+    if (config.getBoolOption (EConfigurationOptions.OPENREPORT)) {
+        if (Desktop.isDesktopSupported ()) {
+            try {
+                Desktop.getDesktop ().open (vTargetFile);
+            } catch (IOException e) {
+                throw new CErrorException (EErrorMessages.COULDNOTOPEN, e, vTargetFile.getAbsolutePath ());
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/13308918.java" startline="2" endline="63">
+private void produceOutputInFile (final Map < String, Collection < File > > classToJarsMap, Collection < File > conflictingJars) throws IOException {
+    Log.log ("produceOutputInFile");
+    File tempFile = File.createTempFile ("cpn", ".txt");
+    Log.log ("Temp file " + tempFile.getAbsolutePath ());
+    tempFile.deleteOnExit ();
+    BufferedWriter bw = new BufferedWriter (new FileWriter (tempFile));
+    prepareOutput (bw, classToJarsMap, conflictingJars);
+    bw.flush ();
+    bw.close ();
+    bw = null;
+    classToJarsMap.clear ();
+    conflictingJars.clear ();
+    long size = tempFile.length ();
+    Log.log ("File size " + size);
+    if (size > THRESHOLD_BYTES) {
+        long sizeM = size / (1024 * 1024);
+        final String OPTION_OPEN = "Open with default application";
+        final String OPTION_DONT_OPEN = "Don't open";
+        final String OPTION_SAVE = "Save...";
+        JOptionPane jop = new JOptionPane ("Report file is huge, about " + sizeM + "M", JOptionPane.WARNING_MESSAGE, 0, null, new String [] {OPTION_OPEN, OPTION_DONT_OPEN, OPTION_SAVE}, OPTION_OPEN);
+        JDialog dlg = jop.createDialog (sd, "Warning");
+        dlg.setVisible (true);
+        Object selectedValue = jop.getValue ();
+        if (selectedValue != null) {
+            if (OPTION_OPEN.equals (selectedValue)) {
+                if (Desktop.isDesktopSupported ()) {
+                    try {
+                        Desktop.getDesktop ().open (tempFile);
+                    } catch (IOException e) {
+                        e.printStackTrace ();
+                    }
+                }
+            }
+            else if (OPTION_SAVE.equals (selectedValue)) {
+                PersistentFileChooser fc = PersistentFileChooser.getFC (PersistentFileChooser.PREFIX_CONFLICT_FINDER_REPORT);
+                fc.setDialogType (JFileChooser.SAVE_DIALOG);
+                fc.setDialogTitle ("Save report");
+                fc.setFileSelectionMode (JFileChooser.FILES_AND_DIRECTORIES);
+                fc.setMultiSelectionEnabled (false);
+                int returnVal = fc.showOpenDialog (sd);
+                fc.save ();
+                if (returnVal == JFileChooser.APPROVE_OPTION) {
+                    File targetFile = fc.getSelectedFile ();
+                    tempFile.renameTo (targetFile);
+                }
+                else {
+                    tempFile.delete ();
+                }
+            }
+        }
+    }
+    else {
+        StringBuilder sbld = new StringBuilder ((int) size);
+        BufferedReader br = new BufferedReader (new FileReader (tempFile));
+        String line = null;
+        while ((line = br.readLine ()) != null) {
+            sbld.append (line + "\n");
+        }
+        br.close ();
+        br = null;
+        sb = sbld.toString ();
+        sbld = null;
+        tempFile.delete ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/2142504.java" startline="2" endline="14">
+public static void openFile (Component parentComponent, String fileName) {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        File file = new File (fileName);
+        try {
+            desktop.open (file);
+        } catch (IOException ioe) {
+            JOptionPane.showMessageDialog (parentComponent, ioe.getMessage (), Messages.getString ("VcMainFrame.msgTitleError"), JOptionPane.ERROR_MESSAGE);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog (parentComponent, e.getMessage (), Messages.getString ("VcMainFrame.msgTitleError"), JOptionPane.ERROR_MESSAGE);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/1190763.java" startline="2" endline="101">
+public void processReport (TagsUpdateReport report) {
+    if (report.getLogsCount () > 0) {
+        ResourceBundle rb = ResourceBundle.getBundle (ReportManager.class.getName ());
+        Object param1 = PropertiesManager.getGeneralProperty ("report.generator");
+        Object param2 = PropertiesManager.getGeneralProperty ("report.view.method");
+        Object param3 = PropertiesManager.getGeneralProperty ("report.view.status.threshold");
+        String generatorName = "html";
+        String viewMethod = "warning";
+        TagsUpdateLog.Status threshold = TagsUpdateLog.Status.WARNING;
+        if (param1 instanceof String) {
+            generatorName = (String) param1;
+        }
+        if (param2 instanceof String) {
+            viewMethod = (String) param2;
+        }
+        if (logger.isDebugEnabled ()) {
+            logger.debug ("report manager should use generator : " + generatorName);
+            logger.debug ("report manager view method : " + viewMethod);
+        }
+        TagsUpdateReportGenerator generator = null;
+        if ("html".equals (generatorName)) {
+            generator = new HtmlTagsUpdateReportGenerator ();
+        }
+        else {
+            generator = new HtmlTagsUpdateReportGenerator ();
+        }
+        if (logger.isDebugEnabled ()) {
+            logger.debug ("report manager should use generator : " + generator);
+        }
+        boolean askUserToViewReport = false;
+        Boolean containsWarnings = null;
+        Boolean containsErrors = null;
+        if ("never".equals (viewMethod)) {
+            askUserToViewReport = false;
+        }
+        else if ("always".equals (viewMethod)) {
+            askUserToViewReport = true;
+        }
+        else if ("debug".equals (viewMethod)) {
+            askUserToViewReport = report.containsLogWithStatusHigherOrEqualsTo (TagsUpdateLog.Status.DEBUG);
+        }
+        else if ("info".equals (viewMethod)) {
+            askUserToViewReport = report.containsLogWithStatusHigherOrEqualsTo (TagsUpdateLog.Status.INFO);
+        }
+        else if ("warning".equals (viewMethod)) {
+            containsWarnings = report.containsLogWithStatusHigherOrEqualsTo (TagsUpdateLog.Status.WARNING);
+            askUserToViewReport = containsWarnings.booleanValue ();
+        }
+        else if ("error".equals (viewMethod)) {
+            containsErrors = report.containsLogWithStatusHigherOrEqualsTo (TagsUpdateLog.Status.ERROR);
+            askUserToViewReport = containsErrors.booleanValue ();
+        }
+        else {
+            logger.error ("bad value '" + viewMethod + "' in properties for 'report.view.method'");
+            askUserToViewReport = true;
+        }
+        if ("debug".equals (param3)) {
+            threshold = TagsUpdateLog.Status.DEBUG;
+        }
+        else if ("info".equals (param3)) {
+            threshold = TagsUpdateLog.Status.INFO;
+        }
+        else if ("warning".equals (param3)) {
+            threshold = TagsUpdateLog.Status.WARNING;
+        }
+        else if ("error".equals (param3)) {
+            threshold = TagsUpdateLog.Status.ERROR;
+        }
+        if (containsWarnings == null) {
+            containsWarnings = report.containsLogWithStatusHigherOrEqualsTo (TagsUpdateLog.Status.WARNING);
+        }
+        if (containsErrors == null) {
+            containsErrors = report.containsLogWithStatusHigherOrEqualsTo (TagsUpdateLog.Status.ERROR);
+        }
+        String askMessageKind = "askToView.message.classic";
+        if (containsErrors.booleanValue ()) {
+            askMessageKind = "asktoView.message.containsErrors";
+        }
+        else if (containsWarnings.booleanValue ()) {
+            askMessageKind = "asktoView.message.containsWarnings";
+        }
+        if (! report.containsLogWithStatusHigherOrEqualsTo (threshold)) {
+            askUserToViewReport = false;
+        }
+        if (askUserToViewReport) {
+            int answer = JOptionPane.showConfirmDialog (null, rb.getString (askMessageKind), rb.getString ("askToView.title"), JOptionPane.YES_OPTION);
+            if (answer == JOptionPane.YES_OPTION) {
+                try {
+                    File f = generator.generateReport (report, threshold);
+                    if (f == null) {
+                        throw new IllegalArgumentException ("generator should not returns a null file");
+                    }
+                    if (Desktop.isDesktopSupported ()) {
+                        Desktop.getDesktop ().open (f);
+                    }
+                    else {
+                        StringBuffer message = new StringBuffer (rb.getString ("showReportLocation.message"));
+                        String location = "{location}";
+                        int locationPosition = message.indexOf (location);
+                        if (locationPosition > - 1) {
+                            message.delete (locationPosition, location.length ());
+                            message.insert (locationPosition, f.getAbsolutePath ());
+                        }
+                        JOptionPane.showMessageDialog (null, rb.getString (""), rb.getString ("showReportLocation.title"), JOptionPane.INFORMATION_MESSAGE);
+                    }
+                } catch (Exception e) {
+                    JOptionPane.showMessageDialog (null, rb.getString ("reportGeneration.error.message"), rb.getString ("reportGeneration.error.title"), JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21635675.java" startline="2" endline="25">
+public void doPerform () {
+    if (! java.awt.Desktop.isDesktopSupported ()) {
+        log.error ("Desktop is not supported (fatal)");
+    }
+    else {
+        final java.awt.Desktop desktop = java.awt.Desktop.getDesktop ();
+        Action actionType = Action.BROWSE;
+        if (file != null) {
+            actionType = Action.OPEN;
+        }
+        if (! desktop.isSupported (actionType)) {
+            log.error ("Desktop doesn't support the " + actionType.name () + " action (fatal)");
+        }
+        else {
+            try {
+                if (uri != null) {
+                    desktop.browse (uri);
+                }
+                else if (file != null) {
+                    desktop.open (file);
+                }
+            } catch (Exception e1) {
+                log.error (e1.getMessage ());
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/2576995.java" startline="2" endline="8">
+public static void open (File file) {
+    if (Desktop.isDesktopSupported ()) try {
+        Desktop.getDesktop ().open (file);
+    } catch (IOException e) {
+        log.error (e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/14741620.java" startline="2" endline="37">
+public void addDoubleClickListener () {
+    arborescence.addMouseListener (new MouseAdapter () {
+        public void mouseClicked (MouseEvent evt) {
+            if (evt.getClickCount () == 2) {
+                TreePath tp = arborescence.getClosestPathForLocation (evt.getX (), evt.getY ());
+                String path = tp.toString ();
+                String name = path.substring (path.indexOf (',') + 2);
+                if (name.contains (" (")) {
+                    name = name.substring (0, name.indexOf (" ("));
+                }
+                path = path.substring (path.indexOf (',') + 1, path.length ());
+                path = path.replaceAll ("\\([^,]*,", "/");
+                path = path.replaceAll (",", "/");
+                path = path.replaceAll (" ", "");
+                path = path.replaceAll ("\\]", "");
+                Site site = siteListH.getList ().getSite (name);
+                if (site != null) {
+                    path = site.getTarget () + "\\" + path;
+                }
+                try {
+                    File file = new File (path);
+                    if (file.isFile ()) {
+                        if (Desktop.isDesktopSupported ()) {
+                            Desktop desktop = Desktop.getDesktop ();
+                            if (desktop.isSupported (Desktop.Action.OPEN)) {
+                                desktop.open (file);
+                            }
+                        }
+                    }
+                } catch (Exception rex) {
+                }
+            }
+        }
+    }
+    );
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/14741620.java" startline="5" endline="35">
+public void mouseClicked (MouseEvent evt) {
+    if (evt.getClickCount () == 2) {
+        TreePath tp = arborescence.getClosestPathForLocation (evt.getX (), evt.getY ());
+        String path = tp.toString ();
+        String name = path.substring (path.indexOf (',') + 2);
+        if (name.contains (" (")) {
+            name = name.substring (0, name.indexOf (" ("));
+        }
+        path = path.substring (path.indexOf (',') + 1, path.length ());
+        path = path.replaceAll ("\\([^,]*,", "/");
+        path = path.replaceAll (",", "/");
+        path = path.replaceAll (" ", "");
+        path = path.replaceAll ("\\]", "");
+        Site site = siteListH.getList ().getSite (name);
+        if (site != null) {
+            path = site.getTarget () + "\\" + path;
+        }
+        try {
+            File file = new File (path);
+            if (file.isFile ()) {
+                if (Desktop.isDesktopSupported ()) {
+                    Desktop desktop = Desktop.getDesktop ();
+                    if (desktop.isSupported (Desktop.Action.OPEN)) {
+                        desktop.open (file);
+                    }
+                }
+            }
+        } catch (Exception rex) {
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/18828034.java" startline="2" endline="7">
+public static void openPath (File path) throws IOException {
+    if (Desktop.isDesktopSupported ()) {
+        final Desktop desktop = Desktop.getDesktop ();
+        desktop.open (path);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/13560130.java" startline="2" endline="13">
+private void tryExecuteSystemCommand (FilesystemTreeGraphicWrapper tree, MouseEvent e) {
+    if (e.getButton () == MouseEvent.BUTTON2) {
+        try {
+            if (Desktop.isDesktopSupported () && tree.getSelectedNode ().getItem () instanceof FileInfo) {
+                FileInfo info = (FileInfo) tree.getSelectedNode ().getItem ();
+                Desktop.getDesktop ().open (info.getFile ());
+            }
+        } catch (IOException ex) {
+            Logger.getLogger (DirectorySpacePanel.class.getName ()).log (Level.SEVERE, null, ex);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/7197833.java" startline="2" endline="14">
+private void openReport (File file) {
+    assert file != null;
+    if (Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        try {
+            desktop.open (file);
+        } catch (Exception e) {
+            e.printStackTrace ();
+            timeSlotTracker.errorLog ("Error during opening document: " + e);
+            timeSlotTracker.errorLog (e);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/16824167.java" startline="2" endline="20">
+public static void openWithSpecificApp (java.io.File temp) {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        try {
+            if (! temp.exists ()) logger.error ("There was an error downloading as temporary file");
+            else {
+                desktop.open (temp);
+            }
+        } catch (IOException e1) {
+            if (e1.getMessage ().contains ("The parameter is incorrect")) {
+                try {
+                    Runtime.getRuntime ().exec ("rundll32 shell32,OpenAs_RunDLL " + temp);
+                } catch (IOException e) {
+                    logger.error (e.getMessage ());
+                }
+                logger.error (e1.getMessage ());
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/12450397.java" startline="2" endline="8">
+public synchronized void openFolder (final File folder) throws IOException {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop.getDesktop ().open (folder);
+    }
+    else {
+        log.warn ("Desktop.isDesktopSupported()=" + Desktop.isDesktopSupported ());
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3654443.java" startline="3" endline="35">
+public void addSeries (MediaSeries series) {
+    if (series instanceof DicomVideoSeries || series instanceof DicomEncapDocSeries) {
+        if (AbstractProperties.OPERATING_SYSTEM.startsWith ("linux")) {
+            FileExtractor extractor = (FileExtractor) series;
+            File file = extractor.getExtractFile ();
+            if (file != null) {
+                try {
+                    String cmd = String.format ("xdg-open %s", file.getAbsolutePath ());
+                    Runtime.getRuntime ().exec (cmd);
+                } catch (IOException e1) {
+                    LOGGER.error ("Cannot open {} with the default system application", file.getName ());
+                }
+            }
+        }
+        else if (AbstractProperties.OPERATING_SYSTEM.startsWith ("win")) {
+            FileExtractor extractor = (FileExtractor) series;
+            File file = extractor.getExtractFile ();
+            startAssociatedProgram (file.getAbsolutePath ());
+        }
+        else if (Desktop.isDesktopSupported ()) {
+            final Desktop desktop = Desktop.getDesktop ();
+            if (desktop.isSupported (Desktop.Action.OPEN)) {
+                FileExtractor extractor = (FileExtractor) series;
+                File file = extractor.getExtractFile ();
+                if (file != null) {
+                    try {
+                        desktop.open (file);
+                    } catch (IOException e1) {
+                        LOGGER.error ("Cannot open {} with the default system application", file.getName ());
+                    }
+                }
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/9192763.java" startline="2" endline="17">
+public static boolean open (java.io.File file) {
+    if (! Desktop.isDesktopSupported ()) {
+        return false;
+    }
+    Desktop desktop = Desktop.getDesktop ();
+    if (! desktop.isSupported (Action.OPEN)) {
+        return false;
+    }
+    try {
+        desktop.open (file);
+        return true;
+    } catch (Exception exp) {
+        Logs.exception (exp);
+        return false;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23346813.java" startline="3" endline="25">
+protected void mouseDoubleClicked (final MouseEvent e) {
+    if (logger.isTraceEnabled ()) logger.trace ("Double click");
+    final JTree tree = (JTree) e.getSource ();
+    final TreeSelectionModel model = tree.getSelectionModel ();
+    for (final TreePath path : model.getSelectionPaths ()) {
+        final DefaultMutableTreeNode selectedNode = (DefaultMutableTreeNode) path.getLastPathComponent ();
+        final SortedFile sortedFile = (SortedFile) selectedNode.getUserObject ();
+        final File srcFile = sortedFile.getSrcFile ();
+        final File dstFile = sortedFile.getDstFile ();
+        if (Desktop.isDesktopSupported ()) {
+            try {
+                if (isSrcTree) {
+                    if (srcFile.exists ()) Desktop.getDesktop ().open (srcFile);
+                    else logger.warn (MessageFormat.format (FILE_NOT_FOUND_ERR_MSG, srcFile.getAbsolutePath ()));
+                }
+                else {
+                    if (dstFile.exists ()) Desktop.getDesktop ().open (dstFile);
+                    else logger.warn (MessageFormat.format (FILE_NOT_FOUND_ERR_MSG, dstFile.getAbsolutePath ()));
+                }
+            } catch (final Exception ex) {
+                logger.error ("Exception : " + ex.getMessage () + (ex.getCause () != null ? ", cause : " + ex.getCause () : ""), ex);
+            }
+        }
+        else logger.warn (MessageFormat.format (UNSUPPORTED_API_ERR_MSG, SystemUtils.OS_NAME));
+    }
+    if (tree.isCollapsed (0)) SwingUtils.expandAll (tree);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/22843406.java" startline="2" endline="47">
+public void processFile (Report report, String outputType, Object reportDataSource) throws ReportingException, IOException {
+    if (report == null || report.getData () == null) return;
+    File file;
+    String suffix = getSuffix (report.getFileName ());
+    try {
+        file = File.createTempFile (getPrefix (report.getFileName ()), suffix);
+        file.deleteOnExit ();
+        FileUtils.writeByteArrayToFile (file, report.getData ());
+        if (".zip".equalsIgnoreCase (suffix)) {
+            String dir = System.getProperty ("java.io.tmpdir") + "/" + getPrefix (report.getFileName ());
+            ZipFileUtils.unzip (new ZipFile (file), dir);
+            File dirFile = new File (dir);
+            parameters.put (JRParameter.REPORT_FILE_RESOLVER, new ReportFileResolver (dirFile));
+            Iterator < File > iter = FileUtils.iterateFiles (dirFile, new String [] {"jrxml", "jasper"}, false);
+            while (iter.hasNext ()) {
+                file = iter.next ();
+                suffix = getSuffix (file.getName ());
+                break;
+            }
+        }
+        if (".jasper".equals (suffix)) {
+            fileProcessor = new JasperReportFileProcessor ();
+        }
+        else if (".jrxml".equals (suffix)) {
+            fileProcessor = new JasperReportXMLFileProcessor ();
+        }
+        else {
+            throw new ReportingException ("Process not yet implemented for file type " + suffix);
+        }
+        fileProcessor.setParameters (parameters);
+        setReportDataSource (fileProcessor, reportDataSource);
+        fileProcessor.processFile (file, outputType, report.getHasQuery ());
+        if (interactive && Desktop.isDesktopSupported ()) {
+            Desktop desktop = Desktop.getDesktop ();
+            File outputFile;
+            try {
+                outputFile = File.createTempFile (getPrefix (report.getFileName ()), "." + outputType);
+                outputFile.deleteOnExit ();
+                FileUtils.writeByteArrayToFile (outputFile, fileProcessor.getRawData ());
+                desktop.open (outputFile);
+            } catch (IOException e) {
+                throw new ReportingException ("No ha sido posible abrir el fichero del informe: " + report.getFileName (), e);
+            }
+        }
+    } catch (IOException e) {
+        throw new ReportingException ("No ha sido posible abrir el fichero del informe: " + report.getFileName (), e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3022628.java" startline="2" endline="15">
+public static void desktopOpenAction (Frame fr, File filename) {
+    Cursor oldCursor = fr.getCursor ();
+    fr.setCursor (Cursor.getPredefinedCursor (Cursor.WAIT_CURSOR));
+    try {
+        if (! Desktop.isDesktopSupported ()) return;
+        Desktop desktop = Desktop.getDesktop ();
+        File absPath = filename.getCanonicalFile ();
+        desktop.open (absPath);
+        fr.setCursor (oldCursor);
+    } catch (Throwable ex) {
+        fr.setCursor (oldCursor);
+        ErrDialog.errorDialog (fr, ErrUtils.getExceptionMessage (ex));
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/13865174.java" startline="2" endline="15">
+public void mouseClicked (MouseEvent event) {
+    if (event.getClickCount () == 2) {
+        File file = getSelectedFile ();
+        if (file.isDirectory ()) {
+            setSelectionAsBaseDir ();
+        }
+        else if (Desktop.isDesktopSupported ()) {
+            try {
+                Desktop.getDesktop ().open (file);
+            } catch (IOException ex) {
+                System.out.println (ex);
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/17234646.java" startline="2" endline="17">
+public void launchHelpFile () {
+    try {
+        File pdfFile = new File (WPlanner.installDir + "WPlanner Help File.pdf");
+        if (pdfFile.exists ()) {
+            if (Desktop.isDesktopSupported ()) {
+                Desktop.getDesktop ().open (pdfFile);
+            }
+            else {
+                JOptionPane.showMessageDialog (this, "AWT Desktop not supported - Unable to open WPlanner Help File.pdf");
+            }
+        }
+        else {
+            JOptionPane.showMessageDialog (this, "Unable to find WPlanner Help File.pdf");
+        }
+    } catch (Exception ex) {
+        ex.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3247725.java" startline="2" endline="13">
+protected void launchHTML (String path) {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        File file = new File (path);
+        try {
+            desktop.open (file);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog (mainFrame, "Help file \"UserGuide.htm\" can't be opened.", "Error", JOptionPane.ERROR_MESSAGE);
+            System.err.println ("Error: Help file \"UserGuide.htm\"" + "can't be opened.");
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/11520257.java" startline="2" endline="22">
+private void launchFile (final File file) {
+    log.debug ("file=" + file.getAbsolutePath ());
+    SwingUtilities.invokeLater (new Runnable () {
+        @Override
+        public void run () {
+            try {
+                if (Desktop.isDesktopSupported ()) {
+                    String name = file.getName ().toLowerCase ();
+                    if (name.endsWith (".html") || name.endsWith (".htm")) {
+                        Desktop.getDesktop ().browse (file.toURI ());
+                    }
+                    else {
+                        Desktop.getDesktop ().open (file);
+                    }
+                }
+            } catch (Exception e) {
+                log.error ("Error while launching file", e);
+            }
+        }
+    }
+    );
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/11520257.java" startline="7" endline="20">
+public void run () {
+    try {
+        if (Desktop.isDesktopSupported ()) {
+            String name = file.getName ().toLowerCase ();
+            if (name.endsWith (".html") || name.endsWith (".htm")) {
+                Desktop.getDesktop ().browse (file.toURI ());
+            }
+            else {
+                Desktop.getDesktop ().open (file);
+            }
+        }
+    } catch (Exception e) {
+        log.error ("Error while launching file", e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/8267314.java" startline="2" endline="126">
+public AboutDialog (JFrame parent) {
+    super (parent, DialogMessages.about_dialog_title, true);
+    Container cp = getContentPane ();
+    cp.setLayout (new BorderLayout ());
+    JPanel aboutPanel = new JPanel ();
+    aboutPanel.setLayout (new GridBagLayout ());
+    cp.add (aboutPanel, BorderLayout.CENTER);
+    JLabel splash = new JLabel ();
+    splash.setIcon (ImageManager.getDefault ().getSplashScreen ());
+    splash.setHorizontalAlignment (JTextField.CENTER);
+    GridBagConstraints c = new GridBagConstraints ();
+    c.fill = GridBagConstraints.HORIZONTAL;
+    c.weightx = 1;
+    c.gridx = 0;
+    c.gridy = 1;
+    aboutPanel.add (splash, c);
+    HyperlinkLabel websiteLink = new HyperlinkLabel (DialogMessages.website);
+    websiteLink.setHorizontalAlignment (JTextField.CENTER);
+    websiteLink.setHyperlinkListener (new IHyperlinkListener () {
+        @Override
+        public void mouseClicked (int id) {
+            URI uri;
+            try {
+                uri = new URI (DialogMessages.website);
+                if (Desktop.isDesktopSupported ()) {
+                    try {
+                        Desktop.getDesktop ().browse (uri);
+                    } catch (IOException e) {
+                        MessageUtil.addMessage ("Unable to open the license file: " + e.getMessage ());
+                    }
+                }
+            } catch (URISyntaxException e1) {
+                MessageUtil.addMessage ("Unable to open the website: " + e1.getMessage ());
+            }
+        }
+    }
+    );
+    c = new GridBagConstraints ();
+    c.fill = GridBagConstraints.HORIZONTAL;
+    c.weightx = 1;
+    c.gridx = 0;
+    c.gridy = 2;
+    aboutPanel.add (websiteLink, c);
+    JLabel aboutLabel2 = new JLabel ();
+    aboutLabel2.setHorizontalAlignment (JTextField.CENTER);
+    aboutLabel2.setText (DialogMessages.build_number);
+    c = new GridBagConstraints ();
+    c.fill = GridBagConstraints.HORIZONTAL;
+    c.weightx = 1;
+    c.gridx = 0;
+    c.gridy = 3;
+    aboutPanel.add (aboutLabel2, c);
+    HyperlinkLabel licenseLink = new HyperlinkLabel ("Released under GNU GPL v3");
+    licenseLink.setHorizontalAlignment (JTextField.CENTER);
+    licenseLink.setHyperlinkListener (new IHyperlinkListener () {
+        @Override
+        public void mouseClicked (int id) {
+            File licenseFile = new File ("." + File.separator + "license.txt");
+            if (! licenseFile.exists ()) {
+                licenseFile = new File ("." + File.separator + "deploy" + File.separator + "license.txt");
+            }
+            if (licenseFile.exists ()) {
+                if (Desktop.isDesktopSupported ()) {
+                    try {
+                        Desktop.getDesktop ().open (licenseFile);
+                    } catch (IOException e) {
+                        MessageUtil.addMessage ("Unable to open the license file: " + e.getMessage ());
+                    }
+                }
+            }
+            else {
+                MessageUtil.addMessage ("Unable to locate the license file: " + licenseFile.getAbsolutePath ());
+            }
+        }
+    }
+    );
+    c = new GridBagConstraints ();
+    c.fill = GridBagConstraints.HORIZONTAL;
+    c.weightx = 1;
+    c.gridx = 0;
+    c.gridy = 4;
+    aboutPanel.add (licenseLink, c);
+    HyperlinkLabel thirdPartyLink = new HyperlinkLabel ("Third Party Software");
+    thirdPartyLink.setHorizontalAlignment (JTextField.CENTER);
+    thirdPartyLink.setHyperlinkListener (new IHyperlinkListener () {
+        @Override
+        public void mouseClicked (int id) {
+            File readmeFile = new File ("." + File.separator + "readme.txt");
+            if (! readmeFile.exists ()) {
+                readmeFile = new File ("." + File.separator + "deploy" + File.separator + "readme.txt");
+            }
+            if (readmeFile.exists ()) {
+                if (Desktop.isDesktopSupported ()) {
+                    try {
+                        Desktop.getDesktop ().open (readmeFile);
+                    } catch (IOException e) {
+                        MessageUtil.addMessage ("Unable to open the readme file: " + e.getMessage ());
+                    }
+                }
+            }
+            else {
+                MessageUtil.addMessage ("Unable to locate the readme file: " + readmeFile.getAbsolutePath ());
+            }
+        }
+    }
+    );
+    c = new GridBagConstraints ();
+    c.fill = GridBagConstraints.HORIZONTAL;
+    c.weightx = 1;
+    c.gridx = 0;
+    c.gridy = 5;
+    aboutPanel.add (thirdPartyLink, c);
+    JPanel buttonPanel = new JPanel ();
+    cp.add (buttonPanel, BorderLayout.SOUTH);
+    closeButton = new JButton ();
+    closeButton.setText (DialogMessages.close_button);
+    closeButton.addActionListener (new ActionListener () {
+        @Override
+        public void actionPerformed (ActionEvent arg0) {
+            AboutDialog.this.setVisible (false);
+        }
+    }
+    );
+    buttonPanel.add (closeButton);
+    this.pack ();
+    this.setLocation (ScreenUtil.centralise (this.getSize ().width, this.getSize ().height));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/8267314.java" startline="23" endline="37">
+public void mouseClicked (int id) {
+    URI uri;
+    try {
+        uri = new URI (DialogMessages.website);
+        if (Desktop.isDesktopSupported ()) {
+            try {
+                Desktop.getDesktop ().browse (uri);
+            } catch (IOException e) {
+                MessageUtil.addMessage ("Unable to open the license file: " + e.getMessage ());
+            }
+        }
+    } catch (URISyntaxException e1) {
+        MessageUtil.addMessage ("Unable to open the website: " + e1.getMessage ());
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/8267314.java" startline="59" endline="75">
+public void mouseClicked (int id) {
+    File licenseFile = new File ("." + File.separator + "license.txt");
+    if (! licenseFile.exists ()) {
+        licenseFile = new File ("." + File.separator + "deploy" + File.separator + "license.txt");
+    }
+    if (licenseFile.exists ()) {
+        if (Desktop.isDesktopSupported ()) {
+            try {
+                Desktop.getDesktop ().open (licenseFile);
+            } catch (IOException e) {
+                MessageUtil.addMessage ("Unable to open the license file: " + e.getMessage ());
+            }
+        }
+    }
+    else {
+        MessageUtil.addMessage ("Unable to locate the license file: " + licenseFile.getAbsolutePath ());
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/8267314.java" startline="88" endline="104">
+public void mouseClicked (int id) {
+    File readmeFile = new File ("." + File.separator + "readme.txt");
+    if (! readmeFile.exists ()) {
+        readmeFile = new File ("." + File.separator + "deploy" + File.separator + "readme.txt");
+    }
+    if (readmeFile.exists ()) {
+        if (Desktop.isDesktopSupported ()) {
+            try {
+                Desktop.getDesktop ().open (readmeFile);
+            } catch (IOException e) {
+                MessageUtil.addMessage ("Unable to open the readme file: " + e.getMessage ());
+            }
+        }
+    }
+    else {
+        MessageUtil.addMessage ("Unable to locate the readme file: " + readmeFile.getAbsolutePath ());
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/8267314.java" startline="119" endline="121">
+public void actionPerformed (ActionEvent arg0) {
+    AboutDialog.this.setVisible (false);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/22836203.java" startline="2" endline="24">
+private void deleteImageDBDialogShowImageButtonActionPerformed (java.awt.event.ActionEvent evt) {
+    try {
+        if (deleteImageDBTable.getSelectedRow () == - 1) {
+            JOptionPane.showMessageDialog (getFrame (), "Debe seleccionar imagen a mostrar", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+        else {
+            int row = deleteImageDBTable.getSelectedRow ();
+            String name = (String) deleteImageDBTable.getValueAt (row, 4);
+            if (Desktop.isDesktopSupported ()) {
+                Desktop desktop = Desktop.getDesktop ();
+                try {
+                    String whereIsImage = new File (G.deleteImagesFromDBDialogInputPictogramsPath + File.separator + name.substring (0, 1).toUpperCase () + File.separator + name).getCanonicalPath ();
+                    desktop.open (new File (whereIsImage));
+                } catch (Exception exc) {
+                    System.out.println (exc);
+                }
+            }
+            else {
+                JOptionPane.showMessageDialog (getFrame (), "Imposible mostrar imagen, error interno", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    } catch (Exception exc) {
+        System.out.println (exc);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/14640699.java" startline="3" endline="12">
+public void openFile (String fileName) {
+    File file = new File (fileName);
+    if (Desktop.isDesktopSupported ()) {
+        try {
+            Desktop.getDesktop ().open (file);
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog (view, "Cannot open file \"" + file.getName () + "\" !", "SLOC Counter", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/16130466.java" startline="3" endline="19">
+public void actionPerformed (ActionEvent event) {
+    FilesUploadedByOthers files = model.getFilesUploadedByOthers ();
+    synchronized (files) {
+        int index = table.getSelectedRow ();
+        final Entry entry = files.get (index);
+        boolean supported = Desktop.isDesktopSupported () && Desktop.getDesktop ().isSupported (Action.OPEN);
+        if (! supported) {
+            JOptionPane.showConfirmDialog (table, "Not supported on your plattform");
+            return;
+        }
+        try {
+            Desktop.getDesktop ().open (entry.getPath ().getParentFile ());
+        } catch (IOException e) {
+            JOptionPane.showConfirmDialog (table, "Can't open folder: " + e.getMessage ());
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/5399408.java" startline="2" endline="13">
+public static void openDesktop (final File fileToOpen) {
+    if (fileToOpen != null && fileToOpen.exists ()) {
+        try {
+            if (Desktop.isDesktopSupported ()) {
+                Desktop desktop = Desktop.getDesktop ();
+                desktop.open (fileToOpen);
+            }
+        } catch (IOException e) {
+            log.log (Level.WARNING, "Error", e);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23563500.java" startline="2" endline="16">
+protected void open (File file) throws Exception {
+    if (Desktop.isDesktopSupported () && Desktop.getDesktop ().isSupported (Desktop.Action.OPEN)) {
+        File fixedFile = new File (file.getAbsoluteFile ().toString ()) {
+            public URI toURI () {
+                try {
+                    return new URI ("file://" + getAbsolutePath ());
+                } catch (Exception e) {
+                    return super.toURI ();
+                }
+            }
+        }
+        ;
+        Desktop.getDesktop ().open (fixedFile);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23563500.java" startline="6" endline="12">
+public URI toURI () {
+    try {
+        return new URI ("file://" + getAbsolutePath ());
+    } catch (Exception e) {
+        return super.toURI ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/7121791.java" startline="2" endline="38">
+public static void toExcel (JTable table, boolean swapRowColumn, String basename) {
+    String cName = "";
+    String filename = "";
+    File f = null;
+    do {
+        filename = "tmp\\temp_excel_" + basename + "_" + counter + ".xls";
+        filename = csa.util.UtilityString.cleanFileString (filename);
+        f = new File (filename);
+        counter ++;
+    }
+    while (f.isFile ());
+    System.out.println ("Temp Filename used: " + filename);
+    try {
+        if (table.getColumnCount () > 250) swapRowColumn = true;
+        PrintWriter pw = new PrintWriter (filename);
+        String html = csa.util.HTMLHelper.toHTML (table, swapRowColumn);
+        pw.println (html);
+        pw.flush ();
+        pw.close ();
+        String log = "";
+        String result = "";
+        f = new File (filename);
+        if (f == null) return;
+        Desktop desktop = null;
+        try {
+            if (Desktop.isDesktopSupported ()) {
+                desktop = Desktop.getDesktop ();
+                desktop.open (f);
+            }
+        } catch (IOException e) {
+            log += System.err.toString ();
+            e.printStackTrace (System.err);
+        }
+    } catch (Throwable e) {
+        System.out.println (e);
+        e.printStackTrace (System.out);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/15408975.java" startline="2" endline="14">
+private void writeToFileAndOpen (Document document, String fileName) throws IOException {
+    File outFile = new File (fileName);
+    outFile.getParentFile ().mkdirs ();
+    document.save (outFile);
+    if (Desktop.isDesktopSupported ()) {
+        if (Desktop.getDesktop ().isSupported (Action.OPEN)) {
+            try {
+                Desktop.getDesktop ().open (outFile);
+            } catch (IOException e) {
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/9485401.java" startline="2" endline="6">
+public static void openFileWithDesktopApp (File cropDestinationFile) throws IOException {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop.getDesktop ().open (cropDestinationFile);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/2576994.java" startline="2" endline="16">
+public static void open (byte [] data, String extension) {
+    if (data != null && Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        File file;
+        try {
+            file = File.createTempFile ("tmp", "." + extension);
+            file.deleteOnExit ();
+            FileUtils.writeByteArrayToFile (file, data);
+            desktop.open (file);
+        } catch (IOException e) {
+            String message = "No ha sido posible abrir el fichero";
+            JOptionPane.showMessageDialog (null, message, "Error de datos", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/513840.java" startline="2" endline="21">
+private void tableMouseClicked (java.awt.event.MouseEvent evt) {
+    count ++;
+    if (count % 2 == 0) {
+        int column = table.getSelectedColumn ();
+        int row = table.getSelectedRow ();
+        Object value = table_b.getValueAt (row, column);
+        String file_name = (String) value;
+        file_name = file_name.toLowerCase ();
+        File f = new File (file_name);
+        try {
+            Desktop desktop = null;
+            if (Desktop.isDesktopSupported ()) {
+                desktop = Desktop.getDesktop ();
+            }
+            desktop.open (f);
+        } catch (IOException ioe) {
+            ioe.printStackTrace ();
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/20715293.java" startline="2" endline="11">
+private void menuHelpShowHelpActionPerformed (java.awt.event.ActionEvent evt) {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        try {
+            desktop.open (new File ("resources/ayuda.txt"));
+        } catch (Exception exc) {
+            System.out.println (exc);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23505830.java" startline="2" endline="91">
+protected void attachAndRunDemo (final File selectedFile, final File autoStartFile) {
+    if (selectedFile.getName ().toLowerCase ().endsWith (".pdf")) {
+        try {
+            final File pdfFile = selectedFile;
+            if (pdfFile.exists ()) {
+                if (Desktop.isDesktopSupported ()) {
+                    Desktop.getDesktop ().open (pdfFile);
+                }
+                else {
+                    System.out.println ("Awt Desktop is not supported!");
+                }
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace ();
+        }
+    }
+    else {
+        config.sidplay2 ().setLastDirectory (config.sidplay2 ().getDemos ());
+        if (diskfileFilter.accept (selectedFile)) {
+            getUiEvents ().fireEvent (IInsertMedia.class, new IInsertMedia () {
+                @Override
+                public MediaType getMediaType () {
+                    return MediaType.DISK;
+                } @Override
+                public File getSelectedMedia () {
+                    return selectedFile;
+                } @Override
+                public File getAutostartFile () {
+                    return autoStartFile;
+                } @Override
+                public Component getComponent () {
+                    return DiskCollection.this;
+                }
+            }
+            );
+        }
+        else {
+            getUiEvents ().fireEvent (IInsertMedia.class, new IInsertMedia () {
+                @Override
+                public MediaType getMediaType () {
+                    return MediaType.TAPE;
+                } @Override
+                public File getSelectedMedia () {
+                    return selectedFile;
+                } @Override
+                public File getAutostartFile () {
+                    return autoStartFile;
+                } @Override
+                public Component getComponent () {
+                    return DiskCollection.this;
+                }
+            }
+            );
+        }
+        if (autoStartFile == null) {
+            final String command;
+            if (diskfileFilter.accept (selectedFile)) {
+                command = "LOAD\"*\",8,1\rRUN\r";
+            }
+            else {
+                command = "LOAD\rRUN\r";
+            }
+            getUiEvents ().fireEvent (Reset.class, new Reset () {
+                @Override
+                public boolean switchToVideoTab () {
+                    return true;
+                } @Override
+                public String getCommand () {
+                    return command;
+                } @Override
+                public Component getComponent () {
+                    return DiskCollection.this;
+                }
+            }
+            );
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23505830.java" startline="22" endline="24">
+public MediaType getMediaType () {
+    return MediaType.DISK;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23505830.java" startline="27" endline="29">
+public File getSelectedMedia () {
+    return selectedFile;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23505830.java" startline="32" endline="34">
+public File getAutostartFile () {
+    return autoStartFile;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23505830.java" startline="37" endline="39">
+public Component getComponent () {
+    return DiskCollection.this;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23505830.java" startline="45" endline="47">
+public MediaType getMediaType () {
+    return MediaType.TAPE;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23505830.java" startline="50" endline="52">
+public File getSelectedMedia () {
+    return selectedFile;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23505830.java" startline="55" endline="57">
+public File getAutostartFile () {
+    return autoStartFile;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23505830.java" startline="60" endline="62">
+public Component getComponent () {
+    return DiskCollection.this;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23505830.java" startline="75" endline="77">
+public boolean switchToVideoTab () {
+    return true;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23505830.java" startline="80" endline="82">
+public String getCommand () {
+    return command;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/23505830.java" startline="85" endline="87">
+public Component getComponent () {
+    return DiskCollection.this;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/3410972.java" startline="2" endline="16">
+public void manuel () {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        if (desktop.isSupported (Desktop.Action.OPEN)) {
+            _frameMain._statusBar.isWork (true);
+            try {
+                desktop.open (new File (GestureRecognition.PATH_DOC));
+                _frameMain._statusBar.setStatusText (TEXT_OUVERTURE_DOC);
+            } catch (IOException ex) {
+                Logger.getLogger (MenuAction.class.getName ()).log (Level.SEVERE, null, ex);
+            }
+            _frameMain._statusBar.isWork (false);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/17949926.java" startline="2" endline="13">
+public static void open (final File file) throws IOException {
+    if (log.isDebugEnabled ()) log.debug (HelperLog.methodStart (file));
+    if (null == file) {
+        throw new RuntimeExceptionIsNull ("file");
+    }
+    if (Desktop.isDesktopSupported ()) {
+        Desktop.getDesktop ().open (file);
+    }
+    else {
+        throw new RuntimeException ("Default system viewer application not supported by your machine");
+    }
+    if (log.isDebugEnabled ()) log.debug (HelperLog.methodExit ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/15919134.java" startline="3" endline="39">
+public void actionPerformed (ActionEvent e) {
+    MetaCampaignFile selectedCampaign = (MetaCampaignFile) metaCampaignComboBox.getSelectedItem ();
+    try {
+        StringWriter output = new StringWriter ();
+        PythonInterpreter interp = new PythonInterpreter (new org.python.core.PyStringMap (), new org.python.core.PySystemState ());
+        interp.setOut (output);
+        interp.setErr (output);
+        interp.cleanup ();
+        String args = "import sys;sys.argv[1:]= [r'" + selectedCampaign.getFileName () + "']";
+        interp.exec (args);
+        interp.exec ("__name__ = '__main__'");
+        String s = "execfile(r'tools/TestProcedureDoc/generateTestCampaignDoc.py')";
+        interp.exec (s);
+        interp.cleanup ();
+        interp = null;
+        File campaingFile = new File (selectedCampaign.getFileName ());
+        if (campaingFile.exists ()) {
+            File resultsFile = new File (campaingFile.getParentFile ().getCanonicalPath () + "/" + selectedCampaign.getCampaignName () + "-doc.html");
+            if (resultsFile.exists ()) {
+                if (Desktop.isDesktopSupported ()) {
+                    Desktop.getDesktop ().open (resultsFile);
+                }
+                else {
+                    logger.error ("Feature not supported by this platform");
+                }
+            }
+            else {
+                JOptionPane.showMessageDialog (null, "Error during generation of TPO file", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    } catch (PyException ex) {
+        logger.error (ex);
+        JOptionPane.showMessageDialog (null, "Error during generation of TPO file\n" + ex.getMessage (), "Error", JOptionPane.ERROR_MESSAGE);
+    } catch (Exception ex) {
+        logger.error (ex);
+        JOptionPane.showMessageDialog (null, "Error during generation of TPO file\n" + ex.getMessage (), "Error", JOptionPane.ERROR_MESSAGE);
+    } finally {
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/22441855.java" startline="2" endline="243">
+public void actionPerformed (ActionEvent evt) {
+    Object source = evt.getSource ();
+    actualiser ();
+    if (source == Rectang || source == rectangle) {
+        panel_1.setlwn (c);
+        annuler.setEnabled (true);
+        barre1.removeAll ();
+        barre1.add (rect_draw);
+        barre1.add (rd_rect_draw);
+        panel_1.flag = "rect_draw";
+        barre1.repaint ();
+    }
+    if (source == rect_draw) {
+        panel_1.setlwn (c);
+        annuler.setEnabled (true);
+        barre1.removeAll ();
+        barre1.add (rect_draw);
+        barre1.add (rd_rect_draw);
+        panel_1.flag = "rect_draw";
+        barre1.repaint ();
+    }
+    if (source == rect_draw) {
+        panel_1.setlwn (c);
+        setCursor (JFrame.CROSSHAIR_CURSOR);
+        panel_1.flag = "rect_draw";
+    }
+    if (source == rd_rect_draw) {
+        panel_1.setlwn (c);
+        setCursor (JFrame.CROSSHAIR_CURSOR);
+        panel_1.flag = "rd_rect_draw";
+    }
+    if (source == apropos) panel_1.msgpropos ();
+    if (source == doc) {
+        if (Desktop.isDesktopSupported ()) {
+            Desktop desktop = Desktop.getDesktop ();
+            if (desktop.isSupported (Desktop.Action.OPEN)) {
+                try {
+                    desktop.open (new File ("dist\\javadoc\\index.html"));
+                } catch (IOException ex) {
+                }
+            }
+        }
+    }
+    if ((source == Triangle) || (source == triangle)) {
+        panel_1.setlwn (c);
+        annuler.setEnabled (true);
+        barre1.removeAll ();
+        barre1.add (Triangle_draw);
+        panel_1.flag = "triangle_draw";
+    }
+    if ((source == Triangle_draw)) {
+        panel_1.setlwn (c);
+        panel_1.flag = "triangle_draw";
+    }
+    if ((source == Main) || (source == main)) {
+        panel_1.setlwn (c);
+        annuler.setEnabled (true);
+        panel_1.flag = "taille1";
+        barre1.removeAll ();
+        barre1.add (taille1);
+        barre1.add (taille2);
+        barre1.add (taille3);
+        barre1.add (taille4);
+        barre1.repaint ();
+    }
+    if (source == taille1) {
+        panel_1.flag = "taille1";
+    }
+    if (source == taille2) {
+        panel_1.flag = "taille2";
+    }
+    if (source == taille3) {
+        panel_1.flag = "taille3";
+    }
+    if (source == taille4) {
+        panel_1.flag = "taille4";
+    }
+    if (source == Deplacer || source == deplacer) {
+        setCursor (JFrame.MOVE_CURSOR);
+        annuler.setEnabled (true);
+        barre1.removeAll ();
+        barre1.add (vide1);
+        barre1.add (vide2);
+        barre1.repaint ();
+        panel_1.flag = "deplacer";
+    }
+    if (source == color_r) {
+        c = JColorChooser.showDialog (p2, "S�lection...", getBackground ());
+        panel_1.setlwn (c);
+        color_r.setBackground (c);
+    }
+    if (source == Ligne || source == ligne) {
+        panel_1.setlwn (c);
+        setCursor (JFrame.CROSSHAIR_CURSOR);
+        annuler.setEnabled (true);
+        panel_1.flag = "tligne1";
+        barre1.removeAll ();
+        barre1.add (tligne1);
+        barre1.add (tligne2);
+        barre1.add (tligne3);
+        barre1.add (tligne4);
+        barre1.repaint ();
+    }
+    if (source == tligne3) {
+        panel_1.flag = "tligne3";
+    }
+    if (source == tligne1) {
+        panel_1.flag = "tligne1";
+    }
+    if (source == tligne2) {
+        panel_1.flag = "tligne2";
+    }
+    if (source == tligne4) {
+        panel_1.flag = "tligne4";
+    }
+    if ((source == Polygone) || (source == Polygone)) {
+        panel_1.setlwn (c);
+        annuler.setEnabled (true);
+        barre1.removeAll ();
+        barre1.add (premier_p);
+        barre1.add (arriere_p);
+        panel_1.flag = "polygone";
+    }
+    if (source == Ellipse || source == ellipse) {
+        panel_1.setlwn (c);
+        setCursor (JFrame.CROSSHAIR_CURSOR);
+        annuler.setEnabled (true);
+        panel_1.flag = "ellipse_draw";
+        barre1.removeAll ();
+        barre1.add (ellipse_draw);
+        barre1.repaint ();
+    }
+    if (source == ellipse_draw) {
+        panel_1.setlwn (c);
+        panel_1.flag = "ellipse_draw";
+    }
+    if (source == Quitter) {
+        int confirmation = JOptionPane.showConfirmDialog (contenu, "Etes-vous sur de vouloir quitter ?", "Confirmation", JOptionPane.YES_NO_OPTION);
+        if (confirmation == JOptionPane.YES_OPTION) {
+            dispose ();
+            System.exit (0);
+        }
+    }
+    if (source == houghspace) {
+        String filename = "vase.png";
+        BufferedImage bimg = toBufferedImage (getImage (panel_1));
+        Hough hough, param;
+        try {
+            panel_1.saveImage (bimg, new FileOutputStream ("enter.png"));
+            BufferedImage image = javax.imageio.ImageIO.read (new File (filename));
+            hough = new Hough (bimg);
+            hough.run (bimg);
+            ImageIcon Imc = new ImageIcon ("droite.png");
+            JLabel label1 = new JLabel (Imc);
+            contenu2.add (label1);
+            contenu2.setVisible (true);
+            contenu2.repaint ();
+            label1.repaint ();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace ();
+        } catch (Exception e) {
+            e.printStackTrace ();
+        }
+        frame.dispose ();
+        System.out.print ("\n D�tection des droites ");
+    }
+    if (source == linespace) {
+        String file = "espace_de_hough.png";
+        frame.setTitle ("Accumulateur");
+        ImageIcon Imc = new ImageIcon ("espace_de_hough.png");
+        Image imag = Imc.getImage ();
+        JLabel label2 = new JLabel (Imc);
+        frame.getContentPane ().add (label2);
+        frame.pack ();
+        frame.setSize (imag.getWidth (null), imag.getHeight (null));
+        frame.setVisible (true);
+        frame.isPreferredSizeSet ();
+        label2.repaint ();
+        frame.repaint ();
+    }
+    if (source == annuler) {
+        repeter.setEnabled (true);
+        panel_1.figures1.add (panel_1.figures.getLast ());
+        panel_1.figures.removeLast ();
+        repaint ();
+        validate ();
+    }
+    if (source == repeter) {
+        if (panel_1.figures1.isEmpty ()) {
+            annuler.setEnabled (false);
+        }
+        panel_1.figures.add (panel_1.figures1.getLast ());
+        panel_1.figures1.removeLast ();
+        repaint ();
+        validate ();
+    }
+    if (source == New || source == vider) {
+        panel_1.setlwn (c);
+        annuler.setEnabled (false);
+        repeter.setEnabled (false);
+        barre1.removeAll ();
+        barre1.add (vide1);
+        barre1.add (vide2);
+        barre1.repaint ();
+        info.setText ("");
+        panel_1.vider_dessin ();
+    }
+    if (source == premier_p) {
+        setCursor (JFrame.DEFAULT_CURSOR);
+        panel_1.flag = "Premier_plan";
+    }
+    if (source == arriere_p) {
+        setCursor (JFrame.DEFAULT_CURSOR);
+        panel_1.flag = "Arriere_plan";
+    }
+    if (source == Ouvrir) {
+        panel_1.setlwn (c);
+        setCursor (JFrame.DEFAULT_CURSOR);
+        JFileChooser chooser = new JFileChooser ();
+        chooser.setAccessory (new FilePreviewer (chooser));
+        chooser.setCurrentDirectory (new File ("."));
+        FileFilter bmp = new filtre ("Images BMP", ".bmp");
+        FileFilter gif = new filtre ("Image GIF", ".gif");
+        FileFilter png = new filtre ("Image PNG", ".png");
+        FileFilter jpeg = new filtre ("Images JPEG", ".jpg");
+        chooser.addChoosableFileFilter (bmp);
+        chooser.addChoosableFileFilter (gif);
+        chooser.addChoosableFileFilter (png);
+        chooser.addChoosableFileFilter (jpeg);
+        chooser.setDialogTitle ("Ouvrir une image");
+        chooser.setMultiSelectionEnabled (false);
+        int r = chooser.showOpenDialog (this);
+        if (r == JFileChooser.APPROVE_OPTION) {
+            file_image = chooser.getSelectedFile ();
+            nom_image = chooser.getSelectedFile ().getName ();
+            path = file_image.getPath ();
+            panel_1.loadImage (file_image, nom_image);
+            repaint ();
+            setTitle ("Dessiner - " + nom_image);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/16701989.java" startline="2" endline="20">
+public void LaunchPath (String path) {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        if (desktop.isSupported (Desktop.Action.OPEN)) {
+            try {
+                File test = new File (path);
+                if (test.isDirectory () || test.isFile ()) {
+                    desktop.open (new File (path));
+                }
+                else {
+                    ShortcutMain.getInstance ().showMessage ("Does not exist : " + path);
+                }
+            } catch (IOException ex) {
+                System.out.println ("IOException  ::  " + ex);
+            } catch (IllegalArgumentException ex) {
+                System.out.println ("IllegalArgumentException  ::  " + ex);
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/9083948.java" startline="3" endline="83">
+public void actionPerformed (ActionEvent e) {
+    if (e.getSource () == buttonPut) {
+        int returnVal = fileChooser.showOpenDialog (this);
+        if (returnVal == JFileChooser.APPROVE_OPTION) {
+            Thread thread = new Thread (new Runnable () {
+                public void run () {
+                    LoadingBar loadingBar = LoadingBar.getInstance (frame);
+                    loadingBar.setConfiguration (true, 100);
+                    loadingBar.setValue (1, "Doing Put...");
+                    loadingBar.begin ();
+                    File fichero = fileChooser.getSelectedFile ();
+                    FileResource fileResource = new FileResource (fichero);
+                    try {
+                        getDHashNode ().put (fileResource);
+                    } catch (StorageException e1) {
+                        loadingBar.end ();
+                        JOptionPane.showMessageDialog (frame, e1.getMessage ());
+                    }
+                    loadingBar.end ();
+                }
+            }
+            );
+            thread.start ();
+        }
+    }
+    else {
+        if (e.getSource () == buttonGet) {
+            final String a = JOptionPane.showInputDialog (null, "Please write the name of the file that you wish retrieve", "Insert a file name", JOptionPane.INFORMATION_MESSAGE);
+            if (a == null) return;
+            Thread thread = new Thread (new Runnable () {
+                public void run () {
+                    LoadingBar loadingBar = LoadingBar.getInstance (frame);
+                    loadingBar.setConfiguration (true, 100);
+                    loadingBar.setValue (1, "Doing Get...");
+                    loadingBar.begin ();
+                    try {
+                        Resource resource = getDHashNode ().get (a);
+                        if (resource instanceof FileResource) {
+                            FileResource fileResource = (FileResource) resource;
+                            Map < String, Object > params = new HashMap < String, Object > ();
+                            params.put (ResourceParams.MANAGER_NAME.name (), getDHashNode ().getName () + "/gets/");
+                            params.put (ResourceParams.PERSIST_TYPE.name (), "get");
+                            fileResource.persist (params);
+                        }
+                    } catch (StorageException e1) {
+                        loadingBar.end ();
+                        JOptionPane.showMessageDialog (frame, e1.getMessage () + "\nPlease try again later", "ERROR", JOptionPane.INFORMATION_MESSAGE);
+                    }
+                    loadingBar.end ();
+                }
+            }
+            );
+            thread.start ();
+        }
+        else {
+            if (e.getSource () == buttonOpen) {
+                File file = new File ("dhash/" + EscapeChars.forHTML (getDHashNode ().getName (), true));
+                Desktop desktop = null;
+                if (Desktop.isDesktopSupported ()) {
+                    desktop = Desktop.getDesktop ();
+                }
+                try {
+                    desktop.open (file);
+                } catch (IOException e1) {
+                    JOptionPane.showMessageDialog (frame, "The save path is: " + file.getAbsolutePath () + File.separator, "ERROR", JOptionPane.INFORMATION_MESSAGE);
+                }
+            }
+            else {
+                Thread thread = new Thread (new Runnable () {
+                    public void run () {
+                        LoadingBar loadingBar = LoadingBar.getInstance (frame);
+                        loadingBar.setConfiguration (true, 100);
+                        loadingBar.setValue (1, "Leaving...");
+                        loadingBar.begin ();
+                        exit ();
+                        loadingBar.end ();
+                    }
+                }
+                );
+                thread.start ();
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/9083948.java" startline="9" endline="23">
+public void run () {
+    LoadingBar loadingBar = LoadingBar.getInstance (frame);
+    loadingBar.setConfiguration (true, 100);
+    loadingBar.setValue (1, "Doing Put...");
+    loadingBar.begin ();
+    File fichero = fileChooser.getSelectedFile ();
+    FileResource fileResource = new FileResource (fichero);
+    try {
+        getDHashNode ().put (fileResource);
+    } catch (StorageException e1) {
+        loadingBar.end ();
+        JOptionPane.showMessageDialog (frame, e1.getMessage ());
+    }
+    loadingBar.end ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/9083948.java" startline="33" endline="52">
+public void run () {
+    LoadingBar loadingBar = LoadingBar.getInstance (frame);
+    loadingBar.setConfiguration (true, 100);
+    loadingBar.setValue (1, "Doing Get...");
+    loadingBar.begin ();
+    try {
+        Resource resource = getDHashNode ().get (a);
+        if (resource instanceof FileResource) {
+            FileResource fileResource = (FileResource) resource;
+            Map < String, Object > params = new HashMap < String, Object > ();
+            params.put (ResourceParams.MANAGER_NAME.name (), getDHashNode ().getName () + "/gets/");
+            params.put (ResourceParams.PERSIST_TYPE.name (), "get");
+            fileResource.persist (params);
+        }
+    } catch (StorageException e1) {
+        loadingBar.end ();
+        JOptionPane.showMessageDialog (frame, e1.getMessage () + "\nPlease try again later", "ERROR", JOptionPane.INFORMATION_MESSAGE);
+    }
+    loadingBar.end ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/9083948.java" startline="70" endline="77">
+public void run () {
+    LoadingBar loadingBar = LoadingBar.getInstance (frame);
+    loadingBar.setConfiguration (true, 100);
+    loadingBar.setValue (1, "Leaving...");
+    loadingBar.begin ();
+    exit ();
+    loadingBar.end ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/18334480.java" startline="2" endline="24">
+public void createPartControl (Composite parent) {
+    viewer = new TreeViewer (parent, SWT.MULTI | SWT.H_SCROLL | SWT.V_SCROLL);
+    viewer.setContentProvider (new FileContentProvider ());
+    viewer.setLabelProvider (new FileLabelProvider ());
+    viewer.setInput (File.listRoots ());
+    viewer.addOpenListener (new IOpenListener () {
+        @Override
+        public void open (OpenEvent event) {
+            IStructuredSelection selection = (IStructuredSelection) event.getSelection ();
+            File file = (File) selection.getFirstElement ();
+            if (Desktop.isDesktopSupported ()) {
+                Desktop desktop = Desktop.getDesktop ();
+                if (desktop.isSupported (Desktop.Action.OPEN)) {
+                    try {
+                        desktop.open (file);
+                    } catch (IOException e) {
+                    }
+                }
+            }
+        }
+    }
+    );
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/18334480.java" startline="10" endline="22">
+public void open (OpenEvent event) {
+    IStructuredSelection selection = (IStructuredSelection) event.getSelection ();
+    File file = (File) selection.getFirstElement ();
+    if (Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        if (desktop.isSupported (Desktop.Action.OPEN)) {
+            try {
+                desktop.open (file);
+            } catch (IOException e) {
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/9687822.java" startline="2" endline="42">
+private static void performAction (SearchElement elt, Desktop.Action action) {
+    try {
+        if (! Desktop.isDesktopSupported ()) return;
+        File file = null;
+        if (elt.isFile ()) {
+            file = new File (elt.toString ());
+        }
+        else if (elt.isArchiveEntry ()) {
+            List < SearchElement > parents = elt.getPath ();
+            InputStream rootIs = new BufferedInputStream (new FileInputStream (parents.get (0).getName ()));
+            ZipInputStream currentZis = new ZipInputStream (rootIs);
+            for (int i = 1; i < parents.size (); i ++) {
+                SearchElement p = parents.get (i);
+                byte [] bytes = getEntryAsBytes (currentZis, p.getName ());
+                if (bytes == null) return;
+                currentZis = new ZipInputStream (new ByteArrayInputStream (bytes));
+            }
+            byte [] bytes = getEntryAsBytes (currentZis, elt.getName ());
+            if (bytes == null) return;
+            String name = getFileShortName (elt.getName ());
+            String tmpDir = System.getProperty ("java.io.tmpdir");
+            file = new File (tmpDir + File.separatorChar + name);
+            file.deleteOnExit ();
+            OutputStream os = new BufferedOutputStream (new FileOutputStream (file));
+            os.write (bytes);
+            os.flush ();
+            os.close ();
+        }
+        if ((file != null) && file.exists ()) {
+            switch (action) {
+                case OPEN :
+                    Desktop.getDesktop ().open (file);
+                    break;
+                case EDIT :
+                    Desktop.getDesktop ().edit (file);
+                    break;
+            }
+        }
+    } catch (Exception e) {
+        log.error (e.getMessage (), e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/13519169.java" startline="2" endline="22">
+public static void apri (java.io.File dst) {
+    if (System.getProperty ("os.name").toLowerCase ().indexOf ("win") >= 0) {
+        try {
+            Runtime.getRuntime ().exec ("rundll32 url.dll,FileProtocolHandler " + dst);
+        } catch (IOException ex) {
+            Logger.getLogger (jcApriFileEsterno.class.getName ()).log (Level.SEVERE, null, ex);
+            jcFunzioni.erroreSQL (ex.toString ());
+        }
+    }
+    else {
+        if (Desktop.isDesktopSupported ()) {
+            try {
+                Desktop.getDesktop ().open (dst);
+            } catch (IOException ex) {
+                Logger.getLogger (jcApriFileEsterno.class.getName ()).log (Level.SEVERE, null, ex);
+                jcFunzioni.erroreSQL (ex.toString ());
+            }
+        }
+        else {
+            jcFunzioni.erroreSQL ("Impossibile lanciare il file !");
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="2" endline="388">
+private void createActions () {
+    newAction = new NBTAction ("New", "New", "New", KeyEvent.VK_N) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('N', Event.CTRL_MASK));
+        }
+
+        @Override
+        public void actionPerformed (ActionEvent e) {
+            updateTreeTable (new CompoundTag (""));
+        }
+    }
+    ;
+    browseAction = new NBTAction ("Browse...", "Open", "Browse...", KeyEvent.VK_O) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('O', Event.CTRL_MASK));
+        }
+
+        @Override
+        public void actionPerformed (ActionEvent e) {
+            JFileChooser fc = createFileChooser ();
+            switch (fc.showOpenDialog (TreeFrame.this)) {
+                case JFileChooser.APPROVE_OPTION :
+                    File file = fc.getSelectedFile ();
+                    Preferences prefs = getPreferences ();
+                    prefs.put (KEY_FILE, file.getAbsolutePath ());
+                    doImport (file);
+                    break;
+            }
+        }
+    }
+    ;
+    saveAction = new NBTAction ("Save", "Save", "Save", KeyEvent.VK_S) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('S', Event.CTRL_MASK));
+        }
+
+        @Override
+        public void actionPerformed (ActionEvent e) {
+            String path = textFile.getText ();
+            File file = new File (path);
+            if (file.canWrite ()) {
+                doExport (file);
+            }
+            else {
+                saveAsAction.actionPerformed (e);
+            }
+        }
+    }
+    ;
+    saveAsAction = new NBTAction ("Save As...", "SaveAs", "Save As...", KeyEvent.VK_UNDEFINED) {
+        public void actionPerformed (ActionEvent e) {
+            JFileChooser fc = createFileChooser ();
+            switch (fc.showSaveDialog (TreeFrame.this)) {
+                case JFileChooser.APPROVE_OPTION :
+                    File file = fc.getSelectedFile ();
+                    Preferences prefs = getPreferences ();
+                    prefs.put (KEY_FILE, file.getAbsolutePath ());
+                    doExport (file);
+                    break;
+            }
+        }
+    }
+    ;
+    refreshAction = new NBTAction ("Refresh", "Refresh", "Refresh", KeyEvent.VK_F5) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ("F5"));
+        }
+
+        public void actionPerformed (ActionEvent e) {
+            String path = textFile.getText ();
+            File file = new File (path);
+            if (file.canRead ()) doImport (file);
+            else showErrorDialog ("The file could not be read.");
+        }
+    }
+    ;
+    exitAction = new NBTAction ("Exit", "Exit", KeyEvent.VK_ESCAPE) {
+        @Override
+        public void actionPerformed (ActionEvent e) {
+            System.exit (0);
+        }
+    }
+    ;
+    cutAction = new DefaultEditorKit.CutAction () {
+
+        {
+            String name = "Cut";
+            putValue (NAME, name);
+            putValue (SHORT_DESCRIPTION, name);
+            putValue (MNEMONIC_KEY, KeyEvent.VK_X);
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('X', Event.CTRL_MASK));
+            ImageFactory factory = new ImageFactory ();
+            try {
+                putValue (SMALL_ICON, new ImageIcon (factory.readGeneralImage (name, NBTAction.smallIconSize)));
+            } catch (IOException e) {
+                e.printStackTrace ();
+            }
+            try {
+                putValue (LARGE_ICON_KEY, new ImageIcon (factory.readGeneralImage (name, NBTAction.largeIconSize)));
+            } catch (IOException e) {
+                e.printStackTrace ();
+            }
+        }
+
+    }
+    ;
+    copyAction = new DefaultEditorKit.CopyAction () {
+
+        {
+            String name = "Copy";
+            putValue (NAME, name);
+            putValue (SHORT_DESCRIPTION, name);
+            putValue (MNEMONIC_KEY, KeyEvent.VK_C);
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('C', Event.CTRL_MASK));
+            ImageFactory factory = new ImageFactory ();
+            try {
+                putValue (SMALL_ICON, new ImageIcon (factory.readGeneralImage (name, NBTAction.smallIconSize)));
+            } catch (IOException e) {
+                e.printStackTrace ();
+            }
+            try {
+                putValue (LARGE_ICON_KEY, new ImageIcon (factory.readGeneralImage (name, NBTAction.largeIconSize)));
+            } catch (IOException e) {
+                e.printStackTrace ();
+            }
+        }
+
+    }
+    ;
+    pasteAction = new DefaultEditorKit.CutAction () {
+
+        {
+            String name = "Paste";
+            putValue (NAME, name);
+            putValue (SHORT_DESCRIPTION, name);
+            putValue (MNEMONIC_KEY, KeyEvent.VK_V);
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('V', Event.CTRL_MASK));
+            ImageFactory factory = new ImageFactory ();
+            try {
+                putValue (SMALL_ICON, new ImageIcon (factory.readGeneralImage (name, NBTAction.smallIconSize)));
+            } catch (IOException e) {
+                e.printStackTrace ();
+            }
+            try {
+                putValue (LARGE_ICON_KEY, new ImageIcon (factory.readGeneralImage (name, NBTAction.largeIconSize)));
+            } catch (IOException e) {
+                e.printStackTrace ();
+            }
+        }
+
+    }
+    ;
+    deleteAction = new NBTAction ("Delete", "Delete", "Delete", KeyEvent.VK_DELETE) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ("DELETE"));
+        }
+
+        public void actionPerformed (ActionEvent e) {
+            int row = treeTable.getSelectedRow ();
+            TreePath path = treeTable.getPathForRow (row);
+            Object last = path.getLastPathComponent ();
+            if (last instanceof NBTFileBranch) {
+                NBTFileBranch branch = (NBTFileBranch) last;
+                File file = branch.getFile ();
+                String name = file.getName ();
+                String message = "Are you sure you want to delete " + name + "?";
+                String title = "Continue?";
+                int option = JOptionPane.showConfirmDialog (TreeFrame.this, message, title, JOptionPane.OK_CANCEL_OPTION);
+                switch (option) {
+                    case JOptionPane.CANCEL_OPTION :
+                        return;
+                }
+                if (! FileUtils.deleteQuietly (file)) {
+                    showErrorDialog (name + " could not be deleted.");
+                    return;
+                }
+            }
+            TreePath parentPath = path.getParentPath ();
+            Object parentLast = parentPath.getLastPathComponent ();
+            NBTTreeTableModel model = treeTable.getTreeTableModel ();
+            int index = model.getIndexOfChild (parentLast, last);
+            if (parentLast instanceof Mutable < ? >) {
+                Mutable < ? > mutable = (Mutable < ? >) parentLast;
+                if (last instanceof ByteWrapper) {
+                    ByteWrapper wrapper = (ByteWrapper) last;
+                    index = wrapper.getIndex ();
+                }
+                mutable.remove (index);
+            }
+            else {
+                System.err.println (last.getClass ());
+                return;
+            }
+            updateTreeTable ();
+            treeTable.expandPath (parentPath);
+            scrollTo (parentLast);
+            treeTable.setRowSelectionInterval (row, row);
+        }
+    }
+    ;
+    openAction = new NBTAction ("Open...", "Open...", KeyEvent.VK_T) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('T', Event.CTRL_MASK));
+            final int diamondPickaxe = 278;
+            SpriteRecord record = NBTTreeTable.register.getRecord (diamondPickaxe);
+            BufferedImage image = record.getImage ();
+            setSmallIcon (image);
+            int width = 24, height = 24;
+            Dimension size = new Dimension (width, height);
+            Map < RenderingHints.Key, ? > hints = Thumbnail.createRenderingHints (Thumbnail.QUALITY);
+            BufferedImage largeImage = Thumbnail.createThumbnail (image, size, hints);
+            setLargeIcon (largeImage);
+        }
+
+        public void actionPerformed (ActionEvent e) {
+            TreePath path = treeTable.getPath ();
+            if (path == null) return;
+            Object last = path.getLastPathComponent ();
+            if (last instanceof Region) {
+                Region region = (Region) last;
+                createAndShowTileCanvas (new TileCanvas.TileWorld (region));
+                return;
+            }
+            else if (last instanceof World) {
+                World world = (World) last;
+                createAndShowTileCanvas (world);
+                return;
+            }
+            if (last instanceof NBTFileBranch) {
+                NBTFileBranch fileBranch = (NBTFileBranch) last;
+                File file = fileBranch.getFile ();
+                try {
+                    open (file);
+                } catch (IOException ex) {
+                    ex.printStackTrace ();
+                    showErrorDialog (ex.getMessage ());
+                }
+            }
+        } private void open (File file) throws IOException {
+            if (Desktop.isDesktopSupported ()) {
+                Desktop desktop = Desktop.getDesktop ();
+                if (desktop.isSupported (Desktop.Action.OPEN)) {
+                    desktop.open (file);
+                }
+            }
+        }
+    }
+    ;
+    addByteAction = new NBTAction ("Add Byte", NBTConstants.TYPE_BYTE, "Add Byte", KeyEvent.VK_1) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('1', Event.CTRL_MASK));
+        }
+
+        public void actionPerformed (ActionEvent e) {
+            addTag (new ByteTag ("new byte", (byte) 0));
+        }
+    }
+    ;
+    addShortAction = new NBTAction ("Add Short", NBTConstants.TYPE_SHORT, "Add Short", KeyEvent.VK_2) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('2', Event.CTRL_MASK));
+        }
+
+        public void actionPerformed (ActionEvent e) {
+            addTag (new ShortTag ("new short", (short) 0));
+        }
+    }
+    ;
+    addIntAction = new NBTAction ("Add Integer", NBTConstants.TYPE_INT, "Add Integer", KeyEvent.VK_3) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('3', Event.CTRL_MASK));
+        }
+
+        public void actionPerformed (ActionEvent e) {
+            addTag (new IntTag ("new int", 0));
+        }
+    }
+    ;
+    addLongAction = new NBTAction ("Add Long", NBTConstants.TYPE_LONG, "Add Long", KeyEvent.VK_4) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('4', Event.CTRL_MASK));
+        }
+
+        public void actionPerformed (ActionEvent e) {
+            addTag (new LongTag ("new long", 0));
+        }
+    }
+    ;
+    addFloatAction = new NBTAction ("Add Float", NBTConstants.TYPE_FLOAT, "Add Float", KeyEvent.VK_5) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('5', Event.CTRL_MASK));
+        }
+
+        public void actionPerformed (ActionEvent e) {
+            addTag (new FloatTag ("new float", 0));
+        }
+    }
+    ;
+    addDoubleAction = new NBTAction ("Add Double", NBTConstants.TYPE_DOUBLE, "Add Double", KeyEvent.VK_6) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('6', Event.CTRL_MASK));
+        }
+
+        public void actionPerformed (ActionEvent e) {
+            addTag (new DoubleTag ("new double", 0));
+        }
+    }
+    ;
+    addByteArrayAction = new NBTAction ("Add Byte Array", NBTConstants.TYPE_BYTE_ARRAY, "Add Byte Array", KeyEvent.VK_7) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('7', Event.CTRL_MASK));
+        }
+
+        public void actionPerformed (ActionEvent e) {
+            addTag (new ByteArrayTag ("new byte array"));
+        }
+    }
+    ;
+    addStringAction = new NBTAction ("Add String", NBTConstants.TYPE_STRING, "Add String", KeyEvent.VK_8) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('8', Event.CTRL_MASK));
+        }
+
+        public void actionPerformed (ActionEvent e) {
+            addTag (new StringTag ("new string", "..."));
+        }
+    }
+    ;
+    addListAction = new NBTAction ("Add List Tag", NBTConstants.TYPE_LIST, "Add List Tag", KeyEvent.VK_9) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('9', Event.CTRL_MASK));
+        }
+
+        public void actionPerformed (ActionEvent e) {
+            Class < ? extends Tag > type = queryType ();
+            if (type != null) addTag (new ListTag ("new list", null, type));
+        } private Class < ? extends Tag > queryType () {
+            Object [] items = {NBTConstants.TYPE_BYTE, NBTConstants.TYPE_SHORT, NBTConstants.TYPE_INT, NBTConstants.TYPE_LONG, NBTConstants.TYPE_FLOAT, NBTConstants.TYPE_DOUBLE, NBTConstants.TYPE_BYTE_ARRAY, NBTConstants.TYPE_STRING, NBTConstants.TYPE_LIST, NBTConstants.TYPE_COMPOUND};
+            JComboBox comboBox = new JComboBox (new DefaultComboBoxModel (items));
+            comboBox.setRenderer (new DefaultListCellRenderer () {
+                @Override
+                public Component getListCellRendererComponent (JList list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                    super.getListCellRendererComponent (list, value, index, isSelected, cellHasFocus);
+                    if (value instanceof Integer) {
+                        Integer i = (Integer) value;
+                        Class < ? extends Tag > c = NBTUtils.getTypeClass (i);
+                        String name = NBTUtils.getTypeName (c);
+                        setText (name);
+                    }
+                    return this;
+                }
+            }
+            );
+            Object [] message = {new JLabel ("Please select a type."), comboBox};
+            String title = "Title goes here";
+            int result = JOptionPane.showOptionDialog (TreeFrame.this, message, title, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+            switch (result) {
+                case JOptionPane.OK_OPTION :
+                    ComboBoxModel model = comboBox.getModel ();
+                    Object item = model.getSelectedItem ();
+                    if (item instanceof Integer) {
+                        Integer i = (Integer) item;
+                        return NBTUtils.getTypeClass (i);
+                    }
+            }
+            return null;
+        }
+    }
+    ;
+    addCompoundAction = new NBTAction ("Add Compound Tag", NBTConstants.TYPE_COMPOUND, "Add Compound Tag", KeyEvent.VK_0) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ('0', Event.CTRL_MASK));
+        }
+
+        public void actionPerformed (ActionEvent e) {
+            addTag (new CompoundTag ());
+        }
+    }
+    ;
+    String name = "About " + TITLE;
+    helpAction = new NBTAction (name, "Help", name, KeyEvent.VK_F1) {
+
+        {
+            putValue (ACCELERATOR_KEY, KeyStroke.getKeyStroke ("F1"));
+        }
+
+        public void actionPerformed (ActionEvent e) {
+            Object [] message = {new JLabel (TITLE + " " + VERSION), new JLabel ("© Copyright Taggart Spilman 2011.  All rights reserved."), new Hyperlink ("<html><a href=\"#\">NamedBinaryTag.com</a></html>", "http://www.namedbinarytag.com"), new Hyperlink ("<html><a href=\"#\">Contact</a></html>", "mailto:tagadvance@gmail.com"), new JLabel (" "), new Hyperlink ("<html><a href=\"#\">JNBT was written by Graham Edgecombe</a></html>", "http://jnbt.sf.net"), new Hyperlink ("<html><a href=\"#\">Available open-source under the BSD license</a></html>", "http://jnbt.sourceforge.net/LICENSE.TXT"), new JLabel (" "), new JLabel ("This product includes software developed by"), new Hyperlink ("<html><a href=\"#\">The Apache Software Foundation</a>.</html>", "http://www.apache.org"), new JLabel (" "), new JLabel ("Default texture pack:"), new Hyperlink ("<html><a href=\"#\">SOLID COLOUR. SOLID STYLE.</a></html>", "http://www.minecraftforum.net/topic/72253-solid-colour-solid-style/"), new JLabel (
+              "Bundled with the permission of Trigger_Proximity.")};
+            String title = "About";
+            JOptionPane.showMessageDialog (TreeFrame.this, message, title, JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="10" endline="12">
+public void actionPerformed (ActionEvent e) {
+    updateTreeTable (new CompoundTag (""));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="21" endline="31">
+public void actionPerformed (ActionEvent e) {
+    JFileChooser fc = createFileChooser ();
+    switch (fc.showOpenDialog (TreeFrame.this)) {
+        case JFileChooser.APPROVE_OPTION :
+            File file = fc.getSelectedFile ();
+            Preferences prefs = getPreferences ();
+            prefs.put (KEY_FILE, file.getAbsolutePath ());
+            doImport (file);
+            break;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="40" endline="48">
+public void actionPerformed (ActionEvent e) {
+    String path = textFile.getText ();
+    File file = new File (path);
+    if (file.canWrite ()) {
+        doExport (file);
+    }
+    else {
+        saveAsAction.actionPerformed (e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="52" endline="62">
+public void actionPerformed (ActionEvent e) {
+    JFileChooser fc = createFileChooser ();
+    switch (fc.showSaveDialog (TreeFrame.this)) {
+        case JFileChooser.APPROVE_OPTION :
+            File file = fc.getSelectedFile ();
+            Preferences prefs = getPreferences ();
+            prefs.put (KEY_FILE, file.getAbsolutePath ());
+            doExport (file);
+            break;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="70" endline="74">
+public void actionPerformed (ActionEvent e) {
+    String path = textFile.getText ();
+    File file = new File (path);
+    if (file.canRead ()) doImport (file);
+    else showErrorDialog ("The file could not be read.");
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="79" endline="81">
+public void actionPerformed (ActionEvent e) {
+    System.exit (0);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="152" endline="191">
+public void actionPerformed (ActionEvent e) {
+    int row = treeTable.getSelectedRow ();
+    TreePath path = treeTable.getPathForRow (row);
+    Object last = path.getLastPathComponent ();
+    if (last instanceof NBTFileBranch) {
+        NBTFileBranch branch = (NBTFileBranch) last;
+        File file = branch.getFile ();
+        String name = file.getName ();
+        String message = "Are you sure you want to delete " + name + "?";
+        String title = "Continue?";
+        int option = JOptionPane.showConfirmDialog (TreeFrame.this, message, title, JOptionPane.OK_CANCEL_OPTION);
+        switch (option) {
+            case JOptionPane.CANCEL_OPTION :
+                return;
+        }
+        if (! FileUtils.deleteQuietly (file)) {
+            showErrorDialog (name + " could not be deleted.");
+            return;
+        }
+    }
+    TreePath parentPath = path.getParentPath ();
+    Object parentLast = parentPath.getLastPathComponent ();
+    NBTTreeTableModel model = treeTable.getTreeTableModel ();
+    int index = model.getIndexOfChild (parentLast, last);
+    if (parentLast instanceof Mutable < ? >) {
+        Mutable < ? > mutable = (Mutable < ? >) parentLast;
+        if (last instanceof ByteWrapper) {
+            ByteWrapper wrapper = (ByteWrapper) last;
+            index = wrapper.getIndex ();
+        }
+        mutable.remove (index);
+    }
+    else {
+        System.err.println (last.getClass ());
+        return;
+    }
+    updateTreeTable ();
+    treeTable.expandPath (parentPath);
+    scrollTo (parentLast);
+    treeTable.setRowSelectionInterval (row, row);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="208" endline="231">
+public void actionPerformed (ActionEvent e) {
+    TreePath path = treeTable.getPath ();
+    if (path == null) return;
+    Object last = path.getLastPathComponent ();
+    if (last instanceof Region) {
+        Region region = (Region) last;
+        createAndShowTileCanvas (new TileCanvas.TileWorld (region));
+        return;
+    }
+    else if (last instanceof World) {
+        World world = (World) last;
+        createAndShowTileCanvas (world);
+        return;
+    }
+    if (last instanceof NBTFileBranch) {
+        NBTFileBranch fileBranch = (NBTFileBranch) last;
+        File file = fileBranch.getFile ();
+        try {
+            open (file);
+        } catch (IOException ex) {
+            ex.printStackTrace ();
+            showErrorDialog (ex.getMessage ());
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="233" endline="240">
+private void open (File file) throws IOException {
+    if (Desktop.isDesktopSupported ()) {
+        Desktop desktop = Desktop.getDesktop ();
+        if (desktop.isSupported (Desktop.Action.OPEN)) {
+            desktop.open (file);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="248" endline="250">
+public void actionPerformed (ActionEvent e) {
+    addTag (new ByteTag ("new byte", (byte) 0));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="258" endline="260">
+public void actionPerformed (ActionEvent e) {
+    addTag (new ShortTag ("new short", (short) 0));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="268" endline="270">
+public void actionPerformed (ActionEvent e) {
+    addTag (new IntTag ("new int", 0));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="278" endline="280">
+public void actionPerformed (ActionEvent e) {
+    addTag (new LongTag ("new long", 0));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="288" endline="290">
+public void actionPerformed (ActionEvent e) {
+    addTag (new FloatTag ("new float", 0));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="298" endline="300">
+public void actionPerformed (ActionEvent e) {
+    addTag (new DoubleTag ("new double", 0));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="308" endline="310">
+public void actionPerformed (ActionEvent e) {
+    addTag (new ByteArrayTag ("new byte array"));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="318" endline="320">
+public void actionPerformed (ActionEvent e) {
+    addTag (new StringTag ("new string", "..."));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="328" endline="331">
+public void actionPerformed (ActionEvent e) {
+    Class < ? extends Tag > type = queryType ();
+    if (type != null) addTag (new ListTag ("new list", null, type));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="333" endline="363">
+private Class < ? extends Tag > queryType () {
+    Object [] items = {NBTConstants.TYPE_BYTE, NBTConstants.TYPE_SHORT, NBTConstants.TYPE_INT, NBTConstants.TYPE_LONG, NBTConstants.TYPE_FLOAT, NBTConstants.TYPE_DOUBLE, NBTConstants.TYPE_BYTE_ARRAY, NBTConstants.TYPE_STRING, NBTConstants.TYPE_LIST, NBTConstants.TYPE_COMPOUND};
+    JComboBox comboBox = new JComboBox (new DefaultComboBoxModel (items));
+    comboBox.setRenderer (new DefaultListCellRenderer () {
+        @Override
+        public Component getListCellRendererComponent (JList list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+            super.getListCellRendererComponent (list, value, index, isSelected, cellHasFocus);
+            if (value instanceof Integer) {
+                Integer i = (Integer) value;
+                Class < ? extends Tag > c = NBTUtils.getTypeClass (i);
+                String name = NBTUtils.getTypeName (c);
+                setText (name);
+            }
+            return this;
+        }
+    }
+    );
+    Object [] message = {new JLabel ("Please select a type."), comboBox};
+    String title = "Title goes here";
+    int result = JOptionPane.showOptionDialog (TreeFrame.this, message, title, JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+    switch (result) {
+        case JOptionPane.OK_OPTION :
+            ComboBoxModel model = comboBox.getModel ();
+            Object item = model.getSelectedItem ();
+            if (item instanceof Integer) {
+                Integer i = (Integer) item;
+                return NBTUtils.getTypeClass (i);
+            }
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="339" endline="348">
+public Component getListCellRendererComponent (JList list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+    super.getListCellRendererComponent (list, value, index, isSelected, cellHasFocus);
+    if (value instanceof Integer) {
+        Integer i = (Integer) value;
+        Class < ? extends Tag > c = NBTUtils.getTypeClass (i);
+        String name = NBTUtils.getTypeName (c);
+        setText (name);
+    }
+    return this;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="371" endline="373">
+public void actionPerformed (ActionEvent e) {
+    addTag (new CompoundTag ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/21885823.java" startline="382" endline="386">
+public void actionPerformed (ActionEvent e) {
+    Object [] message = {new JLabel (TITLE + " " + VERSION), new JLabel ("© Copyright Taggart Spilman 2011.  All rights reserved."), new Hyperlink ("<html><a href=\"#\">NamedBinaryTag.com</a></html>", "http://www.namedbinarytag.com"), new Hyperlink ("<html><a href=\"#\">Contact</a></html>", "mailto:tagadvance@gmail.com"), new JLabel (" "), new Hyperlink ("<html><a href=\"#\">JNBT was written by Graham Edgecombe</a></html>", "http://jnbt.sf.net"), new Hyperlink ("<html><a href=\"#\">Available open-source under the BSD license</a></html>", "http://jnbt.sourceforge.net/LICENSE.TXT"), new JLabel (" "), new JLabel ("This product includes software developed by"), new Hyperlink ("<html><a href=\"#\">The Apache Software Foundation</a>.</html>", "http://www.apache.org"), new JLabel (" "), new JLabel ("Default texture pack:"), new Hyperlink ("<html><a href=\"#\">SOLID COLOUR. SOLID STYLE.</a></html>", "http://www.minecraftforum.net/topic/72253-solid-colour-solid-style/"), new JLabel (
+      "Bundled with the permission of Trigger_Proximity.")};
+    String title = "About";
+    JOptionPane.showMessageDialog (TreeFrame.this, message, title, JOptionPane.INFORMATION_MESSAGE);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/12502791.java" startline="2" endline="11">
+public static void open (String toOpen) {
+    if (toOpen == null) throw new NullPointerException ();
+    if (! Desktop.isDesktopSupported ()) return;
+    Desktop desktop = Desktop.getDesktop ();
+    try {
+        desktop.open (new File (toOpen));
+    } catch (Exception e) {
+        e.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/11478167.java" startline="2" endline="24">
+private void btn_acceptActionPerformed (java.awt.event.ActionEvent evt) {
+    if (btn_accept.getText ().equals ("Accept")) {
+        startDownloading ();
+        Protocol.acceptTransfer (sender, filename, firstByteToSend);
+        btn_accept.setText ("Open file");
+        btn_accept.setEnabled (false);
+        btn_refuse.setText ("Cancel");
+        cb_Resume.setEnabled (false);
+        tf_savePath.setEnabled (false);
+        btn_browseSavePath.setEnabled (false);
+    }
+    else {
+        if (destfile != null) {
+            Desktop desktop = null;
+            if (Desktop.isDesktopSupported ()) {
+                desktop = Desktop.getDesktop ();
+                try {
+                    desktop.open (destfile.getCanonicalFile ());
+                } catch (Exception e) {
+                }
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/16385850.java" startline="2" endline="12">
+private void jButton6ActionPerformed (java.awt.event.ActionEvent evt) {
+    if (Desktop.isDesktopSupported ()) {
+        try {
+            Desktop.getDesktop ().open (new File (UsefulMethods.getLastSavedLocation ()));
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog (this, "Following error occurred while opening:\n" + e.getMessage (), "Cannot Open", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    else {
+        JOptionPane.showMessageDialog (this, "Your system does not support this operation.", "Cannot Open", JOptionPane.ERROR_MESSAGE);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/19111177.java" startline="2" endline="15">
+public int openModFolder () {
+    if (! java.awt.Desktop.isDesktopSupported ()) {
+        logger.info ("Opening local folders is not supported");
+        return - 1;
+    }
+    java.awt.Desktop desktop = java.awt.Desktop.getDesktop ();
+    try {
+        desktop.open (new File (ManagerOptions.getInstance ().getModPath ()));
+    } catch (Exception e) {
+        logger.error ("Unable to open local folder: " + e.getMessage ());
+        return - 1;
+    }
+    return 0;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/19897906.java" startline="2" endline="58">
+public void mousePressed (MouseEvent e) {
+    if (e.getComponent () == tree) {
+        if (e.getButton () == MouseEvent.BUTTON3) {
+            TreePath tp = tree.getPathForLocation (e.getX (), e.getY ());
+            if (tp != null) {
+                tree.setSelectionPath (tp);
+                selectedFolderNode = (PackerFolderTreeNode) tp.getLastPathComponent ();
+                selectedItem = null;
+                folderPopUp.show (e.getComponent (), e.getX (), e.getY ());
+            }
+        }
+    }
+    else if (e.getComponent () == content) {
+        int index = content.locationToIndex (e.getPoint ());
+        if (index != - 1 && content.getCellBounds (index, index).contains (e.getPoint ())) {
+            content.setSelectedIndex (index);
+            selectedItem = (PackerItem) content.getModel ().getElementAt (index);
+            if (e.getButton () == MouseEvent.BUTTON3) {
+                if (selectedItem instanceof PackerFolder) {
+                    folderPopUp.show (e.getComponent (), e.getX (), e.getY ());
+                }
+                else if (selectedItem instanceof PackerFile) {
+                    filePopUp.show (e.getComponent (), e.getX (), e.getY ());
+                }
+            }
+        }
+        else {
+            if (selectedFolderNode != null) {
+                selectedItem = null;
+                if (e.getButton () == MouseEvent.BUTTON3) {
+                    folderPopUp.show (e.getComponent (), e.getX (), e.getY ());
+                }
+            }
+        }
+        if (e.getButton () == MouseEvent.BUTTON1 && e.getClickCount () == 2) {
+            index = content.locationToIndex (e.getPoint ());
+            if (index != - 1 && content.getCellBounds (index, index).contains (e.getPoint ())) {
+                selectedItem = (PackerItem) content.getModel ().getElementAt (index);
+                if (selectedItem instanceof PackerFolder) {
+                    selectedFolderNode = selectedFolderNode.getChildNode ((PackerFolder) selectedItem);
+                    tree.setSelectionPath (selectedFolderNode.getPath ());
+                }
+                else if (selectedItem instanceof PackerFile && Desktop.isDesktopSupported ()) {
+                    PackerFile file = (PackerFile) selectedItem;
+                    try {
+                        File extracted = file.extract (getTempFolder ());
+                        extracted = extracted.getCanonicalFile ();
+                        extracted.deleteOnExit ();
+                        Desktop desktop = Desktop.getDesktop ();
+                        desktop.open (extracted);
+                    } catch (IOException e1) {
+                        LOG.log (Level.INFO, "Problem with opening file. Maybe no association created for this file.", e1);
+                    } catch (ValidationException e1) {
+                        ResourceBundle resource = ResourceBundle.getBundle ("cz.zcu.fav.hofhans.resources.view.Dialogs", panel.getLocale ());
+                        JOptionPane.showMessageDialog (panel, e1.getLocalizedMessage (), resource.getString ("validationError"), JOptionPane.ERROR_MESSAGE);
+                    }
+                }
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/22331090.java" startline="3" endline="13">
+protected void afterSave (File outFile) {
+    Desktop desktop = null;
+    if (Desktop.isDesktopSupported ()) {
+        desktop = Desktop.getDesktop ();
+        try {
+            desktop.open (outFile);
+        } catch (IOException e) {
+            e.printStackTrace ();
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/19772254.java" startline="2" endline="20">
+public static void openDefaultPDFViewer (String path) {
+    if (Desktop.isDesktopSupported ()) {
+        File file = new File (path);
+        if (file.exists ()) {
+            try {
+                Desktop.getDesktop ().open (file);
+            } catch (IOException e) {
+                logger.log (Level.SEVERE, LanguageResource.getLanguage ().getString ("error.no_pdf_viewer_installed"), e);
+                LoggingDesktopController.printError (LanguageResource.getLanguage ().getString ("error.no_pdf_viewer_installed"));
+            }
+        }
+        else {
+            logger.severe (LanguageResource.getLanguage ().getString ("error.no_file.exists"));
+            LoggingDesktopController.printError (LanguageResource.getLanguage ().getString ("error.no_file.exists"));
+        }
+    }
+    else {
+        logger.severe (LanguageResource.getLanguage ().getString ("error.no_desktop_support"));
+        LoggingDesktopController.printError (LanguageResource.getLanguage ().getString ("error.no_desktop_support"));
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/8687568.java" startline="2" endline="14">
+private void doHandleDoubleClick () {
+    if (jTable.getSelectedRowCount () == 1) {
+        int row = jTable.getSelectedRow ();
+        String path = (String) model.getValueAt (row, 1);
+        if (Desktop.isDesktopSupported ()) {
+            try {
+                Desktop.getDesktop ().open ((new File (path)).getParentFile ());
+            } catch (IOException e) {
+                e.printStackTrace ();
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/17325816.java" startline="3" endline="34">
+public void actionPerformed (ActionEvent e) {
+    String command = e.getActionCommand ();
+    if (command.equals ("Open File")) {
+        Desktop desktop = null;
+        if (Desktop.isDesktopSupported ()) {
+            desktop = Desktop.getDesktop ();
+            try {
+                File destfile = null;
+                destfile = Globals.getTransferModel ().getDestFile (index);
+                desktop.open (destfile);
+            } catch (Exception ex) {
+                ex.printStackTrace ();
+            }
+        }
+    }
+    else if (command.equals ("Open Directory")) {
+        Desktop desktop = null;
+        if (Desktop.isDesktopSupported ()) {
+            desktop = Desktop.getDesktop ();
+            try {
+                File destfile = null;
+                destfile = Globals.getTransferModel ().getDestFile (index).getParentFile ();
+                desktop.open (destfile);
+            } catch (Exception ex) {
+                ex.printStackTrace ();
+            }
+        }
+    }
+    else if (command.equals ("Remove transfer")) {
+        Globals.getTransferModel ().removeTransfer (index);
+    }
+    else if (command.equals ("Remove all ended transfers")) {
+        Globals.getTransferModel ().removeAllEndedTransfers ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/2973842.java" startline="2" endline="41">
+public void ouvrirEditeur () {
+    if (ConfigNat.getCurrentConfig ().getUseNatEditor ()) {
+        if (ConfigNat.getCurrentConfig ().isReverseTrans ()) {
+            gestErreur.afficheMessage (texts.getText ("copy"), Nat.LOG_DEBUG);
+            FileToolKit.copyFile (jtfNoir.getText (), EditeurTan.tmpXHTML);
+            EditeurTan et = new EditeurTan (null, jtfBraille.getText (), nat);
+            et.setExtendedState (Frame.MAXIMIZED_BOTH);
+            et.setState (MAXIMIZED_BOTH);
+            et.setVisible (true);
+        }
+        else {
+            afficheFichier (jtfBraille.getText ());
+        }
+    }
+    else if (ConfigNat.getCurrentConfig ().getUseDefaultEditor ()) {
+        Desktop desktop = null;
+        if (Desktop.isDesktopSupported ()) {
+            desktop = Desktop.getDesktop ();
+            if (desktop.isSupported (Desktop.Action.OPEN)) {
+                try {
+                    desktop.open (new File (jtfBraille.getText ()));
+                } catch (IOException e) {
+                    gestErreur.afficheMessage (texts.getText ("buginout") + jtfBraille.getText (), Nat.LOG_SILENCIEUX);
+                }
+            }
+            else {
+                gestErreur.afficheMessage (texts.getText ("editornotfound"), Nat.LOG_SILENCIEUX);
+            }
+        }
+        else {
+            gestErreur.afficheMessage (texts.getText ("desktopnotsupported"), Nat.LOG_SILENCIEUX);
+        }
+    }
+    else {
+        File fsortie = new File (jtfBraille.getText ());
+        String [] cmd = new String [2];
+        try {
+            cmd [0] = ConfigNat.getCurrentConfig ().getEditeur ();
+            cmd [1] = fsortie.getCanonicalPath ();
+            Runtime.getRuntime ().exec (cmd);
+        } catch (IOException ioe) {
+            gestErreur.afficheMessage (texts.getText ("buginout2") + cmd [0] + texts.getText ("with") + cmd [1], Nat.LOG_SILENCIEUX);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/537378.java" startline="2" endline="74">
+public StatusWindow (JFrame jframe) {
+    this.frame = jframe;
+    closeButton.addActionListener (new ActionListener () {
+        public void actionPerformed (ActionEvent actionEvent) {
+            frame.setVisible (false);
+            running = false;
+        }
+    }
+    );
+    Thread downloadProgressThread = new Thread () {
+        public void run () {
+            while (running) {
+                killTransferIfTransferDied ();
+                setStatusComponents ();
+                updateCompletedTable ();
+                System.out.print (".");
+                try {
+                    Thread.sleep (1000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace ();
+                }
+            }
+        }
+    }
+    ;
+    downloadProgressThread.start ();
+    abortCurrentDownloadButton.addActionListener (new ActionListener () {
+        public void actionPerformed (ActionEvent actionEvent) {
+            XDCCConnectionManager.currentFileTransfer.close ();
+        }
+    }
+    );
+    openFileButton.addActionListener (new ActionListener () {
+        public void actionPerformed (ActionEvent actionEvent) {
+            Desktop desktop = null;
+            if (Desktop.isDesktopSupported ()) {
+                desktop = Desktop.getDesktop ();
+                try {
+                    desktop.open (XDCCConnectionManager.completedFiles.get (finishedFiles.getSelectedRow ()));
+                } catch (IOException e) {
+                    DialogBuilder.showErrorDialog ("Error", "Could not open file!");
+                }
+            }
+        }
+    }
+    );
+    openDirectoryButton.addActionListener (new ActionListener () {
+        public void actionPerformed (ActionEvent actionEvent) {
+            Desktop desktop = null;
+            if (Desktop.isDesktopSupported ()) {
+                desktop = Desktop.getDesktop ();
+                try {
+                    desktop.open (XDCCConnectionManager.completedFiles.get (finishedFiles.getSelectedRow ()).getParentFile ());
+                } catch (IOException e) {
+                    DialogBuilder.showErrorDialog ("Error", "Could not open folder!");
+                }
+            }
+        }
+    }
+    );
+    removeFromListButton.addActionListener (new ActionListener () {
+        public void actionPerformed (ActionEvent actionEvent) {
+            XDCCConnectionManager.completedFiles.remove (finishedFiles.getSelectedRow ());
+        }
+    }
+    );
+    clearAllButton.addActionListener (new ActionListener () {
+        public void actionPerformed (ActionEvent actionEvent) {
+            XDCCConnectionManager.completedFiles.clear ();
+        }
+    }
+    );
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/537378.java" startline="6" endline="9">
+public void actionPerformed (ActionEvent actionEvent) {
+    frame.setVisible (false);
+    running = false;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/537378.java" startline="13" endline="25">
+public void run () {
+    while (running) {
+        killTransferIfTransferDied ();
+        setStatusComponents ();
+        updateCompletedTable ();
+        System.out.print (".");
+        try {
+            Thread.sleep (1000);
+        } catch (InterruptedException e) {
+            e.printStackTrace ();
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/537378.java" startline="30" endline="32">
+public void actionPerformed (ActionEvent actionEvent) {
+    XDCCConnectionManager.currentFileTransfer.close ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/537378.java" startline="36" endline="46">
+public void actionPerformed (ActionEvent actionEvent) {
+    Desktop desktop = null;
+    if (Desktop.isDesktopSupported ()) {
+        desktop = Desktop.getDesktop ();
+        try {
+            desktop.open (XDCCConnectionManager.completedFiles.get (finishedFiles.getSelectedRow ()));
+        } catch (IOException e) {
+            DialogBuilder.showErrorDialog ("Error", "Could not open file!");
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/537378.java" startline="50" endline="60">
+public void actionPerformed (ActionEvent actionEvent) {
+    Desktop desktop = null;
+    if (Desktop.isDesktopSupported ()) {
+        desktop = Desktop.getDesktop ();
+        try {
+            desktop.open (XDCCConnectionManager.completedFiles.get (finishedFiles.getSelectedRow ()).getParentFile ());
+        } catch (IOException e) {
+            DialogBuilder.showErrorDialog ("Error", "Could not open folder!");
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/537378.java" startline="64" endline="66">
+public void actionPerformed (ActionEvent actionEvent) {
+    XDCCConnectionManager.completedFiles.remove (finishedFiles.getSelectedRow ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/537378.java" startline="70" endline="72">
+public void actionPerformed (ActionEvent actionEvent) {
+    XDCCConnectionManager.completedFiles.clear ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/15381092.java" startline="3" endline="29">
+public void run () {
+    updateStatus ("manreports.downloading", UIHelper.getErrorMsgForeground ());
+    try {
+        GeneratedReportDataVO reportWithData = AdminInterfacesFactory.getGeneratedReportsManager ().getReport (report.getId ());
+        FileOutputStream fos = new FileOutputStream (outputFile);
+        fos.write (reportWithData.getData ());
+        fos.close ();
+        if (open) {
+            updateStatus ("manreports.openingreport", UIHelper.getNormalMsgForeground ());
+            if (Desktop.isDesktopSupported ()) {
+                Desktop.getDesktop ().open (outputFile);
+                closeWindow ();
+            }
+            else {
+                updateStatus ("manreports.desktopnotsupported", UIHelper.getErrorMsgForeground ());
+            }
+        }
+        else {
+            JOptionPane.showMessageDialog (thisPanel, UIHelper.getText ("manreports.filedownloadedmsg") + ": " + outputFile, UIHelper.getText ("manreports.filedownloadedtitle"), JOptionPane.INFORMATION_MESSAGE);
+        }
+        updateStatus ("manreports.downloadcomplete", UIHelper.getNormalMsgForeground ());
+    } catch (IOException e1) {
+        LocalLog.getLogger ().log (Level.SEVERE, "Error occured when writing report to file : " + e1.getMessage (), e1);
+        AdminUIUtils.showErrorMsg ("manreports.errorwritingtofile", thisPanel);
+    } catch (AuthorizationDeniedException_Exception e) {
+        LocalLog.getLogger ().log (Level.SEVERE, "Error not authorized to download report: " + e.getMessage (), e);
+        AdminUIUtils.showErrorMsg ("manreports.errornotauthtoreport", thisPanel);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/7121788.java" startline="2" endline="44">
+public static void toExcel (Vector < JTable > tables, String basename) {
+    String cName = "";
+    String filename = "";
+    File f = null;
+    do {
+        filename = "tmp\\temp_excel_" + basename + "_" + counter + ".xls";
+        filename = csa.util.UtilityString.cleanFileString (filename);
+        f = new File (filename);
+        counter ++;
+    }
+    while (f.isFile ());
+    System.out.println ("Temp Filename used: " + filename);
+    try {
+        PrintWriter pw = new PrintWriter (filename);
+        pw.println ("<P>List Generated: " + csa.util.UtilityDate.dateToStringGermanClock (new Date ()) + "</P>");
+        boolean swapRowColumn = false;
+        for (int t = 0; t < tables.size (); t ++) {
+            JTable table = tables.elementAt (t);
+            if (table.getColumnCount () > 250) swapRowColumn = true;
+            String html = csa.util.HTMLHelper.toHTML (table, swapRowColumn);
+            pw.println ("<P></P>");
+            pw.println (html);
+        }
+        pw.flush ();
+        pw.close ();
+        String log = "";
+        String result = "";
+        f = new File (filename);
+        if (f == null) return;
+        Desktop desktop = null;
+        try {
+            if (Desktop.isDesktopSupported ()) {
+                desktop = Desktop.getDesktop ();
+                desktop.open (f);
+            }
+        } catch (IOException e) {
+            log += System.err.toString ();
+            e.printStackTrace (System.err);
+        }
+    } catch (Throwable e) {
+        System.out.println (e);
+        e.printStackTrace (System.out);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/16193684.java" startline="2" endline="37">
+public MeldungsLeiste () {
+    setLayout (new BorderLayout (5, 5));
+    hilfeButton = new JButton ("Hilfe");
+    hilfeButton.addActionListener (new ActionListener () {
+        public void actionPerformed (final ActionEvent e) {
+            if (Desktop.isDesktopSupported () && Desktop.getDesktop ().isSupported (Desktop.Action.BROWSE)) {
+                try {
+                    java.awt.Desktop.getDesktop ().open (new File ("resources/hilfe/index.html"));
+                } catch (final IOException ex) {
+                    System.err.println ("Die Hilfeseite von BAUS! konnte nicht gefunden werden");
+                }
+            }
+        }
+    }
+    );
+    westPanel.add (hilfeButton);
+    auftragButton = new JButton ("Auftrag");
+    auftragButton.addActionListener (new ActionListener () {
+        public void actionPerformed (final ActionEvent e) {
+            if (Desktop.isDesktopSupported () && Desktop.getDesktop ().isSupported (Desktop.Action.OPEN)) {
+                try {
+                    java.awt.Desktop.getDesktop ().open (new File ("auftraege/test.pdf"));
+                } catch (final IOException ex) {
+                    System.err.println ("Der Auftrag konnte nicht angezeigt werden.");
+                }
+            }
+        }
+    }
+    );
+    westPanel.add (auftragButton);
+    westPanel.add (new Uhr ());
+    add (westPanel, BorderLayout.WEST);
+    meldungen = new JTextArea (4, 40);
+    meldungen.setEditable (false);
+    add (new JScrollPane (meldungen), BorderLayout.CENTER);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/16193684.java" startline="7" endline="15">
+public void actionPerformed (final ActionEvent e) {
+    if (Desktop.isDesktopSupported () && Desktop.getDesktop ().isSupported (Desktop.Action.BROWSE)) {
+        try {
+            java.awt.Desktop.getDesktop ().open (new File ("resources/hilfe/index.html"));
+        } catch (final IOException ex) {
+            System.err.println ("Die Hilfeseite von BAUS! konnte nicht gefunden werden");
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/25/16193684.java" startline="21" endline="29">
+public void actionPerformed (final ActionEvent e) {
+    if (Desktop.isDesktopSupported () && Desktop.getDesktop ().isSupported (Desktop.Action.OPEN)) {
+        try {
+            java.awt.Desktop.getDesktop ().open (new File ("auftraege/test.pdf"));
+        } catch (final IOException ex) {
+            System.err.println ("Der Auftrag konnte nicht angezeigt werden.");
+        }
+    }
+}
+</source>

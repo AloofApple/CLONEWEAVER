@@ -1,0 +1,23 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/875/14296371.java" startline="2" endline="17">
+public void processAction (IRCServer sendServer, String channel, String sender, String login, String hostname, String message) {
+    ServerWithWnd useServer = null;
+    for (ServerWithWnd server : serverList) {
+        if (server.server == sendServer) {
+            useServer = server;
+            break;
+        }
+    }
+    if (useServer != null) {
+        for (final ChannelWindow cWndo : useServer.wnd.getChannelWindows ().values ()) {
+            if (cWndo.getChannel ().equals (channel)) {
+                cWndo.dropAction (sender, message);
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/875/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

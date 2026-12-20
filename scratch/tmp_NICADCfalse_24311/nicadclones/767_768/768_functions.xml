@@ -1,0 +1,23 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/768/9723921.java" startline="2" endline="17">
+private void createDataSources (String driverName, String uri, String dbUserName, String dbPassword, int minCon, int maxConn) {
+    logger.info ("initializing database connection manager");
+    try {
+        Class.forName (driverName);
+    } catch (ClassNotFoundException e) {
+        logger.error ("unable to load DB driver, game over");
+        return;
+    }
+    ConnectionFactory connectionFactory = new DriverManagerConnectionFactory (uri, dbUserName, dbPassword);
+    GenericObjectPool readwriteConnectionPool = new GenericObjectPool (null);
+    readwriteConnectionPool.setMinIdle (minCon);
+    readwriteConnectionPool.setMaxActive (maxConn);
+    @SuppressWarnings ("unused") PoolableConnectionFactory readwritePoolableConnectionFactory = new PoolableConnectionFactory (connectionFactory, readwriteConnectionPool, null, null, false, true);
+    PoolingDataSource readwriteDataSource = new PoolingDataSource (readwriteConnectionPool);
+    mDataSource = readwriteDataSource;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/768/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

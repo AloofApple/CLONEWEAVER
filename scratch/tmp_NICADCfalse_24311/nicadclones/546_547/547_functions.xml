@@ -1,0 +1,24 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/547/7909072.java" startline="2" endline="18">
+private MappedByteBuffer mapFile (String filename, long offset) {
+    MappedByteBuffer buffer = null;
+    try {
+        FileInputStream dataFile = new FileInputStream (filename);
+        File file = new File (filename);
+        FileChannel fc = dataFile.getChannel ();
+        buffer = fc.map (FileChannel.MapMode.READ_ONLY, offset, file.length () - offset);
+        buffer.order (ByteOrder.LITTLE_ENDIAN);
+    } catch (FileNotFoundException ex) {
+        System.err.println (ex.getMessage ());
+        System.exit (1);
+    } catch (IOException ex) {
+        System.err.println (ex.getMessage ());
+        System.exit (1);
+    }
+    return buffer;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/547/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

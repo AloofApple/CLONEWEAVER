@@ -1,0 +1,10 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/904/23647567.java" startline="3" endline="5">
+public String toString () {
+    return this.readComments + PropertyHandler.SEPARATOR + this.readDocument + PropertyHandler.SEPARATOR + this.writeComments + PropertyHandler.SEPARATOR + this.writeDocument + PropertyHandler.SEPARATOR + this.name;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/904/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

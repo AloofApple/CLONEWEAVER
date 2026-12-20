@@ -1,0 +1,18 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/7/1305322.java" startline="2" endline="9">
+private void x1 (x2 x3) throws x4 {
+    x5 x6 = x3.x1 (x7, x8, x9, x10);
+    x11.x12 (x6, x3);
+    for (x13 x14 : x3.x15 ().x16 ()) {
+        if (x14.x17 () || (! x14.x18 ().x19 ("x") && ! x14.x18 ().x19 ("x") && ! x14.x18 ().x19 ("x") && ! x14.x18 ().x19 ("x"))) continue;
+        x20.x21 (x14);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/7/23677214.java" startline="2" endline="8">
+public static void x1 (x2 x3) {
+    if (x3.x4 ()) {
+        for (x2 x5 : x3.x6 ()) x1 (x5);
+    }
+    x3.x7 ();
+}
+</source>

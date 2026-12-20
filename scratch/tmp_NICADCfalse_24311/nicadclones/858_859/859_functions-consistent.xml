@@ -1,0 +1,88 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/859/4095582.java" startline="2" endline="81">
+void x1 (x2 x3, x2 x4, boolean x5) throws x6 {
+    x7 x8 = x9.x10 ().x11 (x3, "x" + x4 + "x");
+    x8.x12 (x13.x14 ());
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    if (x5) x8.x12 ("x");
+    else x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x" + x4 + "x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x" + x15.x16 () + "x");
+    x8.x12 ("x");
+    x8.x12 ("x" + x4 + "x" + x4 + "x" + "x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x" + x4 + "x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x" + x4 + "x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x" + x4 + "x");
+    x8.x12 ("x" + x4 + "x");
+    x8.x12 ("x" + x4 + "x");
+    x8.x12 ("x" + x4 + "x");
+    x8.x12 ("x");
+    if (x5) {
+        x8.x12 ("x");
+        x8.x12 ("x" + x4 + "x");
+        x8.x12 ("x");
+        x8.x12 ("x" + x4 + "x");
+        x8.x12 ("x");
+        x8.x12 ("x");
+        x8.x12 ("x");
+        x8.x12 ("x" + x4 + "x");
+        x8.x12 ("x");
+        x8.x12 ("x" + x4 + "x");
+        x8.x12 ("x");
+        x8.x12 ("x");
+    }
+    x8.x12 ("x");
+    x8.x12 ("x" + x4 + "x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x" + x4 + "x" + x4 + "x");
+    x8.x12 ("x" + x4 + "x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x" + x4 + "x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x" + x4 + "x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x" + x4 + "x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x" + x4 + "x");
+    x8.x12 ("x" + x4 + "x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x12 ("x");
+    x8.x17 ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/859/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

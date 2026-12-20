@@ -1,0 +1,23 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/908/4969591.java" startline="2" endline="17">
+public double [] x1 () {
+    double x2 [] = new double [1];
+    x3 x4 = x5.x6 ().x7 ("x");
+    x3 x8 = x5.x6 ().x7 ("x");
+    x3 x9 = x5.x6 ().x7 ("x");
+    x3 x10 = x5.x6 ().x7 ("x");
+    x3 x11 = x5.x6 ().x7 ("x");
+    x3 x12 = x5.x6 ().x7 ("x");
+    x2 [1] = x13 (x4);
+    x2 [1] = x13 (x8);
+    x2 [1] = x13 (x9);
+    x2 [1] = x13 (x10);
+    x2 [1] = x13 (x11);
+    x2 [1] = x13 (x12);
+    return x2;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/908/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

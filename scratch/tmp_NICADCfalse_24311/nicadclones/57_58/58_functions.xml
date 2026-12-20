@@ -1,0 +1,18 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/58/16772997.java" startline="2" endline="8">
+public static BufferedImage captureImage (Robot robot, Component component) {
+    Rectangle bounds = component.getBounds ();
+    java.awt.Point point = new java.awt.Point (bounds.x, bounds.y);
+    SwingUtilities.convertPointToScreen (point, component);
+    bounds.setBounds (point.x, point.y, bounds.width, bounds.height);
+    return robot.createScreenCapture (bounds);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/58/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

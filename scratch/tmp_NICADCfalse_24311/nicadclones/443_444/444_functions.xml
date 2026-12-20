@@ -1,0 +1,29 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/444/3576587.java" startline="2" endline="13">
+void setPageAction (PdfName actionType, PdfAction action, int page) throws PdfException {
+    if (! actionType.equals (PAGE_OPEN) && ! actionType.equals (PAGE_CLOSE)) throw new PdfException ("Invalid page additional action type: " + actionType.toString ());
+    PdfDictionary pg = reader.getPageN (page);
+    PdfDictionary aa = (PdfDictionary) PdfReader.getPdfObject (pg.get (PdfName.AA), pg);
+    if (aa == null) {
+        aa = new PdfDictionary ();
+        pg.put (PdfName.AA, aa);
+        markUsed (pg);
+    }
+    aa.put (actionType, action);
+    markUsed (aa);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/444/23677228.java" startline="2" endline="17">
+public static void main (String [] args) {
+    Document document = new Document ();
+    try {
+        PdfWriter.getInstance (document, new FileOutputStream ("HelloWorld.pdf"));
+        document.open ();
+        document.add (new Paragraph ("A Hello World PDF document."));
+        document.close ();
+    } catch (DocumentException e) {
+        e.printStackTrace ();
+    } catch (FileNotFoundException e) {
+        e.printStackTrace ();
+    }
+}
+</source>

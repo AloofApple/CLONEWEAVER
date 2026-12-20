@@ -1,0 +1,59 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/314/21689519.java" startline="2" endline="40">
+public synchronized void x1 (x2 x3) {
+    if (x3.x4 () != x5.x4) throw new x6 ("x");
+    if (x3.x7 != x5.x7) throw new x6 ("x");
+    if (x3.x8 != x5.x8) throw new x6 ("x");
+    if (x3.x9 != x5.x9) throw new x6 ("x");
+    if (x5.x10 ().x11 () != x3.x10 ().x11 ()) throw new x6 ("x");
+    int x12 = x5.x13 * x5.x7 * x5.x8 * x5.x9;
+    int x14 = x3.x13 * x3.x7 * x3.x8 * x3.x9;
+    if (x15.x16 (x5.x10 ()) < x12 + x14) {
+        throw new x6 ("x");
+    }
+    x17.x18 (x3.x10 (), 1, x5.x10 (), x12, x14);
+    x19 x20 = x21.x22 (x5);
+    x19 x23 = x21.x22 (x3);
+    if (x20 != x23) {
+        x24 x25 = x24.x26 (x23, x20);
+        x27 x28 = x5.x10 ().x11 ().x29 ();
+        for (int x30 = x12; x30 < x12 + x14; x30 ++) {
+            x31 x32 = x25.x33 (x15.x34 (x5.x10 (), x30));
+            if (x28 == double.class) {
+                x15.x35 (x5.x10 (), x30, x32.x36 ());
+            }
+            else if (x28 == float.class) {
+                x15.x35 (x5.x10 (), x30, x32.x37 ());
+            }
+            else if (x28 == long.class) {
+                x15.x35 (x5.x10 (), x30, x32.x38 ());
+            }
+            else if (x28 == int.class) {
+                x15.x35 (x5.x10 (), x30, x32.x39 ());
+            }
+            else if (x28 == short.class) {
+                x15.x35 (x5.x10 (), x30, x32.x40 ());
+            }
+            else if (x28 == byte.class) {
+                x15.x35 (x5.x10 (), x30, x32.x41 ());
+            }
+            else {
+                throw new x6 ("x" + x28);
+            }
+        }
+    }
+    x5.x13 = x5.x13 + x3.x13;
+    x42.x43 (x44 (x5, x3));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/314/23677178.java" startline="2" endline="14">
+public static x1 [] x2 (x1 [] x3, int x4) {
+    int x5 = x3.x6;
+    x7 < ? > x8 = x3.x9 ().x10 ();
+    x1 x11 = x12.x13.x14.x15.x16 (x8, x4);
+    int x17 = x18.x19 (x5, x4);
+    if (x17 > 1) {
+        x20.x21 (x3, 1, x11, 1, x17);
+    }
+    return (x1 []) x11;
+}
+</source>

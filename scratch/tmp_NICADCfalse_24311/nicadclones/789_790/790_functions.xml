@@ -1,0 +1,13 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/790/22751667.java" startline="2" endline="6">
+private void writeStream (byte [] buf, int offset, int len) throws IOException {
+    if (stream != null) {
+        stream.write (buf, offset, len);
+    }
+    else readwrite.write (buf, offset, len);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/790/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

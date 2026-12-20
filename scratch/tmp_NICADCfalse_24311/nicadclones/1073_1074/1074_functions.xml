@@ -1,0 +1,20 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1074/859924.java" startline="2" endline="14">
+protected static void loadTmpLibrary (String libsource, String prefix, String suffix) throws IOException {
+    File libfile = File.createTempFile (prefix, suffix);
+    InputStream libinp = ClassLoader.getSystemClassLoader ().getSystemResourceAsStream (libsource);
+    OutputStream libout = new FileOutputStream (libfile);
+    byte [] buf = new byte [1024];
+    int len;
+    while ((len = libinp.read (buf)) > 0) libout.write (buf, 0, len);
+    libinp.close ();
+    libout.close ();
+    libfile.setExecutable (true);
+    System.load (libfile.getAbsolutePath ());
+    libfile.deleteOnExit ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1074/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

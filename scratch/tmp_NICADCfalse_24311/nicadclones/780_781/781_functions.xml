@@ -1,0 +1,16 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/781/9580231.java" startline="3" endline="10">
+public void operationComplete (ChannelFuture future) throws Exception {
+    if (future.isSuccess ()) {
+        ChannelInitTask result = initConnectedChannel (future.getChannel (), request);
+        result.onVerify ();
+    }
+    else {
+        close ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/781/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

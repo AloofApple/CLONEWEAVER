@@ -1,0 +1,20 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/345/4047904.java" startline="2" endline="10">
+x1 x2 () throws x3 {
+    x4 x5 = x4.x6 ();
+    x7 x8 = x5.x9 ();
+    x10 = new x11 (1, 1, x8.x12, x8.x13);
+    x14 x15 = new x14 ();
+    x16 = x17;
+    x17 = x15.x18 (x10);
+    return x17;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/345/23677173.java" startline="2" endline="8">
+public static void x1 (x2 x3) throws x4, x5 {
+    x6 x7 = x8.x9 ().x10 ();
+    x11 x12 = new x11 (x7);
+    x13 x14 = new x13 ();
+    x15 x16 = x14.x17 (x12);
+    x18.x19 (x16, "x", x3);
+}
+</source>

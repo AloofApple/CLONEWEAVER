@@ -1,0 +1,20 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/769/9085737.java" startline="2" endline="14">
+public DataList call (DataList parameters, int moduleId) throws ECallFailure {
+    DataBlockWriter writer = null;
+    DataBlockReader reader = null;
+    try {
+        writer = writeData ((SBWDataList) parameters);
+        reader = toSbw.call (moduleId, serviceId, methodId, writer);
+    } catch (SBWException e) {
+        throw new ECallFailure (e.toString ());
+    } finally {
+        writer.release ();
+    }
+    return readData (reader);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/769/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

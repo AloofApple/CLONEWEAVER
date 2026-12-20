@@ -1,0 +1,17 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1009/16693688.java" startline="2" endline="11">
+private void writeFile (DataOutputStream out, File file) throws IOException, FileNotFoundException {
+    out.writeUTF (file.getName ());
+    out.writeLong (file.length ());
+    FileInputStream in = new FileInputStream (file);
+    byte [] data = new byte [4096];
+    int readLen = 0;
+    while ((readLen = in.read (data)) != - 1) {
+        out.write (data, 0, readLen);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1009/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

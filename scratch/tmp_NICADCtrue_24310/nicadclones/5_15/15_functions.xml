@@ -1,0 +1,720 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/19354748.java" startline="2" endline="41">
+public static void loadFonts () {
+    fontNames = new ArrayList < String > ();
+    fontsMap = new HashMap < String, HashMap < Float, Font > > ();
+    ClassLoader classLoader = FontFactory.class.getClassLoader ();
+    InputStream xmlIs = classLoader.getResourceAsStream (XMLFILE);
+    Document fontDoc = XMLParserUtility.parseXmlFile (xmlIs);
+    Element root = fontDoc.getDocumentElement ();
+    NodeList nodes = root.getElementsByTagName ("font");
+    if (nodes != null && nodes.getLength () > 0) {
+        for (int i = 0; i < nodes.getLength (); i ++) {
+            Element node = (Element) nodes.item (i);
+            String fontFile = XMLParserUtility.getTextFromElement (node, "file");
+            String fontName = null;
+            try {
+                StringBuffer fullPath = new StringBuffer ();
+                fullPath.append (DIR_FONTS);
+                fullPath.append (fontFile);
+                InputStream is = classLoader.getResourceAsStream (fullPath.toString ());
+                fontName = getPrefix (fontFile).toLowerCase ();
+                System.out.println ("loading font " + fontName);
+                Font newFont = Font.createFont (Font.TRUETYPE_FONT, is);
+                is.close ();
+                GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+                ge.registerFont (newFont);
+                HashMap < Float, Font > fontMap = new HashMap < Float, Font > ();
+                for (int j = 0; j < FONT_SIZES.length; j ++) {
+                    float size = FONT_SIZES [j];
+                    fontMap.put (new Float (size), newFont.deriveFont (size));
+                }
+                fontsMap.put (fontName, fontMap);
+                fontNames.add (fontName);
+                System.out.println ("complete!");
+            } catch (Exception ex) {
+                ex.printStackTrace ();
+                System.out.println (ex.getMessage ());
+                System.exit (1);
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/23677163.java" startline="2" endline="7">
+public static void loadFont2 (File file) throws FontFormatException, IOException {
+    FileInputStream stream = new FileInputStream (file);
+    Font font = Font.createFont (Font.TYPE1_FONT, stream);
+    GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+    ge.registerFont (font);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/21489281.java" startline="2" endline="18">
+public void setFontFamily (String family, boolean file) {
+    if (file) try {
+        Font f = Font.createFont (Font.TRUETYPE_FONT, new File ("Fonts/" + family));
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+        ge.registerFont (f);
+        this.fontFamily = core.loadFont ("Fonts/" + family).getFamily ();
+    } catch (FileNotFoundException e) {
+        System.out.println ("Fichier font introuvable");
+        e.printStackTrace ();
+    } catch (FontFormatException e) {
+        System.out.println ("Format de font incorrect");
+        e.printStackTrace ();
+    } catch (IOException e) {
+        e.printStackTrace ();
+    }
+    else this.fontFamily = family;
+    windowFont = new Font (fontFamily, windowFont.getStyle (), windowFont.getSize ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/216512.java" startline="2" endline="11">
+public static void loadCustomFont (String fontFile) {
+    try {
+        Font newFont = Font.createFont (Font.TRUETYPE_FONT, new File (Config.FONTS_DIR + fontFile));
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+        ge.registerFont (newFont);
+    } catch (Exception e) {
+        System.out.println ("ERROR: Cannot load " + fontFile + " font!");
+        e.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/6954414.java" startline="2" endline="15">
+public void loadShippedFonts () throws Exception {
+    String fontPath = "data/fonts";
+    Set < String > ttfFiles = IO.listDataFiles (fontPath, FileUtils.getTTFFilter ());
+    for (String file : ttfFiles) {
+        Font font = Font.createFont (Font.TRUETYPE_FONT, new File (fontPath + "/" + file));
+        String fontName = font.getFamily ();
+        if (! isFontFamilySupported (fontName)) {
+            Log.message ("Registering font: " + fontName);
+            supportedFontFamiliesSorted.add (fontName);
+            supportedFontFamilies.add (fontName);
+            GraphicsEnvironment.getLocalGraphicsEnvironment ().registerFont (font);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/11091690.java" startline="2" endline="14">
+private static void loadAndRegisterFont (String fileName, String fontTypeName) throws MaxError {
+    try {
+        int fontType;
+        Font newFont;
+        if (fontTypeName.equals ("trueType")) fontType = Font.TRUETYPE_FONT;
+        else if (fontTypeName.equals ("type1")) fontType = Font.TYPE1_FONT;
+        else throw new FontManagerException ("Font Error", "Unknown font type " + fontTypeName);
+        newFont = Font.createFont (fontType, new File (fileName));
+        GraphicsEnvironment.getLocalGraphicsEnvironment ().registerFont (newFont);
+    } catch (FontFormatException e) {
+        throw new FontManagerException ("Font Error", "Error in font file format", e);
+    } catch (IOException e) {
+        throw new FontManagerException ("Font Error", "Cannot read font file", e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/21247101.java" startline="2" endline="28">
+private void registerGameFonts () {
+    final List < String > fontFilenames = DirectoryUtils.listFilesOfDirectory (FONT_PATH, new FontFilenameFilter ());
+    final GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+    for (final String s : fontFilenames) {
+        LOGGER.info (LogUtils.buildLogString (FONTS_FOUND_FROM_RESOURCES_INFO, s));
+        InputStream ttf = null;
+        try {
+            ttf = new FileInputStream (FONT_PATH + s);
+            try {
+                final Font font = Font.createFont (TRUETYPE_FONT, ttf);
+                ge.registerFont (font);
+            } catch (final FontFormatException e) {
+                LOGGER.log (SEVERE, LogUtils.buildLogString (FONTS_FILE_FORMAT_ERROR, FONT_PATH + s), e);
+            }
+        } catch (final IOException e) {
+            LOGGER.log (SEVERE, LogUtils.buildLogString (FONTS_FILE_NOT_FOUND_FROM_RESOURCES_ERROR, FONT_PATH + s), e);
+        } finally {
+            if (ttf != null) {
+                try {
+                    ttf.close ();
+                } catch (final IOException e) {
+                    LOGGER.log (SEVERE, LogUtils.buildLogString (CLOSE_FILE_ERROR, FONT_PATH + fontFilenames), e);
+                }
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/4417532.java" startline="2" endline="144">
+public VisualConfiguration (org.w3c.dom.Node n, String fontDir) throws XMLtoWorldException {
+    this ();
+    if (! (n instanceof org.w3c.dom.Element)) {
+        throw (new XMLtoWorldException ("VisualConfiguration node not Element"));
+    }
+    org.w3c.dom.Element e = (org.w3c.dom.Element) n;
+    if (! e.getTagName ().equalsIgnoreCase ("VisualConfiguration")) {
+        throw (new XMLtoWorldException ("Element not named VisualConfiguration as expected"));
+    }
+    org.w3c.dom.NodeList nl = e.getElementsByTagName ("Colors");
+    if (nl.getLength () > 0) {
+        org.w3c.dom.Element el = (org.w3c.dom.Element) nl.item (0);
+        org.w3c.dom.Element elt1;
+        org.w3c.dom.NodeList nl1 = el.getElementsByTagName ("Description");
+        if (nl1.getLength () > 0) {
+            elt1 = (org.w3c.dom.Element) nl1.item (0);
+            if (elt1.hasAttribute ("color")) {
+                if (elt1.getAttribute ("color").charAt (0) == '%') colorCodesTable.put ("description", elt1.getAttribute ("color"));
+                else colorCodesTable.put ("description", "%" + elt1.getAttribute ("color") + "%");
+            }
+        }
+        nl1 = el.getElementsByTagName ("Important");
+        if (nl1.getLength () > 0) {
+            elt1 = (org.w3c.dom.Element) nl1.item (0);
+            if (elt1.hasAttribute ("color")) {
+                if (elt1.getAttribute ("color").charAt (0) == '%') colorCodesTable.put ("important", elt1.getAttribute ("color"));
+                else colorCodesTable.put ("important", "%" + elt1.getAttribute ("color") + "%");
+            }
+        }
+        nl1 = el.getElementsByTagName ("Action");
+        if (nl1.getLength () > 0) {
+            elt1 = (org.w3c.dom.Element) nl1.item (0);
+            if (elt1.hasAttribute ("color")) {
+                if (elt1.getAttribute ("color").charAt (0) == '%') colorCodesTable.put ("action", elt1.getAttribute ("color"));
+                else colorCodesTable.put ("action", "%" + elt1.getAttribute ("color") + "%");
+            }
+        }
+        nl1 = el.getElementsByTagName ("Information");
+        if (nl1.getLength () > 0) {
+            elt1 = (org.w3c.dom.Element) nl1.item (0);
+            if (elt1.hasAttribute ("color")) {
+                if (elt1.getAttribute ("color").charAt (0) == '%') colorCodesTable.put ("information", elt1.getAttribute ("color"));
+                else colorCodesTable.put ("information", "%" + elt1.getAttribute ("color") + "%");
+            }
+        }
+        nl1 = el.getElementsByTagName ("Denial");
+        if (nl1.getLength () > 0) {
+            elt1 = (org.w3c.dom.Element) nl1.item (0);
+            if (elt1.hasAttribute ("color")) {
+                if (elt1.getAttribute ("color").charAt (0) == '%') colorCodesTable.put ("denial", elt1.getAttribute ("color"));
+                else colorCodesTable.put ("denial", "%" + elt1.getAttribute ("color") + "%");
+            }
+        }
+        nl1 = el.getElementsByTagName ("Error");
+        if (nl1.getLength () > 0) {
+            elt1 = (org.w3c.dom.Element) nl1.item (0);
+            if (elt1.hasAttribute ("color")) {
+                if (elt1.getAttribute ("color").charAt (0) == '%') colorCodesTable.put ("error", elt1.getAttribute ("color"));
+                else colorCodesTable.put ("error", "%" + elt1.getAttribute ("color") + "%");
+            }
+        }
+        nl1 = el.getElementsByTagName ("Story");
+        if (nl1.getLength () > 0) {
+            elt1 = (org.w3c.dom.Element) nl1.item (0);
+            if (elt1.hasAttribute ("color")) {
+                if (elt1.getAttribute ("color").charAt (0) == '%') colorCodesTable.put ("story", elt1.getAttribute ("color"));
+                else colorCodesTable.put ("story", "%" + elt1.getAttribute ("color") + "%");
+            }
+        }
+        nl1 = el.getElementsByTagName ("Default");
+        if (nl1.getLength () > 0) {
+            elt1 = (org.w3c.dom.Element) nl1.item (0);
+            if (elt1.hasAttribute ("color")) {
+                if (elt1.getAttribute ("color").charAt (0) == '%') colorCodesTable.put ("default", elt1.getAttribute ("color"));
+                else colorCodesTable.put ("default", "%" + elt1.getAttribute ("color") + "%");
+            }
+        }
+        nl1 = el.getElementsByTagName ("Input");
+        if (nl1.getLength () > 0) {
+            elt1 = (org.w3c.dom.Element) nl1.item (0);
+            if (elt1.hasAttribute ("color")) {
+                Debug.println ("Element:" + elt1);
+                if (elt1.hasAttribute ("color")) {
+                    if (elt1.getAttribute ("color").charAt (0) == '%') colorCodesTable.put ("input", elt1.getAttribute ("color"));
+                    else colorCodesTable.put ("input", "%" + elt1.getAttribute ("color") + "%");
+                }
+                Debug.println ("Visconf init with input color" + colorCodesTable.get ("input"));
+            }
+        }
+        nl1 = el.getElementsByTagName ("Foreground");
+        if (nl1.getLength () > 0) {
+            elt1 = (org.w3c.dom.Element) nl1.item (0);
+            if (elt1.hasAttribute ("color")) {
+                Color c = stringToColor (elt1.getAttribute ("color"));
+                if (c != null) foreground = c;
+            }
+        }
+        nl1 = el.getElementsByTagName ("Background");
+        if (nl1.getLength () > 0) {
+            elt1 = (org.w3c.dom.Element) nl1.item (0);
+            if (elt1.hasAttribute ("color")) {
+                Color c = stringToColor (elt1.getAttribute ("color"));
+                if (c != null) background = c;
+            }
+        }
+    }
+    nl = e.getElementsByTagName ("Font");
+    boolean usingDefaultFont = true;
+    if (nl.getLength () > 0) {
+        fontName = "Courier New";
+        fontSize = (float) 12.0;
+        org.w3c.dom.Element el = (org.w3c.dom.Element) nl.item (0);
+        if (el.hasAttribute ("name")) fontName = el.getAttribute ("name");
+        if (el.hasAttribute ("size")) fontSize = Float.valueOf (el.getAttribute ("size")).floatValue ();
+        Font [] fuentes = null;
+        try {
+            fuentes = GraphicsEnvironment.getLocalGraphicsEnvironment ().getAllFonts ();
+        } catch (AWTError err) {
+            System.err.println ("Warning: couldn't get fonts from local graphics environment");
+            return;
+        }
+        Font fuenteElegida;
+        for (int f = 0; f < fuentes.length; f ++) {
+            if (fuentes [f].getFontName ().equalsIgnoreCase (fontName)) {
+                laFuente = fuentes [f].deriveFont ((float) fontSize);
+                usingDefaultFont = false;
+                break;
+            }
+        }
+        if (el.hasAttribute ("filename")) {
+            try {
+                fontFileName = el.getAttribute ("filename");
+                Debug.println ("Font filename: " + fontFileName);
+                Debug.println ("Font directory: " + fontDir);
+                String f;
+                if (fontDir != null) {
+                    f = fontDir + fontFileName;
+                }
+                else {
+                    f = fontFileName;
+                }
+                java.io.InputStream is = URLUtils.openFileOrURL (f);
+                Font fuente = Font.createFont (Font.TRUETYPE_FONT, is);
+                laFuente = fuente.deriveFont ((float) fontSize);
+                GraphicsEnvironment.getLocalGraphicsEnvironment ().registerFont (laFuente);
+                usingDefaultFont = false;
+            } catch (Exception ex) {
+                Debug.println (ex);
+            }
+        }
+        if (usingDefaultFont && el.hasAttribute ("size") && laFuente != null) laFuente = laFuente.deriveFont ((float) fontSize);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/4522786.java" startline="2" endline="20">
+private void parseTtFont (String [] items) {
+    int i = 2;
+    if (! items [i].equals ("path")) {
+        _logger.warning ("Path is not specified");
+        return;
+    }
+    else {
+        try {
+            Font font = Font.createFont (Font.TRUETYPE_FONT, new File (items [i + 1]));
+            GraphicsEnvironment.getLocalGraphicsEnvironment ().registerFont (font);
+        } catch (FontFormatException e) {
+            _logger.warning ("Font is bad: " + items [i + 1]);
+            return;
+        } catch (IOException e) {
+            _logger.warning ("Can't load font: " + items [i + 1]);
+            return;
+        }
+        i += 2;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/11488783.java" startline="2" endline="16">
+private static void initFonts () {
+    if (PLAIN_FONT == null || BOLD_FONT == null) {
+        try {
+            PLAIN_FONT = Font.createFont (Font.TRUETYPE_FONT, FontManagement.class.getResourceAsStream ("font.ttf"));
+            BOLD_FONT = Font.createFont (Font.TRUETYPE_FONT, FontManagement.class.getResourceAsStream ("font_bold.ttf"));
+            GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+            env.registerFont (PLAIN_FONT);
+            env.registerFont (BOLD_FONT);
+            FAMILY = PLAIN_FONT.getFamily ();
+            FAMILY_BOLD = BOLD_FONT.getFamily ();
+        } catch (Exception ex) {
+            ex.printStackTrace ();
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/9224433.java" startline="2" endline="22">
+FontResource (URI resourceLocator) throws Exception {
+    super (resourceLocator);
+    font = null;
+    if (resourceLocator.getPath () != null && resourceLocator.getPath ().endsWith (".ttf")) {
+        URL url = resourceLocator.toURL ();
+        font = Font.createFont (Font.TRUETYPE_FONT, url.openStream ());
+    }
+    else {
+        String name = resourceLocator.getSchemeSpecificPart ();
+        font = Font.decode (name.substring (SCHEME.length ()));
+    }
+    if (font != null) {
+        try {
+            GraphicsEnvironment environment = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+            Method registerFont = environment.getClass ().getMethod ("registerFont", Font.class);
+            registerFont.invoke (environment, font);
+        } catch (Exception e) {
+            logger.warning ("Failed to register font " + font.getName () + ": " + e.toString ());
+        }
+    }
+    logger.info ("Loaded font: " + ((font == null) ? "(null)" : font.getFontName ()) + " from: " + resourceLocator);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/17615493.java" startline="2" endline="20">
+private static void registerFont () {
+    boolean found = false;
+    String [] fonts = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment ().getAvailableFontFamilyNames ();
+    for (int i = 0; i < fonts.length; i ++) {
+        if (fonts [i].equals ("DejaVu Sans")) found = true;
+    }
+    if (found) {
+        Logger.logger.log (Level.INFO, "Font already installed");
+    }
+    else {
+        try {
+            java.io.InputStream fontStream = Main.class.getResourceAsStream ("/com/ctext/ite/gui/resources/DejaVuSans.ttf");
+            java.awt.Font myFont = java.awt.Font.createFont (java.awt.Font.TRUETYPE_FONT, fontStream);
+            fontStream.close ();
+            if (java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment ().registerFont (myFont)) Logger.logger.log (Level.INFO, "Font Registered");
+            else Logger.logger.log (Level.INFO, "Font Not Registered");
+        } catch (Exception ex) {
+            Logger.logger.log (Level.WARNING, "Error Loading Font", ex);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/6561936.java" startline="3" endline="21">
+public void parse (Map < String, String > args, SHResourceManager manager) {
+    File fontFile = new File (args.get (PATH_KEY));
+    Font font = null;
+    try {
+        font = Font.createFont (Font.TRUETYPE_FONT, fontFile);
+        GraphicsEnvironment.getLocalGraphicsEnvironment ().registerFont (font);
+    } catch (IOException e) {
+        _logger.warning ("Can't load TrueType font from file " + fontFile);
+        return;
+    } catch (FontFormatException e) {
+        _logger.warning ("Wrong font format (FontFormatException): " + fontFile);
+        return;
+    }
+    if (font != null) {
+        manager.add (args.get (TYPE_KEY), font.getFontName (), font);
+    }
+    else {
+        _logger.warning ("Can't load font from file " + fontFile);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/22387090.java" startline="2" endline="31">
+private synchronized void installFontFile (String fileName, CoFontFaceSpec spec) throws CoFontException {
+    m_shower.showStatus ("Installing font " + spec + " from file " + fileName);
+    File file;
+    try {
+        file = new ClassPathResource (fileName).getFile ();
+    } catch (IOException e) {
+        throw new CoFontException (e);
+    }
+    CoFontFileInfoExtractor parser = CoAbstractFontFileInfoExtractor.parseFontFile (file);
+    CoFontMetricsData metrics = parser.getMetricsData ();
+    CoFontPostscriptData postscriptData = parser.getPostscriptData ();
+    CoFontFileContainer fileContainer = parser.getFileContainer ();
+    CoFontAwtData awtData = parser.suggestedAwtData ();
+    if (parser instanceof CoType1FileInfoExtractor) {
+        awtData.awtWorkaround_setType1 (true);
+    }
+    if (fileName.toLowerCase ().endsWith (".ttf")) {
+        Font font;
+        try {
+            font = Font.createFont (Font.TRUETYPE_FONT, file);
+        } catch (FontFormatException e) {
+            throw new CoFontException (e);
+        } catch (IOException e) {
+            throw new CoFontException (e);
+        }
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+        ge.registerFont (font);
+    }
+    installFontFace (spec, metrics, postscriptData, awtData, fileContainer);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/19602978.java" startline="2" endline="9">
+private void registerStandardFont (String url) {
+    try {
+        Font font = Font.createFont (Font.TRUETYPE_FONT, getClass ().getResourceAsStream (url));
+        GraphicsEnvironment.getLocalGraphicsEnvironment ().registerFont (font);
+    } catch (Throwable xp) {
+        log (Level.WARNING, xp, Text.get ("Can''t register font ''{0}''.", url));
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/10217548.java" startline="2" endline="36">
+public Font loadFontFromName (final String fontName) {
+    if (fontName == null) {
+        return Font.decode ("Arial");
+    }
+    synchronized (fontCache) {
+        if (fontCache.containsKey (fontName)) {
+            return fontCache.get (fontName);
+        }
+        try {
+            URL serverUrl = toServerFontURL (serverInfos.getServerAddress (), String.valueOf (serverInfos.getPort ()), serverInfos.getPath (), URLEncoder.encode (fontName, "utf-8"));
+            HttpParams params = new BasicHttpParams ();
+            HttpConnectionParams.setConnectionTimeout (params, 2000);
+            DefaultHttpClient httpClient = new DefaultHttpClient (params);
+            httpClient.setCookieStore (WabitClientSession.getCookieStore ());
+            httpClient.getCredentialsProvider ().setCredentials (new AuthScope (serverUrl.getHost (), AuthScope.ANY_PORT), new UsernamePasswordCredentials (serverInfos.getUsername (), serverInfos.getPassword ()));
+            HttpUriRequest request = new HttpGet (serverUrl.toURI ());
+            ByteArrayInputStream bais = new ByteArrayInputStream (httpClient.execute (request, handler));
+            Font font = null;
+            try {
+                font = Font.createFont (Font.TRUETYPE_FONT, bais);
+            } catch (Exception e) {
+                try {
+                    font = Font.createFont (Font.TYPE1_FONT, bais);
+                } catch (Exception e2) {
+                    throw new IOException (e2);
+                }
+            }
+            GraphicsEnvironment.getLocalGraphicsEnvironment ().registerFont (font);
+            fontCache.put (fontName, font);
+            return font;
+        } catch (Exception e) {
+            throw new RuntimeException ("Failed to load a font from the server.", e);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/17560908.java" startline="2" endline="23">
+private Font getFont () {
+    try {
+        InputStream fis = Thread.currentThread ().getContextClassLoader ().getResourceAsStream (font_name);
+        if (fis == null) {
+            String pack = this.getClass ().getPackage ().getName ().replace (".", System.getProperty ("file.separator"));
+            String subdir = "WEB-INF.classes.".replace (".", System.getProperty ("file.separator"));
+            String path = servletContext.getRealPath ("/");
+            path = path.concat (subdir);
+            path = path.concat (pack);
+            path = path.concat (System.getProperty ("file.separator"));
+            File file = new File (path + font_name);
+            fis = new FileInputStream (file);
+        }
+        font = Font.createFont (Font.TRUETYPE_FONT, fis);
+        fis.close ();
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+        ge.registerFont (font);
+    } catch (Exception e) {
+        e.printStackTrace ();
+    }
+    return font.deriveFont (this.font_size);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/18736486.java" startline="2" endline="35">
+public Font getFont () {
+    if (loadedFont != null) {
+        return loadedFont;
+    }
+    Font font = new Font ("SansSerif", Font.PLAIN, 1);
+    int fontsize = 11;
+    try {
+        Font base = font;
+        String fontname = readString ("gui.font.name");
+        String fontfilename = readString ("gui.font.file");
+        String fontsizestr = readString ("gui.font.size");
+        if (fontfilename.length () != 0) {
+            File fontfile = new File (fontfilename);
+            if (fontfile.exists ()) {
+                base = Font.createFont (Font.TRUETYPE_FONT, fontfile);
+            }
+            else {
+                System.err.println ("gui.font.file '" + fontfilename + "' doesn't exist.");
+            }
+        }
+        else if (fontname.length () != 0) {
+            base = new Font (fontname, Font.PLAIN, 1);
+        }
+        if (fontsizestr.length () > 0) fontsize = Integer.parseInt (fontsizestr);
+        else System.err.println ("gui.font.size setting is missing.");
+        font = base.deriveFont (Font.PLAIN, fontsize);
+        java.awt.GraphicsEnvironment ge = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment ();
+        ge.registerFont (base);
+    } catch (NumberFormatException e) {
+        System.err.println ("gui.font.size setting is invalid.");
+    } catch (Exception e) {
+        e.printStackTrace ();
+        System.out.println (e.getMessage ());
+    }
+    loadedFont = font;
+    return font;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/13378813.java" startline="2" endline="28">
+private void registerGameFonts () {
+    final Set < String > fontFilenames = listFilesOfDirectory (FONT_PATH, new FontFilenameFilter ());
+    final GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+    for (final String s : fontFilenames) {
+        LOGGER.info (buildLogString (FONTS_FOUND_FROM_RESOURCES_INFO, s));
+        InputStream ttf = null;
+        try {
+            ttf = new FileInputStream (FONT_PATH + s);
+            try {
+                final Font font = createFont (TRUETYPE_FONT, ttf);
+                ge.registerFont (font);
+            } catch (final FontFormatException e) {
+                LOGGER.log (SEVERE, buildLogString (FONTS_FILE_FORMAT_ERROR, FONT_PATH + s), e);
+            }
+        } catch (final IOException e) {
+            LOGGER.log (SEVERE, buildLogString (FONTS_FILE_NOT_FOUND_FROM_RESOURCES_ERROR, FONT_PATH + s), e);
+        } finally {
+            if (ttf != null) {
+                try {
+                    ttf.close ();
+                } catch (final IOException e) {
+                    LOGGER.log (SEVERE, buildLogString (CLOSE_FILE_ERROR, FONT_PATH + fontFilenames), e);
+                }
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/11846225.java" startline="2" endline="31">
+private void loadFonts () {
+    File fontsDir = null;
+    try {
+        fontsDir = new ClassPathResource ("fonts.ini").getFile ().getParentFile ();
+    } catch (IOException e) {
+        throw new RuntimeException ("Error when trying to read the fonts.ini file", e);
+    }
+    File [] files = fontsDir.listFiles (new FilenameFilter () {
+        @Override
+        public boolean accept (File dir, String name) {
+            return name.toLowerCase ().endsWith (".ttf");
+        }
+    }
+    );
+    GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+    for (int i = 0; i < files.length; i ++) {
+        try {
+            try {
+                Font font = Font.createFont (Font.TRUETYPE_FONT, files [i]);
+                ge.registerFont (font);
+            } catch (FileNotFoundException e) {
+                throw new RuntimeException ("There is no file: " + files [i].getAbsolutePath ());
+            } catch (IOException e) {
+                throw new RuntimeException ("Error when reading: " + files [i].getAbsolutePath ());
+            }
+        } catch (FontFormatException e) {
+            System.out.println (files [i].getPath () + " is no true type font file");
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/11846225.java" startline="12" endline="14">
+public boolean accept (File dir, String name) {
+    return name.toLowerCase ().endsWith (".ttf");
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/15962058.java" startline="2" endline="21">
+private static void installFont (String fontName, File ttfFile) {
+    try {
+        if (getFontsMap (false).containsKey (fontName)) {
+            LOG.info (fontName + " font is already registered.");
+            return;
+        }
+        Font font = Font.createFont (Font.TRUETYPE_FONT, ttfFile);
+        if (font == null) {
+            LOG.warning (fontName + " font could not be created.");
+            return;
+        }
+        if (! GRAPHICS_ENVIRONMENT.registerFont (font)) {
+            LOG.warning (fontName + " font was not registered.");
+            return;
+        }
+        LOG.info (fontName + " font was registered.");
+    } catch (Exception ex) {
+        LOG.warning (fontName + " font could not be registered.");
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/20178755.java" startline="2" endline="18">
+public static Font registerFont (String FontName) {
+    InputStream inputStream = resource.class.getResourceAsStream (FontName);
+    Font f;
+    try {
+        f = Font.createFont (Font.TRUETYPE_FONT, inputStream);
+        GraphicsEnvironment graphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+        graphicsEnvironment.registerFont (f);
+        return f;
+    } catch (Exception ex) {
+        return null;
+    } finally {
+        try {
+            inputStream.close ();
+        } catch (IOException ex) {
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/9764994.java" startline="2" endline="20">
+public Notation () {
+    model = App.Project;
+    App.addProjectObserver (this, App.Source.MODEL);
+    try {
+        Font font = Font.createFont (Font.TRUETYPE_FONT, new File ("resources/Euterpe.ttf"));
+        GraphicsEnvironment g = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+        g.registerFont (font);
+    } catch (IOException e) {
+        GUIHelper.displayError (e);
+    } catch (FontFormatException e) {
+        e.printStackTrace ();
+    }
+    setLayout (new BorderLayout ());
+    NoteSystem noteSystem = new NoteSystem (model);
+    notationToolBar = new NotationToolBar ();
+    JScrollPane scrollPane = new JScrollPane (noteSystem);
+    add (notationToolBar, BorderLayout.WEST);
+    add (scrollPane, BorderLayout.CENTER);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/10943554.java" startline="2" endline="27">
+public void loadFont (String path) {
+    InputStream is = null;
+    try {
+        is = packed.getFile (path);
+        Font font = Font.createFont (Font.TRUETYPE_FONT, is);
+        if (validating) return;
+        if (! GraphicsEnvironment.getLocalGraphicsEnvironment ().registerFont (font)) LOGGER.log (Level.FINE, "Unable to register the font in file: " + path);
+    } catch (FontFormatException e) {
+        LOGGER.log (Level.WARNING, "Invalid font: " + path, e);
+        throw new IllegalArgumentException ("Invalid font file: " + path, e);
+    } catch (FileNotFoundException e) {
+        LOGGER.log (Level.WARNING, "Unknown file: " + path, e);
+        throw new IllegalArgumentException ("Invalid resource: " + path);
+    } catch (IOException e) {
+        LOGGER.log (Level.WARNING, "Invalid font file: " + path, e);
+        throw new IllegalArgumentException ("Invalid font file: " + path, e);
+    } finally {
+        if (is != null) {
+            try {
+                is.close ();
+            } catch (IOException e) {
+                LOGGER.log (Level.WARNING, "Ignoring font close exception", e);
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/23677162.java" startline="2" endline="7">
+public static void loadFont1 (URL url) throws FontFormatException, IOException {
+    InputStream stream = url.openStream ();
+    Font font = Font.createFont (Font.TRUETYPE_FONT, stream);
+    GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+    ge.registerFont (font);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/15/23677164.java" startline="2" endline="6">
+public static void loadFont3 (File file) throws FontFormatException, IOException {
+    Font font = Font.createFont (Font.TRUETYPE_FONT, file);
+    GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+    ge.registerFont (font);
+}
+</source>

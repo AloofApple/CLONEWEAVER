@@ -1,0 +1,16 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/620/14703847.java" startline="2" endline="9">
+public String getTplContent () {
+    ChannelExt ext = getChannelExt ();
+    if (ext != null) {
+        return ext.getTplContent ();
+    }
+    else {
+        return null;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/620/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

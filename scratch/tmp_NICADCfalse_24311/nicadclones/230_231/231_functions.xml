@@ -1,0 +1,22 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/231/19959046.java" startline="2" endline="12">
+public void lock () {
+    try {
+        Robot robot = new Robot ();
+        Rectangle bounds = getRootPane ().getBounds ();
+        BufferedImage screen = robot.createScreenCapture (new Rectangle (getX () + bounds.x, getY () + bounds.y, getWidth (), getHeight ()));
+        ((GlassPane) getGlassPane ()).setScreen (screen);
+    } catch (AWTException e) {
+        GuiUtils.showError (e);
+    }
+    getGlassPane ().setVisible (true);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/231/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

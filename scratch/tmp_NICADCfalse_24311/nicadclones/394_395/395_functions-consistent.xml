@@ -1,0 +1,27 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/395/1672808.java" startline="2" endline="11">
+private void x1 (x2 x3, double [] x4, double [] x5, double [] x6) throws x7 {
+    x8 x9 = x10.x11 (x3);
+    x9.x12 ("x", 1);
+    x9.x12 ("x", x6);
+    x9.x12 ("x", new double [] {1, 1, 1, 1, 1, 1});
+    x9.x12 ("x", x4);
+    x9.x12 ("x", x5);
+    x9.x12 ("x", 1);
+    x10.x13 (x9);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/395/23677228.java" startline="2" endline="17">
+public static void x1 (x2 [] x3) {
+    x4 x5 = new x4 ();
+    try {
+        x6.x7 (x5, new x8 ("x"));
+        x5.x9 ();
+        x5.x10 (new x11 ("x"));
+        x5.x12 ();
+    } catch (x13 x14) {
+        x14.x15 ();
+    } catch (x16 x14) {
+        x14.x15 ();
+    }
+}
+</source>

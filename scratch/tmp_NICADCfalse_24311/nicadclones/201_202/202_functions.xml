@@ -1,0 +1,20 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/202/15468188.java" startline="2" endline="10">
+public BufferedImage captureScreen (ViewerOptions viewerOptions) {
+    updateScreenRect (viewerOptions);
+    oldScreenRect = screenRect;
+    BufferedImage screen = rt.createScreenCapture (screenRect);
+    BufferedImage bimage = new BufferedImage (screenRect.width, screenRect.height, viewerOptions.getColorQuality ());
+    Graphics2D g2d = bimage.createGraphics ();
+    g2d.drawImage (screen, 0, 0, screenRect.width, screenRect.height, null);
+    return bimage;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/202/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

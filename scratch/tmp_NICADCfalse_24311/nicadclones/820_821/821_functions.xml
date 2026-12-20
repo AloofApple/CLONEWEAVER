@@ -1,0 +1,19 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/821/5412323.java" startline="2" endline="13">
+public synchronized void logThroughputEvent (ThroughputEvent event) {
+    try {
+        throughputChannel.put (event);
+        lastThroughputTime = System.currentTimeMillis ();
+        if (throughputChannel.size () >= calculationLimit) {
+            responseMonitoringChannel.put (new ResponseTimeMonitorEvent (this, throughputChannel));
+            throughputChannel = ChannelFactory.instance ().getChannel ();
+        }
+    } catch (InterruptedException e) {
+        e.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/821/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

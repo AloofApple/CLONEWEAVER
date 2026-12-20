@@ -1,0 +1,60 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/264/1391107.java" startline="2" endline="50">
+public synchronized x1 x2 () {
+    final x1 x3 = x4.x5 (x6 () ? x7 () : x8);
+    x9 x10 = x11.x12 ();
+    if (x10 != null) {
+        x13 x14 = x3.x15 ();
+        try {
+            int x16 = x17.x18 (1, x3.x19 () / 1);
+            x14.x20 (x21.x22);
+            x14.x23 (x14.x24 ().x25 ((float) (x16)).x25 (x26.x27));
+            x14.x28 (x10, 1, x16);
+        } finally {
+            x14.x29 ();
+        }
+    }
+    if (x30) {
+        x13 x31 = x3.x15 ();
+        int x32 = 1, x33 = 1;
+        double x34 = 1, x35 = 1;
+        x36 x37 = x38.x39 ().x40 ();
+        switch (x41) {
+            case x42 :
+                x32 = x37.x43;
+                x33 = x37.x44;
+                x34 = x45.x16;
+                x35 = x45.x46;
+                break;
+            case x47 :
+                x32 = x17.x48 (x49.x46 / 1, x37.x43);
+                x33 = x17.x48 (x49.x16 / 1, x37.x44);
+                if ((x45.x46 - x49.x46 / 1) < x37.x43) x32 = x49.x46 - x45.x46 + x37.x43;
+                if ((x45.x16 - x49.x16 / 1) < x37.x44) x33 = x49.x16 - x45.x16 + x37.x44;
+                x34 = x49.x16;
+                x35 = x49.x46;
+                break;
+        }
+        x34 = x17.x18 (1, x34) / 1;
+        x35 = x17.x18 (1, x35) / 1;
+        x50 x51 = new x50 ();
+        x51.x52 (x32, x33);
+        x51.x52 (x32, (int) (x33 + 1 * x34));
+        x51.x52 ((int) (x32 + 1 * x35), (int) (x33 + 1 * x34));
+        x31.x20 (x21.x53);
+        x31.x54 (x51);
+        x31.x20 (x21.x55);
+        x31.x56 (x51);
+        x31.x29 ();
+    }
+    return x3;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/264/23677173.java" startline="2" endline="8">
+public static void x1 (x2 x3) throws x4, x5 {
+    x6 x7 = x8.x9 ().x10 ();
+    x11 x12 = new x11 (x7);
+    x13 x14 = new x13 ();
+    x15 x16 = x14.x17 (x12);
+    x18.x19 (x16, "x", x3);
+}
+</source>

@@ -1,0 +1,29 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/353/20837391.java" startline="2" endline="19">
+public void read (Buffer buffer) throws IOException {
+    synchronized (this) {
+        Object outdata = buffer.getData ();
+        if (outdata == null || ! (outdata.getClass () == Format.intArray) || ((int []) outdata).length < maxDataLength) {
+            outdata = new int [maxDataLength];
+            buffer.setData (outdata);
+        }
+        buffer.setFormat (rgbFormat);
+        buffer.setTimeStamp ((long) (seqNo * (1000 / frameRate) * 1000000));
+        BufferedImage bi = robot.createScreenCapture (new Rectangle (x, y, width, height));
+        bi.getRGB (0, 0, width, height, (int []) outdata, 0, width);
+        buffer.setSequenceNumber (seqNo);
+        buffer.setLength (maxDataLength);
+        buffer.setFlags (Buffer.FLAG_KEY_FRAME);
+        buffer.setHeader (null);
+        seqNo ++;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/353/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

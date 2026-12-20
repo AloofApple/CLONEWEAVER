@@ -1,0 +1,38 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/198/3222024.java" startline="2" endline="24">
+private void x1 (final x2 x3, final x2 x4, final x5 x6, final x7 x8) throws x9 {
+    try {
+        final int x10 = x11.x12 (x3);
+        final x13 < ? > x14 = x3.x15 ().x16 ();
+        if (x14.x17 (x18.class) || x19 (x14, x6, x8)) {
+            for (int x20 = 1; x20 < x10; x20 ++) {
+                final x2 x21 = x22.x23 (x3, x20);
+                x22.x24 (x4, x20, x21);
+            }
+        }
+        else {
+            for (int x20 = 1; x20 < x10; x20 ++) {
+                final x2 x21 = x22.x23 (x3, x20);
+                x25 (x21);
+                final x2 x26 = x27 (x21, x6);
+                x22.x24 (x4, x20, x26);
+            }
+        }
+    } catch (x28 x29) {
+        throw new x9 (x29);
+    } catch (x30 x29) {
+        throw new x9 (x29);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/198/23677178.java" startline="2" endline="14">
+public static x1 [] x2 (x1 [] x3, int x4) {
+    int x5 = x3.x6;
+    x7 < ? > x8 = x3.x9 ().x10 ();
+    x1 x11 = x12.x13.x14.x15.x16 (x8, x4);
+    int x17 = x18.x19 (x5, x4);
+    if (x17 > 1) {
+        x20.x21 (x3, 1, x11, 1, x17);
+    }
+    return (x1 []) x11;
+}
+</source>

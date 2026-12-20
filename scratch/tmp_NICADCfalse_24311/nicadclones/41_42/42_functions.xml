@@ -1,0 +1,61 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/42/2108369.java" startline="2" endline="12">
+protected void setUp () throws Exception {
+    File sub = getBaseIndexDir ();
+    sub.mkdir ();
+    File [] files = sub.listFiles ();
+    for (File file : files) {
+        if (file.isDirectory ()) {
+            FileHelper.delete (file);
+        }
+    }
+    super.setUp ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/42/23677215.java" startline="2" endline="33">
+public static void deleteRecursively1 (Path dir) throws IOException {
+    Files.walkFileTree (dir, new SimpleFileVisitor < Path > () {
+        @Override
+        public FileVisitResult visitFile (Path file, BasicFileAttributes attrs) throws IOException {
+            Files.delete (file);
+            return FileVisitResult.CONTINUE;
+        } @Override
+        public FileVisitResult visitFileFailed (Path file, IOException exc) throws IOException {
+            Files.delete (file);
+            return FileVisitResult.CONTINUE;
+        } @Override
+        public FileVisitResult postVisitDirectory (Path dir, IOException exc) throws IOException {
+            if (exc == null) {
+                Files.delete (dir);
+                return FileVisitResult.CONTINUE;
+            }
+            else {
+                throw exc;
+            }
+        }
+    }
+    );
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/42/23677215.java" startline="5" endline="9">
+public FileVisitResult visitFile (Path file, BasicFileAttributes attrs) throws IOException {
+    Files.delete (file);
+    return FileVisitResult.CONTINUE;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/42/23677215.java" startline="12" endline="19">
+public FileVisitResult visitFileFailed (Path file, IOException exc) throws IOException {
+    Files.delete (file);
+    return FileVisitResult.CONTINUE;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/42/23677215.java" startline="22" endline="31">
+public FileVisitResult postVisitDirectory (Path dir, IOException exc) throws IOException {
+    if (exc == null) {
+        Files.delete (dir);
+        return FileVisitResult.CONTINUE;
+    }
+    else {
+        throw exc;
+    }
+}
+</source>

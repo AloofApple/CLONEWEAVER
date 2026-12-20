@@ -1,0 +1,18 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/570/1844410.java" startline="2" endline="12">
+private org.omg.CORBA.portable.OutputStream _OB_op_resume_connection (org.omg.CORBA.portable.InputStream in, org.omg.CORBA.portable.ResponseHandler handler) {
+    org.omg.CORBA.portable.OutputStream out = null;
+    try {
+        resume_connection ();
+        out = handler.createReply ();
+    } catch (org.omg.CosNotifyChannelAdmin.ConnectionAlreadyActive _ob_ex) {
+        out = handler.createExceptionReply ();
+        org.omg.CosNotifyChannelAdmin.ConnectionAlreadyActiveHelper.write (out, _ob_ex);
+    }
+    return out;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/570/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

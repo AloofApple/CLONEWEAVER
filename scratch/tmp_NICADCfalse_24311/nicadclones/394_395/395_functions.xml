@@ -1,0 +1,27 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/395/1672808.java" startline="2" endline="11">
+private void addLinearFunction (String functionRef, double [] c0, double [] c1, double [] dom) throws IOException {
+    PDFDictionary function = pdf.openDictionary (functionRef);
+    function.entry ("FunctionType", 2);
+    function.entry ("Domain", dom);
+    function.entry ("Range", new double [] {0., 1., 0., 1., 0., 1.});
+    function.entry ("C0", c0);
+    function.entry ("C1", c1);
+    function.entry ("N", 1);
+    pdf.close (function);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/395/23677228.java" startline="2" endline="17">
+public static void main (String [] args) {
+    Document document = new Document ();
+    try {
+        PdfWriter.getInstance (document, new FileOutputStream ("HelloWorld.pdf"));
+        document.open ();
+        document.add (new Paragraph ("A Hello World PDF document."));
+        document.close ();
+    } catch (DocumentException e) {
+        e.printStackTrace ();
+    } catch (FileNotFoundException e) {
+        e.printStackTrace ();
+    }
+}
+</source>

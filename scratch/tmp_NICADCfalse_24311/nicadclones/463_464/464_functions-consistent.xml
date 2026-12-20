@@ -1,0 +1,33 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/464/4725033.java" startline="2" endline="17">
+void x1 () throws x2 {
+    try {
+        x3.x4 ();
+        for (x5 x6 = x7.x8 ().x9 (); x6.x10 ();) {
+            x11 x12 = (x11) x6.x13 ();
+            x14.x15 (x12.x16 (x14.x17 ()), x12.x18 ());
+        }
+        x19 ();
+    } finally {
+        try {
+            x20.x21 ();
+            x3.x21 ();
+        } catch (x22 x23) {
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/464/23677228.java" startline="2" endline="17">
+public static void x1 (x2 [] x3) {
+    x4 x5 = new x4 ();
+    try {
+        x6.x7 (x5, new x8 ("x"));
+        x5.x9 ();
+        x5.x10 (new x11 ("x"));
+        x5.x12 ();
+    } catch (x13 x14) {
+        x14.x15 ();
+    } catch (x16 x14) {
+        x14.x15 ();
+    }
+}
+</source>

@@ -1,0 +1,20 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/188/12458555.java" startline="2" endline="10">
+public static void fetch (JaguarRectangle r) {
+    try {
+        JaguarRectangle s = getRows (r.getName (), robby.createScreenCapture (r));
+        setScanlines (r, s);
+    } catch (Exception e) {
+        e.printStackTrace ();
+        addLine (e.getMessage ());
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/188/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

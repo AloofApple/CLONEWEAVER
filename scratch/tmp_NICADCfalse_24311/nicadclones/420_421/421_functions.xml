@@ -1,0 +1,31 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/421/4158228.java" startline="2" endline="15">
+private void createReader (String name, String [] pageContents) throws Exception {
+    ByteArrayOutputStream baos = new ByteArrayOutputStream ();
+    Document document = new Document ();
+    PdfWriter.getInstance (document, baos);
+    document.open ();
+    for (int i = 0; i < pageContents.length; i ++) {
+        if (i != 0) document.newPage ();
+        String content = pageContents [i];
+        Chunk contentChunk = new Chunk (content);
+        document.add (contentChunk);
+    }
+    document.close ();
+    pdfContent.put (name, baos.toByteArray ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/421/23677228.java" startline="2" endline="17">
+public static void main (String [] args) {
+    Document document = new Document ();
+    try {
+        PdfWriter.getInstance (document, new FileOutputStream ("HelloWorld.pdf"));
+        document.open ();
+        document.add (new Paragraph ("A Hello World PDF document."));
+        document.close ();
+    } catch (DocumentException e) {
+        e.printStackTrace ();
+    } catch (FileNotFoundException e) {
+        e.printStackTrace ();
+    }
+}
+</source>

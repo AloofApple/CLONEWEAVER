@@ -1,0 +1,30 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/80/13906285.java" startline="2" endline="20">
+public AboutView () {
+    ghost = ResourceHandler.getImage ("note.png");
+    this.addMouseListener (this);
+    this.getContentPane ().setLayout (null);
+    GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+    GraphicsDevice gd = ge.getDefaultScreenDevice ();
+    GraphicsConfiguration gc = gd.getDefaultConfiguration ();
+    Rectangle rect = gc.getBounds ();
+    this.setSize (ghost.getIconWidth (), ghost.getIconHeight ());
+    Toolkit kit = Toolkit.getDefaultToolkit ();
+    this.setLocation (((int) kit.getScreenSize ().getWidth () - this.getWidth ()) / 2, ((int) kit.getScreenSize ().getHeight () - this.getHeight ()) / 2);
+    Robot robot = null;
+    try {
+        robot = new Robot ();
+    } catch (AWTException e1) {
+    }
+    composite = AlphaComposite.getInstance (AlphaComposite.SRC_OVER, 0.8f);
+    screen = robot.createScreenCapture (new Rectangle (this.getX (), this.getY (), this.getWidth (), this.getHeight ()));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/80/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

@@ -1,0 +1,36 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/478/4208997.java" startline="2" endline="20">
+public void run (IProgressMonitor monitor) throws InvocationTargetException, InterruptedException {
+    controller.openDocument (filePath);
+    PageTree pageTree = controller.getPageTree ();
+    PropertyHandler handler = PropertyHandlerRegistry.REGISTRY.getPropertyHandler (Activator.PLUGIN_ID, Constants.PROPERTIES_FILE);
+    monitor.beginTask (handler.getProperty ("_open_pdf_progress_opening"), pageTree.getNumberOfPages ());
+    List < GeneralTextTerm > results = pdfText.getResults ();
+    List < SpecificTextTerm > resultsCopy = new ArrayList < SpecificTextTerm > ();
+    for (GeneralTextTerm r : results) {
+        if (r instanceof SpecificTextTerm) resultsCopy.add ((SpecificTextTerm) r);
+    }
+    TextHighlighter highlighter = new TextHighlighter (pageTree, controller);
+    try {
+        highlighter.highlightResults (resultsCopy, monitor);
+    } catch (InterruptedException e) {
+        controller.closeDocument ();
+        throw new InterruptedException (handler.getProperty ("_open_pdf_progress_cancel"));
+    }
+    monitor.done ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/478/23677228.java" startline="2" endline="17">
+public static void main (String [] args) {
+    Document document = new Document ();
+    try {
+        PdfWriter.getInstance (document, new FileOutputStream ("HelloWorld.pdf"));
+        document.open ();
+        document.add (new Paragraph ("A Hello World PDF document."));
+        document.close ();
+    } catch (DocumentException e) {
+        e.printStackTrace ();
+    } catch (FileNotFoundException e) {
+        e.printStackTrace ();
+    }
+}
+</source>

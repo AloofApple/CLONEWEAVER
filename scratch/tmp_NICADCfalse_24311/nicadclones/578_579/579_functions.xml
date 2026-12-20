@@ -1,0 +1,13 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/579/5054018.java" startline="2" endline="7">
+public Color getRowColor (int row, Color background) {
+    MidiTrack track = sequence.getMidiTrack (row);
+    Float fhue = getHue (track);
+    if (track.getChannel () < 0 || fhue == null) return background;
+    return MidiColor.asHSB (fhue, 0.25f, 1.0f);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/579/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

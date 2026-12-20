@@ -1,0 +1,19 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1041/17591224.java" startline="2" endline="12">
+public void write (Tag tag, RandomAccessFile raf) throws IOException {
+    FileChannel fc = raf.getChannel ();
+    ByteBuffer tagBuffer = tc.convert (tag);
+    if (! tagExists (raf)) {
+        fc.position (fc.size ());
+        fc.write (tagBuffer);
+    }
+    else {
+        fc.position (fc.size () - 128);
+        fc.write (tagBuffer);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1041/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

@@ -1,0 +1,26 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/365/8721929.java" startline="2" endline="16">
+public static Dimension findTemplateFullScreen (Template template) {
+    Dimension dim = null;
+    dim = Toolkit.getDefaultToolkit ().getScreenSize ();
+    BufferedImage img = null;
+    Robot robot;
+    try {
+        robot = new Robot ();
+        img = robot.createScreenCapture (new Rectangle (1, 1, (int) dim.getWidth (), (int) dim.getHeight ()));
+        for (int x = 0; x < (int) dim.getWidth () - template.getWidth (); x ++) for (int y = 0; y < (int) dim.getHeight () - template.getHeight (); y ++) {
+        }
+    } catch (AWTException e) {
+        e.printStackTrace ();
+    }
+    return dim;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/365/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

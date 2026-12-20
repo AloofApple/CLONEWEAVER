@@ -1,0 +1,26 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/61/495389.java" startline="2" endline="16">
+public boolean isItMyTurn () {
+    int [] pix = new int [1];
+    boolean myTurn = false;
+    BufferedImage image1 = this.bot.createScreenCapture (new Rectangle (i + 254, j + 308, 1, 1));
+    PixelGrabber pg = new PixelGrabber (image1, 0, 0, 1, 1, pix, 0, 1);
+    try {
+        pg.grabPixels ();
+    } catch (InterruptedException d) {
+        System.err.println ("en attente des pixels");
+    }
+    if (pix [0] == - 7060977) {
+        myTurn = true;
+    }
+    return myTurn;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/61/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

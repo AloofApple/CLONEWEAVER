@@ -1,0 +1,23 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/675/14617578.java" startline="2" endline="17">
+public Audio (String filename, String name) throws StellariumException {
+    trackName = name;
+    try {
+        AudioInputStream stream = AudioSystem.getAudioInputStream (new File (filename));
+        AudioFormat format = stream.getFormat ();
+        if (format.getEncoding () != AudioFormat.Encoding.PCM_SIGNED) {
+            format = new AudioFormat (AudioFormat.Encoding.PCM_SIGNED, format.getSampleRate (), format.getSampleSizeInBits () * 2, format.getChannels (), format.getFrameSize () * 2, format.getFrameRate (), true);
+            stream = AudioSystem.getAudioInputStream (format, stream);
+        }
+        DataLine.Info info = new DataLine.Info (Clip.class, stream.getFormat (), ((int) stream.getFrameLength () * format.getFrameSize ()));
+        track = (Clip) AudioSystem.getLine (info);
+        track.open (stream);
+    } catch (Exception e) {
+        throw new StellariumException ("Could not read audio clip", e);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/675/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

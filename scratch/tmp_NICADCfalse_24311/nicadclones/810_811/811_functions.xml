@@ -1,0 +1,26 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/811/15760417.java" startline="2" endline="19">
+private WavVectorDataSet (ByteBuffer dataBuf, AudioFormat format) throws IOException {
+    this.audioFormat = format;
+    this.byteBuffer = dataBuf;
+    channelCount = audioFormat.getChannels ();
+    channel = 0;
+    sampleRate = audioFormat.getSampleRate ();
+    frameSize = audioFormat.getFrameSize ();
+    unsigned = audioFormat.getEncoding ().equals (AudioFormat.Encoding.PCM_UNSIGNED);
+    frameCount = (byteBuffer.limit () - byteBuffer.position ()) / frameSize;
+    if (audioFormat.getSampleSizeInBits () == 16) {
+        if (audioFormat.isBigEndian ()) {
+            byteBuffer.order (ByteOrder.BIG_ENDIAN);
+        }
+        else {
+            byteBuffer.order (ByteOrder.LITTLE_ENDIAN);
+        }
+        shortBuffer = byteBuffer.asShortBuffer ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/811/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

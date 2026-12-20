@@ -1,0 +1,18 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/829/10403842.java" startline="2" endline="12">
+private synchronized x1 x2 (x3 x4) {
+    if (x4 == null) {
+        return null;
+    }
+    for (x1 x5 : x6) {
+        if (x7.x8 (x5.x9 (), x4)) {
+            return x5;
+        }
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/829/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

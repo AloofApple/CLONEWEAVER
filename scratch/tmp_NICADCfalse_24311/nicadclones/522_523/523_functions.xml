@@ -1,0 +1,23 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/523/10471220.java" startline="3" endline="17">
+public void handlePacket (SeekableLittleEndianAccessor slea, MapleClient c) {
+    MaplePacketLittleEndianWriter mplew = new MaplePacketLittleEndianWriter ();
+    int length = (int) slea.available ();
+    if (length == 6) {
+        mplew.writeShort (SendPacketOpcode.NPC_ACTION.getValue ());
+        mplew.writeInt (slea.readInt ());
+        mplew.writeShort (slea.readShort ());
+        c.getSession ().write (mplew.getPacket ());
+    }
+    else if (length > 6) {
+        byte [] bytes = slea.read (length - 9);
+        mplew.writeShort (SendPacketOpcode.NPC_ACTION.getValue ());
+        mplew.write (bytes);
+        c.getSession ().write (mplew.getPacket ());
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/523/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

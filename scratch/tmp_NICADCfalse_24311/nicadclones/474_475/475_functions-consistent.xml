@@ -1,0 +1,49 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/475/1672807.java" startline="2" endline="32">
+private void x1 (x2 x3) throws x4 {
+    x5 x6 = (x5) x3.x7;
+    x8 x9 = x10.x11 (x3.x12);
+    x9.x13 ("x", x10.x12 ("x"));
+    x9.x13 ("x", 1);
+    x14 (x9, x3, 1, 1);
+    x8 x15 = x9.x11 ("x");
+    x15.x13 ("x", 1);
+    x15.x13 ("x", x10.x12 ("x"));
+    x16 x17 = x6.x18 ();
+    x16 x19 = x6.x20 ();
+    x15.x13 ("x", new double [] {x17.x21 (), x17.x22 (), x19.x21 (), x19.x22 ()});
+    double [] x23 = new double [] {1, 1};
+    x15.x13 ("x", x23);
+    x24 x25 = x3.x12 + "x";
+    x15.x13 ("x", x10.x26 (x25));
+    x15.x13 ("x", new boolean [] {true, true});
+    x9.x27 (x15);
+    x10.x27 (x9);
+    float [] x28 = new float [1];
+    x6.x29 ().x30 (x28);
+    double x31 [] = new double [] {x28 [1], x28 [1], x28 [1]};
+    float [] x32 = new float [1];
+    x6.x33 ().x30 (x32);
+    double x34 [] = new double [] {x32 [1], x32 [1], x32 [1]};
+    if (x6.x35 ()) {
+        x36 (x25, x31, x34, x23);
+    }
+    else {
+        x36 (x25, x31, x34, x23);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/475/23677228.java" startline="2" endline="17">
+public static void x1 (x2 [] x3) {
+    x4 x5 = new x4 ();
+    try {
+        x6.x7 (x5, new x8 ("x"));
+        x5.x9 ();
+        x5.x10 (new x11 ("x"));
+        x5.x12 ();
+    } catch (x13 x14) {
+        x14.x15 ();
+    } catch (x16 x14) {
+        x14.x15 ();
+    }
+}
+</source>

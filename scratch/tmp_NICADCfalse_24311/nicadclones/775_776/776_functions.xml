@@ -1,0 +1,13 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/776/18774233.java" startline="2" endline="7">
+public void setChannelID (int chID) {
+    channelID = chID;
+    channel = ChannelFrame.channelGridPanel.channels [channelID];
+    setOpaqueCheck (channel.getChannelDisplay ().isOpaque ());
+    transparencySlider.setValue ((int) (channel.getChannelDisplay ().getAlpha () * 100));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/776/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

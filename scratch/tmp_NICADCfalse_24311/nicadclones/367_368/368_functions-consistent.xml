@@ -1,0 +1,17 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/368/1958819.java" startline="3" endline="5">
+public static final < x1 > x1 [] x2 (final x1 [] x3, final int x4, final int x5) {
+    return x5 < 1 ? x6.x7 (x3, x4, (x1 []) x8.x9 (x3.x10 ().x11 (), - x5), 1, - x5) : x6.x7 (x3, x4 + x5 - 1, (x1 []) x8.x9 (x3.x10 ().x11 (), x5), 1, x5);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/368/23677178.java" startline="2" endline="14">
+public static x1 [] x2 (x1 [] x3, int x4) {
+    int x5 = x3.x6;
+    x7 < ? > x8 = x3.x9 ().x10 ();
+    x1 x11 = x12.x13.x14.x15.x16 (x8, x4);
+    int x17 = x18.x19 (x5, x4);
+    if (x17 > 1) {
+        x20.x21 (x3, 1, x11, 1, x17);
+    }
+    return (x1 []) x11;
+}
+</source>

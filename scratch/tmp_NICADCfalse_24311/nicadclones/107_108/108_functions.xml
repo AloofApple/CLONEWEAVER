@@ -1,0 +1,62 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/108/19957771.java" startline="2" endline="33">
+TransparentComponent (final Frame frame, final Rectangle bounds) {
+    try {
+        screenX = bounds.x;
+        screenY = bounds.y;
+        background = (new Robot ()).createScreenCapture (bounds);
+        frame.addComponentListener (new ComponentAdapter () {
+            public void componentShown (ComponentEvent e) {
+                repaint ();
+            } public void componentResized (ComponentEvent e) {
+                repaint ();
+            } public void componentMoved (ComponentEvent e) {
+                repaint ();
+            }
+        }
+        );
+        frame.addWindowFocusListener (new WindowAdapter () {
+            public void windowGainedFocus (WindowEvent e) {
+                refresh ();
+            } public void windowLostFocus (WindowEvent e) {
+                refresh ();
+            }
+        }
+        );
+    } catch (AWTException e) {
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/108/19957771.java" startline="9" endline="11">
+public void componentShown (ComponentEvent e) {
+    repaint ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/108/19957771.java" startline="13" endline="15">
+public void componentResized (ComponentEvent e) {
+    repaint ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/108/19957771.java" startline="17" endline="19">
+public void componentMoved (ComponentEvent e) {
+    repaint ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/108/19957771.java" startline="23" endline="25">
+public void windowGainedFocus (WindowEvent e) {
+    refresh ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/108/19957771.java" startline="27" endline="29">
+public void windowLostFocus (WindowEvent e) {
+    refresh ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/108/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

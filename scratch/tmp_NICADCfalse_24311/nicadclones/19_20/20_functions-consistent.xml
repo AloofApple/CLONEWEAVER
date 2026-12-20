@@ -1,0 +1,67 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/20/2906686.java" startline="2" endline="12">
+protected void x1 () throws x2 {
+    x3 x4 = x5 ();
+    x4.x6 ();
+    x3 [] x7 = x4.x8 ();
+    for (x3 x9 : x7) {
+        if (x9.x10 ()) {
+            x11.x12 (x9);
+        }
+    }
+    x13.x1 ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/20/23677215.java" startline="2" endline="33">
+public static void x1 (x2 x3) throws x4 {
+    x5.x6 (x3, new x7 < x2 > () {
+
+        @x8
+        public x9 x10 (x2 x11, x12 x13) throws x4 {
+            x5.x14 (x11);
+            return x9.x15;
+        }
+
+        @x8
+        public x9 x16 (x2 x11, x4 x17) throws x4 {
+            x5.x14 (x11);
+            return x9.x15;
+        }
+
+        @x8
+        public x9 x18 (x2 x3, x4 x17) throws x4 {
+            if (x17 == null) {
+                x5.x14 (x3);
+                return x9.x15;
+            }
+            else {
+                throw x17;
+            }
+        }
+
+    }
+    );
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/20/23677215.java" startline="5" endline="9">
+public x1 x2 (x3 x4, x5 x6) throws x7 {
+    x8.x9 (x4);
+    return x1.x10;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/20/23677215.java" startline="12" endline="19">
+public x1 x2 (x3 x4, x5 x6) throws x5 {
+    x7.x8 (x4);
+    return x1.x9;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/20/23677215.java" startline="22" endline="31">
+public x1 x2 (x3 x4, x5 x6) throws x5 {
+    if (x6 == null) {
+        x7.x8 (x4);
+        return x1.x9;
+    }
+    else {
+        throw x6;
+    }
+}
+</source>

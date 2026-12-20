@@ -1,0 +1,67 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="2" endline="34">
+public static void showPDF (String filename) {
+    SwingController controller = new SwingController ();
+    SwingViewBuilder factory = new SwingViewBuilder (controller);
+    JFrame frame = factory.buildViewerFrame ();
+    controller.openDocument (filename);
+    frame.setModalExclusionType (ModalExclusionType.APPLICATION_EXCLUDE);
+    frame.addWindowListener (new WindowListener () {
+        public void windowClosed (WindowEvent arg0) {
+        } public void windowActivated (WindowEvent arg0) {
+        } public void windowClosing (WindowEvent arg0) {
+        } public void windowDeactivated (WindowEvent arg0) {
+            System.exit (0);
+        } public void windowDeiconified (WindowEvent arg0) {
+        } public void windowIconified (WindowEvent arg0) {
+        } public void windowOpened (WindowEvent arg0) {
+        }
+    }
+    );
+    frame.pack ();
+    frame.setVisible (true);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="10" endline="11">
+public void windowClosed (WindowEvent arg0) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="13" endline="14">
+public void windowActivated (WindowEvent arg0) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="16" endline="17">
+public void windowClosing (WindowEvent arg0) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="19" endline="21">
+public void windowDeactivated (WindowEvent arg0) {
+    System.exit (0);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="23" endline="24">
+public void windowDeiconified (WindowEvent arg0) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="26" endline="27">
+public void windowIconified (WindowEvent arg0) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="29" endline="30">
+public void windowOpened (WindowEvent arg0) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/23677228.java" startline="2" endline="17">
+public static void main (String [] args) {
+    Document document = new Document ();
+    try {
+        PdfWriter.getInstance (document, new FileOutputStream ("HelloWorld.pdf"));
+        document.open ();
+        document.add (new Paragraph ("A Hello World PDF document."));
+        document.close ();
+    } catch (DocumentException e) {
+        e.printStackTrace ();
+    } catch (FileNotFoundException e) {
+        e.printStackTrace ();
+    }
+}
+</source>

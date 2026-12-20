@@ -1,0 +1,22 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/903/854263.java" startline="2" endline="16">
+public static void x1 (x2 [] x3) {
+    if (x3.x4 == 1) {
+        x5.x6.x7 ("x");
+        x5.x8.x7 ("x");
+        x5.x9 (1);
+    }
+    for (int x10 = 1; x10 < x3.x4; x10 ++) {
+        try {
+            x11 x12 = new x11 (x3 [x10]), x13 = new x11 (x12.x14 () + "x");
+            x15 (x12, x13);
+        } catch (x16 x17) {
+            x5.x6.x7 ("x" + x17);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/903/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

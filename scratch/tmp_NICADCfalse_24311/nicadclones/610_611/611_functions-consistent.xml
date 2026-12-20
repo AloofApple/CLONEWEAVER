@@ -1,0 +1,14 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/611/12973015.java" startline="2" endline="8">
+private void x1 (x2 x3) throws x4 {
+    if (x5 != null && x5.x6 ()) {
+        x2 x7 = new x2 (x3, x5.x8 ());
+        x7.x9 ();
+        x10.x11 (x5, x7);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/611/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

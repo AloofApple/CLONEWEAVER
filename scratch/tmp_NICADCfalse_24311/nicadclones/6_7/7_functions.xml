@@ -1,0 +1,18 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/7/1305322.java" startline="2" endline="9">
+private void register (Path dir) throws IOException {
+    WatchKey key = dir.register (watcher, ENTRY_CREATE, ENTRY_DELETE, ENTRY_MODIFY);
+    keys.put (key, dir);
+    for (File f : dir.toFile ().listFiles ()) {
+        if (f.isDirectory () || (! f.toString ().contains (".js") && ! f.toString ().contains (".rb") && ! f.toString ().contains (".py") && ! f.toString ().contains (".lua"))) continue;
+        ScriptManager.addScript (f);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/7/23677214.java" startline="2" endline="8">
+public static void deleteRecursively1 (File file) {
+    if (file.isDirectory ()) {
+        for (File f : file.listFiles ()) deleteRecursively1 (f);
+    }
+    file.delete ();
+}
+</source>

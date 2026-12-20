@@ -1,0 +1,43 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/232/173348.java" startline="2" endline="33">
+void recheckBlockIcon (Block b) {
+    BufferedImage blockArea = r.createScreenCapture (new Rectangle (b.x, b.y, cover.getWidth (), cover.getHeight ()));
+    Icon oldIcon = b.getIcon ();
+    State oldState = b.getState ();
+    Icon icon = whichIcon (blockArea, 0, 0, oldIcon);
+    if (icon == null) {
+        throw new IllegalStateException (Messages.getString ("MineSweepRobot2.unknown.icon"));
+    }
+    if (icon == oldIcon) {
+        return;
+    }
+    b.setIcon (icon);
+    State newState = getInitState (icon);
+    b.setState (newState);
+    if (newState == State.S_UNSOLVED || newState == State.S_SOLVED) {
+        if (oldState == State.S_UNKNOWN) {
+            removeBlockFromAllGroups (b, false);
+        }
+    }
+    if (b.getState () == State.S_UNSOLVED) {
+        addToBeCheckedBlocks (b);
+        return;
+    }
+    if (icon == Icon.M_N0) {
+        for (int i = 0; i < 8; i ++) {
+            Block t = getSurroundingBlock (b, i);
+            if (t != null && t.getState () == State.S_UNKNOWN) {
+                recheckBlockIcon (t);
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/232/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

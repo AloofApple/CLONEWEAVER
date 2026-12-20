@@ -1,0 +1,25 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/599/15580583.java" startline="2" endline="19">
+private Map < String, byte [] > getEntries (ZipInputStream in) throws IOException {
+    Map < String, byte [] > result = new HashMap < String, byte [] > ();
+    while (true) {
+        ZipEntry entry = in.getNextEntry ();
+        if (entry == null) {
+            break;
+        }
+        if (entry.getName ().indexOf ("MANIFEST.MF") != - 1) {
+            continue;
+        }
+        ByteArrayOutputStream bos = new ByteArrayOutputStream ();
+        byte [] buf = new byte [1024];
+        int c;
+        while ((c = in.read (buf)) > 0) bos.write (buf, 0, c);
+        result.put (entry.getName (), bos.toByteArray ());
+    }
+    return result;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/599/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

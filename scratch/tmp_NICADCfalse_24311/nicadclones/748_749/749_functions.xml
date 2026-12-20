@@ -1,0 +1,14 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/749/9802893.java" startline="2" endline="8">
+public void writeHeader (StreamInfo streamInfo) throws IOException {
+    this.totalSamples = streamInfo.getTotalSamples ();
+    this.channels = streamInfo.getChannels ();
+    this.bps = streamInfo.getBitsPerSample ();
+    this.sampleRate = streamInfo.getSampleRate ();
+    writeHeader ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/749/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

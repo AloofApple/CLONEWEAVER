@@ -1,0 +1,15 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/566/14838058.java" startline="2" endline="9">
+public int getByteArrayBufferSize (AudioFormat format) {
+    if (! format.getEncoding ().equals (AudioFormat.Encoding.PCM_SIGNED) && ! format.getEncoding ().equals (AudioFormat.Encoding.PCM_UNSIGNED)) {
+        throw new IllegalArgumentException ("FloatSampleBuffer: only PCM samples are possible.");
+    }
+    int bytesPerSample = format.getSampleSizeInBits () / 8;
+    int bytesPerFrame = bytesPerSample * format.getChannels ();
+    return bytesPerFrame * getSampleCount ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/566/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

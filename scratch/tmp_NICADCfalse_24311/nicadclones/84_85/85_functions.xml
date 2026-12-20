@@ -1,0 +1,25 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/85/2331367.java" startline="2" endline="15">
+public BufferedImage createScreenCapture (Rectangle screenRect) {
+    int w = screenRect.width;
+    int h = screenRect.height;
+    int fmt = X11Defs.ZPixmap;
+    long root = x11.XRootWindow (dpy, screen);
+    X11.XImage ximg = createXImage (w, h);
+    if (ximg == null) {
+        return null;
+    }
+    ximg = x11.XGetSubImage (dpy, root, screenRect.x, screenRect.y, w, h, AllPlanes, fmt, ximg, 0, 0);
+    BufferedImage bufImg = XVolatileImage.biFromXImage (ximg, gc);
+    x11.XDestroyImage (ximg);
+    return bufImg;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/85/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

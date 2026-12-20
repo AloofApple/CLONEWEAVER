@@ -1,0 +1,13 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/579/5054018.java" startline="2" endline="7">
+public x1 x2 (int x3, x1 x4) {
+    x5 x6 = x7.x8 (x3);
+    x9 x10 = x11 (x6);
+    if (x6.x12 () < 1 || x10 == null) return x4;
+    return x13.x14 (x10, 1, 1);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/579/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

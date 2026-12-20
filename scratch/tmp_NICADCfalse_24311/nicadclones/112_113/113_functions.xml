@@ -1,0 +1,227 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/113/18107409.java" startline="2" endline="97">
+public void sendScreenshot (final ChatRoomButton button, final ChatRoom room) {
+    button.setEnabled (false);
+    final MainWindow mainWindow = SparkManager.getMainWindow ();
+    final ChatFrame chatFrame = SparkManager.getChatManager ().getChatContainer ().getChatFrame ();
+    final boolean mainWindowVisible = mainWindow.isVisible ();
+    final boolean chatFrameVisible = chatFrame.isVisible ();
+    if (mainWindowVisible) {
+        mainWindow.setVisible (false);
+    }
+    if (chatFrameVisible) {
+        chatFrame.setVisible (false);
+    }
+    final SwingWorker worker = new SwingWorker () {
+        public Object construct () {
+            try {
+                Thread.sleep (1000);
+                Rectangle area = new Rectangle (Toolkit.getDefaultToolkit ().getScreenSize ());
+                return robot.createScreenCapture (area);
+            } catch (Throwable e) {
+                Log.error (e);
+                if (mainWindowVisible) {
+                    mainWindow.setVisible (true);
+                }
+                if (chatFrameVisible) {
+                    chatFrame.setVisible (true);
+                }
+            }
+            return null;
+        } public void finished () {
+            bufferedImage = (BufferedImage) get ();
+            if (bufferedImage == null) {
+                JOptionPane.showMessageDialog (null, Res.getString ("title.error"), "Unable to process screenshot.", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            final Frame frame = new Frame ();
+            frame.setCursor (new Cursor (Cursor.CROSSHAIR_CURSOR));
+            selectionPanel.setImage (bufferedImage);
+            selectionPanel.validate ();
+            selectionPanel.addMouseListener (new MouseAdapter () {
+                public void mouseReleased (MouseEvent e) {
+                    Rectangle clip = selectionPanel.getClip ();
+                    BufferedImage newImage = null;
+                    try {
+                        newImage = bufferedImage.getSubimage ((int) clip.getX (), (int) clip.getY (), (int) clip.getWidth (), (int) clip.getHeight ());
+                    } catch (Exception e1) {
+                    }
+                    if (newImage != null) {
+                        sendImage (newImage, room);
+                        bufferedImage = null;
+                        selectionPanel.clear ();
+                    }
+                    frame.dispose ();
+                    frame.setCursor (new Cursor (Cursor.DEFAULT_CURSOR));
+                    if (mainWindowVisible) {
+                        mainWindow.setVisible (true);
+                    }
+                    if (chatFrameVisible) {
+                        chatFrame.setVisible (true);
+                    }
+                    selectionPanel.removeMouseListener (this);
+                }
+            }
+            );
+            frame.addKeyListener (new KeyAdapter () {
+                public void keyReleased (KeyEvent e) {
+                    if (e.getKeyChar () == KeyEvent.VK_ESCAPE) {
+                        frame.dispose ();
+                        frame.setCursor (new Cursor (Cursor.DEFAULT_CURSOR));
+                        if (mainWindowVisible) {
+                            mainWindow.setVisible (true);
+                        }
+                        if (chatFrameVisible) {
+                            chatFrame.setVisible (true);
+                        }
+                    }
+                }
+            }
+            );
+            frame.setSize (bufferedImage.getWidth (null), bufferedImage.getHeight ());
+            frame.add (selectionPanel);
+            frame.setUndecorated (true);
+            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+            GraphicsDevice gs = ge.getDefaultScreenDevice ();
+            if (gs.isFullScreenSupported ()) {
+                gs.setFullScreenWindow (frame);
+            }
+            else {
+                frame.setVisible (true);
+            }
+            button.setEnabled (true);
+        }
+    }
+    ;
+    worker.start ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/113/18107409.java" startline="16" endline="31">
+public Object construct () {
+    try {
+        Thread.sleep (1000);
+        Rectangle area = new Rectangle (Toolkit.getDefaultToolkit ().getScreenSize ());
+        return robot.createScreenCapture (area);
+    } catch (Throwable e) {
+        Log.error (e);
+        if (mainWindowVisible) {
+            mainWindow.setVisible (true);
+        }
+        if (chatFrameVisible) {
+            chatFrame.setVisible (true);
+        }
+    }
+    return null;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/113/18107409.java" startline="33" endline="94">
+public void finished () {
+    bufferedImage = (BufferedImage) get ();
+    if (bufferedImage == null) {
+        JOptionPane.showMessageDialog (null, Res.getString ("title.error"), "Unable to process screenshot.", JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+    final Frame frame = new Frame ();
+    frame.setCursor (new Cursor (Cursor.CROSSHAIR_CURSOR));
+    selectionPanel.setImage (bufferedImage);
+    selectionPanel.validate ();
+    selectionPanel.addMouseListener (new MouseAdapter () {
+        public void mouseReleased (MouseEvent e) {
+            Rectangle clip = selectionPanel.getClip ();
+            BufferedImage newImage = null;
+            try {
+                newImage = bufferedImage.getSubimage ((int) clip.getX (), (int) clip.getY (), (int) clip.getWidth (), (int) clip.getHeight ());
+            } catch (Exception e1) {
+            }
+            if (newImage != null) {
+                sendImage (newImage, room);
+                bufferedImage = null;
+                selectionPanel.clear ();
+            }
+            frame.dispose ();
+            frame.setCursor (new Cursor (Cursor.DEFAULT_CURSOR));
+            if (mainWindowVisible) {
+                mainWindow.setVisible (true);
+            }
+            if (chatFrameVisible) {
+                chatFrame.setVisible (true);
+            }
+            selectionPanel.removeMouseListener (this);
+        }
+    }
+    );
+    frame.addKeyListener (new KeyAdapter () {
+        public void keyReleased (KeyEvent e) {
+            if (e.getKeyChar () == KeyEvent.VK_ESCAPE) {
+                frame.dispose ();
+                frame.setCursor (new Cursor (Cursor.DEFAULT_CURSOR));
+                if (mainWindowVisible) {
+                    mainWindow.setVisible (true);
+                }
+                if (chatFrameVisible) {
+                    chatFrame.setVisible (true);
+                }
+            }
+        }
+    }
+    );
+    frame.setSize (bufferedImage.getWidth (null), bufferedImage.getHeight ());
+    frame.add (selectionPanel);
+    frame.setUndecorated (true);
+    GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment ();
+    GraphicsDevice gs = ge.getDefaultScreenDevice ();
+    if (gs.isFullScreenSupported ()) {
+        gs.setFullScreenWindow (frame);
+    }
+    else {
+        frame.setVisible (true);
+    }
+    button.setEnabled (true);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/113/18107409.java" startline="45" endline="66">
+public void mouseReleased (MouseEvent e) {
+    Rectangle clip = selectionPanel.getClip ();
+    BufferedImage newImage = null;
+    try {
+        newImage = bufferedImage.getSubimage ((int) clip.getX (), (int) clip.getY (), (int) clip.getWidth (), (int) clip.getHeight ());
+    } catch (Exception e1) {
+    }
+    if (newImage != null) {
+        sendImage (newImage, room);
+        bufferedImage = null;
+        selectionPanel.clear ();
+    }
+    frame.dispose ();
+    frame.setCursor (new Cursor (Cursor.DEFAULT_CURSOR));
+    if (mainWindowVisible) {
+        mainWindow.setVisible (true);
+    }
+    if (chatFrameVisible) {
+        chatFrame.setVisible (true);
+    }
+    selectionPanel.removeMouseListener (this);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/113/18107409.java" startline="70" endline="81">
+public void keyReleased (KeyEvent e) {
+    if (e.getKeyChar () == KeyEvent.VK_ESCAPE) {
+        frame.dispose ();
+        frame.setCursor (new Cursor (Cursor.DEFAULT_CURSOR));
+        if (mainWindowVisible) {
+            mainWindow.setVisible (true);
+        }
+        if (chatFrameVisible) {
+            chatFrame.setVisible (true);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/113/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

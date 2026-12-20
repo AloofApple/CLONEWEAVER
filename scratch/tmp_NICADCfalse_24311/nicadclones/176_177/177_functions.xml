@@ -1,0 +1,48 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/177/23660343.java" startline="2" endline="34">
+public void start () {
+    MLogger.debug ("fade", "start");
+    Container contentPane = getContentPane ();
+    if (contentPane == null) return;
+    Point location = contentPane.getLocation ();
+    SwingUtilities.convertPointToScreen (location, contentPane);
+    Dimension size = contentPane.getSize ();
+    Rectangle rectangle = new Rectangle (location.x, location.y, size.width, size.height);
+    if (rectangle.isEmpty ()) {
+        MLogger.debug ("fade", "Empty content pane (?)");
+        return;
+    }
+    try {
+        background = new Robot ().createScreenCapture (rectangle);
+    } catch (Exception exception) {
+        MLogger.exception (exception);
+        return;
+    }
+    foreground = (BufferedImage) contentPane.createImage (size.width, size.height);
+    if (foreground == null) return;
+    Graphics g = foreground.createGraphics ();
+    contentPane.paint (g);
+    g.dispose ();
+    active = true;
+    timer = new MTimer (FADE_TIMEOUT) {
+        @Override protected void onTimeout () {
+            Fade.this.doFade ();
+        }
+    }
+    ;
+    timer.start ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/177/23660343.java" startline="29" endline="31">
+protected void onTimeout () {
+    Fade.this.doFade ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/177/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

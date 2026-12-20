@@ -1,0 +1,59 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/29/1889799.java" startline="2" endline="39">
+public static void redrawBackupTable () {
+    ButtonStatus.set (true, true, false, true, true);
+    int j = 0;
+    try {
+        final String backupinstalldirectory = DirectoryUtils.getBackupDirectory ();
+        final String backupDirectory = backupinstalldirectory + System.getProperty ("file.separator") + "config";
+        File f = new File (backupDirectory);
+        if (f.isFile ()) {
+            f.delete ();
+        }
+        if (! f.isDirectory ()) {
+            f.mkdir ();
+        }
+        File [] files = f.listFiles ();
+        backupFiles = new File [files.length];
+        for (int i = 0; i < files.length; i ++) {
+            if (files [i].isDirectory ()) {
+                backupFiles [j] = files [i];
+                j ++;
+            }
+        }
+    } catch (Exception e) {
+        e.printStackTrace ();
+    }
+    final int tableLength = j;
+    View.getDisplay ().syncExec (new Runnable () {
+        public void run () {
+            if (backupTable.isDisposed ()) return;
+            try {
+                backupTable.setItemCount (tableLength);
+            } catch (Exception e) {
+                backupTable.setItemCount (0);
+            }
+            backupTable.clearAll ();
+        }
+    }
+    );
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/29/1889799.java" startline="29" endline="37">
+public void run () {
+    if (backupTable.isDisposed ()) return;
+    try {
+        backupTable.setItemCount (tableLength);
+    } catch (Exception e) {
+        backupTable.setItemCount (0);
+    }
+    backupTable.clearAll ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/29/23677214.java" startline="2" endline="8">
+public static void deleteRecursively1 (File file) {
+    if (file.isDirectory ()) {
+        for (File f : file.listFiles ()) deleteRecursively1 (f);
+    }
+    file.delete ();
+}
+</source>

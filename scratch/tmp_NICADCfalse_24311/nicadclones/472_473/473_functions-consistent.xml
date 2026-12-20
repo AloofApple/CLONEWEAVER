@@ -1,0 +1,74 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/473/3026132.java" startline="2" endline="56">
+private void x1 () {
+    boolean x2 = false;
+    x3 x4 = new x3 ();
+    x5.x6.x7.x8.x9.x10 x11 = null;
+    x5.x6.x7.x8.x9.x8.x12 x13 = null;
+    try {
+        if (x14.x15 ().x16 (false) instanceof x17) {
+            x17 x18 = (x17) (x14.x15 ().x16 (false));
+            x19 x20 = x18.x21 ();
+            int x22 = (int) x20.x23 (true);
+            int x24 = (int) x20.x25 (true);
+            int x26 = 1;
+            do {
+                if (x26 >= x18.x27 ()) {
+                    break;
+                }
+                if (x11 == null) {
+                    x11 = new x5.x6.x7.x8.x9.x10 (new x5.x6.x7.x8.x9.x28 (x22, x24));
+                    x13 = x5.x6.x7.x8.x9.x8.x12.x29 (x11, x4);
+                    x11.x30 ();
+                }
+                if (x11 != null) {
+                    x5.x6.x7.x8.x9.x8.x31 x32 = new x5.x6.x7.x8.x9.x8.x31 ();
+                    x5.x6.x7.x8.x9.x33.x34 ();
+                    x32.x35 ("x");
+                    x5.x6.x7.x8.x9.x8.x36 x37 = x13.x38 ();
+                    x5.x6.x7.x8.x9.x8.x39 x40 = x37.x41 (x22, x24);
+                    x42.x43.x44 x45 = x40.x46 (x22, x24, x32);
+                    x18.x7 (x45, x18.x47 (), x26);
+                    x45.x48 ();
+                    x37.x49 (x40, 1, 1);
+                    x11.x50 ();
+                }
+                x26 ++;
+            }
+            while (true);
+        }
+        if (x11 != null) {
+            x11.x51 ();
+        }
+        x4.x51 ();
+    } catch (x52 x53) {
+        x53.x54 ();
+    }
+    byte [] x55 = x4.x56 ();
+    if (x55 != null) {
+        x57 x58 = new x57 (x59.x60 (), x14.x61 (), null);
+        x58.x62 (x55);
+        x2 = x58.x63 ();
+    }
+    if (x2) {
+        x64.x65 (x66, x67, "x");
+    }
+    else {
+        x64.x68 (x66, x67, "x");
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/473/23677228.java" startline="2" endline="17">
+public static void x1 (x2 [] x3) {
+    x4 x5 = new x4 ();
+    try {
+        x6.x7 (x5, new x8 ("x"));
+        x5.x9 ();
+        x5.x10 (new x11 ("x"));
+        x5.x12 ();
+    } catch (x13 x14) {
+        x14.x15 ();
+    } catch (x16 x14) {
+        x14.x15 ();
+    }
+}
+</source>

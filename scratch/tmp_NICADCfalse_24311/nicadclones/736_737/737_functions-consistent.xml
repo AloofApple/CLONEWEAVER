@@ -1,0 +1,25 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/737/17166223.java" startline="3" endline="20">
+public int x1 () throws x2 {
+    int x3;
+    synchronized (x4) {
+        if (x5 == x6) {
+            try {
+                x4.x7 ();
+            } catch (x8 x9) {
+                return - 1;
+            }
+        }
+        x3 = x4 [x6 ++];
+        if (x6 == x4.x10) {
+            x6 = 1;
+            x11.x12 ("x");
+        }
+    }
+    return x3;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/737/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

@@ -1,0 +1,286 @@
+<clones>
+<systeminfo processor="nicad6" system="17" granularity="functions-consistent" threshold="100%" minlines="1" maxlines="5000"/>
+<cloneinfo npcs="22" npairs="56"/>
+<runinfo ncompares="231" cputime="23779"/>
+
+<clone nlines="89" similarity="2">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/530439.java" startline="2" endline="110" pcid="8"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/3070133.java" startline="2" endline="67" pcid="12"></source>
+</clone>
+
+<clone nlines="74" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/530439.java" startline="2" endline="110" pcid="8"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/11723724.java" startline="2" endline="37" pcid="9"></source>
+</clone>
+
+<clone nlines="76" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/530439.java" startline="2" endline="110" pcid="8"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/9139961.java" startline="2" endline="41" pcid="18"></source>
+</clone>
+
+<clone nlines="74" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/22854251.java" startline="2" endline="37" pcid="16"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/530439.java" startline="2" endline="110" pcid="8"></source>
+</clone>
+
+<clone nlines="68" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/21031182.java" startline="2" endline="25" pcid="6"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/530439.java" startline="2" endline="110" pcid="8"></source>
+</clone>
+
+<clone nlines="63" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/530439.java" startline="2" endline="110" pcid="8"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/2499058.java" startline="2" endline="15" pcid="14"></source>
+</clone>
+
+<clone nlines="52" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/3070133.java" startline="2" endline="67" pcid="12"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/11723724.java" startline="2" endline="37" pcid="9"></source>
+</clone>
+
+<clone nlines="53" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/3070133.java" startline="2" endline="67" pcid="12"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/9139961.java" startline="2" endline="41" pcid="18"></source>
+</clone>
+
+<clone nlines="50" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/3070133.java" startline="2" endline="67" pcid="12"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/1122762.java" startline="2" endline="34" pcid="1"></source>
+</clone>
+
+<clone nlines="50" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/16175122.java" startline="2" endline="34" pcid="13"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/3070133.java" startline="2" endline="67" pcid="12"></source>
+</clone>
+
+<clone nlines="51" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/22854251.java" startline="2" endline="37" pcid="16"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/3070133.java" startline="2" endline="67" pcid="12"></source>
+</clone>
+
+<clone nlines="47" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/12822688.java" startline="2" endline="28" pcid="17"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/3070133.java" startline="2" endline="67" pcid="12"></source>
+</clone>
+
+<clone nlines="47" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/3070133.java" startline="2" endline="67" pcid="12"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/7522075.java" startline="2" endline="28" pcid="4"></source>
+</clone>
+
+<clone nlines="46" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/21031182.java" startline="2" endline="25" pcid="6"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/3070133.java" startline="2" endline="67" pcid="12"></source>
+</clone>
+
+<clone nlines="43" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/3070133.java" startline="2" endline="67" pcid="12"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/4648703.java" startline="2" endline="20" pcid="3"></source>
+</clone>
+
+<clone nlines="40" similarity="1">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/3070133.java" startline="2" endline="67" pcid="12"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/2499058.java" startline="2" endline="15" pcid="14"></source>
+</clone>
+
+<clone nlines="39" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/9139961.java" startline="2" endline="41" pcid="18"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/11723724.java" startline="2" endline="37" pcid="9"></source>
+</clone>
+
+<clone nlines="35" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/1122762.java" startline="2" endline="34" pcid="1"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/11723724.java" startline="2" endline="37" pcid="9"></source>
+</clone>
+
+<clone nlines="37" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/22854251.java" startline="2" endline="37" pcid="16"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/11723724.java" startline="2" endline="37" pcid="9"></source>
+</clone>
+
+<clone nlines="32" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/12822688.java" startline="2" endline="28" pcid="17"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/11723724.java" startline="2" endline="37" pcid="9"></source>
+</clone>
+
+<clone nlines="32" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/7522075.java" startline="2" endline="28" pcid="4"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/11723724.java" startline="2" endline="37" pcid="9"></source>
+</clone>
+
+<clone nlines="32" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/19478009.java" startline="2" endline="26" pcid="11"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/11723724.java" startline="2" endline="37" pcid="9"></source>
+</clone>
+
+<clone nlines="31" similarity="6">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/21031182.java" startline="2" endline="25" pcid="6"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/11723724.java" startline="2" endline="37" pcid="9"></source>
+</clone>
+
+<clone nlines="28" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/4648703.java" startline="2" endline="20" pcid="3"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/11723724.java" startline="2" endline="37" pcid="9"></source>
+</clone>
+
+<clone nlines="26" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/2499058.java" startline="2" endline="15" pcid="14"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/11723724.java" startline="2" endline="37" pcid="9"></source>
+</clone>
+
+<clone nlines="37" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/9139961.java" startline="2" endline="41" pcid="18"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/1122762.java" startline="2" endline="34" pcid="1"></source>
+</clone>
+
+<clone nlines="38" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/22854251.java" startline="2" endline="37" pcid="16"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/9139961.java" startline="2" endline="41" pcid="18"></source>
+</clone>
+
+<clone nlines="34" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/12822688.java" startline="2" endline="28" pcid="17"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/9139961.java" startline="2" endline="41" pcid="18"></source>
+</clone>
+
+<clone nlines="34" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/9139961.java" startline="2" endline="41" pcid="18"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/7522075.java" startline="2" endline="28" pcid="4"></source>
+</clone>
+
+<clone nlines="33" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/21031182.java" startline="2" endline="25" pcid="6"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/9139961.java" startline="2" endline="41" pcid="18"></source>
+</clone>
+
+<clone nlines="30" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/9139961.java" startline="2" endline="41" pcid="18"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/4648703.java" startline="2" endline="20" pcid="3"></source>
+</clone>
+
+<clone nlines="27" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/9139961.java" startline="2" endline="41" pcid="18"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/2499058.java" startline="2" endline="15" pcid="14"></source>
+</clone>
+
+<clone nlines="35" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/22854251.java" startline="2" endline="37" pcid="16"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/1122762.java" startline="2" endline="34" pcid="1"></source>
+</clone>
+
+<clone nlines="30" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/12822688.java" startline="2" endline="28" pcid="17"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/1122762.java" startline="2" endline="34" pcid="1"></source>
+</clone>
+
+<clone nlines="30" similarity="6">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/1122762.java" startline="2" endline="34" pcid="1"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/7522075.java" startline="2" endline="28" pcid="4"></source>
+</clone>
+
+<clone nlines="29" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/21031182.java" startline="2" endline="25" pcid="6"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/1122762.java" startline="2" endline="34" pcid="1"></source>
+</clone>
+
+<clone nlines="26" similarity="6">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/1122762.java" startline="2" endline="34" pcid="1"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/4648703.java" startline="2" endline="20" pcid="3"></source>
+</clone>
+
+<clone nlines="24" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/2499058.java" startline="2" endline="15" pcid="14"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/1122762.java" startline="2" endline="34" pcid="1"></source>
+</clone>
+
+<clone nlines="32" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/22854251.java" startline="2" endline="37" pcid="16"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/12822688.java" startline="2" endline="28" pcid="17"></source>
+</clone>
+
+<clone nlines="32" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/22854251.java" startline="2" endline="37" pcid="16"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/7522075.java" startline="2" endline="28" pcid="4"></source>
+</clone>
+
+<clone nlines="31" similarity="6">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/22854251.java" startline="2" endline="37" pcid="16"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/21031182.java" startline="2" endline="25" pcid="6"></source>
+</clone>
+
+<clone nlines="28" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/22854251.java" startline="2" endline="37" pcid="16"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/4648703.java" startline="2" endline="20" pcid="3"></source>
+</clone>
+
+<clone nlines="25" similarity="3">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/22854251.java" startline="2" endline="37" pcid="16"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/2499058.java" startline="2" endline="15" pcid="14"></source>
+</clone>
+
+<clone nlines="27" similarity="20">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/12822688.java" startline="2" endline="28" pcid="17"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/7522075.java" startline="2" endline="28" pcid="4"></source>
+</clone>
+
+<clone nlines="26" similarity="4">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/21031182.java" startline="2" endline="25" pcid="6"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/12822688.java" startline="2" endline="28" pcid="17"></source>
+</clone>
+
+<clone nlines="23" similarity="4">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/12822688.java" startline="2" endline="28" pcid="17"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/4648703.java" startline="2" endline="20" pcid="3"></source>
+</clone>
+
+<clone nlines="21" similarity="4">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/12822688.java" startline="2" endline="28" pcid="17"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/2499058.java" startline="2" endline="15" pcid="14"></source>
+</clone>
+
+<clone nlines="18" similarity="12">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/12822688.java" startline="2" endline="28" pcid="17"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/4481569.java" startline="2" endline="9" pcid="15"></source>
+</clone>
+
+<clone nlines="26" similarity="8">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/21031182.java" startline="2" endline="25" pcid="6"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/7522075.java" startline="2" endline="28" pcid="4"></source>
+</clone>
+
+<clone nlines="23" similarity="8">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/4648703.java" startline="2" endline="20" pcid="3"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/7522075.java" startline="2" endline="28" pcid="4"></source>
+</clone>
+
+<clone nlines="21" similarity="4">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/2499058.java" startline="2" endline="15" pcid="14"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/7522075.java" startline="2" endline="28" pcid="4"></source>
+</clone>
+
+<clone nlines="18" similarity="8">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/4481569.java" startline="2" endline="9" pcid="15"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/7522075.java" startline="2" endline="28" pcid="4"></source>
+</clone>
+
+<clone nlines="26" similarity="4">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/21031182.java" startline="2" endline="25" pcid="6"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/19478009.java" startline="2" endline="26" pcid="11"></source>
+</clone>
+
+<clone nlines="22" similarity="4">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/21031182.java" startline="2" endline="25" pcid="6"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/4648703.java" startline="2" endline="20" pcid="3"></source>
+</clone>
+
+<clone nlines="20" similarity="4">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/21031182.java" startline="2" endline="25" pcid="6"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/2499058.java" startline="2" endline="15" pcid="14"></source>
+</clone>
+
+<clone nlines="17" similarity="5">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/2499058.java" startline="2" endline="15" pcid="14"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/17/4648703.java" startline="2" endline="20" pcid="3"></source>
+</clone>
+
+</clones>

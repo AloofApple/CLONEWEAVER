@@ -1,0 +1,81 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="2" endline="34">
+public static void x1 (x2 x3) {
+    x4 x5 = new x4 ();
+    x6 x7 = new x6 (x5);
+    x8 x9 = x7.x10 ();
+    x5.x11 (x3);
+    x9.x12 (x13.x14);
+    x9.x15 (new x16 () {
+
+        public void x17 (x18 x19) {
+        }
+
+        public void x20 (x18 x19) {
+        }
+
+        public void x21 (x18 x19) {
+        }
+
+        public void x22 (x18 x19) {
+            x23.x24 (1);
+        }
+
+        public void x25 (x18 x19) {
+        }
+
+        public void x26 (x18 x19) {
+        }
+
+        public void x27 (x18 x19) {
+        }
+
+    }
+    );
+    x9.x28 ();
+    x9.x29 (true);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="10" endline="11">
+public void x1 (x2 x3) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="13" endline="14">
+public void x1 (x2 x3) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="16" endline="17">
+public void x1 (x2 x3) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="19" endline="21">
+public void x1 (x2 x3) {
+    x4.x5 (1);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="23" endline="24">
+public void x1 (x2 x3) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="26" endline="27">
+public void x1 (x2 x3) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/2078489.java" startline="29" endline="30">
+public void x1 (x2 x3) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/495/23677228.java" startline="2" endline="17">
+public static void x1 (x2 [] x3) {
+    x4 x5 = new x4 ();
+    try {
+        x6.x7 (x5, new x8 ("x"));
+        x5.x9 ();
+        x5.x10 (new x11 ("x"));
+        x5.x12 ();
+    } catch (x13 x14) {
+        x14.x15 ();
+    } catch (x16 x14) {
+        x14.x15 ();
+    }
+}
+</source>

@@ -1,0 +1,32 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/309/5525297.java" startline="2" endline="22">
+private void doFixedPositionCapture () {
+    Dimension screen;
+    Rectangle rect;
+    try {
+        this.setVisible (false);
+        Thread.sleep (50);
+        Toolkit tk = Toolkit.getDefaultToolkit ();
+        screen = tk.getScreenSize ();
+        rect = new Rectangle (0, 0, screen.width, screen.height);
+        if (lastPostionRectangle != null) {
+            captureImage = robot.createScreenCapture (lastPostionRectangle);
+            updates ();
+        }
+    } catch (Exception exe) {
+        exe.printStackTrace ();
+    } finally {
+        screen = null;
+        rect = null;
+        screenImage = null;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/309/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

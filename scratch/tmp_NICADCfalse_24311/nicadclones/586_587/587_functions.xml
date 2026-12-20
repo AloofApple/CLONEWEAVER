@@ -1,0 +1,15 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/587/6398788.java" startline="2" endline="9">
+private void setSignalRangeInSample (int sample) {
+    System.out.println ("set " + sigRangeRec + "to " + sample);
+    if (! caputFlag) {
+        return;
+    }
+    sigRangeCh = ChannelFactory.defaultFactory ().getChannel (sigRangeRec);
+    CaMonitorScalar.setChannel (sigRangeCh, sample);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/587/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

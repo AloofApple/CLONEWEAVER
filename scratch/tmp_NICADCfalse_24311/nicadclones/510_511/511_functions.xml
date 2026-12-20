@@ -1,0 +1,18 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/511/3304296.java" startline="2" endline="12">
+public static void copyFully (InputStream _in, OutputStream _out) throws IOException {
+    byte [] buffer = null;
+    try {
+        buffer = FuFactoryByteArray.get (32768, - 1, false);
+        final int lb = buffer.length;
+        int nr;
+        while ((nr = _in.read (buffer, 0, lb)) >= 0) _out.write (buffer, 0, nr);
+    } finally {
+        FuFactoryByteArray.release (buffer);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/511/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

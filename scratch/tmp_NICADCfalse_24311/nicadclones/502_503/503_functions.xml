@@ -1,0 +1,13 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/503/8148169.java" startline="2" endline="6">
+void sendMessage (final String message, final boolean meMessage) {
+    final IChatChannel remote = (IChatChannel) m_messengers.getChannelMessenger ().getChannelBroadcastor (new RemoteName (m_chatChannelName, IChatChannel.class));
+    if (meMessage) remote.meMessageOccured (message);
+    else remote.chatOccured (message);
+    m_sentMessages.append (message);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/503/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

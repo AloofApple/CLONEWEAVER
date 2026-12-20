@@ -1,0 +1,1765 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/6088697.java" startline="2" endline="27">
+private void assertComparatorYieldsOrder (String [] orderedObjects, Comparator < String > comparator) {
+    String [] keys = (String []) orderedObjects.clone ();
+    boolean isInNewOrder = false;
+    while (keys.length > 1 && isInNewOrder == false) {
+        shuffle : {
+            Random rand = new Random ();
+            for (int i = keys.length - 1; i > 0; i --) {
+                String swap = keys [i];
+                int j = rand.nextInt (i + 1);
+                keys [i] = keys [j];
+                keys [j] = swap;
+            }
+        }
+        testShuffle : {
+            for (int i = 0; i < keys.length && ! isInNewOrder; i ++) {
+                if (! orderedObjects [i].equals (keys [i])) {
+                    isInNewOrder = true;
+                }
+            }
+        }
+    }
+    Arrays.sort (keys, comparator);
+    for (int i = 0; i < orderedObjects.length; i ++) {
+        assertEquals (orderedObjects [i], keys [i]);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/23677155.java" startline="2" endline="18">
+public static void shuffle1 (int [] a) {
+    int length = a.length;
+    Random random = new Random ();
+    random.nextInt ();
+    for (int i = 0; i < length; i ++) {
+        int j = i + random.nextInt (length - i);
+        int tmp = a [i];
+        a [i] = a [j];
+        a [j] = tmp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/17621070.java" startline="2" endline="10">
+public static synchronized void shuffle (double [] anArray) {
+    int n = anArray.length;
+    for (int i = n - 1; i >= 1; i --) {
+        int j = randomSource.nextInt (i + 1);
+        double temp = anArray [j];
+        anArray [j] = anArray [i];
+        anArray [i] = temp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/19119522.java" startline="2" endline="17">
+private void generateShuffleOrder () {
+    if (mShuffleOrder == null || mShuffleOrder.length != mAllImages.getCount ()) {
+        mShuffleOrder = new int [mAllImages.getCount ()];
+        for (int i = 0, n = mShuffleOrder.length; i < n; i ++) {
+            mShuffleOrder [i] = i;
+        }
+    }
+    for (int i = mShuffleOrder.length - 1; i >= 0; i --) {
+        int r = mRandom.nextInt (i + 1);
+        if (r != i) {
+            int tmp = mShuffleOrder [r];
+            mShuffleOrder [r] = mShuffleOrder [i];
+            mShuffleOrder [i] = tmp;
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/17621072.java" startline="2" endline="10">
+public static synchronized void shuffle (char [] anArray) {
+    int n = anArray.length;
+    for (int i = n - 1; i >= 1; i --) {
+        int j = randomSource.nextInt (i + 1);
+        char temp = anArray [j];
+        anArray [j] = anArray [i];
+        anArray [i] = temp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/3596828.java" startline="2" endline="37">
+public static void crossValidation (Problem prob, Parameter param, int nr_fold, int [] target) {
+    int i;
+    int [] fold_start = new int [nr_fold + 1];
+    int l = prob.l;
+    int [] perm = new int [l];
+    for (i = 0; i < l; i ++) perm [i] = i;
+    for (i = 0; i < l; i ++) {
+        int j = i + random.nextInt (l - i);
+        swap (perm, i, j);
+    }
+    for (i = 0; i <= nr_fold; i ++) fold_start [i] = i * l / nr_fold;
+    for (i = 0; i < nr_fold; i ++) {
+        int begin = fold_start [i];
+        int end = fold_start [i + 1];
+        int j, k;
+        Problem subprob = new Problem ();
+        subprob.bias = prob.bias;
+        subprob.n = prob.n;
+        subprob.l = l - (end - begin);
+        subprob.x = new FeatureNode [subprob.l] [];
+        subprob.y = new int [subprob.l];
+        k = 0;
+        for (j = 0; j < begin; j ++) {
+            subprob.x [k] = prob.x [perm [j]];
+            subprob.y [k] = prob.y [perm [j]];
+            ++ k;
+        }
+        for (j = end; j < l; j ++) {
+            subprob.x [k] = prob.x [perm [j]];
+            subprob.y [k] = prob.y [perm [j]];
+            ++ k;
+        }
+        Model submodel = train (subprob, param);
+        for (j = begin; j < end; j ++) target [perm [j]] = predict (submodel, prob.x [perm [j]]);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/15064.java" startline="2" endline="13">
+private int [] randomiseCars (int n) {
+    int [] cars = new int [n];
+    for (int i = 0; i < n; i ++) cars [i] = i;
+    Random r = new Random ();
+    for (int i = 0; i < n; i ++) {
+        int j = i + r.nextInt (n - i);
+        int tmp = cars [i];
+        cars [i] = cars [j];
+        cars [j] = tmp;
+    }
+    return cars;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/7079645.java" startline="2" endline="121">
+public synchronized boolean setSource (File file) {
+    if (! file.isDirectory ()) {
+        return false;
+    }
+    m_current = - 1;
+    Random rand = new Random ();
+    m_files = file.listFiles (new ValidFileFilter ());
+    if (m_random) {
+        List < File > fileList = Arrays.asList (m_files);
+        Collections.shuffle (fileList, rand);
+        m_files = fileList.toArray (m_files);
+    }
+    m_innerCount = 0;
+    m_multiStimuliParsers = false;
+    List < int [] > orderList = new LinkedList < int [] > ();
+    int [] order = null;
+    StimuliParser parser = new FolderParser (m_maxsize, m_spp, 1, m_controls, false);
+    StimuliParser parser2 = null;
+    if (m_spp > 1) parser2 = new FolderParser (m_maxsize, m_spp - 1, 1, m_controls, false);
+    if (parser.setSource (m_files [0])) {
+        List < int [] > singleOrderList = new LinkedList < int [] > ();
+        m_multiStimuliParsers = true;
+        order = new int [2];
+        order [0] = 0;
+        int thiscount = parser.getInnerStimuliCount ();
+        for (int i = 0; i < thiscount; ++ i) {
+            order [1] = i;
+            singleOrderList.add (order.clone ());
+        }
+        m_innerCount += thiscount;
+        if (m_random) {
+            Collections.shuffle (singleOrderList, rand);
+        }
+        orderList.addAll (singleOrderList);
+    }
+    else if (m_spp > 1) {
+        File tiedFolder = getTiedFolder (m_files [0]);
+        if (tiedFolder.isDirectory ()) {
+            List < int [] > singleOrderList = new LinkedList < int [] > ();
+            m_multiStimuliParsers = true;
+            parser2.setSource (tiedFolder);
+            order = new int [2];
+            order [0] = 0;
+            int thiscount = parser2.getInnerStimuliCount ();
+            for (int i = 0; i < thiscount; ++ i) {
+                order [1] = i;
+                singleOrderList.add (order.clone ());
+            }
+            m_innerCount += thiscount;
+            if (m_random) Collections.shuffle (singleOrderList, rand);
+            orderList.addAll (singleOrderList);
+        }
+    }
+    if (m_multiStimuliParsers) {
+        for (int i = 1; i < m_files.length; ++ i) {
+            List < int [] > singleOrderList = new LinkedList < int [] > ();
+            order [0] = i;
+            int thiscount;
+            if (! parser.setSource (m_files [i])) {
+                File tiedFolder = getTiedFolder (m_files [i]);
+                parser2.setSource (tiedFolder);
+                thiscount = parser2.getInnerStimuliCount ();
+            }
+            else thiscount = parser.getInnerStimuliCount ();
+            for (int j = 0; j < thiscount; ++ j) {
+                order [1] = j;
+                singleOrderList.add (order.clone ());
+            }
+            m_innerCount += thiscount;
+            if (m_random) {
+                Collections.shuffle (singleOrderList, rand);
+            }
+            orderList.addAll (singleOrderList);
+        }
+    }
+    else {
+        order = new int [m_spp];
+        for (int i = 0; i < m_spp; ++ i) order [i] = i;
+        int h = 0;
+        int choices = 0;
+        while (true) {
+            orderList.add (order.clone ());
+            ++ choices;
+            if (order [h] == m_files.length - m_spp + h) {
+                if (h == 0) break;
+                ++ order [-- h];
+                for (int i = h + 1; i < m_spp; ++ i) order [i] = order [i - 1] + 1;
+            }
+            else {
+                h = m_spp - 1;
+                ++ order [h];
+            }
+        }
+        m_innerCount = choices;
+        if (m_random) Collections.shuffle (orderList, rand);
+    }
+    if (m_sequences > 1) {
+        m_innerCount *= m_sequences;
+        List < int [] > holder = new LinkedList < int [] > (orderList);
+        for (int i = 1; i < m_sequences; ++ i) {
+            List < int [] > temp = new LinkedList < int [] > ();
+            for (int [] v : orderList) temp.add (v.clone ());
+            Collections.shuffle (temp, rand);
+            holder.addAll (temp);
+        }
+        orderList = holder;
+    }
+    m_order = orderList.toArray (new int [m_innerCount] [order.length]);
+    if (! m_multiStimuliParsers && m_random) {
+        int temp;
+        for (int [] v : m_order) {
+            for (int i = 1; i < v.length; ++ i) {
+                int swapi = rand.nextInt (i + 1);
+                if (swapi != i) {
+                    temp = v [i];
+                    v [i] = v [swapi];
+                    v [swapi] = temp;
+                }
+            }
+        }
+    }
+    m_parsers = new StimuliParser [m_order [0].length];
+    return true;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/10496866.java" startline="2" endline="81">
+public static void svm_cross_validation (svm_problem prob, svm_parameter param, int nr_fold, double [] target) {
+    int i;
+    int [] fold_start = new int [nr_fold + 1];
+    int l = prob.l;
+    int [] perm = new int [l];
+    if ((param.svm_type == svm_parameter.C_SVC || param.svm_type == svm_parameter.NU_SVC) && nr_fold < l) {
+        int [] tmp_nr_class = new int [1];
+        int [] [] tmp_label = new int [1] [];
+        int [] [] tmp_start = new int [1] [];
+        int [] [] tmp_count = new int [1] [];
+        svm_group_classes (prob, tmp_nr_class, tmp_label, tmp_start, tmp_count, perm);
+        int nr_class = tmp_nr_class [0];
+        int [] start = tmp_start [0];
+        int [] count = tmp_count [0];
+        int [] fold_count = new int [nr_fold];
+        int c;
+        int [] index = new int [l];
+        for (i = 0; i < l; i ++) index [i] = perm [i];
+        for (c = 0; c < nr_class; c ++) for (i = 0; i < count [c]; i ++) {
+            int j = i + rand.nextInt (count [c] - i);
+            do {
+                int _ = index [start [c] + j];
+                index [start [c] + j] = index [start [c] + i];
+                index [start [c] + i] = _;
+            }
+            while (false);
+        }
+        for (i = 0; i < nr_fold; i ++) {
+            fold_count [i] = 0;
+            for (c = 0; c < nr_class; c ++) fold_count [i] += (i + 1) * count [c] / nr_fold - i * count [c] / nr_fold;
+        }
+        fold_start [0] = 0;
+        for (i = 1; i <= nr_fold; i ++) fold_start [i] = fold_start [i - 1] + fold_count [i - 1];
+        for (c = 0; c < nr_class; c ++) for (i = 0; i < nr_fold; i ++) {
+            int begin = start [c] + i * count [c] / nr_fold;
+            int end = start [c] + (i + 1) * count [c] / nr_fold;
+            for (int j = begin; j < end; j ++) {
+                perm [fold_start [i]] = index [j];
+                fold_start [i] ++;
+            }
+        }
+        fold_start [0] = 0;
+        for (i = 1; i <= nr_fold; i ++) fold_start [i] = fold_start [i - 1] + fold_count [i - 1];
+    }
+    else {
+        for (i = 0; i < l; i ++) perm [i] = i;
+        for (i = 0; i < l; i ++) {
+            int j = i + rand.nextInt (l - i);
+            do {
+                int _ = perm [i];
+                perm [i] = perm [j];
+                perm [j] = _;
+            }
+            while (false);
+        }
+        for (i = 0; i <= nr_fold; i ++) fold_start [i] = i * l / nr_fold;
+    }
+    for (i = 0; i < nr_fold; i ++) {
+        int begin = fold_start [i];
+        int end = fold_start [i + 1];
+        int j, k;
+        svm_problem subprob = new svm_problem ();
+        subprob.l = l - (end - begin);
+        subprob.x = new svm_node [subprob.l] [];
+        subprob.y = new double [subprob.l];
+        k = 0;
+        for (j = 0; j < begin; j ++) {
+            subprob.x [k] = prob.x [perm [j]];
+            subprob.y [k] = prob.y [perm [j]];
+            ++ k;
+        }
+        for (j = end; j < l; j ++) {
+            subprob.x [k] = prob.x [perm [j]];
+            subprob.y [k] = prob.y [perm [j]];
+            ++ k;
+        }
+        svm_model submodel = svm_train (subprob, param);
+        if (param.probability == 1 && (param.svm_type == svm_parameter.C_SVC || param.svm_type == svm_parameter.NU_SVC)) {
+            double [] prob_estimates = new double [svm_get_nr_class (submodel)];
+            for (j = begin; j < end; j ++) target [perm [j]] = svm_predict_probability (submodel, prob.x [perm [j]], prob_estimates);
+        }
+        else for (j = begin; j < end; j ++) target [perm [j]] = svm_predict (submodel, prob.x [perm [j]]);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/17621068.java" startline="2" endline="10">
+public static synchronized < T > void shuffle (T [] anArray) {
+    int n = anArray.length;
+    for (int i = n - 1; i >= 1; i --) {
+        int j = randomSource.nextInt (i + 1);
+        T temp = anArray [j];
+        anArray [j] = anArray [i];
+        anArray [i] = temp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/14009710.java" startline="2" endline="10">
+public DoubleThresholdGenerator randomize () {
+    for (int i = values.length - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        double tmp = values [i];
+        values [i] = values [j];
+        values [j] = tmp;
+    }
+    return this;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/7357528.java" startline="2" endline="11">
+private ArrayList < Move > shuffle (ArrayList < Move > list) {
+    Random random = new Random ();
+    for (int index = (list.size () - 1); index > 0; index --) {
+        int other = random.nextInt (index + 1);
+        Move temp = list.get (other);
+        list.set (other, list.get (index));
+        list.set (index, temp);
+    }
+    return list;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/7839340.java" startline="2" endline="9">
+public static void shuffle (int [] array, Random rng) {
+    for (int i = array.length - 1; i >= 0; i --) {
+        int index = rng.nextInt (i + 1);
+        int a = array [index];
+        array [index] = array [i];
+        array [i] = a;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/2423912.java" startline="2" endline="10">
+public static void shuffle (double [] source, Random randomizer) {
+    int n = source.length;
+    for (int i = n - 1; i > 0; i --) {
+        int j = randomizer.nextInt (i + 1);
+        double k = source [j];
+        source [j] = source [i];
+        source [i] = k;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/966813.java" startline="2" endline="18">
+void shuffle (MersenneTwisterFast random) {
+    int numObjs = fitnesses.length;
+    float [] fitnesses = this.fitnesses;
+    int [] indices = this.indices;
+    float f;
+    int i;
+    int rand;
+    for (int x = numObjs - 1; x >= 1; x --) {
+        rand = random.nextInt (x + 1);
+        f = fitnesses [x];
+        fitnesses [x] = fitnesses [rand];
+        fitnesses [rand] = f;
+        i = indices [x];
+        indices [x] = indices [rand];
+        indices [rand] = i;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/22961758.java" startline="2" endline="56">
+public void touchSomeFiles (int percentage, int mode) {
+    try {
+        File [] files = dir.listFiles (mff);
+        Random rnd = new Random ();
+        for (int i = files.length - 1; i >= 0; i --) {
+            int j = rnd.nextInt (i + 1);
+            File swap = files [i];
+            files [i] = files [j];
+            files [j] = swap;
+        }
+        int howfar = files.length * percentage / 100;
+        if (mode == TOUCH_MODE_RECREATE || mode == TOUCH_MODE_COPY_TWICE) {
+            for (int i = 0; i < howfar; i ++) {
+                File f = files [i];
+                if (mode == TOUCH_MODE_COPY_TWICE) {
+                    File bf = new File (f.getParent (), "recreate--" + f.getName ());
+                    recreateFile (f, bf);
+                }
+                else {
+                    recreateFile (f, f);
+                }
+            }
+            if (mode == TOUCH_MODE_COPY_TWICE) {
+                try {
+                    Thread.sleep (15000);
+                } catch (InterruptedException ex) {
+                    ex.printStackTrace ();
+                }
+                for (int i = 0; i < howfar; i ++) {
+                    File f = files [i];
+                    File bf = new File (f.getParent (), "recreate--" + f.getName ());
+                    recreateFile (bf, f);
+                }
+            }
+        }
+        else if (mode == TOUCH_MODE_ACCESS || mode == TOUCH_MODE_MODIFY) {
+            for (int i = 0; i < howfar; i ++) {
+                RandomAccessFile raf = new RandomAccessFile (files [i], mode == TOUCH_MODE_MODIFY ? "rw" : "r");
+                if (raf.length () > 0) {
+                    int pos = rnd.nextInt (Math.max (0, (int) raf.length ()));
+                    raf.seek (pos);
+                    byte byte1 = raf.readByte ();
+                    if (mode == TOUCH_MODE_MODIFY) {
+                        raf.seek (pos);
+                        raf.write (byte1);
+                    }
+                }
+                raf.close ();
+                files [i].setLastModified (LAST_MODIFIED_DATE);
+            }
+        }
+        else {
+            throw new IllegalArgumentException ();
+        }
+    } catch (IOException ex) {
+        ex.printStackTrace ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/13088706.java" startline="2" endline="11">
+public static void shuffle (Object [] array) {
+    int n = array.length;
+    Object temp;
+    for (int i = 1; i < n; ++ i) {
+        int swap = s_random.nextInt (i + 1);
+        temp = array [swap];
+        array [swap] = array [i];
+        array [i] = temp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/4490316.java" startline="2" endline="9">
+public static void randomize (long [] arr, int start, int end) {
+    for (int i = end; i > 1 + start; i --) {
+        int rnd_index = start + rnd.nextInt (i - start);
+        long tmp = arr [i - 1];
+        arr [i - 1] = arr [rnd_index];
+        arr [rnd_index] = tmp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/10258420.java" startline="2" endline="13">
+private short [] geraConfInicial (int n, short [] array) {
+    int swap;
+    short aux;
+    Random random = new Random ();
+    for (int pos = n - 1; pos > 0; -- pos) {
+        swap = random.nextInt (pos + 1);
+        aux = array [pos];
+        array [pos] = array [swap];
+        array [swap] = aux;
+    }
+    return array;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/6138230.java" startline="2" endline="10">
+public DoubleChoiceFromSet randomize () {
+    for (int i = values.length - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        String tmp = values [i];
+        values [i] = values [j];
+        values [j] = tmp;
+    }
+    return this;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/20328640.java" startline="2" endline="12">
+public static final void shuffle (Object [] list) {
+    for (int i = list.length - 1; i >= 0; i --) {
+        int j = rand.nextInt (i + 1);
+        if (i == j) {
+            continue;
+        }
+        Object tmp = list [i];
+        list [i] = list [j];
+        list [j] = tmp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/2315719.java" startline="2" endline="10">
+public TypedObjectChoice randomize () {
+    for (int i = values.length - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        int tmp = values [i];
+        values [i] = values [j];
+        values [j] = tmp;
+    }
+    return this;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/20328638.java" startline="2" endline="12">
+public static final void shuffle (int [] list) {
+    for (int i = list.length - 1; i >= 0; i --) {
+        int j = rand.nextInt (i + 1);
+        if (i == j) {
+            continue;
+        }
+        int tmp = list [i];
+        list [i] = list [j];
+        list [j] = tmp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/3596848.java" startline="2" endline="90">
+private static void solve_l2r_lr_dual (Problem prob, double w [], double eps, double Cp, double Cn) {
+    int l = prob.l;
+    int w_size = prob.n;
+    int i, s, iter = 0;
+    double xTx [] = new double [l];
+    int max_iter = 1000;
+    int index [] = new int [l];
+    double alpha [] = new double [2 * l];
+    byte y [] = new byte [l];
+    int max_inner_iter = 100;
+    double innereps = 1e-2;
+    double innereps_min = Math.min (1e-8, eps);
+    double upper_bound [] = new double [] {Cn, 0, Cp};
+    for (i = 0; i < w_size; i ++) w [i] = 0;
+    for (i = 0; i < l; i ++) {
+        if (prob.y [i] > 0) {
+            y [i] = + 1;
+        }
+        else {
+            y [i] = - 1;
+        }
+        alpha [2 * i] = Math.min (0.001 * upper_bound [GETI (y, i)], 1e-8);
+        alpha [2 * i + 1] = upper_bound [GETI (y, i)] - alpha [2 * i];
+        xTx [i] = 0;
+        for (FeatureNode xi : prob.x [i]) {
+            xTx [i] += (xi.value) * (xi.value);
+            w [xi.index - 1] += y [i] * alpha [2 * i] * xi.value;
+        }
+        index [i] = i;
+    }
+    while (iter < max_iter) {
+        for (i = 0; i < l; i ++) {
+            int j = i + random.nextInt (l - i);
+            swap (index, i, j);
+        }
+        int newton_iter = 0;
+        double Gmax = 0;
+        for (s = 0; s < l; s ++) {
+            i = index [s];
+            byte yi = y [i];
+            double C = upper_bound [GETI (y, i)];
+            double ywTx = 0, xisq = xTx [i];
+            for (FeatureNode xi : prob.x [i]) {
+                ywTx += w [xi.index - 1] * xi.value;
+            }
+            ywTx *= y [i];
+            double a = xisq, b = ywTx;
+            int ind1 = 2 * i, ind2 = 2 * i + 1, sign = 1;
+            if (0.5 * a * (alpha [ind2] - alpha [ind1]) + b < 0) {
+                ind1 = 2 * i + 1;
+                ind2 = 2 * i;
+                sign = - 1;
+            }
+            double alpha_old = alpha [ind1];
+            double z = alpha_old;
+            if (C - z < 0.5 * C) z = 0.1 * z;
+            double gp = a * (z - alpha_old) + sign * b + Math.log (z / (C - z));
+            Gmax = Math.max (Gmax, Math.abs (gp));
+            final double eta = 0.1;
+            int inner_iter = 0;
+            while (inner_iter <= max_inner_iter) {
+                if (Math.abs (gp) < innereps) break;
+                double gpp = a + C / (C - z) / z;
+                double tmpz = z - gp / gpp;
+                if (tmpz <= 0) z *= eta;
+                else z = tmpz;
+                gp = a * (z - alpha_old) + sign * b + Math.log (z / (C - z));
+                newton_iter ++;
+                inner_iter ++;
+            }
+            if (inner_iter > 0) {
+                alpha [ind1] = z;
+                alpha [ind2] = C - z;
+                for (FeatureNode xi : prob.x [i]) {
+                    w [xi.index - 1] += sign * (z - alpha_old) * yi * xi.value;
+                }
+            }
+        }
+        iter ++;
+        if (iter % 10 == 0) info (".");
+        if (Gmax < eps) break;
+        if (newton_iter < l / 10) innereps = Math.max (innereps_min, 0.1 * innereps);
+    }
+    info ("%noptimization finished, #iter = %d%n", iter);
+    if (iter >= max_iter) info ("%nWARNING: reaching max number of iterations%nUsing -s 0 may be faster (also see FAQ)%n%n");
+    double v = 0;
+    for (i = 0; i < w_size; i ++) v += w [i] * w [i];
+    v *= 0.5;
+    for (i = 0; i < l; i ++) v += alpha [2 * i] * Math.log (alpha [2 * i]) + alpha [2 * i + 1] * Math.log (alpha [2 * i + 1]) - upper_bound [GETI (y, i)] * Math.log (upper_bound [GETI (y, i)]);
+    info ("Objective value = %f%n", v);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/13912756.java" startline="2" endline="17">
+public RandomOrderIntCG (IntChoiceGenerator sub) {
+    super (sub.id);
+    setPreviousChoiceGenerator (sub.getPreviousChoiceGenerator ());
+    choices = new int [sub.getTotalNumberOfChoices ()];
+    for (int i = 0; i < choices.length; i ++) {
+        sub.advance ();
+        choices [i] = sub.getNextChoice ();
+    }
+    for (int i = choices.length - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        int tmp = choices [i];
+        choices [i] = choices [j];
+        choices [j] = tmp;
+    }
+    nextIdx = - 1;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/19654781.java" startline="2" endline="10">
+public static void shuffle (double [] a) {
+    Random random = new Random ();
+    for (int i = a.length - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        double swap = a [i];
+        a [i] = a [j];
+        a [j] = swap;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/19654783.java" startline="2" endline="10">
+public static < T > void shuffle (T [] a) {
+    Random random = new Random ();
+    for (int i = a.length - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        T swap = a [i];
+        a [i] = a [j];
+        a [j] = swap;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/17510245.java" startline="2" endline="9">
+void permute (int [] a, int n) {
+    for (int i = 0; i < n; i ++) {
+        int j = random.nextInt (i + 1);
+        int tmp = a [i];
+        a [i] = a [j];
+        a [j] = tmp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/9210368.java" startline="2" endline="10">
+public ThreadChoiceFromSet randomize () {
+    for (int i = values.length - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        ThreadInfo tmp = values [i];
+        values [i] = values [j];
+        values [j] = tmp;
+    }
+    return this;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/20740028.java" startline="2" endline="72">
+public static String computeSignature (List words) {
+    if (words.size () == 0) return "(empty word list)";
+    readCaches ();
+    firstNew = true;
+    int len = words.size () + 1;
+    String [] word = new String [len];
+    words.toArray (word);
+    word [len - 1] = String.valueOf ((char) 0xffff);
+    Arrays.sort (word);
+    List list = new ArrayList ();
+    String prev = word [0];
+    int c = 0;
+    for (int i = 0, imax = len; i < imax; i ++) {
+        String w = word [i];
+        if (w.equals (prev)) c ++;
+        else {
+            int freq = getFreq (prev);
+            if (freq < Integer.MAX_VALUE) list.add (new WordFreq (prev, c, freq));
+            prev = w;
+            c = 1;
+        }
+    }
+    if (list.size () == 0) return "(no valid words)";
+    WordFreq [] bogus = new WordFreq [0];
+    WordFreq [] wordfreq = (WordFreq []) list.toArray (bogus);
+    int validlen = Math.min (SignatureLength, wordfreq.length);
+    if ("tfidf".equals (Algorithm)) {
+        Arrays.sort (wordfreq, new byRelFreq ());
+    }
+    else if ("rarest".equals (Algorithm)) {
+        Arrays.sort (wordfreq, new byWebFreq ());
+    }
+    else if ("random".equals (Algorithm)) {
+        Random rand = new Random ();
+        for (int i = 0, imax = validlen; i < imax; i ++) {
+            int swapi = rand.nextInt (imax);
+            WordFreq tmp = wordfreq [i];
+            wordfreq [i] = wordfreq [swapi];
+            wordfreq [swapi] = tmp;
+        }
+    }
+    else if ("random100k".equals (Algorithm)) {
+        Random rand = new Random ();
+        validlen = 0;
+        for (int i = 0, imax = wordfreq.length; i < imax; i ++) {
+            WordFreq tmp = wordfreq [i];
+            if (tmp.webcnt < 100000) {
+                int swapi = rand.nextInt (validlen + 1);
+                wordfreq [i] = wordfreq [validlen];
+                wordfreq [validlen] = wordfreq [swapi];
+                wordfreq [swapi] = tmp;
+                validlen ++;
+            }
+        }
+        validlen = Math.min (validlen, SignatureLength);
+    }
+    else {
+        Arrays.sort (wordfreq, new byRoFreq ());
+    }
+    if (DEBUG) {
+        System.out.println ("* Rankings *");
+        for (int i = 0; i < Math.min (25, wordfreq.length); i ++) System.out.println (wordfreq [i]);
+    }
+    StringBuffer sigsb = new StringBuffer (100);
+    for (int i = 0, imax = validlen; i < imax; i ++) {
+        if (i > 0) sigsb.append (' ');
+        sigsb.append (wordfreq [i].word);
+        if (StudyOut != null) StudyOut.print (wordfreq [i].pagecnt + "/" + wordfreq [i].webcnt + " ");
+    }
+    if (StudyOut != null) StudyOut.println ();
+    if (Verbose && newwords.size () > 0) {
+        System.out.println ();
+    }
+    writeCache ();
+    return sigsb.substring (0);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/5936119.java" startline="2" endline="74">
+public boolean batchFinished () throws Exception {
+    Instances data = getInputFormat ();
+    if (data == null) throw new IllegalStateException ("No input instance format defined");
+    if (m_Converter == null) {
+        int [] randomIndices = new int [m_ClassCounts.length];
+        for (int i = 0; i < randomIndices.length; i ++) {
+            randomIndices [i] = i;
+        }
+        for (int j = randomIndices.length - 1; j > 0; j --) {
+            int toSwap = m_Random.nextInt (j + 1);
+            int tmpIndex = randomIndices [j];
+            randomIndices [j] = randomIndices [toSwap];
+            randomIndices [toSwap] = tmpIndex;
+        }
+        double [] randomizedCounts = new double [m_ClassCounts.length];
+        for (int i = 0; i < randomizedCounts.length; i ++) {
+            randomizedCounts [i] = m_ClassCounts [randomIndices [i]];
+        }
+        if (m_ClassOrder == RANDOM) {
+            m_Converter = randomIndices;
+            m_ClassCounts = randomizedCounts;
+        }
+        else {
+            int [] sorted = Utils.sort (randomizedCounts);
+            m_Converter = new int [sorted.length];
+            if (m_ClassOrder == FREQ_ASCEND) {
+                for (int i = 0; i < sorted.length; i ++) {
+                    m_Converter [i] = randomIndices [sorted [i]];
+                }
+            }
+            else if (m_ClassOrder == FREQ_DESCEND) {
+                for (int i = 0; i < sorted.length; i ++) {
+                    m_Converter [i] = randomIndices [sorted [sorted.length - i - 1]];
+                }
+            }
+            else {
+                throw new IllegalArgumentException ("Class order not defined!");
+            }
+            double [] tmp2 = new double [m_ClassCounts.length];
+            for (int i = 0; i < m_Converter.length; i ++) {
+                tmp2 [i] = m_ClassCounts [m_Converter [i]];
+            }
+            m_ClassCounts = tmp2;
+        }
+        FastVector values = new FastVector (data.classAttribute ().numValues ());
+        for (int i = 0; i < data.numClasses (); i ++) {
+            values.addElement (data.classAttribute ().value (m_Converter [i]));
+        }
+        FastVector newVec = new FastVector (data.numAttributes ());
+        for (int i = 0; i < data.numAttributes (); i ++) {
+            if (i == data.classIndex ()) {
+                newVec.addElement (new Attribute (data.classAttribute ().name (), values, data.classAttribute ().getMetadata ()));
+            }
+            else {
+                newVec.addElement (data.attribute (i));
+            }
+        }
+        Instances newInsts = new Instances (data.relationName (), newVec, 0);
+        newInsts.setClassIndex (data.classIndex ());
+        setOutputFormat (newInsts);
+        int [] temp = new int [m_Converter.length];
+        for (int i = 0; i < temp.length; i ++) {
+            temp [m_Converter [i]] = i;
+        }
+        m_Converter = temp;
+        for (int xyz = 0; xyz < data.numInstances (); xyz ++) {
+            Instance datum = data.instance (xyz);
+            if (! datum.isMissing (datum.classIndex ())) {
+                datum.setClassValue ((float) m_Converter [(int) datum.classValue ()]);
+            }
+            push (datum);
+        }
+    }
+    flushInput ();
+    m_NewBatch = true;
+    return (numPendingOutput () != 0);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/16380022.java" startline="2" endline="10">
+public void shuffle (Random rand) {
+    for (int i = cards.length - 1; i >= 0; i --) {
+        int r = rand.nextInt (i + 1);
+        Card t = cards [i];
+        cards [i] = cards [r];
+        cards [r] = t;
+    }
+    nextCard = 0;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/5226973.java" startline="2" endline="10">
+void shuffle () {
+    Random random = new Random ();
+    for (int i = cards.size () - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        Card c = cards.get (j);
+        cards.set (j, cards.get (i));
+        cards.set (i, c);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/17621069.java" startline="2" endline="10">
+public static synchronized void shuffle (int [] anArray) {
+    int n = anArray.length;
+    for (int i = n - 1; i >= 1; i --) {
+        int j = randomSource.nextInt (i + 1);
+        int temp = anArray [j];
+        anArray [j] = anArray [i];
+        anArray [i] = temp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/17621071.java" startline="2" endline="10">
+public static synchronized void shuffle (float [] anArray) {
+    int n = anArray.length;
+    for (int i = n - 1; i >= 1; i --) {
+        int j = randomSource.nextInt (i + 1);
+        float temp = anArray [j];
+        anArray [j] = anArray [i];
+        anArray [i] = temp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/13160464.java" startline="2" endline="11">
+public void shuffle () {
+    currentDeckPosition = 0;
+    int n = 52;
+    while (-- n > 0) {
+        int k = rand.nextInt (n + 1);
+        int temp = deck [n];
+        deck [n] = deck [k];
+        deck [k] = temp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/22648484.java" startline="2" endline="10">
+public ChoiceGenerator randomize () {
+    for (int i = values.size () - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        UIAction tmp = values.get (i);
+        values.set (i, values.get (j));
+        values.set (j, tmp);
+    }
+    return this;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/10917227.java" startline="2" endline="28">
+public static Graph wireKOut (Graph g, int k, Random r) {
+    final int n = g.size ();
+    if (n < 2) {
+        return g;
+    }
+    if (n <= k) {
+        k = n - 1;
+    }
+    int [] nodes = new int [n];
+    for (int i = 0; i < nodes.length; ++ i) {
+        nodes [i] = i;
+    }
+    for (int i = 0; i < n; ++ i) {
+        int j = 0;
+        while (j < k) {
+            int newedge = j + r.nextInt (n - j);
+            int tmp = nodes [j];
+            nodes [j] = nodes [newedge];
+            nodes [newedge] = tmp;
+            if (nodes [j] != i) {
+                g.setEdge (i, nodes [j]);
+                j ++;
+            }
+        }
+    }
+    return g;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/7436917.java" startline="2" endline="10">
+public IntChoiceFromSet randomize () {
+    for (int i = values.length - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        String tmp = values [i];
+        values [i] = values [j];
+        values [j] = tmp;
+    }
+    return this;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/2949081.java" startline="2" endline="16">
+public static int [] cs_randperm (int n, int seed) {
+    int p [], k, j, t;
+    if (seed == 0) return (null);
+    p = new int [n];
+    for (k = 0; k < n; k ++) p [k] = n - k - 1;
+    if (seed == - 1) return (p);
+    Random r = new Random (seed);
+    for (k = 0; k < n; k ++) {
+        j = k + r.nextInt (n - k);
+        t = p [j];
+        p [j] = p [k];
+        p [k] = t;
+    }
+    return (p);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/17621073.java" startline="2" endline="10">
+public static synchronized void shuffle (byte [] anArray) {
+    int n = anArray.length;
+    for (int i = n - 1; i >= 1; i --) {
+        int j = randomSource.nextInt (i + 1);
+        byte temp = anArray [j];
+        anArray [j] = anArray [i];
+        anArray [i] = temp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/11205237.java" startline="2" endline="10">
+public ChoiceGenerator randomize () {
+    for (int i = values.size () - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        SCEvent tmp = values.get (i);
+        values.set (i, values.get (j));
+        values.set (j, tmp);
+    }
+    return this;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/7839341.java" startline="2" endline="9">
+public static void shuffle (Object [] array, Random rng) {
+    for (int i = array.length - 1; i >= 0; i --) {
+        int index = rng.nextInt (i + 1);
+        Object a = array [index];
+        array [index] = array [i];
+        array [i] = a;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/1721214.java" startline="2" endline="18">
+public boolean shufflePatterns () {
+    this.checker.init ("shufflePatterns");
+    this.checker.addCheck (this.patterns != null, "The pattern list is a null pointer.");
+    this.checker.addCheck (this.patterns.size () > 0, "The pattern list is empty.");
+    if (this.checker.isSecure ()) {
+        Random r = new Random ();
+        int j = 0;
+        for (int i = 0; i < this.patterns.size (); i ++) {
+            j = r.nextInt (i + 1);
+            Pattern temp = this.patterns.get (i);
+            this.patterns.set (i, this.patterns.get (j));
+            this.patterns.set (j, temp);
+        }
+        return true;
+    }
+    return false;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/17467511.java" startline="2" endline="10">
+public static final void randomShuffle (int [] v, Random r) {
+    int n = v.length;
+    while (-- n > 0) {
+        int k = r.nextInt (n + 1);
+        int temp = v [n];
+        v [n] = v [k];
+        v [k] = temp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/9883524.java" startline="2" endline="16">
+private void choose () {
+    final int n = operators.length;
+    if (nPick < n) {
+        if (unequalWeights) {
+            chooseUsingWeights ();
+        }
+        else {
+            for (int k = 0; k < nPick; ++ k) {
+                final int which = k + MathUtils.nextInt (n - k);
+                final MCMCOperator tmp = currentRound [k];
+                currentRound [k] = currentRound [which];
+                currentRound [which] = tmp;
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/8586224.java" startline="2" endline="11">
+protected void permute (int v [], Random random) {
+    for (int i = v.length - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        if (i != j) {
+            int tmp = v [i];
+            v [i] = v [j];
+            v [j] = tmp;
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/540829.java" startline="2" endline="8">
+protected void permute (Sequence s) {
+    Random rnd = new java.util.Random ();
+    for (int i = s.size () - 1; i > 0; i --) {
+        int j = rnd.nextInt (i + 1);
+        if (j < i) s.swapElements (s.atRank (i), s.atRank (j));
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/13088707.java" startline="2" endline="9">
+public static void shuffle (int [] array, int n) {
+    for (int i = 1; i < n; ++ i) {
+        int swap = s_random.nextInt (i + 1);
+        int temp = array [swap];
+        array [swap] = array [i];
+        array [i] = temp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/2451218.java" startline="2" endline="10">
+public TaggedDoubleChoiceFromSet randomize () {
+    for (int i = values.length - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        double tmp = values [i];
+        values [i] = values [j];
+        values [j] = tmp;
+    }
+    return this;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/10366826.java" startline="2" endline="27">
+private void assertComparatorYieldsOrder (Object [] orderedObjects, Comparator comparator) {
+    Object [] keys = (Object []) orderedObjects.clone ();
+    boolean isInNewOrder = false;
+    while (keys.length > 1 && isInNewOrder == false) {
+        shuffle : {
+            Random rand = new Random ();
+            for (int i = keys.length - 1; i > 0; i --) {
+                Object swap = keys [i];
+                int j = rand.nextInt (i + 1);
+                keys [i] = keys [j];
+                keys [j] = swap;
+            }
+        }
+        testShuffle : {
+            for (int i = 0; i < keys.length && ! isInNewOrder; i ++) {
+                if (! orderedObjects [i].equals (keys [i])) {
+                    isInNewOrder = true;
+                }
+            }
+        }
+    }
+    Arrays.sort (keys, comparator);
+    for (int i = 0; i < orderedObjects.length; i ++) {
+        assertEquals (orderedObjects [i], keys [i]);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/8533735.java" startline="2" endline="11">
+public void shuffle () {
+    Card tempCard = new Card ();
+    for (int i = 0; i < NUM_CARDS; i ++) {
+        int j = i + r.nextInt (NUM_CARDS - i);
+        tempCard = cards [j];
+        cards [j] = cards [i];
+        cards [i] = tempCard;
+    }
+    position = 0;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/7200130.java" startline="2" endline="9">
+public static void shuffle (int [] a, Random rand) {
+    for (int i = a.length - 1; i >= 1; i --) {
+        int j = rand.nextInt (i + 1);
+        int tmp = a [i];
+        a [i] = a [j];
+        a [j] = tmp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/4490317.java" startline="2" endline="9">
+public static void randomize (int [] arr, int start, int end) {
+    for (int i = end; i > 1 + start; i --) {
+        int rnd_index = start + rnd.nextInt (i - start);
+        int tmp = arr [i - 1];
+        arr [i - 1] = arr [rnd_index];
+        arr [rnd_index] = tmp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/19076717.java" startline="3" endline="85">
+public static void main (String [] args) {
+    int angleCount = 10800;
+    float [] angles = new float [angleCount];
+    float [] sinerror = new float [angleCount];
+    float [] coserror = new float [angleCount];
+    float [] atanerror = new float [angleCount];
+    for (int i = 0; i < angleCount; i ++) {
+        float angle = (float) (Math.PI * 2 * i / angleCount);
+        angles [i] = angle;
+        float rs = (float) Math.sin (angle);
+        float ls = sin (angle);
+        sinerror [i] = Math.abs (rs - ls);
+        float rc = (float) Math.cos (angle);
+        float lc = cos (angle);
+        coserror [i] = Math.abs (rc - lc);
+        float ratan = (float) Math.atan2 (100 * rs, 100 * rc);
+        float latan = atan2 (100 * rs, 100 * rc);
+        atanerror [i] = MathUtils.angleDiff (ratan, latan);
+    }
+    float maxSin = - 1, minSin = Float.MAX_VALUE, meanSin = 0;
+    float maxCos = - 1, minCos = Float.MAX_VALUE, meanCos = 0;
+    float maxAtan = - 1, minAtan = Float.MAX_VALUE, meanAtan = 0;
+    for (int i = 0; i < angleCount; i ++) {
+        maxSin = Math.max (maxSin, sinerror [i]);
+        minSin = Math.min (minSin, sinerror [i]);
+        maxCos = Math.max (maxCos, coserror [i]);
+        minCos = Math.min (minCos, coserror [i]);
+        maxAtan = Math.max (maxAtan, atanerror [i]);
+        minAtan = Math.min (minAtan, atanerror [i]);
+        meanSin += sinerror [i];
+        meanCos += coserror [i];
+        meanAtan += atanerror [i];
+    }
+    meanSin /= angleCount;
+    meanCos /= angleCount;
+    meanAtan /= angleCount;
+    System.out.println ("Accuracy:");
+    System.out.println ("sin/cos table size = " + sin.length);
+    System.out.println ("Sin\tmin\t\tmax\t\tmean");
+    System.out.println ("\t" + minSin + "\t" + maxSin + "\t" + meanSin);
+    System.out.println ("Cos\tmin\t\tmax\t\tmean");
+    System.out.println ("\t" + minCos + "\t" + maxCos + "\t" + meanCos);
+    System.out.println ("atan2 table size = " + atan2.length);
+    System.out.println ("Atan2\tmin\t\tmax\t\tmean (in degrees)");
+    System.out.println ("\t" + Math.toDegrees (minAtan) + "\t" + Math.toDegrees (maxAtan) + "\t" + Math.toDegrees (meanAtan));
+    System.out.println ("Performance:");
+    Random rng = new Random ();
+    for (int i = angles.length - 1; i >= 0; i --) {
+        int index = rng.nextInt (i + 1);
+        float a = angles [index];
+        angles [index] = angles [i];
+        angles [i] = a;
+    }
+    System.out.println ("testing");
+    int tests = (int) 2E7;
+    for (int i = 0; i < 10; i ++) {
+        long t = System.currentTimeMillis ();
+        float jm = testMathSin (tests, angles);
+        long duration = System.currentTimeMillis () - t;
+        double jp = (double) tests / duration;
+        t = System.currentTimeMillis ();
+        float fm = testFastSin (tests, angles);
+        duration = System.currentTimeMillis () - t;
+        double fp = (double) tests / duration;
+        System.out.println ("Fast sin is " + fp / jp + " times faster than java sin");
+    }
+    float [] coords = new float [100];
+    float r = 100;
+    for (int i = 0; i < coords.length; i ++) {
+        coords [i] = rng.nextFloat () * 2 * r - r;
+    }
+    for (int i = 0; i < 10; i ++) {
+        long t = System.currentTimeMillis ();
+        float jm = testMathAtan (tests, coords);
+        long duration = System.currentTimeMillis () - t;
+        double jp = (double) tests / duration;
+        t = System.currentTimeMillis ();
+        float fm = testFastAtan (tests, coords);
+        duration = System.currentTimeMillis () - t;
+        double fp = (double) tests / duration;
+        System.out.println ("Fast atan is " + fp / jp + " times faster than java atan");
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/6938966.java" startline="2" endline="10">
+public static void shuffleArray (int [] a) {
+    int n = a.length;
+    Random random = new Random ();
+    random.nextInt ();
+    for (int i = 0; i < n; i ++) {
+        int change = i + random.nextInt (n - i);
+        swap (a, i, change);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/20328639.java" startline="2" endline="12">
+public static final void shuffle (boolean [] list) {
+    for (int i = list.length - 1; i >= 0; i --) {
+        int j = rand.nextInt (i + 1);
+        if (i == j) {
+            continue;
+        }
+        boolean tmp = list [i];
+        list [i] = list [j];
+        list [j] = tmp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/3596847.java" startline="2" endline="116">
+private static void solve_l2r_l1l2_svc (Problem prob, double [] w, double eps, double Cp, double Cn, SolverType solver_type) {
+    int l = prob.l;
+    int w_size = prob.n;
+    int i, s, iter = 0;
+    double C, d, G;
+    double [] QD = new double [l];
+    int max_iter = 1000;
+    int [] index = new int [l];
+    double [] alpha = new double [l];
+    byte [] y = new byte [l];
+    int active_size = l;
+    double PG;
+    double PGmax_old = Double.POSITIVE_INFINITY;
+    double PGmin_old = Double.NEGATIVE_INFINITY;
+    double PGmax_new, PGmin_new;
+    double diag [] = new double [] {0.5 / Cn, 0, 0.5 / Cp};
+    double upper_bound [] = new double [] {Double.POSITIVE_INFINITY, 0, Double.POSITIVE_INFINITY};
+    if (solver_type == SolverType.L2R_L1LOSS_SVC_DUAL) {
+        diag [0] = 0;
+        diag [2] = 0;
+        upper_bound [0] = Cn;
+        upper_bound [2] = Cp;
+    }
+    for (i = 0; i < w_size; i ++) w [i] = 0;
+    for (i = 0; i < l; i ++) {
+        alpha [i] = 0;
+        if (prob.y [i] > 0) {
+            y [i] = + 1;
+        }
+        else {
+            y [i] = - 1;
+        }
+        QD [i] = diag [GETI (y, i)];
+        for (FeatureNode xi : prob.x [i]) {
+            QD [i] += xi.value * xi.value;
+        }
+        index [i] = i;
+    }
+    while (iter < max_iter) {
+        PGmax_new = Double.NEGATIVE_INFINITY;
+        PGmin_new = Double.POSITIVE_INFINITY;
+        for (i = 0; i < active_size; i ++) {
+            int j = i + random.nextInt (active_size - i);
+            swap (index, i, j);
+        }
+        for (s = 0; s < active_size; s ++) {
+            i = index [s];
+            G = 0;
+            byte yi = y [i];
+            for (FeatureNode xi : prob.x [i]) {
+                G += w [xi.index - 1] * xi.value;
+            }
+            G = G * yi - 1;
+            C = upper_bound [GETI (y, i)];
+            G += alpha [i] * diag [GETI (y, i)];
+            PG = 0;
+            if (alpha [i] == 0) {
+                if (G > PGmax_old) {
+                    active_size --;
+                    swap (index, s, active_size);
+                    s --;
+                    continue;
+                }
+                else if (G < 0) {
+                    PG = G;
+                }
+            }
+            else if (alpha [i] == C) {
+                if (G < PGmin_old) {
+                    active_size --;
+                    swap (index, s, active_size);
+                    s --;
+                    continue;
+                }
+                else if (G > 0) {
+                    PG = G;
+                }
+            }
+            else {
+                PG = G;
+            }
+            PGmax_new = Math.max (PGmax_new, PG);
+            PGmin_new = Math.min (PGmin_new, PG);
+            if (Math.abs (PG) > 1.0e-12) {
+                double alpha_old = alpha [i];
+                alpha [i] = Math.min (Math.max (alpha [i] - G / QD [i], 0.0), C);
+                d = (alpha [i] - alpha_old) * yi;
+                for (FeatureNode xi : prob.x [i]) {
+                    w [xi.index - 1] += d * xi.value;
+                }
+            }
+        }
+        iter ++;
+        if (iter % 10 == 0) info (".");
+        if (PGmax_new - PGmin_new <= eps) {
+            if (active_size == l) break;
+            else {
+                active_size = l;
+                info ("*");
+                PGmax_old = Double.POSITIVE_INFINITY;
+                PGmin_old = Double.NEGATIVE_INFINITY;
+                continue;
+            }
+        }
+        PGmax_old = PGmax_new;
+        PGmin_old = PGmin_new;
+        if (PGmax_old <= 0) PGmax_old = Double.POSITIVE_INFINITY;
+        if (PGmin_old >= 0) PGmin_old = Double.NEGATIVE_INFINITY;
+    }
+    info (NL + "optimization finished, #iter = %d" + NL, iter);
+    if (iter >= max_iter) info ("%nWARNING: reaching max number of iterations%nUsing -s 2 may be faster (also see FAQ)%n%n");
+    double v = 0;
+    int nSV = 0;
+    for (i = 0; i < w_size; i ++) v += w [i] * w [i];
+    for (i = 0; i < l; i ++) {
+        v += alpha [i] * (alpha [i] * diag [GETI (y, i)] - 2);
+        if (alpha [i] > 0) ++ nSV;
+    }
+    info ("Objective value = %f" + NL, v / 2);
+    info ("nSV = %d" + NL, nSV);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/19654780.java" startline="2" endline="10">
+public static void shuffle (int [] a) {
+    Random random = new Random ();
+    for (int i = a.length - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        int swap = a [i];
+        a [i] = a [j];
+        a [j] = swap;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/10868405.java" startline="2" endline="11">
+public void shuffle () {
+    Random rng = new Random ();
+    int n = this.cards.size ();
+    while (-- n > 0) {
+        int k = rng.nextInt (n + 1);
+        Card temp = this.cards.get (n);
+        this.cards.set (n, this.cards.get (k));
+        this.cards.set (k, temp);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/3596849.java" startline="2" endline="161">
+private static void solve_l1r_l2_svc (Problem prob_col, double [] w, double eps, double Cp, double Cn) {
+    int l = prob_col.l;
+    int w_size = prob_col.n;
+    int j, s, iter = 0;
+    int max_iter = 1000;
+    int active_size = w_size;
+    int max_num_linesearch = 20;
+    double sigma = 0.01;
+    double d, G_loss, G, H;
+    double Gmax_old = Double.POSITIVE_INFINITY;
+    double Gmax_new;
+    double Gmax_init = 0;
+    double d_old, d_diff;
+    double loss_old = 0;
+    double loss_new;
+    double appxcond, cond;
+    int [] index = new int [w_size];
+    byte [] y = new byte [l];
+    double [] b = new double [l];
+    double [] xj_sq = new double [w_size];
+    double [] C = new double [] {Cn, 0, Cp};
+    for (j = 0; j < l; j ++) {
+        b [j] = 1;
+        if (prob_col.y [j] > 0) y [j] = 1;
+        else y [j] = - 1;
+    }
+    for (j = 0; j < w_size; j ++) {
+        w [j] = 0;
+        index [j] = j;
+        xj_sq [j] = 0;
+        for (FeatureNode xi : prob_col.x [j]) {
+            int ind = xi.index - 1;
+            double val = xi.value;
+            xi.value *= y [ind];
+            xj_sq [j] += C [GETI (y, ind)] * val * val;
+        }
+    }
+    while (iter < max_iter) {
+        Gmax_new = 0;
+        for (j = 0; j < active_size; j ++) {
+            int i = j + random.nextInt (active_size - j);
+            swap (index, i, j);
+        }
+        for (s = 0; s < active_size; s ++) {
+            j = index [s];
+            G_loss = 0;
+            H = 0;
+            for (FeatureNode xi : prob_col.x [j]) {
+                int ind = xi.index - 1;
+                if (b [ind] > 0) {
+                    double val = xi.value;
+                    double tmp = C [GETI (y, ind)] * val;
+                    G_loss -= tmp * b [ind];
+                    H += tmp * val;
+                }
+            }
+            G_loss *= 2;
+            G = G_loss;
+            H *= 2;
+            H = Math.max (H, 1e-12);
+            double Gp = G + 1;
+            double Gn = G - 1;
+            double violation = 0;
+            if (w [j] == 0) {
+                if (Gp < 0) violation = - Gp;
+                else if (Gn > 0) violation = Gn;
+                else if (Gp > Gmax_old / l && Gn < - Gmax_old / l) {
+                    active_size --;
+                    swap (index, s, active_size);
+                    s --;
+                    continue;
+                }
+            }
+            else if (w [j] > 0) violation = Math.abs (Gp);
+            else violation = Math.abs (Gn);
+            Gmax_new = Math.max (Gmax_new, violation);
+            if (Gp <= H * w [j]) d = - Gp / H;
+            else if (Gn >= H * w [j]) d = - Gn / H;
+            else d = - w [j];
+            if (Math.abs (d) < 1.0e-12) continue;
+            double delta = Math.abs (w [j] + d) - Math.abs (w [j]) + G * d;
+            d_old = 0;
+            int num_linesearch;
+            for (num_linesearch = 0; num_linesearch < max_num_linesearch; num_linesearch ++) {
+                d_diff = d_old - d;
+                cond = Math.abs (w [j] + d) - Math.abs (w [j]) - sigma * delta;
+                appxcond = xj_sq [j] * d * d + G_loss * d + cond;
+                if (appxcond <= 0) {
+                    for (FeatureNode x : prob_col.x [j]) {
+                        b [x.index - 1] += d_diff * x.value;
+                    }
+                    break;
+                }
+                if (num_linesearch == 0) {
+                    loss_old = 0;
+                    loss_new = 0;
+                    for (FeatureNode x : prob_col.x [j]) {
+                        int ind = x.index - 1;
+                        if (b [ind] > 0) {
+                            loss_old += C [GETI (y, ind)] * b [ind] * b [ind];
+                        }
+                        double b_new = b [ind] + d_diff * x.value;
+                        b [ind] = b_new;
+                        if (b_new > 0) {
+                            loss_new += C [GETI (y, ind)] * b_new * b_new;
+                        }
+                    }
+                }
+                else {
+                    loss_new = 0;
+                    for (FeatureNode x : prob_col.x [j]) {
+                        int ind = x.index - 1;
+                        double b_new = b [ind] + d_diff * x.value;
+                        b [ind] = b_new;
+                        if (b_new > 0) {
+                            loss_new += C [GETI (y, ind)] * b_new * b_new;
+                        }
+                    }
+                }
+                cond = cond + loss_new - loss_old;
+                if (cond <= 0) break;
+                else {
+                    d_old = d;
+                    d *= 0.5;
+                    delta *= 0.5;
+                }
+            }
+            w [j] += d;
+            if (num_linesearch >= max_num_linesearch) {
+                info ("#");
+                for (int i = 0; i < l; i ++) b [i] = 1;
+                for (int i = 0; i < w_size; i ++) {
+                    if (w [i] == 0) continue;
+                    for (FeatureNode x : prob_col.x [i]) {
+                        b [x.index - 1] -= w [i] * x.value;
+                    }
+                }
+            }
+        }
+        if (iter == 0) Gmax_init = Gmax_new;
+        iter ++;
+        if (iter % 10 == 0) info (".");
+        if (Gmax_new <= eps * Gmax_init) {
+            if (active_size == w_size) break;
+            else {
+                active_size = w_size;
+                info ("*");
+                Gmax_old = Double.POSITIVE_INFINITY;
+                continue;
+            }
+        }
+        Gmax_old = Gmax_new;
+    }
+    info ("%noptimization finished, #iter = %d%n", iter);
+    if (iter >= max_iter) info ("%nWARNING: reaching max number of iterations%n");
+    double v = 0;
+    int nnz = 0;
+    for (j = 0; j < w_size; j ++) {
+        for (FeatureNode x : prob_col.x [j]) {
+            x.value *= prob_col.y [x.index - 1];
+        }
+        if (w [j] != 0) {
+            v += Math.abs (w [j]);
+            nnz ++;
+        }
+    }
+    for (j = 0; j < l; j ++) if (b [j] > 0) v += C [GETI (y, j)] * b [j] * b [j];
+    info ("Objective value = %f%n", v);
+    info ("#nonzeros/#features = %d/%d%n", nnz, w_size);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/13140215.java" startline="3" endline="13">
+public void shuffleInstances () {
+    Random random = new Random (seed);
+    for (int i = 0; i < userRecords.length; i ++) {
+        for (int j = userRecords [i].length - 1; j > 0; j --) {
+            Rating r = userRecords [i] [j];
+            int k = random.nextInt (j + 1);
+            userRecords [i] [j] = userRecords [i] [k];
+            userRecords [i] [k] = r;
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/22181822.java" startline="2" endline="13">
+public int [] shuffle (int [] d) {
+    int n = d.length;
+    int [] res = new int [n];
+    System.arraycopy (d, 0, res, 0, n);
+    for (int i = 0; i < n; i ++) {
+        int p = i + random.nextInt (n - i);
+        int q = res [p];
+        res [p] = res [i];
+        res [i] = q;
+    }
+    return (res);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/19654782.java" startline="2" endline="10">
+public static void shuffle (long [] a) {
+    Random random = new Random ();
+    for (int i = a.length - 1; i > 0; i --) {
+        int j = random.nextInt (i + 1);
+        long swap = a [i];
+        a [i] = a [j];
+        a [j] = swap;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/1313371.java" startline="2" endline="12">
+public static int [] permute (int N, Random rand) {
+    int [] a = new int [N];
+    for (int i = 0; i < N; i ++) a [i] = i;
+    for (int i = 0; i < N; i ++) {
+        int r = rand.nextInt (i + 1);
+        int swap = a [r];
+        a [r] = a [i];
+        a [i] = swap;
+    }
+    return a;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/3894025.java" startline="2" endline="10">
+public void shuffle () {
+    Random rand = new Random ();
+    for (int i = size () - 1; i > 0; i --) {
+        int newIndex = rand.nextInt (i + 1);
+        T temp = get (newIndex);
+        set (newIndex, get (i));
+        set (i, temp);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/12962394.java" startline="2" endline="9">
+public final void randomize (int [] index, Random random) {
+    for (int j = index.length - 1; j > 0; j --) {
+        int k = random.nextInt (j + 1);
+        int temp = index [j];
+        index [j] = index [k];
+        index [k] = temp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/5172908.java" startline="2" endline="10">
+private static void shufflePool (List < Letter > a) {
+    int n = a.toArray ().length;
+    Random random = new Random ();
+    random.nextInt ();
+    for (int i = 0; i < n; i ++) {
+        int change = i + random.nextInt (n - i);
+        swap (a, i, change);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/7848932.java" startline="2" endline="33">
+private Target randomize (Target t) {
+    if (t != null && t.getNext () != null) {
+        ArrayList list = new ArrayList ();
+        while (t != null) {
+            list.add (t);
+            t = t.getNext ();
+        }
+        Target [] arr = (Target []) list.toArray (new Target [list.size ()]);
+        if (true) {
+            Arrays.sort (arr, new Comparator () {
+                public int compare (Object lhs, Object rhs) {
+                    return ((Target) rhs).name.compareTo (((Target) lhs).name);
+                }
+            }
+            );
+            for (int i = 0; i < arr.length; ++ i) {
+                t = arr [i].setNext (t);
+            }
+        }
+        if (params.random != null) {
+            t = null;
+            Random r = params.random;
+            for (int i = arr.length; -- i >= 1;) {
+                int x = r.nextInt (i + 1);
+                t = arr [x].setNext (t);
+                arr [x] = arr [i];
+            }
+            t = arr [0].setNext (t);
+        }
+    }
+    return t;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/7848932.java" startline="13" endline="15">
+public int compare (Object lhs, Object rhs) {
+    return ((Target) rhs).name.compareTo (((Target) lhs).name);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/7670209.java" startline="2" endline="10">
+public static void shuffleList (List < Integer > a) {
+    int n = a.size ();
+    Random random = new Random ();
+    random.nextInt ();
+    for (int i = 0; i < n; i ++) {
+        int change = i + random.nextInt (n - i);
+        swap (a, i, change);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/23677157.java" startline="2" endline="18">
+public static < T > void shuffle3 (T [] a) {
+    int length = a.length;
+    Random random = new Random ();
+    random.nextInt ();
+    for (int i = 0; i < length; i ++) {
+        int j = i + random.nextInt (length - i);
+        T tmp = a [i];
+        a [i] = a [j];
+        a [j] = tmp;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonestrue/13/23677156.java" startline="2" endline="16">
+public static void shuffle2 (int [] a) {
+    Random random = new Random ();
+    random.nextInt ();
+    for (int i = a.length - 1; i >= 1; i --) {
+        int j = random.nextInt (i + 1);
+        int tmp = a [i];
+        a [i] = a [j];
+        a [j] = tmp;
+    }
+}
+</source>

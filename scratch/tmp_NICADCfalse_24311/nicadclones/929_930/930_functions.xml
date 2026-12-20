@@ -1,0 +1,20 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/930/12480568.java" startline="2" endline="14">
+public static void debug (PrintWriter writer, String name, LockInfo info) {
+    writer.println ("Thread: " + name);
+    if (info != null) {
+        writer.format ("%20s: %s\n", "Lock type", info.getLockType ());
+        writer.format ("%20s: %s\n", "Lock mode", info.getLockMode ());
+        writer.format ("%20s: %s\n", "Lock id", info.getId ());
+        writer.format ("%20s: %s\n", "Held by", Arrays.toString (info.getOwners ()));
+        writer.format ("%20s: %s\n", "Held by", Arrays.toString (info.getOwners ()));
+        writer.format ("%20s: %s\n", "Held by", Arrays.toString (info.getOwners ()));
+        writer.format ("%20s: %s\n", "Waiting for read", Arrays.toString (info.getWaitingForRead ()));
+        writer.format ("%20s: %s\n\n", "Waiting for write", Arrays.toString (info.getWaitingForWrite ()));
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/930/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

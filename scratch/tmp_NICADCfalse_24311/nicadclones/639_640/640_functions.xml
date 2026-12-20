@@ -1,0 +1,37 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/640/16642815.java" startline="2" endline="27">
+public void addDataQuery (ChartDataQuery cdq) {
+    sourceNames.add (cdq.sourceName);
+    if (cdq.getAggType () < getAggType ()) aggType = cdq.getAggType ();
+    if (! cdq.isGetAvg ()) setGetAvg (false);
+    if (startDate == null) startDate = cdq.startDate;
+    else if (cdq.startDate != startDate) System.err.println ("Illegal ChartDataAgg add, begin dates don't match.");
+    if (endDate == null) endDate = cdq.endDate;
+    else if (cdq.endDate != endDate) System.err.println ("Illegal ChartDataAgg add, end dates don't match.");
+    this.alarmRequestType = cdq.alarmRequestType;
+    Strip strip = cdq.strip;
+    if (strip.getStripTitle ().equals (Strip.ALARMSTRIPTITLE)) {
+        alarmQuery = true;
+        return;
+    }
+    statQuery = true;
+    Iterator < StripChannel > it = strip.getChannelList ().iterator ();
+    while (it.hasNext ()) {
+        StripChannel channel = it.next ();
+        if (channel.getType () == StripChannel.STAT) channelNames.add ("&sChannel=" + channel.getChannelID ());
+        else if (channel.getType () == StripChannel.PREFIX) {
+            List < StripChannel > channelList = strip.getChannelGroupList (channel);
+            Iterator < StripChannel > channelListIt = channelList.iterator ();
+            while (channelListIt.hasNext ()) {
+                final StripChannel c = channelListIt.next ();
+                channelNames.add ("&sChannel=" + c.getChannelID ());
+            }
+        }
+        else System.err.println ("ChartDataAggQuery: invalid channel type: " + channel);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/640/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

@@ -1,0 +1,30 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1104/12537374.java" startline="3" endline="25">
+protected byte [] processIO (SampleResult res) throws Exception {
+    if (channel == null || ! channel.isOpen ()) {
+        try {
+            channel = (DatagramChannel) getChannel ();
+        } catch (IOException ex) {
+            log.error ("Cannot open channel", ex);
+        }
+    }
+    ByteBuffer sendBuf = encoder.encode (getRequestData ());
+    channel.write (sendBuf);
+    if (! isWaitResponse ()) {
+        res.latencyEnd ();
+        res.sampleEnd ();
+        return new byte [0];
+    }
+    try {
+        ByteArrayOutputStream response = readResponse (res);
+        return encoder.decode (response.toByteArray ());
+    } catch (IOException ex) {
+        channel.close ();
+        throw ex;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1104/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

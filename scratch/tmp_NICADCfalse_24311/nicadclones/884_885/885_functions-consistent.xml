@@ -1,0 +1,277 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/885/2470933.java" startline="2" endline="170">
+public x1 () {
+    x2 = x3;
+    x4.x5 (false);
+    x6.x5 (true);
+    x7.x5 (true);
+    x8.x5 (false);
+    x9.x5 (true);
+    x10.x5 (true);
+    x11.x5 (true);
+    x12.x5 (true);
+    x6.x13 (1);
+    x7.x13 (1);
+    x6.x14 (false);
+    x7.x14 (false);
+    x9.x13 (1);
+    x10.x13 (1);
+    x4.x15 (x6);
+    x4.x15 (x7);
+    x8.x15 (x9);
+    x8.x15 (x10);
+    x16.x15 (x8);
+    x16.x15 (x11);
+    x16.x15 (x12);
+    x17 = new x18 (x16);
+    x17.x19 ();
+    x20 ();
+    x9.x21 (x22);
+    x10.x21 (x22);
+    x11.x21 (x22);
+    x12.x21 (x22);
+    x6.x23 (x24);
+    x7.x23 (x24);
+    x9.x23 (x24);
+    x10.x23 (x24);
+    x11.x23 (x24);
+    x12.x23 (x24);
+    x6.x25 (x26);
+    x7.x25 (x26);
+    x9.x25 (x26);
+    x10.x25 (x26);
+    x11.x25 (x26);
+    x12.x25 (x26);
+    x27 = new x28 ("x" + x29, "x" + (x29 + 1));
+    x30 = new x31 (x27);
+    x32 = new x33 () {
+
+        public void x34 (x35 x36) {
+            if (x37.x38 ()) {
+                x39 = true;
+                x16.x40 (x4, 1);
+                x41.x15 (x30.x42 ());
+                x30.x43 ();
+                ((x44) x17.x45 ().x46 ().x47 ()).x48 ();
+                ((x44) x49.x46 ().x47 ()).x48 ();
+                ((x44) x50.x46 ().x47 ()).x48 ();
+            }
+            else {
+                x39 = false;
+                x16.x51 (x4);
+                x41.x51 (x30.x42 ());
+                x30.x52 ();
+                ((x44) x17.x45 ().x46 ().x47 ()).x48 ();
+                ((x44) x49.x46 ().x47 ()).x48 ();
+                ((x44) x50.x46 ().x47 ()).x48 ();
+            }
+        }
+
+    }
+    ;
+    x37.x53 (x32);
+    x54 = new x28 ("x" + x29, "x" + (x29 + 1));
+    x29 ++;
+    x29 ++;
+    x55.x56 (x57);
+    x55.x58 (x54);
+    x55.x59 (x60);
+    x55.x61 (x62);
+    x55.x63 ().x64 ("x");
+    x55.x65 (true);
+    x55.x66 (new x33 () {
+
+        public void x34 (x35 x67) {
+            x68 x69 = "x";
+            x68 x70 = "x";
+            x68 x71 = "x";
+            x68 x72 = "x";
+            x68 x73 = "x";
+            x68 x74 = "x";
+            x75 x76 = null;
+            x75 x77 = null;
+            if (x39 && x30.x78 () != null) {
+                x69 = x69 + "x" + x30.x78 ().x79 () + "x" + x30.x80 ();
+                x76 = new x75 (x30.x81 ());
+                if (x30.x82 () != null) {
+                    x77 = new x75 (x30.x83 ());
+                }
+            }
+            if (x54.x78 () != null) {
+                x70 = "x" + x54.x78 ().x79 ();
+            }
+            if (x54.x82 () != null) {
+                x71 = "x" + x54.x82 ().x79 ();
+            }
+            for (int x84 = 1, x85 = x86.x87 (); x84 < x85; x84 ++) {
+                if (((x88) x89.x90 (x84)).x91 ()) {
+                    x92 x93 = (x92) x86.x90 (x84);
+                    x94 x95 = x93.x96 ();
+                    if (x93.x78 () != null) {
+                        x72 = "x" + x93.x78 ().x79 ();
+                    }
+                    if (x97.x38 ()) {
+                        x73 = x98.x99 ();
+                    }
+                    else {
+                        x73 = "x";
+                    }
+                    x74 = x73;
+                    x73 = x73 + "x" + x70 + "x" + x72 + x69 + "x";
+                    if (x95 != null) {
+                        x95.x100 (x101.x102 (), x73);
+                        if (x76 != null) {
+                            x95.x100 ("x", x76);
+                        }
+                        if (x77 != null) {
+                            x95.x100 ("x", x77);
+                        }
+                    }
+                    x74 = x74 + "x" + x71 + "x" + x72 + x69 + "x";
+                    if (x54.x82 () != null) {
+                        x95 = x93.x103 ();
+                        if (x95 != null) {
+                            x95.x100 (x101.x102 (), x74);
+                            if (x76 != null) {
+                                x95.x100 ("x", x76);
+                            }
+                            if (x77 != null) {
+                                x95.x100 ("x", x77);
+                            }
+                        }
+                    }
+                }
+            }
+            x104 ();
+        }
+
+    }
+    );
+    x55.x105 (new x33 () {
+
+        public void x34 (x35 x67) {
+            x101.x106 ();
+            x107.x106 ();
+        }
+
+    }
+    );
+    x108.x109 (x101);
+    x108.x109 (x107);
+    x101.x110 (true);
+    x107.x110 (true);
+    x101.x111 ("x");
+    x107.x111 ("x");
+    x101.x112 ("x", "x");
+    x107.x112 ("x", "x");
+    x101.x113 (x114.x115);
+    x107.x113 (x114.x115);
+    x116 = x117.x118 ().x119 (x120);
+    x116.x119 ("x");
+    x116.x119 ("x");
+    x116.x119 ("x");
+    x116.x119 ("x");
+    x121 ();
+    x122 ();
+    x123 ();
+    x124 ();
+    x125 ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/885/2470933.java" startline="48" endline="66">
+public void x1 (x2 x3) {
+    if (x4.x5 ()) {
+        x6 = true;
+        x7.x8 (x9, 1);
+        x10.x11 (x12.x13 ());
+        x12.x14 ();
+        ((x15) x16.x17 ().x18 ().x19 ()).x20 ();
+        ((x15) x21.x18 ().x19 ()).x20 ();
+        ((x15) x22.x18 ().x19 ()).x20 ();
+    }
+    else {
+        x6 = false;
+        x7.x23 (x9);
+        x10.x23 (x12.x13 ());
+        x12.x24 ();
+        ((x15) x16.x17 ().x18 ().x19 ()).x20 ();
+        ((x15) x21.x18 ().x19 ()).x20 ();
+        ((x15) x22.x18 ().x19 ()).x20 ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/885/2470933.java" startline="80" endline="141">
+public void x1 (x2 x3) {
+    x4 x5 = "x";
+    x4 x6 = "x";
+    x4 x7 = "x";
+    x4 x8 = "x";
+    x4 x9 = "x";
+    x4 x10 = "x";
+    x11 x12 = null;
+    x11 x13 = null;
+    if (x14 && x15.x16 () != null) {
+        x5 = x5 + "x" + x15.x16 ().x17 () + "x" + x15.x18 ();
+        x12 = new x11 (x15.x19 ());
+        if (x15.x20 () != null) {
+            x13 = new x11 (x15.x21 ());
+        }
+    }
+    if (x22.x16 () != null) {
+        x6 = "x" + x22.x16 ().x17 ();
+    }
+    if (x22.x20 () != null) {
+        x7 = "x" + x22.x20 ().x17 ();
+    }
+    for (int x23 = 1, x24 = x25.x26 (); x23 < x24; x23 ++) {
+        if (((x27) x28.x29 (x23)).x30 ()) {
+            x31 x32 = (x31) x25.x29 (x23);
+            x33 x34 = x32.x35 ();
+            if (x32.x16 () != null) {
+                x8 = "x" + x32.x16 ().x17 ();
+            }
+            if (x36.x37 ()) {
+                x9 = x38.x39 ();
+            }
+            else {
+                x9 = "x";
+            }
+            x10 = x9;
+            x9 = x9 + "x" + x6 + "x" + x8 + x5 + "x";
+            if (x34 != null) {
+                x34.x40 (x41.x42 (), x9);
+                if (x12 != null) {
+                    x34.x40 ("x", x12);
+                }
+                if (x13 != null) {
+                    x34.x40 ("x", x13);
+                }
+            }
+            x10 = x10 + "x" + x7 + "x" + x8 + x5 + "x";
+            if (x22.x20 () != null) {
+                x34 = x32.x43 ();
+                if (x34 != null) {
+                    x34.x40 (x41.x42 (), x10);
+                    if (x12 != null) {
+                        x34.x40 ("x", x12);
+                    }
+                    if (x13 != null) {
+                        x34.x40 ("x", x13);
+                    }
+                }
+            }
+        }
+    }
+    x44 ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/885/2470933.java" startline="145" endline="148">
+public void x1 (x2 x3) {
+    x4.x5 ();
+    x6.x5 ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/885/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

@@ -1,0 +1,23 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/710/15997538.java" startline="2" endline="17">
+public void actionPerformed (java.awt.event.ActionEvent evt) {
+    if (getCCmdValue () == 1 && getChanStatValue () == 0) return;
+    PFstopLabel.setText ("");
+    PFstopLabel.setVisible (true);
+    PFstopLabel.validate ();
+    MsgPanel.validate ();
+    try {
+        ccmdWrapper.getChannel ().putVal (1);
+    } catch (ConnectionException e) {
+        System.err.println ("Unable to connect to channel access.");
+    } catch (PutException e) {
+        System.err.println ("Unable to set process variables.");
+    }
+    task.go (0);
+    timer.start ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/710/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

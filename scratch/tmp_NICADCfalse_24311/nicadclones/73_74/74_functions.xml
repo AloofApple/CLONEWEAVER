@@ -1,0 +1,74 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/74/13956694.java" startline="2" endline="51">
+private void attemptCloseDialog (List throwables) {
+    try {
+        if (! throwables.isEmpty ()) {
+            try {
+                Log.warn ("Taking screen capture b/c of failure while testing the " + _title + " dialog.");
+                ScreenCapture.createScreenCapture (FAILURE_TESTING_DIALOG);
+            } catch (Throwable t) {
+                Log.log (t);
+            }
+        }
+        doCloseDialog (throwables.isEmpty ());
+    } catch (Throwable t) {
+        Log.log (t);
+        throwables.add (t);
+    } finally {
+        try {
+            Robot.wait (new Condition () {
+                public boolean test () {
+                    return (_dialogShell != null && _dialogShell.isDisposed ());
+                } public String toString () {
+                    return _title + " failed to close within " + _timeoutCloseSeconds + " seconds.";
+                }
+            }
+            , _timeoutCloseSeconds * 1000, 1000);
+        } catch (Throwable t) {
+            Log.log (t);
+            throwables.add (t);
+        } finally {
+            if (_dialogShell != null && ! _dialogShell.isDisposed ()) {
+                Log.warn ("trying to brute force close dialog with title: " + _title);
+                try {
+                    Log.warn ("Taking screen capture b/c of failure while closing the " + _title + " dialog.");
+                    ScreenCapture.createScreenCapture (FORCE_CLOSE_DIALOG);
+                } catch (Throwable t) {
+                    Log.log (t);
+                }
+                if (_dialogShell.getDisplay () != null) {
+                    Robot.syncExec (_dialogShell.getDisplay (), this, new Runnable () {
+                        public void run () {
+                            if (! _dialogShell.isDisposed ()) _dialogShell.close ();
+                        }
+                    }
+                    );
+                }
+            }
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/74/13956694.java" startline="20" endline="22">
+public boolean test () {
+    return (_dialogShell != null && _dialogShell.isDisposed ());
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/74/13956694.java" startline="24" endline="26">
+public String toString () {
+    return _title + " failed to close within " + _timeoutCloseSeconds + " seconds.";
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/74/13956694.java" startline="43" endline="45">
+public void run () {
+    if (! _dialogShell.isDisposed ()) _dialogShell.close ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/74/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

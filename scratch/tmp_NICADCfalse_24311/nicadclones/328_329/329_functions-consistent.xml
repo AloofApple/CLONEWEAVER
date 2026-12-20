@@ -1,0 +1,269 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/329/14042006.java" startline="2" endline="172">
+public x1 (x2 x3) {
+    x4 (x5.x6);
+    x7 = x3;
+    x8 = new x9 ("x" + "x");
+    x10 = new x11 ();
+    x12 = new x9 ();
+    x12 += x8;
+    x13 = x10.x14 ();
+    x15 = x13.x16 ("x", null);
+    x17.x18 (x15, "x");
+    x19 = x13.x16 ("x", x15);
+    x17.x20 (x19, x21.x19);
+    x22 = x13.x16 ("x", x15);
+    x17.x20 (x22, x21.x23.x24 ());
+    x25 = x13.x16 ("x", x15);
+    x17.x20 (x25, x21.x26);
+    x27 = x13.x16 ("x", x15);
+    x17.x20 (x27, x21.x27);
+    x28 = x13.x16 ("x", x15);
+    x17.x29 (x28, true);
+    x30 = x13.x16 ("x", x15);
+    x17.x31 (x30, true);
+    x32 = x13.x16 ("x", x15);
+    x17.x33 (x32, 1);
+    x13.x34 (1, x27);
+    x10.x35 (x8);
+    x10.x36 (new x21 (1, 1, 1));
+    x10.x37 (x21.x38);
+    x10.x39 (false);
+    x40 = new x41 (x10);
+    x40.x42 (true);
+    x43 = new x44 ();
+    x45 = new x11 ();
+    x45.x46 (x47 ("x"));
+    x45.x48 (new x49 () {
+
+        public void x50 (x51 x52) {
+            int x53 = x52.x54 ();
+            if (x53 == x51.x55) {
+                x56.x57.x58 ("x");
+                x59 ();
+            }
+        }
+
+        public void x60 (x51 x61) {
+        }
+
+        public void x62 (x51 x61) {
+        }
+
+    }
+    );
+    x63 = new x41 (x45);
+    x64 = new x44 ();
+    x65 x66 = new x65 (1, 1);
+    x67 = new x68 (new x69 (x70.x71 + "x"));
+    x67.x46 (x47 ("x"));
+    x67.x72 ("x");
+    x67.x73 (x74);
+    x67.x75 (x66);
+    x67.x76 (x66);
+    x67.x77 (x66);
+    x67.x78 (x66);
+    x79 = new x80 ("x", true, x70.x81);
+    x79.x82 (1, 1, x80.x83 * x80.x84, x80.x85 * x80.x86 + 1);
+    x79.x87 ();
+    x88 = new x68 (new x69 (x70.x71 + "x"));
+    x88.x46 (x47 ("x"));
+    x88.x72 ("x");
+    x88.x73 (x74);
+    x88.x75 (x66);
+    x88.x76 (x66);
+    x88.x77 (x66);
+    x88.x78 (x66);
+    x89 = new x68 (new x69 (x70.x71 + "x"));
+    x89.x46 (x47 ("x"));
+    x89.x72 ("x");
+    x89.x73 (x74);
+    x89.x75 (x66);
+    x89.x76 (x66);
+    x89.x77 (x66);
+    x89.x78 (x66);
+    x90 = new x68 (new x69 (x70.x71 + "x"));
+    x90.x91 (new x92 (1, 1, 1, 1));
+    x90.x46 (x47 ("x"));
+    x90.x72 ("x");
+    x90.x73 (x74);
+    x90.x75 (new x65 (x66.x93 / 1, x66.x94));
+    x90.x76 (new x65 (x66.x93 / 1, x66.x94));
+    x90.x77 (new x65 (x66.x93 / 1, x66.x94));
+    x90.x78 (new x65 (x66.x93 / 1, x66.x94));
+    x95 = new x96 ();
+    x97 = new x98 ("x");
+    x99 = new x100 ("x", true);
+    x97.x73 (new x101 () {
+
+        public void x102 (x103 x61) {
+            if (x99.x104 ()) {
+                x7.x105 (x106.x107);
+            }
+            try {
+                x108.x109 (1);
+                x110 x111 = new x110 ();
+                x112 x113 = x112.x114 ();
+                x65 x115 = x113.x116 ();
+                x117 x118 = new x117 (1, 1, x115.x93, x115.x94);
+                x119 x120 = x111.x121 (x118);
+                final x122 x123 = new x122 (x7, true);
+                x123.x48 (new x49 () {
+
+                    public void x50 (x51 x52) {
+                        int x53 = x52.x54 ();
+                        if (x53 == x51.x124) {
+                            x123.x125 ();
+                        }
+                    }
+
+                    public void x60 (x51 x61) {
+                    }
+
+                    public void x62 (x51 x61) {
+                    }
+
+                }
+                );
+                x126 x127 = new x126 (x123, x120, x115.x93, x115.x94);
+                x123.x128 ().x129 (x127, x130.x131);
+                x123.x132 (true);
+                x123.x75 (x115);
+                x123.x133 (true);
+                x123.x134 (true);
+                x7.x105 (x106.x135);
+                x120 = x127.x136 ();
+                if (x120 != null) {
+                }
+                else {
+                    x56.x57.x58 ("x");
+                }
+            } catch (x137 x138) {
+                x138.x139 ();
+            }
+        }
+
+    }
+    );
+    x95.x129 (x97);
+    x95.x140 ();
+    x95.x129 (x99);
+    x95.x87 ();
+    x141 = new x68 (new x69 (x70.x71 + "x"));
+    x141.x142 ('x');
+    x141.x72 ("x");
+    x141.x46 (x47 ("x"));
+    x141.x73 (x74);
+    x141.x75 (x66);
+    x141.x76 (x66);
+    x141.x77 (x66);
+    x141.x78 (x66);
+    x64.x143 (false);
+    x64.x144 (new x145 (x64, x145.x146));
+    x64.x129 (x67);
+    x64.x129 (x88);
+    x64.x129 (x89);
+    x64.x129 (x90);
+    x64.x129 (x147.x148 ());
+    x64.x129 (x141);
+    x43.x143 (false);
+    x43.x144 (new x130 ());
+    x43.x129 (x64, x130.x149);
+    x43.x129 (x63, x130.x131);
+    x74.x75 (new x65 (x2.x150, x2.x151 - 1));
+    x74.x152 (1);
+    x74.x153 (1);
+    x74.x154 (1);
+    x74.x129 (x40);
+    x74.x129 (x43);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/329/14042006.java" startline="38" endline="44">
+public void x1 (x2 x3) {
+    int x4 = x3.x5 ();
+    if (x4 == x2.x6) {
+        x7.x8.x9 ("x");
+        x10 ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/329/14042006.java" startline="46" endline="47">
+public void x1 (x2 x3) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/329/14042006.java" startline="49" endline="50">
+public void x1 (x2 x3) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/329/14042006.java" startline="96" endline="139">
+public void x1 (x2 x3) {
+    if (x4.x5 ()) {
+        x6.x7 (x8.x9);
+    }
+    try {
+        x10.x11 (1);
+        x12 x13 = new x12 ();
+        x14 x15 = x14.x16 ();
+        x17 x18 = x15.x19 ();
+        x20 x21 = new x20 (1, 1, x18.x22, x18.x23);
+        x24 x25 = x13.x26 (x21);
+        final x27 x28 = new x27 (x6, true);
+        x28.x29 (new x30 () {
+
+            public void x31 (x32 x33) {
+                int x34 = x33.x35 ();
+                if (x34 == x32.x36) {
+                    x28.x37 ();
+                }
+            }
+
+            public void x38 (x32 x3) {
+            }
+
+            public void x39 (x32 x3) {
+            }
+
+        }
+        );
+        x40 x41 = new x40 (x28, x25, x18.x22, x18.x23);
+        x28.x42 ().x43 (x41, x44.x45);
+        x28.x46 (true);
+        x28.x47 (x18);
+        x28.x48 (true);
+        x28.x49 (true);
+        x6.x7 (x8.x50);
+        x25 = x41.x51 ();
+        if (x25 != null) {
+        }
+        else {
+            x52.x53.x54 ("x");
+        }
+    } catch (x55 x56) {
+        x56.x57 ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/329/14042006.java" startline="110" endline="115">
+public void x1 (x2 x3) {
+    int x4 = x3.x5 ();
+    if (x4 == x2.x6) {
+        x7.x8 ();
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/329/14042006.java" startline="117" endline="118">
+public void x1 (x2 x3) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/329/14042006.java" startline="120" endline="121">
+public void x1 (x2 x3) {
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/329/23677173.java" startline="2" endline="8">
+public static void x1 (x2 x3) throws x4, x5 {
+    x6 x7 = x8.x9 ().x10 ();
+    x11 x12 = new x11 (x7);
+    x13 x14 = new x13 ();
+    x15 x16 = x14.x17 (x12);
+    x18.x19 (x16, "x", x3);
+}
+</source>

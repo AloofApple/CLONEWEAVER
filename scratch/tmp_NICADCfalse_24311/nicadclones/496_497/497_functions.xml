@@ -1,0 +1,10 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/497/21476117.java" startline="2" endline="4">
+public static OutputStream getOutputStream (Socket socket, long timeout) throws IOException {
+    return (socket.getChannel () == null) ? socket.getOutputStream () : new SocketOutputStream (socket, timeout);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/497/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

@@ -1,0 +1,16 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/591/15775762.java" startline="2" endline="9">
+public void storePatch (Patch p, int bankNum, int patchNum) {
+    if ((((DX7FamilyDevice) (getDevice ())).getSwOffMemProtFlag () & 0x01) == 1) {
+        YamahaDX7IISysexHelpers.swOffMemProt (this, (byte) (getChannel () + 0x10), (byte) 0);
+    }
+    else {
+        if ((((DX7FamilyDevice) (getDevice ())).getTipsMsgFlag () & 0x01) == 1) YamahaDX7IIStrings.dxShowInformation (toString (), YamahaDX7IIStrings.MEMORY_PROTECTION_STRING);
+    }
+    sendPatchWorker (p);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/591/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

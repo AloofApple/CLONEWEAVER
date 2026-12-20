@@ -1,0 +1,26 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/279/18302651.java" startline="2" endline="16">
+JHumPaletteWindow (int x, int y, int w, int h, JHumPalette npalette) {
+    super ();
+    try {
+        Robot rbt = new Robot ();
+        background = rbt.createScreenCapture (new Rectangle (x, y, w, h));
+    } catch (Exception ex) {
+        System.out.println (ex);
+        System.exit (1);
+    }
+    add (npalette);
+    pack ();
+    setSize (w, h);
+    setLocation (x, y);
+    setVisible (true);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/279/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

@@ -1,0 +1,46 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/238/1161763.java" startline="2" endline="35">
+private void update () {
+    BufferedImage image = null;
+    try {
+        Toolkit toolkit = Toolkit.getDefaultToolkit ();
+        Dimension screenSize = toolkit.getScreenSize ();
+        Rectangle screenRect = new Rectangle (screenSize);
+        Robot robot = new Robot ();
+        image = robot.createScreenCapture (screenRect);
+    } catch (Exception ex) {
+        Tools.logException (Desktop.class, ex);
+    }
+    try {
+        setPainting (false);
+        if (image != null && getApp ().getContext () != null) {
+            if (image.getWidth () > mApp.getWidth () || image.getHeight () > mApp.getHeight ()) {
+                BufferedImage scaled = ImageManipulator.getScaledImage (image, mApp.getWidth (), mApp.getHeight ());
+                image.flush ();
+                image = null;
+                getNormal ().setResource (createImage (scaled));
+                scaled.flush ();
+                scaled = null;
+            }
+            else {
+                getNormal ().setResource (createImage (image), RSRC_IMAGE_BESTFIT);
+                image.flush ();
+                image = null;
+            }
+        }
+    } catch (Exception ex) {
+        Tools.logException (Desktop.class, ex);
+    } finally {
+        setPainting (true);
+    }
+    getNormal ().flush ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/238/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

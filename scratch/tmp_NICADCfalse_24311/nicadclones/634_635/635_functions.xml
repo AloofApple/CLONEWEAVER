@@ -1,0 +1,14 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/635/9403669.java" startline="2" endline="8">
+private void assertChannels (final String attributeName, final int...channelNumbers) {
+    Attribute attribute = fixture.getAttribute (attributeName);
+    assertEquals (attribute.getChannelCount (), channelNumbers.length);
+    for (int i = 0; i < channelNumbers.length; i ++) {
+        assertEquals (attribute.getChannel (i).getNumber (), channelNumbers [i]);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/635/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

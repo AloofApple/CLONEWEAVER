@@ -1,0 +1,23 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/149/7520678.java" startline="2" endline="13">
+public Popup getPopup (JPopupMenu popupMenu, int x, int y) {
+    if (! isMenuOpaque ()) {
+        try {
+            Dimension size = popupMenu.getPreferredSize ();
+            Rectangle screenRect = new Rectangle (x, y, size.width, size.height);
+            screenImage = getRobot ().createScreenCapture (screenRect);
+        } catch (Exception ex) {
+            screenImage = null;
+        }
+    }
+    return super.getPopup (popupMenu, x, y);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/149/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

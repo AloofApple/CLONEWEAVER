@@ -1,0 +1,18 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/955/10123759.java" startline="2" endline="12">
+public void fire () {
+    value = Arithmetic.setBit (value, CAL_START, false);
+    decode (value);
+    value = Arithmetic.setBit (value, CAL_COMPLETE, true);
+    decode (value);
+    LOCK_reg.write ((byte) ((LOCK_reg.read () & 0x0f) | 0x50));
+    if (radioPrinter != null) {
+        radioPrinter.println ("CC1000: Calibration complete ");
+    }
+    calibrating = false;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/955/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

@@ -1,0 +1,28 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/545/11661321.java" startline="2" endline="22">
+private void reconcileWithArrangement () {
+    ChannelList channels = mixer.getChannels ();
+    ArrayList idList = new ArrayList ();
+    for (int i = 0; i < arrangement.size (); i ++) {
+        String instrId = arrangement.getInstrumentAssignment (i).arrangementId;
+        if (! idList.contains (instrId)) {
+            idList.add (instrId);
+        }
+    }
+    for (int i = channels.size () - 1; i >= 0; i --) {
+        Channel channel = channels.getChannel (i);
+        if (! idList.contains (channel.getName ())) {
+            channels.removeChannel (channel);
+        }
+    }
+    for (int i = 0; i < idList.size (); i ++) {
+        channels.checkOrCreate ((String) idList.get (i));
+    }
+    channels.sort ();
+    channelsPanel.sort ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/545/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

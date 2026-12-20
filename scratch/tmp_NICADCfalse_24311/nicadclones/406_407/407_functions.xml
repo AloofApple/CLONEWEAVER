@@ -1,0 +1,32 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/407/4043537.java" startline="2" endline="16">
+public void createDocument () {
+    File fl = new File (PrintAbstract.print_root + this.getName ());
+    Document document = new Document (PageSize.A4, 40, 40, 40, 40);
+    try {
+        PdfWriter writer = PdfWriter.getInstance (document, new FileOutputStream (fl.getAbsoluteFile ()));
+        writer.setPageEvent (this);
+        document.open ();
+        document.add (getTitle ());
+        fillDocumentBody (document);
+    } catch (Exception de) {
+        log.error ("Error on document creation [" + de.getMessage () + "]: " + de, de);
+        de.printStackTrace ();
+    }
+    document.close ();
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/407/23677228.java" startline="2" endline="17">
+public static void main (String [] args) {
+    Document document = new Document ();
+    try {
+        PdfWriter.getInstance (document, new FileOutputStream ("HelloWorld.pdf"));
+        document.open ();
+        document.add (new Paragraph ("A Hello World PDF document."));
+        document.close ();
+    } catch (DocumentException e) {
+        e.printStackTrace ();
+    } catch (FileNotFoundException e) {
+        e.printStackTrace ();
+    }
+}
+</source>

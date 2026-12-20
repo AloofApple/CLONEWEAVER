@@ -1,0 +1,30 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1004/12782268.java" startline="2" endline="21">
+public x1 x2 (x3.x4 x5, x1 x6) {
+    x3 x7 = x6.x8 ();
+    x3.x4 x9 = x7.x10 ();
+    if (x9.x11 (x5)) {
+        return x6;
+    }
+    else {
+        x3 x12 = null;
+        if (! x13 (x5, x6.x8 ())) {
+            throw new x14 ("x" + x6.x8 ().x15 () + "x" + x5.x15 ());
+        }
+        if (x9.x11 (x3.x4.x16) && x5.x11 (x3.x4.x17)) {
+            x12 = new x3 (x5, x7.x18 (), 1, x7.x19 (), 1 * x7.x19 (), x7.x18 (), x7.x20 ());
+        }
+        else if (x9.x11 (x3.x4.x17) && x5.x11 (x3.x4.x16)) {
+            x12 = new x3 (x5, x7.x18 (), 1, x7.x19 (), x7.x19 (), x7.x18 (), false);
+        }
+        else {
+            throw new x14 ("x" + x6.x8 ().x15 () + "x" + x5.x15 ());
+        }
+        return x2 (x12, x6);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1004/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

@@ -1,0 +1,10 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/970/14810917.java" startline="2" endline="4">
+public void requestPatchDump (int bankNum, int patchNum) {
+    send (SYS_REQ.toSysexMessage (getChannel (), new SysexHandler.NameValue ("channel", getChannel ())));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/970/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

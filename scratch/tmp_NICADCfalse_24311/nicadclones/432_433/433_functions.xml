@@ -1,0 +1,56 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/433/3765154.java" startline="2" endline="40">
+public DocumentSummary parseDocument (URL url) throws IOException, DocumentHandlerException {
+    DocumentSummary docSummary = new DocumentSummary ();
+    PDDocument pdfDocument = null;
+    try {
+        PDFParser parser = new PDFParser (url.openStream ());
+        parser.parse ();
+        pdfDocument = parser.getPDDocument ();
+        ByteArrayOutputStream out = new ByteArrayOutputStream ();
+        OutputStreamWriter writer = new OutputStreamWriter (out);
+        PDFTextStripper stripper = new PDFTextStripper ();
+        stripper.writeText (pdfDocument, writer);
+        writer.close ();
+        byte [] contents = out.toByteArray ();
+        docSummary.contentReader = new InputStreamReader (new ByteArrayInputStream (contents));
+        PDDocumentInformation info = pdfDocument.getDocumentInformation ();
+        if (info.getAuthor () != null) {
+            docSummary.authors = new ArrayList ();
+            docSummary.authors.add (info.getAuthor ());
+        }
+        if (info.getKeywords () != null) {
+            docSummary.keywords = new ArrayList ();
+            docSummary.keywords.add (info.getKeywords ());
+        }
+        if (info.getModificationDate () != null) {
+            Date date = info.getModificationDate ().getTime ();
+            if (date.getTime () >= 0) {
+                docSummary.modificationDate = date;
+            }
+        }
+        if (info.getTitle () != null) {
+            docSummary.title = info.getTitle ();
+        }
+    } finally {
+        if (pdfDocument != null) {
+            pdfDocument.close ();
+        }
+    }
+    return docSummary;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/433/23677228.java" startline="2" endline="17">
+public static void main (String [] args) {
+    Document document = new Document ();
+    try {
+        PdfWriter.getInstance (document, new FileOutputStream ("HelloWorld.pdf"));
+        document.open ();
+        document.add (new Paragraph ("A Hello World PDF document."));
+        document.close ();
+    } catch (DocumentException e) {
+        e.printStackTrace ();
+    } catch (FileNotFoundException e) {
+        e.printStackTrace ();
+    }
+}
+</source>

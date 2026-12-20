@@ -1,0 +1,11 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/592/2543562.java" startline="2" endline="4">
+public boolean x1 (x2 x3, x4 x5, int x6, int x7) throws x8 {
+    return (x6 == 'x' && x7 == 'x') || (x6 == 'x') || (! x9 (x6) && x7 == 'x') || (x6 == 'x' && (x7 != 'x' && x7 != 'x')) || (x6 == 'x' && x7 != 'x') || (x7 == 'x') || (x7 == 'x') || (x6 == 'x') || (x7 == 'x') || (x6 != 'x' && x6 != 'x' && x7 == 'x') || (x6 != 'x' && x7 == 'x' && x3.x10 () != 'x') || (x6 == 'x' && x7 == 'x' && x3.x10 () == 'x') || (x6 != 'x' && x7 == 'x' && x3.x10 () != 'x' && x3.x10 () != 'x') || (x6 == 'x' && x7 == 'x' && x3.x10 () == 'x') || (x6 != 'x' && x7 == 'x') || (x6 != 'x' && x7 == 'x') || (x7 == 'x' || (x6 != 'x' && x6 != 'x' && x7 == 'x')) || (x9 (x6) && ! x9 (x7) && x7 != 'x' && x6 != 'x' && x7 != 'x' && x7 != 'x' && ! x5.x11 (1).x12 ("x") && ! x5.x11 (1).x12 ("x") && ! x5.x11 (1).x12 ("x")) || (x6 == 'x' && x9 (x7)) || (x9 (x6) && x6 != 'x' && x7 == 'x') || (x7 == 'x') || (x6 == 'x' && x7 == 'x') || (x6 == 'x' && x7 == 'x') || (x6 == 'x' && x7 == 'x') || (x6 == 'x' && x7 != 'x' && ! x5.x11 (1).x12 ("x")) || (x13 (x5) && (x7 == 'x' || x7 == 'x')) || (x6 == 'x' && x14.x15 (x7)) ||
+      (x14.x15 (x6) && x7 == 'x') || (x14.x15 (x6) && x7 == 'x') || (x14.x15 (x6) && x9 (x7) && ! x16 (x7, x3.x10 ()));
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/592/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

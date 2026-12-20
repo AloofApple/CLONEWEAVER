@@ -1,0 +1,16 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/831/8546233.java" startline="2" endline="10">
+public void execute (Reader reader, Writer writer, Properties htmlCleanerConfig) throws IOException {
+    if (htmlCleanerConfig != null) {
+        setConfiguration (htmlCleanerConfig);
+    }
+    TagNode node = cleaner.clean (reader);
+    CleanerProperties cleanerProps = cleaner.getProperties ();
+    PrettyXmlSerializer xmlSerializer = new PrettyXmlSerializer (cleanerProps);
+    xmlSerializer.writeXml (node, writer, "utf-8");
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/831/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

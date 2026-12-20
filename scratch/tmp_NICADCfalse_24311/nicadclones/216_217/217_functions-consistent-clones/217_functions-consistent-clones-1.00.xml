@@ -1,0 +1,36 @@
+<clones>
+<systeminfo processor="nicad6" system="217" granularity="functions-consistent" threshold="100%" minlines="1" maxlines="5000"/>
+<cloneinfo npcs="6" npairs="6"/>
+<runinfo ncompares="15" cputime="23055"/>
+
+<clone nlines="26" similarity="2">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/217/14429071.java" startline="18" endline="60" pcid="2"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/217/14429071.java" startline="80" endline="88" pcid="4"></source>
+</clone>
+
+<clone nlines="25" similarity="2">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/217/14429071.java" startline="18" endline="60" pcid="2"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/217/14429071.java" startline="97" endline="102" pcid="5"></source>
+</clone>
+
+<clone nlines="23" similarity="2">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/217/14429071.java" startline="18" endline="60" pcid="2"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/217/14429071.java" startline="69" endline="71" pcid="3"></source>
+</clone>
+
+<clone nlines="8" similarity="12">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/217/14429071.java" startline="80" endline="88" pcid="4"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/217/14429071.java" startline="97" endline="102" pcid="5"></source>
+</clone>
+
+<clone nlines="6" similarity="12">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/217/14429071.java" startline="69" endline="71" pcid="3"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/217/14429071.java" startline="80" endline="88" pcid="4"></source>
+</clone>
+
+<clone nlines="5" similarity="20">
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/217/14429071.java" startline="69" endline="71" pcid="3"></source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/217/14429071.java" startline="97" endline="102" pcid="5"></source>
+</clone>
+
+</clones>

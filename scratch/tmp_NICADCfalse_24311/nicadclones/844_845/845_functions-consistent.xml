@@ -1,0 +1,19 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/845/5433737.java" startline="2" endline="13">
+private void x1 (x2 x3, x4 x5, x6 x7) {
+    for (x8 x9 : x10 ()) {
+        if (x11 (x9) && x7.x12 ().x13 (x6.x14 (x15 (x9))) > 1) return;
+        x3.x16 (1);
+        x9.x17 (x3, x7);
+        x3.x18 ();
+        x5.x16 (1);
+        x6 x19 = x9.x20 (x5);
+        x21 (x7, x19);
+        x5.x16 (1);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/845/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

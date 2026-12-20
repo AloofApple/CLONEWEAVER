@@ -1,0 +1,24 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/935/7393708.java" startline="2" endline="17">
+public void stopSource (AudioNode src) {
+    if (audioDisabled) {
+        return;
+    }
+    MediaPlayer mp = musicPlaying.get (src);
+    if (mp != null) {
+        mp.stop ();
+        mp.reset ();
+        src.setStatus (Status.Stopped);
+    }
+    else {
+        int channel = src.getChannel ();
+        if (channel != - 1) {
+            soundPool.pause (channel);
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/935/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

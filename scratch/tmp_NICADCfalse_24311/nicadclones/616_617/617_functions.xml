@@ -1,0 +1,12 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/617/18675143.java" startline="2" endline="6">
+private WriteThread (final Device writeDevice, final long writeBlockAddress, final byte [] writeData) {
+    device = writeDevice;
+    address = writeBlockAddress;
+    data = writeData;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/617/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

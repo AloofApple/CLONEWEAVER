@@ -1,0 +1,19 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/845/5433737.java" startline="2" endline="13">
+private void checkBigInt (IntArrayBitWriter writer, IntArrayBitReader reader, BigInteger i) {
+    for (C coding : getCodings ()) {
+        if (isEncodableValueLimited (coding) && i.abs ().compareTo (BigInteger.valueOf (getMaxEncodableValue (coding))) > 0) return;
+        writer.setPosition (0);
+        coding.encodeBigInt (writer, i);
+        writer.flush ();
+        reader.setPosition (0);
+        BigInteger j = coding.decodeBigInt (reader);
+        assertEquals (i, j);
+        reader.setPosition (0);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/845/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

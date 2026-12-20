@@ -7,8 +7,8 @@ import duckdb
 ################################################################
 
 DIR_DB = Path("data/_dbs/hpc.duckdb")
-DIR_OUT = Path("data/functions.txt")
-TABLE = "hpc.main.CLONESTRUE"
+DIR_OUT = Path("data/X.txt")
+TABLE = "hpc.main.CLONESCONSFALSE"
 
 ################################################################
 # SCRIPT

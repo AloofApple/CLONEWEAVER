@@ -1,0 +1,15 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/707/12933939.java" startline="2" endline="9">
+public void testSetChannelName () throws Exception {
+    MessageRecipient messageRecipient = new MessageRecipient ();
+    String channelName = "SMTP";
+    messageRecipient.setChannelName (channelName);
+    if (! messageRecipient.getChannelName ().equals (channelName)) {
+        fail ("ChannelName not equal");
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/707/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

@@ -1,0 +1,38 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/57/2672517.java" startline="2" endline="28">
+private static void checkTempGames (long cutoff) throws InternalErrorException {
+    try {
+        File dir = new File (getTemporaryDirectory ());
+        File [] games = dir.listFiles ();
+        for (int i = 0; i < games.length; i ++) {
+            long modtime = games [i].lastModified ();
+            if (modtime < cutoff) {
+                if (games [i].isDirectory ()) {
+                    File [] delfiles = games [i].listFiles ();
+                    int errcount = 0;
+                    for (int j = 0; j < delfiles.length; j ++) {
+                        if (! delfiles [j].delete ()) errcount ++;
+                    }
+                    if (! games [i].delete ()) errcount ++;
+                    if (errcount > 0) {
+                        SystemLog.warning ("Unable to delete temporary game " + games [i].getAbsolutePath ());
+                    }
+                }
+                else {
+                    if (games [i].getName ().equals (LAST_GAME_FILE_NAME)) games [i].delete ();
+                }
+            }
+        }
+    } catch (Exception e) {
+        InternalErrorException iee = new InternalErrorException (e);
+        throw iee;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/57/23677214.java" startline="2" endline="8">
+public static void deleteRecursively1 (File file) {
+    if (file.isDirectory ()) {
+        for (File f : file.listFiles ()) deleteRecursively1 (f);
+    }
+    file.delete ();
+}
+</source>

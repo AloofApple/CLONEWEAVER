@@ -1,0 +1,26 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/122/22456301.java" startline="2" endline="16">
+public BufferedImage takeScreenshotOf (Component c) {
+    Point locationOnScreen = locationOnScreen (c);
+    Dimension size = sizeOf (c);
+    Rectangle r = new Rectangle (locationOnScreen.x, locationOnScreen.y, size.width, size.height);
+    JTextComponent textComponent = findFocusOwnerAndHideItsCaret ();
+    if (textComponent != null) robot.waitForIdle ();
+    try {
+        return robot.createScreenCapture (r);
+    } finally {
+        if (textComponent != null) {
+            showCaretOf (textComponent);
+            robot.waitForIdle ();
+        }
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/122/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

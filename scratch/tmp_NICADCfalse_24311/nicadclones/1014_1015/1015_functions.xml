@@ -1,0 +1,24 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1015/12247606.java" startline="2" endline="18">
+public File createTmpFile (InputStream io) {
+    try {
+        File file = new File (System.getProperty ("java.io.tmpdir") + File.separator + "tmp.csv");
+        FileOutputStream fos = new FileOutputStream (file);
+        byte [] buf = new byte [256];
+        int read = 0;
+        while ((read = io.read (buf)) > 0) {
+            fos.write (buf, 0, read);
+        }
+        return file;
+    } catch (FileNotFoundException e) {
+        e.printStackTrace ();
+    } catch (IOException e) {
+        e.printStackTrace ();
+    }
+    return new File ("");
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/1015/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

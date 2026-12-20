@@ -1,0 +1,27 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/248/22778228.java" startline="2" endline="17">
+private void createShadowBorder () {
+    backgroundImage = new BufferedImage (getWidth () + SHADOW_WIDTH, getHeight () + SHADOW_WIDTH, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D g2 = (Graphics2D) backgroundImage.getGraphics ();
+    try {
+        Robot robot = new Robot (getGraphicsConfiguration ().getDevice ());
+        BufferedImage capture = robot.createScreenCapture (new Rectangle (getX (), getY (), getWidth () + SHADOW_WIDTH, getHeight () + SHADOW_WIDTH));
+        g2.drawImage (capture, null, 0, 0);
+    } catch (AWTException e) {
+        e.printStackTrace ();
+    }
+    BufferedImage shadow = new BufferedImage (getWidth () + SHADOW_WIDTH, getHeight () + SHADOW_WIDTH, BufferedImage.TYPE_INT_ARGB);
+    Graphics graphics = shadow.getGraphics ();
+    graphics.setColor (new Color (0.0f, 0.0f, 0.0f, 0.3f));
+    graphics.fillRoundRect (6, 6, getWidth (), getHeight (), 12, 12);
+    g2.drawImage (shadow, getBlurOp (7), 0, 0);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/248/23677173.java" startline="2" endline="8">
+public static void screenshot (File file) throws AWTException, IOException {
+    Dimension screenSize = Toolkit.getDefaultToolkit ().getScreenSize ();
+    Rectangle screenRectangle = new Rectangle (screenSize);
+    Robot robot = new Robot ();
+    BufferedImage image = robot.createScreenCapture (screenRectangle);
+    ImageIO.write (image, "png", file);
+}
+</source>

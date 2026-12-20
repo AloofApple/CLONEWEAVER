@@ -1,0 +1,15 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/775/16892414.java" startline="2" endline="9">
+private static void transmitToFileChannel (final ReadableByteChannel source, final FileChannel destination) throws IOException {
+    while (true) {
+        final long position = destination.position ();
+        final long step = destination.transferFrom (source, position, Long.MAX_VALUE);
+        if (step <= 0) break;
+        destination.position (position + step);
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/775/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>

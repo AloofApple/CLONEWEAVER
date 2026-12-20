@@ -1,0 +1,22 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/893/22516253.java" startline="2" endline="15">
+public x1 x2 (x3 x4, x3 x5, x3 x6) throws x7, x8 {
+    if (x6 != null && x6.x9 () > 1 && ! x6.x10 (x5)) {
+        x11 x12 = x13 (x4);
+        x1 x14 = new x1 (x15 (x12), x5);
+        x1 x16 = new x1 (x15 (x12), x6);
+        if (! x17 (x14) || ! x17 (x16)) {
+            throw new x8 ();
+        }
+        x18.x2 (x14, x16);
+        return x16;
+    }
+    else {
+        return null;
+    }
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/893/23677115.java" startline="2" endline="4">
+public static void x1 (x2 x3, x2 x4) throws x5 {
+    x6.x7 (x3, x4);
+}
+</source>

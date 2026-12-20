@@ -1,0 +1,27 @@
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/944/21088213.java" startline="2" endline="13">
+public Query makeLuceneQueryFieldNoBoost (final String fieldName, final BasicQueryFactory qf) {
+    return new Query () {
+        public String toString (String fn) {
+            return getClass ().toString () + " " + fieldName + " (" + fn + "?)";
+        } public Query rewrite (IndexReader reader) throws IOException {
+            return getSpanNearQuery (reader, fieldName, getBoost (), qf);
+        }
+    }
+    ;
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/944/21088213.java" startline="5" endline="7">
+public String toString (String fn) {
+    return getClass ().toString () + " " + fieldName + " (" + fn + "?)";
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/944/21088213.java" startline="9" endline="11">
+public Query rewrite (IndexReader reader) throws IOException {
+    return getSpanNearQuery (reader, fieldName, getBoost (), qf);
+}
+</source>
+<source file="/home/aloofapple/Main/Thesis/CLONEWEAVER/data/input/accuracy/clonesfalse/944/23677115.java" startline="2" endline="4">
+public static void copyFile2 (File srcFile, File destFile) throws IOException {
+    FileUtils.copyFile (srcFile, destFile);
+}
+</source>
