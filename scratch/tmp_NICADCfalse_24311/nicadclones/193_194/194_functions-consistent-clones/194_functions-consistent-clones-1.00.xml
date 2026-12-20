@@ -1,6 +1,0 @@
-<clones>
-<systeminfo processor="nicad6" system="194" granularity="functions-consistent" threshold="100%" minlines="1" maxlines="5000"/>
-<cloneinfo npcs="2" npairs="0"/>
-<runinfo ncompares="1" cputime="33093"/>
-
-</clones>
