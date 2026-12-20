@@ -38,13 +38,13 @@ source .venv/bin/activate
 #   java -cp target/core-1.0-SNAPSHOT.jar \
 #     com.thesis.test.expAccuracy OMU1true OMU1false 1000000
 # )
-
-./scripts/tools/NICAD.sh \
-  NICADtrue \
-  1.00 \
-  data/input/accuracy/test.txt \
-  both \
-  none &
+# 
+# ./scripts/tools/NICAD.sh \
+#   NICADtrue \
+#   1.00 \
+#   data/input/accuracy/inputtrue.txt \
+#   both \
+#   none &
 
 ./scripts/tools/NICAD.sh \
   NICADfalse \
@@ -55,12 +55,12 @@ source .venv/bin/activate
 
 wait
 
-./scripts/tools/NICAD.sh \
-  NICADBtrue \
-  1.00 \
-  data/input/accuracy/test.txt \
-  both \
-  blind &
+# ./scripts/tools/NICAD.sh \
+#   NICADBtrue \
+#   1.00 \
+#   data/input/accuracy/inputtrue.txt \
+#   both \
+#   blind &
 
 ./scripts/tools/NICAD.sh \
   NICADBfalse \
@@ -71,12 +71,12 @@ wait
 
 wait
 
-./scripts/tools/NICAD.sh \
-  NICADCtrue \
-  1.00 \
-  data/input/accuracy/test.txt \
-  both \
-  consistent &
+# ./scripts/tools/NICAD.sh \
+#   NICADCtrue \
+#   1.00 \
+#   data/input/accuracy/inputtrue.txt \
+#   both \
+#   consistent &
 
 ./scripts/tools/NICAD.sh \
   NICADCfalse \
