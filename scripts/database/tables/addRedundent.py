@@ -8,7 +8,7 @@ import duckdb
 
 DIR_DB = Path("data/_dbs/hpc.duckdb")
 DIR_OUT = Path("data/X.txt")
-TABLE = "hpc.main.CLONESCONSFALSE"
+TABLE = "hpc.main.CLONESFALSE"
 
 ################################################################
 # SCRIPT

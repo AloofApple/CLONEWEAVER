@@ -13,16 +13,19 @@ import seaborn as sns
 ################################################################
 
 DIR_RESULTS = Path("data/output/accuracy")
-FILE_OUT = Path("data/plots/pr.png")
-TRUEBASELINE = 0.9688
+# TRUEBASELINE = 0.9688
+# TRUEBASELINE = 0.5
 
 ################################################################
 # SCRIPT
 ################################################################
 
 if __name__ == "__main__":
-  yMin = float(sys.argv[1])
-  names = sys.argv[2:]
+  plotName = sys.argv[1]
+  yMin = float(sys.argv[2])
+  TRUEBASELINE = float(sys.argv[3])
+  names = sys.argv[4:]
+  FILE_OUT = Path(f"data/plots/{plotName}.png")
 
   sns.set_theme(style="whitegrid")
   frames = []

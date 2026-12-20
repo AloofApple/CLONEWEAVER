@@ -8,7 +8,7 @@ import duckdb
 
 DIR_HPC = Path("data/_dbs/hpc.duckdb")
 DIR_BCB = Path("data/_dbs/bcb.duckdb")
-TABLE = "FUNCTIONS"
+TABLE = "CLONESFALSE"
 
 ################################################################
 # SCRIPT

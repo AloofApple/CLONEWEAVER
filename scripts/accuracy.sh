@@ -19,48 +19,47 @@ source .venv/bin/activate
 # ./mvnw clean package
 
 # python scripts/database/transfer/accuracy.py
-# 
+
 # (
 #   cd mod-core
-# 
 #   java -cp target/core-1.0-SNAPSHOT.jar \
-#     com.thesis.test.expAccuracy O1U1true O1U1false 1 &
+#     com.thesis.test.expAccuracy O0U1true O0U1false 0 &
 #   java -cp target/core-1.0-SNAPSHOT.jar \
-#     com.thesis.test.expAccuracy O2U1true O2U1false 2 &
+#     com.thesis.test.expAccuracy O2U1true O2U1false 1 &
 #   wait
 # 
 #   java -cp target/core-1.0-SNAPSHOT.jar \
-#     com.thesis.test.expAccuracy O3U1true O3U1false 3 &
+#     com.thesis.test.expAccuracy O3U1true O3U1false 2 &
 #   java -cp target/core-1.0-SNAPSHOT.jar \
-#     com.thesis.test.expAccuracy O4U1true O4U1false 4 &
+#     com.thesis.test.expAccuracy O4U1true O4U1false 3 &
 #   wait
 # 
 #   java -cp target/core-1.0-SNAPSHOT.jar \
 #     com.thesis.test.expAccuracy OMU1true OMU1false 1000000
 # )
-# 
-# ./scripts/tools/NICAD.sh \
-#   NICADtrue \
-#   1.00 \
-#   data/input/accuracy/inputtrue.txt \
-#   both \
-#   none &
+
+./scripts/tools/NICAD.sh \
+  NICADtrue \
+  1.00 \
+  data/input/accuracy/inputtrue.txt \
+  both \
+  none &
 
 ./scripts/tools/NICAD.sh \
   NICADfalse \
   1.00 \
-  data/input/accuracy/test.txt \
+  data/input/accuracy/inputfalse.txt \
   both \
   none &
 
 wait
 
-# ./scripts/tools/NICAD.sh \
-#   NICADBtrue \
-#   1.00 \
-#   data/input/accuracy/inputtrue.txt \
-#   both \
-#   blind &
+./scripts/tools/NICAD.sh \
+  NICADBtrue \
+  1.00 \
+  data/input/accuracy/inputtrue.txt \
+  both \
+  blind &
 
 ./scripts/tools/NICAD.sh \
   NICADBfalse \
@@ -71,12 +70,12 @@ wait
 
 wait
 
-# ./scripts/tools/NICAD.sh \
-#   NICADCtrue \
-#   1.00 \
-#   data/input/accuracy/inputtrue.txt \
-#   both \
-#   consistent &
+./scripts/tools/NICAD.sh \
+  NICADCtrue \
+  1.00 \
+  data/input/accuracy/inputtrue.txt \
+  both \
+  consistent &
 
 ./scripts/tools/NICAD.sh \
   NICADCfalse \
@@ -109,5 +108,5 @@ wait
 # python scripts/accuracy/eval.py NICADC NICADCtrue NICADCfalse
 # python scripts/accuracy/eval.py SOURCERERCC SOURCERERCCtrue SOURCERERCCfalse
 # 
-# python scripts/accuracy/plot.py 0.90 \
+# python scripts/accuracy/plot.py pr 0.90 \
 #   O1U1 O2U1 O3U1 O4U1 OMU1 NICAD NICADB NICADC SOURCERERCC

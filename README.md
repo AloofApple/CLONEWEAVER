@@ -1,5 +1,11 @@
 # CLONE WEAVER
 
+## Downloadd
+
+```
+ssh 20222729@hpc.tue.nl "tar -cf - -C /home/20222729/CLONEWEAVER/data/output accuracy | gzip -1" | pv | tar -xzf -
+```
+
 ## CW
 
 <!--```bash
