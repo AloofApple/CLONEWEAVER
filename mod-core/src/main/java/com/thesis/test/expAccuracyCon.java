@@ -55,7 +55,7 @@ public class expAccuracyCon {
     .setMaxBranch(1000)
     .setRichOutput(false)
     .setOutdents(Integer.MAX_VALUE)
-    .setBeamWidth(1);
+    .setBeamWidth(4);
 
   /*************************************************************
    * SCRIPT

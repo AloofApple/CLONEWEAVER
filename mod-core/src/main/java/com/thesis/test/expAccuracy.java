@@ -56,7 +56,7 @@ public class expAccuracy {
     .setMaxBranch(1000)
     .setRichOutput(false)
     .setOutdents(Integer.MAX_VALUE)
-    .setBeamWidth(1);
+    .setBeamWidth(4);
 
   /*************************************************************
    * SCRIPT
@@ -72,7 +72,7 @@ public class expAccuracy {
         ? Integer.parseInt(args[2])
         : Integer.MAX_VALUE;
     boolean richOutput =
-      args.length > 3 ? Boolean.parseBoolean(args[2]) : false;
+      args.length > 3 ? Boolean.parseBoolean(args[3]) : false;
 
     List<Path> FILES_OUT = List.of(
       ROOT.resolve("data/output/accuracy/" + outTrue + ".csv"),
