@@ -109,8 +109,8 @@ source .venv/bin/activate
 # python scripts/accuracy/eval.py graphcodebert graphcodebert_true.tsv graphcodebert_false.tsv
 # python scripts/accuracy/eval.py unixcoder unixcoder_true.tsv unixcoder_false.tsv
 
-# python scripts/accuracy/plot.py pr 0.95 0.9688  \
-#   O0U1 O1U1 O2U1 O3U1 OMU1 NICAD NICADB NICADC SOURCERERCC
+python scripts/accuracy/plot.py pr 0.95 0.9688  \
+  O0U1 O1U1 O2U1 O3U1 OMU1 NICAD NICADB NICADC SOURCERERCC
 
 # python scripts/accuracy/plot.py pr_con 0.95 0.9688  \
 #  O0U1 OMU1 WOMU1 SOURCERERCC codebert graphcodebert unixcoder 
