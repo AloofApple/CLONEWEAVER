@@ -3,6 +3,7 @@ _tmp
 _tools
 data
 docs
+scratch
 target/
 __pycache__/
 mod-core/dependency-reduced-pom.xml
