@@ -47,7 +47,7 @@ public class expTrain {
     .setMaxBranch(1000)
     .setRichOutput(true)
     .setOutdents(Integer.MAX_VALUE)
-    .setBeamWidth(1);
+    .setBeamWidth(1000);
 
   private record PairEntry(
     String id1,

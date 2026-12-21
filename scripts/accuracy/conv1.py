@@ -7,8 +7,7 @@ import pandas as pd
 # CONFIG
 ################################################################
 
-prefix = "W1"
-fileCoef = Path(f"data/output/accuracy/{prefix}_coeffs.csv")
+dirResults = Path("data/output/accuracy")
 
 ################################################################
 # HELPERS
@@ -45,7 +44,9 @@ def rowSize(entry):
 ################################################################
 
 if __name__ == "__main__":
-  targetCsv = Path(sys.argv[1])
+  targetCsv = dirResults / sys.argv[1]
+  fileCoef = dirResults / sys.argv[2]
+  outputPath = dirResults / sys.argv[3]
 
   coefDf = pd.read_csv(fileCoef)
 
@@ -56,12 +57,6 @@ if __name__ == "__main__":
   df = pd.read_csv(targetCsv)
   sizes = (df["size1"] + df["size2"]).astype(float)
 
-  # Weighted shared contribution: 2 * Ws / T
-  sharedScores = [
-    rowScore(entry, size, coefMap, "shared", 2.0)
-    for entry, size in zip(df["sharedTypes"].fillna(""), sizes)
-  ]
-
   # Weighted unique difference penalty: Wd / T
   diffScores = [
     rowScore(entry, size, coefMap, "diff", 1.0)
@@ -70,22 +65,13 @@ if __name__ == "__main__":
     )
   ]
 
-  sharedSizes = [
-    rowSize(entry) for entry in df["sharedTypes"].fillna("")
-  ]
-
-  # sim = 1 + (2 * Ws - 2 * g - Wd) / T
+  # sim = 1 - wd / T
   df["similarity"] = [
-    round(1.0 + s - (2.0 * g / size) - d, 4)
-    if size > 0
-    else 0.0
-    for s, d, g, size in zip(
-      sharedScores, diffScores, sharedSizes, sizes
-    )
+    round(1.0 - d, 4) if size > 0 else 0.0
+    for d, size in zip(diffScores, sizes)
   ]
 
-  outputPath = targetCsv.with_name(f"W{targetCsv.name}")
-
+  df = df.drop(columns=["sharedTypes", "differenceTypes"])
   df.to_csv(outputPath, index=False)
 
-  print(f"Saved similarities to {outputPath}")
+  print(f"Saved to {outputPath}")

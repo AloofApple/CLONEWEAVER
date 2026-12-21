@@ -76,7 +76,7 @@ if __name__ == "__main__":
     label=f"Baseline (AP = {TRUEBASELINE:.3f})",
   )
 
-  ax.set(xlim=(0.0, 1.0), ylim=(yMin, 1.00))
+  ax.set(xlim=(0.0, 1.0), ylim=(yMin, 1.05))
 
   fig.tight_layout()
   fig.savefig(FILE_OUT, dpi=300)

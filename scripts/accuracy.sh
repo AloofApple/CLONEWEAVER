@@ -35,7 +35,7 @@ source .venv/bin/activate
 #   wait
 # 
 #   java -cp target/core-1.0-SNAPSHOT.jar \
-#     com.thesis.test.expAccuracy OMU1true OMU1false 1000000
+#     com.thesis.test.expAccuracy OMU1true OMU1false 1000000 true
 # )
 
 ./scripts/tools/NICAD.sh \
@@ -98,15 +98,15 @@ wait
 
 # python scripts/accuracy/lg.py
 
-# python scripts/accuracy/eval.py O1U1 O1U1true O1U1false
-# python scripts/accuracy/eval.py O2U1 O2U1true O2U1false
-# python scripts/accuracy/eval.py O3U1 O3U1true O3U1false
-# python scripts/accuracy/eval.py O4U1 O4U1true O4U1false
-# python scripts/accuracy/eval.py OMU1 OMU1true OMU1false
-# python scripts/accuracy/eval.py NICAD NICADtrue NICADfalse
-# python scripts/accuracy/eval.py NICADB NICADBtrue NICADBfalse
-# python scripts/accuracy/eval.py NICADC NICADCtrue NICADCfalse
-# python scripts/accuracy/eval.py SOURCERERCC SOURCERERCCtrue SOURCERERCCfalse
-# 
-# python scripts/accuracy/plot.py pr 0.90 \
-#   O1U1 O2U1 O3U1 O4U1 OMU1 NICAD NICADB NICADC SOURCERERCC
+python scripts/accuracy/eval.py O1U1 O1U1true O1U1false
+python scripts/accuracy/eval.py O2U1 O2U1true O2U1false
+python scripts/accuracy/eval.py O3U1 O3U1true O3U1false
+python scripts/accuracy/eval.py O4U1 O4U1true O4U1false
+python scripts/accuracy/eval.py OMU1 OMU1true OMU1false
+python scripts/accuracy/eval.py NICAD NICADtrue NICADfalse
+python scripts/accuracy/eval.py NICADB NICADBtrue NICADBfalse
+python scripts/accuracy/eval.py NICADC NICADCtrue NICADCfalse
+python scripts/accuracy/eval.py SOURCERERCC SOURCERERCCtrue SOURCERERCCfalse
+
+python scripts/accuracy/plot.py pr 0.95 0.9688  \
+  O1U1 O2U1 O3U1 O4U1 OMU1 NICAD NICADB NICADC SOURCERERCC

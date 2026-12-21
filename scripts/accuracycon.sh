@@ -22,21 +22,21 @@ source .venv/bin/activate
 
 # (
 #   cd mod-core
-# 
+#
 #   java -cp target/core-1.0-SNAPSHOT.jar \
 #     com.thesis.test.expAccuracyCon conO1U1false 0 &
 #   java -cp target/core-1.0-SNAPSHOT.jar \
 #     com.thesis.test.expAccuracyCon conO2U1false 1 &
 #   wait
-# 
+#
 #   java -cp target/core-1.0-SNAPSHOT.jar \
 #     com.thesis.test.expAccuracyCon conO3U1false 2 &
 #   java -cp target/core-1.0-SNAPSHOT.jar \
 #     com.thesis.test.expAccuracyCon conO4U1false 3 &
 #   wait
-# 
+#
 #   java -cp target/core-1.0-SNAPSHOT.jar \
-#     com.thesis.test.expAccuracyCon conOMU1false 1000000
+#     com.thesis.test.expAccuracyCon conOMU1false 1000000 true
 # )
 
 ./scripts/tools/NICAD.sh \
@@ -44,21 +44,21 @@ source .venv/bin/activate
   1.00 \
   data/input/accuracy/inputconsfalse.txt \
   both \
-  none 
+  none
 
 ./scripts/tools/NICAD.sh \
   conNICADBfalse \
   1.00 \
   data/input/accuracy/inputconsfalse.txt \
   both \
-  blind 
+  blind
 
 ./scripts/tools/NICAD.sh \
   conNICADCfalse \
   1.00 \
   data/input/accuracy/inputconsfalse.txt \
   both \
-  consistent 
+  consistent
 
 # ./scripts/tools/SOURCERCC2.sh \
 #   conSOURCERERCCfalse \
@@ -67,15 +67,15 @@ source .venv/bin/activate
 
 # python scripts/accuracy/lg.py
 
-# python scripts/accuracy/eval.py conO1U1 O1U1true conO1U1false true
-# python scripts/accuracy/eval.py conO2U1 O2U1true conO2U1false true
-# python scripts/accuracy/eval.py conO3U1 O3U1true conO3U1false true
-# python scripts/accuracy/eval.py conO4U1 O4U1true conO4U1false true
-# python scripts/accuracy/eval.py conOMU1 OMU1true conOMU1false true
-# python scripts/accuracy/eval.py conNICAD NICADtrue conNICADfalse true
-# python scripts/accuracy/eval.py conNICADB NICADBtrue conNICADBfalse true
-# python scripts/accuracy/eval.py conNICADC NICADCtrue conNICADCfalse true
-# python scripts/accuracy/eval.py conSOURCERERCC SOURCERERCCtrue conSOURCERERCCfalse true
+python scripts/accuracy/eval.py conO1U1 O1U1true conO1U1false true
+python scripts/accuracy/eval.py conO2U1 O2U1true conO2U1false true
+python scripts/accuracy/eval.py conO3U1 O3U1true conO3U1false true
+python scripts/accuracy/eval.py conO4U1 O4U1true conO4U1false true
+python scripts/accuracy/eval.py conOMU1 OMU1true conOMU1false true
+python scripts/accuracy/eval.py conNICAD NICADtrue conNICADfalse true
+python scripts/accuracy/eval.py conNICADB NICADBtrue conNICADBfalse true
+python scripts/accuracy/eval.py conNICADC NICADCtrue conNICADCfalse true
+python scripts/accuracy/eval.py conSOURCERERCC SOURCERERCCtrue conSOURCERERCCfalse true
 
-# python scripts/accuracy/plot.py pr_con 0.50 \
-#   conO1U1 conO2U1 conO3U1 conO4U1 conOMU1 conNICAD conNICADB conNICADC conSOURCERERCC
+python scripts/accuracy/plot.py pr_con 0.0 0.50 \
+  conO1U1 conO2U1 conO3U1 conO4U1 conOMU1 conNICAD conNICADB conNICADC conSOURCERERCC

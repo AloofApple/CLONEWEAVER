@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -16,8 +17,6 @@ inputs = [
   dirResults / "U1traintrue.csv",
 ]
 adt = Path("scripts/accuracy/ADT.txt")
-prefix = "W1"
-fileCoef = Path(f"data/output/accuracy/{prefix}_coeffs.csv")
 interactions = False
 
 ################################################################
@@ -51,44 +50,24 @@ def parseCounts(series, sizes, ids, scale=1.0):
 def buildFeatures(df, ids, nodeTypes, interactions=False):
   sizes = (df["size1"] + df["size2"]).to_numpy(dtype=np.float64)
 
-  # shared nodes 2 * counts / T
-  xShared = parseCounts(
-    df["sharedTypes"], sizes, ids, scale=2.0
-  )
-
   # unique substitutions counts / T
   xDiff = parseCounts(
     df["differenceTypes"], sizes, ids, scale=1.0
   )
-
-  # g / T
-  gOverT = np.asarray(xShared.sum(axis=1)).ravel() / 2.0
 
   if interactions:
     poly = PolynomialFeatures(
       degree=2, interaction_only=True, include_bias=False
     )
 
-    xShared = poly.fit_transform(xShared)
-    sharedNames = [
-      f"shared:{n}"
-      for n in poly.get_feature_names_out(nodeTypes)
-    ]
-
     xDiff = poly.fit_transform(xDiff)
-    diffNames = [
+    featureNames = [
       f"diff:{n}" for n in poly.get_feature_names_out(nodeTypes)
     ]
   else:
-    sharedNames = [f"shared:{n}" for n in nodeTypes]
-    diffNames = [f"diff:{n}" for n in nodeTypes]
+    featureNames = [f"diff:{n}" for n in nodeTypes]
 
-  # shared positive, difference negative
-  x = hstack([xShared, -xDiff], format="csr")
-
-  featureNames = sharedNames + diffNames
-
-  return x, featureNames, gOverT
+  return -xDiff, featureNames
 
 
 ################################################################
@@ -96,6 +75,12 @@ def buildFeatures(df, ids, nodeTypes, interactions=False):
 ################################################################
 
 if __name__ == "__main__":
+  fileCoef = dirResults / sys.argv[1]
+  inputs = [
+    dirResults / sys.argv[2],
+    dirResults / sys.argv[3],
+  ]
+
   with adt.open("r") as f:
     nodeTypes = [line.strip() for line in f if line.strip()]
 
@@ -105,11 +90,10 @@ if __name__ == "__main__":
   df = pd.concat(dfs, ignore_index=True)
 
   y = df["is_clone"].to_numpy(dtype=np.float64)
-  x, featureNames, gOverT = buildFeatures(
-    df, nodeToIdx, nodeTypes, interactions=interactions
-  )
-  # yTrain = is_clone - 1 + 2g/T
-  yTrain = y - 1.0 + 2.0 * gOverT
+  x, featureNames = buildFeatures(df, nodeToIdx, nodeTypes)
+  # y = 1 - differences
+  # y = is_clone - 1
+  yTrain = y - 1.0
 
   del df
 
@@ -132,10 +116,8 @@ if __name__ == "__main__":
     {
       "node_type": featureNames,
       "weight": reg.coef_,
-      "signed_effect": signedCoefs,
     }
   ).sort_values("weight", ascending=False)
-
   importance.to_csv(fileCoef, index=False)
 
   print(f"Saved coefficients to {fileCoef}")

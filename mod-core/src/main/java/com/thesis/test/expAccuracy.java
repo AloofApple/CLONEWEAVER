@@ -54,7 +54,7 @@ public class expAccuracy {
     .setTheta(0.0)
     .setAlignment(eALIGN.STM)
     .setMaxBranch(1000)
-    .setRichOutput(true)
+    .setRichOutput(false)
     .setOutdents(Integer.MAX_VALUE)
     .setBeamWidth(1);
 
@@ -71,6 +71,8 @@ public class expAccuracy {
       args.length > 2
         ? Integer.parseInt(args[2])
         : Integer.MAX_VALUE;
+    boolean richOutput =
+      args.length > 3 ? Boolean.parseBoolean(args[2]) : false;
 
     List<Path> FILES_OUT = List.of(
       ROOT.resolve("data/output/accuracy/" + outTrue + ".csv"),
@@ -78,6 +80,7 @@ public class expAccuracy {
     );
 
     CONFIG.setOutdents(outdents);
+    CONFIG.setRichOutput(richOutput);
 
     for (int r = 0; r < TABLES.size(); r++) {
       String TABLE = TABLES.get(r);

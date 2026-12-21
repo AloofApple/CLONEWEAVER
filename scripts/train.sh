@@ -1,7 +1,7 @@
 #!/bin/bash
 
-#SBATCH --job-name=accuracy
-#SBATCH --output=_accuracy_%j.txt
+#SBATCH --job-name=train
+#SBATCH --output=_train_%j.txt
 #SBATCH --partition=tue.cpu3.q
 #SBATCH --time=10:00:00
 #SBATCH --nodes=1
@@ -18,18 +18,23 @@ source .venv/bin/activate
 
 ./mvnw clean package
 
-# python scripts/database/transfer/accuracy.py
+(
+  cd mod-core &&
+    java -cp target/core-1.0-SNAPSHOT.jar \
+      com.thesis.test.expTrain U1traintrue U1trainfalse
+)
 
-# (
-#   cd mod-core &&
-#     java -cp target/core-1.0-SNAPSHOT.jar \
-#       com.thesis.test.expTrain
-# ) 
+python scripts/accuracy/lg1.py \
+  DiffW1_coeffs.csv \
+  U1traintrue.csv \
+  U1trainfalse.csv
 
-# python scripts/accuracy/lg.py
-# python scripts/accuracy/conv.py data/output/accuracy/U1true.csv
-# python scripts/accuracy/conv.py data/output/accuracy/U1false.csv
-python scripts/accuracy/eval.py U1
-# python scripts/accuracy/eval.py WU1
-# python scripts/accuracy/eval.py SOURCERERCC
-python scripts/accuracy/plot.py 0.90 U1 NICAD SOURCERERCC
+# python scripts/accuracy/conv1.py \
+#   OMU1false.csv \
+#   DiffW1_coeffs.csv \
+#   WOMU1.csv
+# 
+# python scripts/accuracy/conv1.py \
+#   OMU1.csv \
+#   DiffW1_coeffs.csv \
+#   WOMU1.csv
