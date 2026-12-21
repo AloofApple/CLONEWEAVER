@@ -50,9 +50,7 @@ if __name__ == "__main__":
 
   coefDf = pd.read_csv(fileCoef)
 
-  coefMap = dict(
-    zip(coefDf["node_type"], coefDf["signed_effect"])
-  )
+  coefMap = dict(zip(coefDf["node_type"], coefDf["weight"]))
 
   df = pd.read_csv(targetCsv)
   sizes = (df["size1"] + df["size2"]).astype(float)

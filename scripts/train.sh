@@ -29,12 +29,17 @@ python scripts/accuracy/lg1.py \
   U1traintrue.csv \
   U1trainfalse.csv
 
-# python scripts/accuracy/conv1.py \
-#   OMU1false.csv \
-#   DiffW1_coeffs.csv \
-#   WOMU1.csv
-# 
-# python scripts/accuracy/conv1.py \
-#   OMU1.csv \
-#   DiffW1_coeffs.csv \
-#   WOMU1.csv
+python scripts/accuracy/conv1.py \
+  OMU1false.csv \
+  DiffW1_coeffs.csv \
+  WOMU1false.csv
+
+python scripts/accuracy/conv1.py \
+  OMU1true.csv \
+  DiffW1_coeffs.csv \
+  WOMU1true.csv
+
+python scripts/accuracy/conv1.py \
+  conOMU1false.csv \
+  DiffW1_coeffs.csv \
+  conWOMU1false.csv

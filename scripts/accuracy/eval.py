@@ -96,10 +96,10 @@ def plotMatchedSims(df, name, fileOut):
 if __name__ == "__main__":
   NAME = sys.argv[1]
   TRUE_NAME = (
-    sys.argv[2] if len(sys.argv) > 2 else f"{NAME}true"
+    sys.argv[2] if len(sys.argv) > 2 else f"{NAME}true.csv"
   )
   FALSE_NAME = (
-    sys.argv[3] if len(sys.argv) > 3 else f"{NAME}false"
+    sys.argv[3] if len(sys.argv) > 3 else f"{NAME}false.csv"
   )
   CONS = (
     sys.argv[4].lower() == "true"
@@ -107,8 +107,10 @@ if __name__ == "__main__":
     else False
   )
 
-  FILE_TRUE = DIR_RESULTS / f"{TRUE_NAME}.csv"
-  FILE_FALSE = DIR_RESULTS / f"{FALSE_NAME}.csv"
+  FILE_TRUE = DIR_RESULTS / TRUE_NAME
+  FILE_FALSE = DIR_RESULTS / FALSE_NAME
+
+  IS_TSV = FILE_TRUE.suffix.lower() == ".tsv"
 
   FILE_POINTS = DIR_RESULTS / f"{NAME}_pr.csv"
   FILE_REPORT = DIR_RESULTS / f"{NAME}_report.txt"
@@ -190,73 +192,116 @@ if __name__ == "__main__":
     ).fetchone()
     totalClones = int(rowCount[0]) if rowCount else 0
 
-    con.execute(  # SQL
-      """
-      CREATE TEMP MACRO preds(filePath) AS TABLE
-      SELECT
-        LEAST(id1::BIGINT, id2::BIGINT) AS idOne,
-        IF(id1::BIGINT <= id2::BIGINT, start1, start2
-        )::BIGINT AS startOne,
-        IF(id1::BIGINT <= id2::BIGINT, end1, end2
-        )::BIGINT AS endOne,
-        GREATEST(id1::BIGINT, id2::BIGINT) AS idTwo,
-        IF(id1::BIGINT <= id2::BIGINT, start2, start1
-        )::BIGINT AS startTwo,
-        IF(id1::BIGINT <= id2::BIGINT, end2, end1
-        )::BIGINT AS endTwo,
-        ROUND(similarity::DOUBLE, 2) AS similarity
-      FROM read_csv(filePath);
+    if IS_TSV:
+      con.execute(  # SQL
+        """
+          CREATE TEMP MACRO predsTsv(filePath) AS TABLE
+          SELECT
+            LEAST(column0::BIGINT, column1::BIGINT) AS idOne,
+            GREATEST(column0::BIGINT, column1::BIGINT) AS idTwo,
+            ROUND(column2::DOUBLE, 2) AS similarity
+          FROM read_csv(filePath, delim='\t', header=false);
 
-      CREATE TEMP TABLE matches AS
-      WITH matchesTrue AS (
+          CREATE TEMP TABLE matches AS
+          SELECT
+            c.idOne, c.startOne, c.endOne,
+            c.idTwo, c.startTwo, c.endTwo,
+            p.similarity, TRUE AS isClone,
+            c.funcId, c.truthId, c.synType
+          FROM predsTsv(?) p
+          JOIN clonesTrue c ON
+            p.idOne = c.idOne AND p.idTwo = c.idTwo
+          QUALIFY ROW_NUMBER() OVER (
+            PARTITION BY c.truthId
+            ORDER BY p.similarity DESC
+          ) = 1
+
+          UNION ALL
+
+          SELECT
+            c.idOne, c.startOne, c.endOne,
+            c.idTwo, c.startTwo, c.endTwo,
+            p.similarity, FALSE AS isClone,
+            NULL::VARCHAR AS funcId,
+            NULL::BIGINT AS truthId,
+            NULL::INTEGER AS synType
+          FROM predsTsv(?) p
+          JOIN clonesFalse c ON
+            p.idOne = c.idOne AND p.idTwo = c.idTwo;
+        """,
+        [
+          str(FILE_TRUE.resolve()),
+          str(FILE_FALSE.resolve()),
+        ],
+      )
+    else:
+      con.execute(  # SQL
+        """
+        CREATE TEMP MACRO preds(filePath) AS TABLE
+        SELECT
+          LEAST(id1::BIGINT, id2::BIGINT) AS idOne,
+          IF(id1::BIGINT <= id2::BIGINT, start1, start2
+          )::BIGINT AS startOne,
+          IF(id1::BIGINT <= id2::BIGINT, end1, end2
+          )::BIGINT AS endOne,
+          GREATEST(id1::BIGINT, id2::BIGINT) AS idTwo,
+          IF(id1::BIGINT <= id2::BIGINT, start2, start1
+          )::BIGINT AS startTwo,
+          IF(id1::BIGINT <= id2::BIGINT, end2, end1
+          )::BIGINT AS endTwo,
+          ROUND(similarity::DOUBLE, 2) AS similarity
+        FROM read_csv(filePath);
+
+        CREATE TEMP TABLE matches AS
+        WITH matchesTrue AS (
+          SELECT
+            p.idOne, p.startOne, p.endOne,
+            p.idTwo, p.startTwo, p.endTwo,
+            p.similarity, TRUE AS isClone,
+            c.funcId, c.truthId, c.synType
+          FROM preds(?) p
+          JOIN clonesTrue c ON
+            p.idOne = c.idOne AND p.idTwo = c.idTwo AND
+            ov(p.startOne, p.endOne, c.startOne, c.endOne) >= ?
+            AND
+            ov(p.startTwo, p.endTwo, c.startTwo, c.endTwo) >= ?
+          QUALIFY ROW_NUMBER() OVER (
+            PARTITION BY c.truthId
+            ORDER BY
+              ov(p.startOne, p.endOne, c.startOne, c.endOne) +
+              ov(p.startTwo, p.endTwo, c.startTwo, c.endTwo) DESC,
+              p.similarity DESC
+          ) = 1
+        )
+        SELECT * FROM matchesTrue
+
+        UNION ALL
+
         SELECT
           p.idOne, p.startOne, p.endOne,
           p.idTwo, p.startTwo, p.endTwo,
-          p.similarity, TRUE AS isClone,
-          c.funcId, c.truthId, c.synType
+          p.similarity, FALSE AS isClone,
+          NULL::VARCHAR AS funcId,
+          NULL::BIGINT AS truthId,
+          NULL::INTEGER AS synType
         FROM preds(?) p
-        JOIN clonesTrue c ON
-          p.idOne = c.idOne AND p.idTwo = c.idTwo AND
-          ov(p.startOne, p.endOne, c.startOne, c.endOne) >= ?
-          AND
-          ov(p.startTwo, p.endTwo, c.startTwo, c.endTwo) >= ?
-        QUALIFY ROW_NUMBER() OVER (
-          PARTITION BY c.truthId
-          ORDER BY
-            ov(p.startOne, p.endOne, c.startOne, c.endOne) +
-            ov(p.startTwo, p.endTwo, c.startTwo, c.endTwo) DESC,
-            p.similarity DESC
-        ) = 1
+        WHERE EXISTS (
+          SELECT 1 FROM clonesFalse c
+          WHERE p.idOne = c.idOne AND p.idTwo = c.idTwo AND
+            ov(p.startOne, p.endOne, c.startOne, c.endOne) >= ?
+            AND
+            ov(p.startTwo, p.endTwo, c.startTwo, c.endTwo) >= ?
+        );
+      """,
+        [
+          str(FILE_TRUE.resolve()),
+          OVERLAP,
+          OVERLAP,
+          str(FILE_FALSE.resolve()),
+          OVERLAP,
+          OVERLAP,
+        ],
       )
-      SELECT * FROM matchesTrue
-
-      UNION ALL
-
-      SELECT
-        p.idOne, p.startOne, p.endOne,
-        p.idTwo, p.startTwo, p.endTwo,
-        p.similarity, FALSE AS isClone,
-        NULL::VARCHAR AS funcId,
-        NULL::BIGINT AS truthId,
-        NULL::INTEGER AS synType
-      FROM preds(?) p
-      WHERE EXISTS (
-        SELECT 1 FROM clonesFalse c
-        WHERE p.idOne = c.idOne AND p.idTwo = c.idTwo AND
-          ov(p.startOne, p.endOne, c.startOne, c.endOne) >= ?
-          AND
-          ov(p.startTwo, p.endTwo, c.startTwo, c.endTwo) >= ?
-      );
-    """,
-      [
-        str(FILE_TRUE.resolve()),
-        OVERLAP,
-        OVERLAP,
-        str(FILE_FALSE.resolve()),
-        OVERLAP,
-        OVERLAP,
-      ],
-    )
 
     con.execute(  # SQL
       f"""

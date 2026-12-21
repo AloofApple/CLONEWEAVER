@@ -106,12 +106,6 @@ if __name__ == "__main__":
 
   reg.fit(x, yTrain)
 
-  signedCoefs = np.where(
-    [name.startswith("diff:") for name in featureNames],
-    -reg.coef_,
-    reg.coef_,
-  )
-
   importance = pd.DataFrame(
     {
       "node_type": featureNames,
