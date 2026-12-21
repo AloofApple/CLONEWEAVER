@@ -86,21 +86,22 @@ public final class CloneWeaver {
         config.getBeamWidth()
       );
       if (config.getRichOutput()) {
-        sharedTypes = pgen.getSharedTypes();
+        // sharedTypes = pgen.getSharedTypes();
         diffTypes = pgen.getDifferenceTypes();
       }
     }
 
     int totalSize = m1.size() + m2.size();
-    int sharedSize = pgen.shared().size();
+    // int sharedSize = pgen.shared().size();
 
+    double sim = (double) 1 - pgen.cost() / totalSize;
     // Weighted shared nodes + size of all variables - uniques
 
-    double sim =
-      (double) (2 * sharedSize +
-        totalSize -
-        2 * sharedSize -
-        pgen.cost()) / totalSize;
+    // double sim =
+    //   (double) (2 * sharedSize +
+    //     totalSize -
+    //     2 * sharedSize -
+    //     pgen.cost()) / totalSize;
 
     return new ClonePair(
       m1,
@@ -135,7 +136,12 @@ public final class CloneWeaver {
   public static final String CSV_HEADER_RICH =
     "folder1,id1,start1,end1,size1," +
     "folder2,id2,start2,end2,size2," +
-    "similarity,differences,sharedTypes,differenceTypes";
+    "similarity,differences,differenceTypes";
+
+  // public static final String CSV_HEADER_RICH =
+  //   "folder1,id1,start1,end1,size1," +
+  //   "folder2,id2,start2,end2,size2," +
+  //   "similarity,differences,sharedTypes,differenceTypes";
 
   public String header() {
     return config.getRichOutput()
@@ -190,7 +196,7 @@ public final class CloneWeaver {
       (int) c.m2().size(),
       c.similarity(),
       c.differences(),
-      formatTypes(c.sharedTypes()),
+      // formatTypes(c.sharedTypes()),
       formatTypes(c.differenceTypes())
     );
   }

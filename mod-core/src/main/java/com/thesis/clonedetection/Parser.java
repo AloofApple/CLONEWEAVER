@@ -186,89 +186,67 @@ public final class Parser {
     return prod.newTerm("Root", childTerms);
   }
 
-  // For now just dont add the concrete literal expression.
-  // If not normalized then fix a bug somehow that in the csv
-  // some literals break the csv format... ,
   public static Term toTerm(
     Node node,
     TermGenerator prod,
     int[] budget
   ) {
+    List<Term> terms = toTerms(node, prod, budget);
+    return terms.get(0);
+  }
+
+  // For now just dont add the concrete literal expression.
+  // If not normalized then fix a bug somehow that in the csv
+  // some literals break the csv format... ,
+  private static List<Term> toTerms(
+    Node node,
+    TermGenerator prod,
+    int[] budget
+  ) {
     if (node instanceof LiteralExpr) {
-      return prod.newTerm(node.getClass().getSimpleName());
+      return List.of(
+        prod.newTerm(node.getClass().getSimpleName())
+      );
     }
 
     List<Term> args = new ArrayList<>();
+    List<Term> lifted = new ArrayList<>();
+
+    String prefix = node instanceof SimpleName ? "id#" : "";
 
     for (PropertyMetaModel property : node
       .getMetaModel()
       .getAllPropertyMetaModels()) {
-      if (property.isAttribute()) {
-        Object value = property.getValue(node);
-        if (value != null) {
-          String label = isVariableName(node)
-            ? "id#" + value
-            : "" + value;
-          args.add(prod.newTerm(label));
-        }
-      }
+      if (!property.isAttribute()) continue;
+
+      Object value = property.getValue(node);
+      if (value == null) continue;
+
+      args.add(prod.newTerm(prefix + value));
     }
 
+    // Lift the children to become siblings of node
     for (Node child : node.getChildNodes()) {
       if (child instanceof BlockStmt && budget[0] > 0) {
         budget[0]--;
         for (Node grandChild : child.getChildNodes()) {
-          args.add(toTerm(grandChild, prod, budget));
+          lifted.addAll(toTerms(grandChild, prod, budget));
         }
       } else {
-        args.add(toTerm(child, prod, budget));
+        args.addAll(toTerms(child, prod, budget));
       }
     }
 
-    return prod.newTerm(
+    Term self = prod.newTerm(
       node.getClass().getSimpleName(),
       args.toArray(new Term[0])
     );
-  }
 
-  private static void outdent(
-    Node stmt,
-    TermGenerator prod,
-    int[] budget,
-    List<Term> parentArgs
-  ) {
-    List<Term> stmtArgs = new ArrayList<>();
-    List<Node> lifted = new ArrayList<>();
+    List<Term> result = new ArrayList<>(1 + lifted.size());
+    result.add(self);
+    result.addAll(lifted);
 
-    for (Node child : stmt.getChildNodes()) {
-      if (child instanceof BlockStmt block && budget[0] > 0) {
-        budget[0]--;
-        lifted.addAll(block.getChildNodes());
-      } else {
-        stmtArgs.add(toTerm(child, prod, budget));
-      }
-    }
-
-    parentArgs.add(
-      prod.newTerm(
-        stmt.getClass().getSimpleName(),
-        stmtArgs.toArray(new Term[0])
-      )
-    );
-
-    for (Node node : lifted) {
-      outdent(node, prod, budget, parentArgs);
-    }
-  }
-
-  private static boolean isVariableName(Node node) {
-    if (!(node instanceof SimpleName)) return false;
-    Node parent = node.getParentNode().orElse(null);
-    return (
-      parent instanceof VariableDeclarator ||
-      parent instanceof Parameter ||
-      parent instanceof NameExpr
-    );
+    return result;
   }
 
   /***************************************************************

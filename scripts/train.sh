@@ -16,7 +16,7 @@ module load Java/21.0.2
 source .venv/bin/activate
 # pip install -r requirements.txt
 
-./mvnw clean package
+# ./mvnw clean package
 
 (
   cd mod-core &&
@@ -24,20 +24,20 @@ source .venv/bin/activate
       com.thesis.test.expTrain U1traintrue U1trainfalse
 )
 
-# python scripts/accuracy/lg1.py \
-#   DiffW1_coeffs.csv \
-#   U1traintrue.csv \
-#   U1trainfalse.csv\
-#
-# python scripts/accuracy/conv1.py \
-#   U1traintrue.csv \
-#   DiffW1_coeffs.csv \
-#   WU1traintrue.csv
-#
-# python scripts/accuracy/conv1.py \
-#   U1trainfalse.csv \
-#   DiffW1_coeffs.csv \
-#   WU1trainfalse.csv
+python scripts/accuracy/lg1.py \
+  DiffW1_coeffs.csv \
+  U1traintrue.csv \
+  U1trainfalse.csv\
+
+python scripts/accuracy/conv1.py \
+  U1traintrue.csv \
+  DiffW1_coeffs.csv \
+  WU1traintrue.csv
+
+python scripts/accuracy/conv1.py \
+  U1trainfalse.csv \
+  DiffW1_coeffs.csv \
+  WU1trainfalse.csv
 
 # python scripts/accuracy/conv1.py \
 #   OMU1false.csv \
