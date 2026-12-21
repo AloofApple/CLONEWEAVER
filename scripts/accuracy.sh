@@ -41,46 +41,46 @@ source .venv/bin/activate
 #   data/input/accuracy/inputtrue.txt \
 #   both \
 #   none &
-# 
+#
 # ./scripts/tools/NICAD.sh \
 #   NICADfalse \
 #   1.00 \
 #   data/input/accuracy/inputfalse.txt \
 #   both \
 #   none &
-# 
+#
 # wait
-# 
+#
 # ./scripts/tools/NICAD.sh \
 #   NICADBtrue \
 #   1.00 \
 #   data/input/accuracy/inputtrue.txt \
 #   both \
 #   blind &
-# 
+#
 # ./scripts/tools/NICAD.sh \
 #   NICADBfalse \
 #   1.00 \
 #   data/input/accuracy/inputfalse.txt \
 #   both \
 #   blind &
-# 
+#
 # wait
-# 
+#
 # ./scripts/tools/NICAD.sh \
 #   NICADCtrue \
 #   1.00 \
 #   data/input/accuracy/inputtrue.txt \
 #   both \
 #   consistent &
-# 
+#
 # ./scripts/tools/NICAD.sh \
 #   NICADCfalse \
 #   1.00 \
 #   data/input/accuracy/inputfalse.txt \
 #   both \
 #   consistent &
-# 
+#
 # wait
 
 # ./scripts/tools/SOURCERCC2.sh \
@@ -95,11 +95,11 @@ source .venv/bin/activate
 
 # python scripts/accuracy/lg.py
 
-# python scripts/accuracy/eval.py O0U1 O1U1true.csv O0U1false.csv
-# python scripts/accuracy/eval.py O1U1 O2U1true.csv O1U1false.csv
-# python scripts/accuracy/eval.py O2U1 O3U1true.csv O2U1false.csv
-# python scripts/accuracy/eval.py O3U1 O4U1true.csv O3U1false.csv
-# python scripts/accuracy/eval.py OMU1 OMU1true.csv OMU1false.csv
+python scripts/accuracy/eval.py O0U1 O0U1true.csv O0U1false.csv
+python scripts/accuracy/eval.py O1U1 O1U1true.csv O1U1false.csv
+python scripts/accuracy/eval.py O2U1 O2U1true.csv O2U1false.csv
+python scripts/accuracy/eval.py O3U1 O3U1true.csv O3U1false.csv
+python scripts/accuracy/eval.py OMU1 OMU1true.csv OMU1false.csv
 # python scripts/accuracy/eval.py NICAD NICADtrue.csv NICADfalse.csv
 # python scripts/accuracy/eval.py NICADB NICADBtrue.csv NICADBfalse.csv
 # python scripts/accuracy/eval.py NICADC NICADCtrue.csv NICADCfalse.csv
@@ -109,8 +109,11 @@ source .venv/bin/activate
 # python scripts/accuracy/eval.py graphcodebert graphcodebert_true.tsv graphcodebert_false.tsv
 # python scripts/accuracy/eval.py unixcoder unixcoder_true.tsv unixcoder_false.tsv
 
-python scripts/accuracy/plot.py pr 0.95 0.9688  \
-  O0U1 O1U1 O2U1 O3U1 OMU1 NICAD NICADB NICADC SOURCERERCC
+# python scripts/accuracy/plot.py pr 0.95 0.9688 \
+#   O0U1 O1U1 O2U1 O3U1 OMU1 NICAD SOURCERERCC
+
+# python scripts/accuracy/plot.py pr 0.95 0.9688  \
+#   O0U1 O1U1 O2U1 O3U1 OMU1 NICAD NICADB NICADC SOURCERERCC
 
 # python scripts/accuracy/plot.py pr_con 0.95 0.9688  \
-#  O0U1 OMU1 WOMU1 SOURCERERCC codebert graphcodebert unixcoder 
+#  O0U1 OMU1 WOMU1 SOURCERERCC codebert graphcodebert unixcoder

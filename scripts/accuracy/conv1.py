@@ -69,7 +69,8 @@ if __name__ == "__main__":
     for d, size in zip(diffScores, sizes)
   ]
 
-  df = df.drop(columns=["sharedTypes", "differenceTypes"])
+  df = df.drop(columns=["differenceTypes"])
+
   df.to_csv(outputPath, index=False)
 
   print(f"Saved to {outputPath}")
