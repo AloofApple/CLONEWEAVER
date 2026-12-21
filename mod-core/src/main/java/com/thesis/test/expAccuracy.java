@@ -74,6 +74,10 @@ public class expAccuracy {
     boolean richOutput =
       args.length > 3 ? Boolean.parseBoolean(args[3]) : false;
 
+    if (richOutput) {
+      System.out.println("[I] Rich output enabled");
+    }
+
     List<Path> FILES_OUT = List.of(
       ROOT.resolve("data/output/accuracy/" + outTrue + ".csv"),
       ROOT.resolve("data/output/accuracy/" + outFalse + ".csv")

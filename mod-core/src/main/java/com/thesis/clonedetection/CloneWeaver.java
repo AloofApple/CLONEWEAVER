@@ -183,7 +183,8 @@ public final class CloneWeaver {
     }
 
     return String.format(
-      "%s,%s,%d,%d,%d,%s,%s,%d,%d,%d,%.4f,%d,\"%s\",\"%s\"",
+      // "%s,%s,%d,%d,%d,%s,%s,%d,%d,%d,%.4f,%d,\"%s\",\"%s\"",
+      "%s,%s,%d,%d,%d,%s,%s,%d,%d,%d,%.4f,%d,\"%s\"",
       c.m1().folder(),
       c.m1().name(),
       c.m1().startLine(),
