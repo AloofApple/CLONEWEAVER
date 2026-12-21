@@ -6,8 +6,8 @@
 #SBATCH --time=20:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
-#SBATCH --cpus-per-task=2
-#SBATCH --mem-per-cpu=16G
+#SBATCH --cpus-per-task=5
+#SBATCH --mem-per-cpu=8G
 
 module load Umbrella/2024
 module load Python/3.13.1-GCCcore-14.2.0
@@ -20,45 +20,42 @@ source .venv/bin/activate
 
 # python scripts/database/transfer/accuracycon.py
 
-# (
-#   cd mod-core
-#
-#   java -cp target/core-1.0-SNAPSHOT.jar \
-#     com.thesis.test.expAccuracyCon conO1U1false 0 &
-#   java -cp target/core-1.0-SNAPSHOT.jar \
-#     com.thesis.test.expAccuracyCon conO2U1false 1 &
-#   wait
-#
-#   java -cp target/core-1.0-SNAPSHOT.jar \
-#     com.thesis.test.expAccuracyCon conO3U1false 2 &
-#   java -cp target/core-1.0-SNAPSHOT.jar \
-#     com.thesis.test.expAccuracyCon conO4U1false 3 &
-#   wait
-#
-#   java -cp target/core-1.0-SNAPSHOT.jar \
-#     com.thesis.test.expAccuracyCon conOMU1false 1000000 true
-# )
+(
+  cd mod-core
 
-./scripts/tools/NICAD.sh \
-  conNICADfalse \
-  1.00 \
-  data/input/accuracy/inputconsfalse.txt \
-  both \
-  none
+  java -cp target/core-1.0-SNAPSHOT.jar \
+    com.thesis.test.expAccuracyCon conO0U1false 0 &
+  java -cp target/core-1.0-SNAPSHOT.jar \
+    com.thesis.test.expAccuracyCon conO1U1false 1 &
+  java -cp target/core-1.0-SNAPSHOT.jar \
+    com.thesis.test.expAccuracyCon conO2U1false 2 &
+  java -cp target/core-1.0-SNAPSHOT.jar \
+    com.thesis.test.expAccuracyCon conO3U1false 3 &
+  java -cp target/core-1.0-SNAPSHOT.jar \
+    com.thesis.test.expAccuracyCon conOMU1false 1000000 true &
+  wait
+)
 
-./scripts/tools/NICAD.sh \
-  conNICADBfalse \
-  1.00 \
-  data/input/accuracy/inputconsfalse.txt \
-  both \
-  blind
-
-./scripts/tools/NICAD.sh \
-  conNICADCfalse \
-  1.00 \
-  data/input/accuracy/inputconsfalse.txt \
-  both \
-  consistent
+# ./scripts/tools/NICAD.sh \
+#   conNICADfalse \
+#   1.00 \
+#   data/input/accuracy/inputconsfalse.txt \
+#   both \
+#   none
+#
+# ./scripts/tools/NICAD.sh \
+#   conNICADBfalse \
+#   1.00 \
+#   data/input/accuracy/inputconsfalse.txt \
+#   both \
+#   blind
+#
+# ./scripts/tools/NICAD.sh \
+#   conNICADCfalse \
+#   1.00 \
+#   data/input/accuracy/inputconsfalse.txt \
+#   both \
+#   consistent
 
 # ./scripts/tools/SOURCERCC2.sh \
 #   conSOURCERERCCfalse \
@@ -78,12 +75,11 @@ source .venv/bin/activate
 # python scripts/accuracy/eval.py conSOURCERERCC SOURCERERCCtrue.csv conSOURCERERCCfalse.csv true
 
 # python scripts/accuracy/eval.py conscodebert codebert_true.tsv codebert_consfalse.tsv true
-# python scripts/accuracy/eval.py consgraphcodebert graphcodebert_true.tsv graphcodebert_consfalse.tsv true 
-# python scripts/accuracy/eval.py consunixcoder unixcoder_true.tsv unixcoder_consfalse.tsv true 
+# python scripts/accuracy/eval.py consgraphcodebert graphcodebert_true.tsv graphcodebert_consfalse.tsv true
+# python scripts/accuracy/eval.py consunixcoder unixcoder_true.tsv unixcoder_consfalse.tsv true
 
 # python scripts/accuracy/plot.py pr_con 0.0 0.50 \
 #   conO1U1 conO2U1 conO3U1 conO4U1 conOMU1 conNICAD conNICADB conNICADC conSOURCERERCC
 
 # python scripts/accuracy/plot.py pr_con 0.0 0.50 \
-#  conscodebert consgraphcodebert consunixcoder 
-
+#  conscodebert consgraphcodebert consunixcoder
