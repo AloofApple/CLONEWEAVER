@@ -76,7 +76,11 @@ source .venv/bin/activate
 # python scripts/accuracy/eval.py conNICADB NICADBtrue.csv conNICADBfalse.csv true
 # python scripts/accuracy/eval.py conNICADC NICADCtrue.csv conNICADCfalse.csv true
 # python scripts/accuracy/eval.py conSOURCERERCC SOURCERERCCtrue.csv conSOURCERERCCfalse.csv true
-# 
+
+# python scripts/accuracy/eval.py conscodebert codebert_true.tsv codebert_consfalse.tsv true
+# python scripts/accuracy/eval.py consgraphcodebert graphcodebert_true.tsv graphcodebert_consfalse.tsv true 
+# python scripts/accuracy/eval.py consunixcoder unixcoder_true.tsv unixcoder_consfalse.tsv true 
+
 # python scripts/accuracy/plot.py pr_con 0.0 0.50 \
 #   conO1U1 conO2U1 conO3U1 conO4U1 conOMU1 conNICAD conNICADB conNICADC conSOURCERERCC
 

@@ -111,13 +111,9 @@ wait
 # python scripts/accuracy/eval.py codebert codebert_true.tsv codebert_false.tsv
 # python scripts/accuracy/eval.py graphcodebert graphcodebert_true.tsv graphcodebert_false.tsv
 # python scripts/accuracy/eval.py unixcoder unixcoder_true.tsv unixcoder_false.tsv
-# 
-# python scripts/accuracy/eval.py conscodebert codebert_true.tsv codebert_consfalse.tsv true
-# python scripts/accuracy/eval.py consgraphcodebert graphcodebert_true.tsv graphcodebert_consfalse.tsv true 
-# python scripts/accuracy/eval.py consunixcoder unixcoder_true.tsv unixcoder_consfalse.tsv true 
 
 # python scripts/accuracy/plot.py pr 0.95 0.9688  \
 #   O1U1 O2U1 O3U1 O4U1 OMU1 NICAD NICADB NICADC SOURCERERCC
 
 python scripts/accuracy/plot.py pr_con 0.95 0.9688  \
- O1U1 OMU1 SOURCERERCC codebert graphcodebert unixcoder 
+ O1U1 OMU1 WOMU1 SOURCERERCC codebert graphcodebert unixcoder 

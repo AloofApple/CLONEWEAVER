@@ -24,22 +24,35 @@ source .venv/bin/activate
       com.thesis.test.expTrain U1traintrue U1trainfalse
 )
 
-python scripts/accuracy/lg1.py \
-  DiffW1_coeffs.csv \
-  U1traintrue.csv \
-  U1trainfalse.csv
+# python scripts/accuracy/lg1.py \
+#   DiffW1_coeffs.csv \
+#   U1traintrue.csv \
+#   U1trainfalse.csv\
+#
+# python scripts/accuracy/conv1.py \
+#   U1traintrue.csv \
+#   DiffW1_coeffs.csv \
+#   WU1traintrue.csv
+#
+# python scripts/accuracy/conv1.py \
+#   U1trainfalse.csv \
+#   DiffW1_coeffs.csv \
+#   WU1trainfalse.csv
 
-python scripts/accuracy/conv1.py \
-  OMU1false.csv \
-  DiffW1_coeffs.csv \
-  WOMU1false.csv
-
-python scripts/accuracy/conv1.py \
-  OMU1true.csv \
-  DiffW1_coeffs.csv \
-  WOMU1true.csv
-
-python scripts/accuracy/conv1.py \
-  conOMU1false.csv \
-  DiffW1_coeffs.csv \
-  conWOMU1false.csv
+# python scripts/accuracy/conv1.py \
+#   OMU1false.csv \
+#   DiffW1_coeffs.csv \
+#   WOMU1false.csv
+# 
+# python scripts/accuracy/conv1.py \
+#   OMU1true.csv \
+#   DiffW1_coeffs.csv \
+#   WOMU1true.csv
+# 
+# python scripts/accuracy/conv1.py \
+#   conOMU1false.csv \
+#   DiffW1_coeffs.csv \
+#   conWOMU1false.csv
+# 
+# python scripts/accuracy/eval.py WOMU1 WOMU1true.csv WOMU1false.csv
+# python scripts/accuracy/eval.py conWOMU1 WOMU1true.csv conWOMU1false.csv
