@@ -13,7 +13,13 @@
 module load Umbrella/2024
 module load Python/3.13.1-GCCcore-14.2.0
 
-export HF_TOKEN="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"
+ENV_FILE="$(cd "$(dirname "$0")/.." && pwd)/.env"
+if [ -f "$ENV_FILE" ]; then
+  set -a
+  source "$ENV_FILE"
+  set +a
+fi
+export HF_TOKEN
 
 # python -m venv .venv
 source .venv/bin/activate

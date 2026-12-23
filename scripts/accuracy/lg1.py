@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix, hstack
-from sklearn.linear_model import ElasticNet
+from sklearn.linear_model import ElasticNet, Lasso, Ridge
 from sklearn.preprocessing import PolynomialFeatures
 
 ################################################################
@@ -97,11 +97,19 @@ if __name__ == "__main__":
 
   del df
 
+  # reg = ElasticNet(
+  #   alpha=1e-7,
+  #   l1_ratio=0.0,
+  #   fit_intercept=False,
+  #   positive=True,
+  # )
+
   reg = ElasticNet(
-    alpha=1e-7,
-    l1_ratio=0.0,
+    alpha=1e-4,
+    l1_ratio=0.5,
     fit_intercept=False,
     positive=True,
+    max_iter=4000,
   )
 
   reg.fit(x, yTrain)

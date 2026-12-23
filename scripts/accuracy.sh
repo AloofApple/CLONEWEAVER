@@ -25,11 +25,11 @@ source .venv/bin/activate
   java -cp target/core-1.0-SNAPSHOT.jar \
     com.thesis.test.expAccuracy O0U1true O0U1false 0 &
   java -cp target/core-1.0-SNAPSHOT.jar \
-    com.thesis.test.expAccuracy O1U1true O2U1false 1 &
+    com.thesis.test.expAccuracy O1U1true O1U1false 1 &
   java -cp target/core-1.0-SNAPSHOT.jar \
-    com.thesis.test.expAccuracy O2U1true O3U1false 2 &
+    com.thesis.test.expAccuracy O2U1true O2U1false 2 &
   java -cp target/core-1.0-SNAPSHOT.jar \
-    com.thesis.test.expAccuracy O3U1true O4U1false 3 &
+    com.thesis.test.expAccuracy O3U1true O3U1false 3 &
   java -cp target/core-1.0-SNAPSHOT.jar \
     com.thesis.test.expAccuracy OMU1true OMU1false 1000000 true &
   wait
@@ -100,20 +100,17 @@ python scripts/accuracy/eval.py O1U1 O1U1true.csv O1U1false.csv
 python scripts/accuracy/eval.py O2U1 O2U1true.csv O2U1false.csv
 python scripts/accuracy/eval.py O3U1 O3U1true.csv O3U1false.csv
 python scripts/accuracy/eval.py OMU1 OMU1true.csv OMU1false.csv
-# python scripts/accuracy/eval.py NICAD NICADtrue.csv NICADfalse.csv
-# python scripts/accuracy/eval.py NICADB NICADBtrue.csv NICADBfalse.csv
-# python scripts/accuracy/eval.py NICADC NICADCtrue.csv NICADCfalse.csv
-# python scripts/accuracy/eval.py SOURCERERCC SOURCERERCCtrue.csv SOURCERERCCfalse.csv
+python scripts/accuracy/eval.py NICAD NICADtrue.csv NICADfalse.csv
+python scripts/accuracy/eval.py NICADB NICADBtrue.csv NICADBfalse.csv
+python scripts/accuracy/eval.py NICADC NICADCtrue.csv NICADCfalse.csv
+python scripts/accuracy/eval.py SOURCERERCC SOURCERERCCtrue.csv SOURCERERCCfalse.csv
 
 # python scripts/accuracy/eval.py codebert codebert_true.tsv codebert_false.tsv
 # python scripts/accuracy/eval.py graphcodebert graphcodebert_true.tsv graphcodebert_false.tsv
 # python scripts/accuracy/eval.py unixcoder unixcoder_true.tsv unixcoder_false.tsv
 
-# python scripts/accuracy/plot.py pr 0.95 0.9688 \
-#   O0U1 O1U1 O2U1 O3U1 OMU1 NICAD SOURCERERCC
+python scripts/accuracy/plot.py pr 0.80 0.9688  \
+  O0U1 O1U1 O2U1 O3U1 OMU1 NICAD NICADB NICADC SOURCERERCC
 
-# python scripts/accuracy/plot.py pr 0.95 0.9688  \
-#   O0U1 O1U1 O2U1 O3U1 OMU1 NICAD NICADB NICADC SOURCERERCC
-
-# python scripts/accuracy/plot.py pr_con 0.95 0.9688  \
+# python scripts/accuracy/plot.py pr_con 0.80 0.9688  \
 #  O0U1 OMU1 WOMU1 SOURCERERCC codebert graphcodebert unixcoder

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import duckdb
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 import seaborn as sns
 
@@ -20,7 +21,7 @@ DIR_TMP = Path("data/_tmp_duckdb")
 TABLE_TRUE = 'hpc.main."CLONESTRUE"'
 TABLE_FALSE = 'hpc.main."CLONESFALSE"'
 TABLE_CONS_FALSE = 'hpc.main."CLONESCONSFALSE"'
-OVERLAP = 0.90
+OVERLAP = 0.98
 TARGET_PRECISIONS = [100, 98]
 
 ################################################################
@@ -64,24 +65,29 @@ def formatReport(target, thresh, row, metrics):
 
 
 def plotMatchedSims(df, name, fileOut):
+  plot_df = df.dropna(subset=["similarity"])
+  bins = np.linspace(-0.005, 1.005, 102)
+
   sns.set_theme(style="whitegrid")
   fig, ax = plt.subplots(figsize=(7, 5))
 
   sns.histplot(
-    data=df,
+    data=plot_df,
     x="similarity",
     hue="isClone",
-    bins=100,
-    stat="density",
+    bins=bins,
+    stat="probability",
     common_norm=False,
     element="step",
+    fill=False,
+    linewidth=1.5,
     ax=ax,
   )
 
   ax.set(
     title=f"Similarity Distribution {name}",
     xlabel="Similarity",
-    ylabel="Density",
+    ylabel="Probability",
   )
 
   fig.tight_layout()
@@ -143,7 +149,7 @@ if __name__ == "__main__":
           GREATEST(pe, ce) - LEAST(ps, cs) + 1, 0
         );
 
-      CREATE TEMP TABLE clonesTrue AS
+      CREATE TEMP TABLE trueclones AS
       SELECT
         ROW_NUMBER() OVER () AS truthId,
         FUNCTION_ID_ONE AS idOne,
@@ -160,7 +166,7 @@ if __name__ == "__main__":
     if CONS:
       con.execute(  # SQL
         f"""
-        CREATE TEMP TABLE clonesFalse AS
+        CREATE TEMP TABLE falseclones AS
         SELECT
           FUNCTION_ID_ONE AS idOne,
           START_ONE AS startOne,
@@ -174,7 +180,7 @@ if __name__ == "__main__":
     else:
       con.execute(  # SQL
         f"""
-        CREATE TEMP TABLE clonesFalse AS
+        CREATE TEMP TABLE falseclones AS
         SELECT
           FUNCTION_ID_ONE AS idOne,
           START_ONE AS startOne,
@@ -188,7 +194,7 @@ if __name__ == "__main__":
       )
 
     rowCount = con.execute(
-      "SELECT COUNT(*) FROM clonesTrue"
+      "SELECT COUNT(*) FROM trueclones"
     ).fetchone()
     totalClones = int(rowCount[0]) if rowCount else 0
 
@@ -209,7 +215,7 @@ if __name__ == "__main__":
             p.similarity, TRUE AS isClone,
             c.funcId, c.truthId, c.synType
           FROM predsTsv(?) p
-          JOIN clonesTrue c ON
+          JOIN trueclones c ON
             p.idOne = c.idOne AND p.idTwo = c.idTwo
           QUALIFY ROW_NUMBER() OVER (
             PARTITION BY c.truthId
@@ -226,7 +232,7 @@ if __name__ == "__main__":
             NULL::BIGINT AS truthId,
             NULL::INTEGER AS synType
           FROM predsTsv(?) p
-          JOIN clonesFalse c ON
+          JOIN falseclones c ON
             p.idOne = c.idOne AND p.idTwo = c.idTwo;
         """,
         [
@@ -260,7 +266,7 @@ if __name__ == "__main__":
             p.similarity, TRUE AS isClone,
             c.funcId, c.truthId, c.synType
           FROM preds(?) p
-          JOIN clonesTrue c ON
+          JOIN trueclones c ON
             p.idOne = c.idOne AND p.idTwo = c.idTwo AND
             ov(p.startOne, p.endOne, c.startOne, c.endOne) >= ?
             AND
@@ -286,7 +292,7 @@ if __name__ == "__main__":
           NULL::INTEGER AS synType
         FROM preds(?) p
         WHERE EXISTS (
-          SELECT 1 FROM clonesFalse c
+          SELECT 1 FROM falseclones c
           WHERE p.idOne = c.idOne AND p.idTwo = c.idTwo AND
             ov(p.startOne, p.endOne, c.startOne, c.endOne) >= ?
             AND
@@ -318,6 +324,14 @@ if __name__ == "__main__":
       """
     ).df()
     plotMatchedSims(matchedSimsDf, NAME, FILE_PLOT)
+
+    avg_all = matchedSimsDf["similarity"].mean()
+    avg_true = matchedSimsDf.loc[
+      matchedSimsDf["isClone"], "similarity"
+    ].mean()
+    avg_false = matchedSimsDf.loc[
+      ~matchedSimsDf["isClone"], "similarity"
+    ].mean()
 
     # Precision Calculation
     pr = (
@@ -351,7 +365,7 @@ if __name__ == "__main__":
     report = []
     for p in TARGET_PRECISIONS:
       minPrec = p / 100.0
-      valid = pr[pr.precision >= (minPrec - 1e-12)]
+      valid = pr[pr.precision >= (minPrec)]
       if valid.empty:
         continue
 
@@ -366,7 +380,7 @@ if __name__ == "__main__":
           WITH detected AS (
             SELECT t.funcId, t.synType,
               (p.truthId IS NOT NULL)::INTEGER AS isFound
-            FROM clonesTrue t
+            FROM trueclones t
             LEFT JOIN matches p ON
               t.truthId = p.truthId AND p.similarity >= ?
           ),
@@ -408,11 +422,14 @@ if __name__ == "__main__":
 
   finally:
     con.execute("DROP TABLE IF EXISTS matches;")
-    con.execute("DROP TABLE IF EXISTS clonesTrue;")
-    con.execute("DROP TABLE IF EXISTS clonesFalse;")
+    con.execute("DROP TABLE IF EXISTS trueclones;")
+    con.execute("DROP TABLE IF EXISTS falseclones;")
     con.close()
 
   FILE_REPORT.write_text("\n".join(report), encoding="utf-8")
 
   print(f"PR points saved: {FILE_POINTS}")
   print(f"Report saved: {FILE_REPORT}")
+  print(f"Avg Similarity:   {fmt(avg_all)}")
+  print(f"Avg True Similarity:  {fmt(avg_true)}")
+  print(f"Avg False Similarity: {fmt(avg_false)}")

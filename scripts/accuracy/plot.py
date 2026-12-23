@@ -64,7 +64,9 @@ if __name__ == "__main__":
     x="Recall",
     y="Precision",
     hue="Tool",
-    drawstyle="steps-post",
+    estimator=None,
+    sort=False,
+    drawstyle="steps-pre",
     ax=ax,
   )
 
@@ -76,7 +78,7 @@ if __name__ == "__main__":
     label=f"Baseline (AP = {TRUEBASELINE:.3f})",
   )
 
-  ax.set(xlim=(0.0, 1.0), ylim=(yMin, 1.05))
+  ax.set(xlim=(0.0, 1.0), ylim=(yMin, 1.00))
 
   fig.tight_layout()
   fig.savefig(FILE_OUT, dpi=300)

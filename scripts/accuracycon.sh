@@ -78,8 +78,8 @@ python scripts/accuracy/eval.py conOMU1 OMU1true.csv conOMU1false.csv true
 # python scripts/accuracy/eval.py consgraphcodebert graphcodebert_true.tsv graphcodebert_consfalse.tsv true
 # python scripts/accuracy/eval.py consunixcoder unixcoder_true.tsv unixcoder_consfalse.tsv true
 
-# python scripts/accuracy/plot.py pr_con 0.0 0.50 \
-#   conO0U1 conO1U1 conO2U1 conO3U1 conOMU1 conNICADB conSOURCERERCC
+python scripts/accuracy/plot.py pr_con 0.0 0.50 \
+  conO0U1 conO1U1 conO2U1 conO3U1 conOMU1 conNICADB conscodebert conWOMU1
 
 # python scripts/accuracy/plot.py pr_con 0.0 0.50 \
 #  conscodebert consgraphcodebert consunixcoder
