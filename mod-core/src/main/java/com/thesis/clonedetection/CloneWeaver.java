@@ -54,11 +54,23 @@ public final class CloneWeaver {
         TermPrinter.print(m.ast());
       }
     }
-
+    double theta = config.getTheta();
     List<ClonePair> clones = new ArrayList<>();
 
     for (int i = 0; i < methods.size(); i++) {
+      Candidate m1 = methods.get(i);
+      int s1 = m1.size();
+
       for (int j = i + 1; j < methods.size(); j++) {
+        Candidate m2 = methods.get(j);
+        int s2 = m2.size();
+
+        double maxSim =
+          1.0 - (double) Math.abs(s1 - s2) / (s1 + s2);
+        if (maxSim < theta) {
+          continue;
+        }
+
         ClonePair pair = compare(
           methods.get(i),
           methods.get(j)

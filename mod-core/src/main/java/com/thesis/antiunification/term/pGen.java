@@ -142,7 +142,7 @@ public record pGen(
     List<Term> shared
   ) {
     Map<Term, Term> idMap = new HashMap<>();
-    Set<Term> conflicted = new HashSet<>();
+    Set<Term> collision = new HashSet<>();
     List<Variable> idVars = new ArrayList<>();
 
     for (Term t : shared) {
@@ -154,17 +154,17 @@ public record pGen(
     int sum = 0;
 
     for (Variable v : vars) {
-      sum += processVar(v, idMap, conflicted, idVars);
+      sum += processVar(v, idMap, collision, idVars);
     }
     for (Variable v : todoVars) {
       if (!vars.contains(v)) {
-        sum += processVar(v, idMap, conflicted, idVars);
+        sum += processVar(v, idMap, collision, idVars);
       }
     }
 
     for (Variable v : idVars) {
       Term left = v.pair().left()[0];
-      if (conflicted.contains(left)) {
+      if (collision.contains(left)) {
         sum += v.cost();
       } else {
         shared.add(v);
@@ -177,17 +177,19 @@ public record pGen(
   private static int processVar(
     Variable v,
     Map<Term, Term> idMap,
-    Set<Term> conflicted,
+    Set<Term> collision,
     List<Variable> idVars
   ) {
+    // Substition
     HedgePair pair = v.pair();
+    
     if (isIdPair(pair)) {
       Term left = pair.left()[0];
       Term right = pair.right()[0];
 
       Term prev = idMap.putIfAbsent(left, right);
       if (prev != null && !prev.equals(right)) {
-        conflicted.add(left);
+        collision.add(left);
       }
 
       idVars.add(v);

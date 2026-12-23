@@ -36,9 +36,6 @@ public class expTrain {
   private static final Path FILE_JSONL = DIR_CXG.resolve(
     "data.jsonl"
   );
-  private static final Path FILE_PAIRS = DIR_CXG.resolve(
-    "train.txt"
-  );
 
   private static final cwConfig CONFIG = new cwConfig()
     .setAUtype(eAUT.U1)
@@ -59,6 +56,8 @@ public class expTrain {
     String outTrue = args.length > 0 ? args[0] : "U1traintrue";
     String outFalse =
       args.length > 1 ? args[1] : "U1trainfalse";
+    String data = args.length > 2 ? args[2] : "train.txt";
+    Path FILE_PAIRS = DIR_CXG.resolve(data);
 
     Path FILE_OUT_TRUE = ROOT.resolve(
       "data/output/accuracy/" + outTrue + ".csv"

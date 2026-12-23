@@ -7,7 +7,7 @@ import com.thesis.enums.eBEAMMODE;
 public class cwConfig {
 
   private eAUT AUtype = eAUT.R1;
-  private double theta = 0.70;
+  private double theta = 0.00;
   private eALIGN alignment = eALIGN.STM;
   private int maxBranch = 1;
   private int beamWidth = 1;
