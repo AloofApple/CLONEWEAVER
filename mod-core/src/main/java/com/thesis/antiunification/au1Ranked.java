@@ -64,6 +64,12 @@ public final class au1Ranked {
     for (int i = 0; i < leftArgs.length; i++) {
       Term lArg = leftArgs[i];
       Term rArg = rightArgs[i];
+
+      if (lArg.equals(rArg)) {
+        arguments[i] = lArg;
+        continue;
+      }
+
       TermPair pair = new TermPair(lArg, rArg, hashCons);
 
       Variable newVar = store.get(pair);

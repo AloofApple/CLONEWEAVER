@@ -161,15 +161,15 @@ public record pGen(
         sum += processVar(v, idMap, collision, idVars);
       }
     }
-
-    for (Variable v : idVars) {
-      Term left = v.pair().left()[0];
-      if (collision.contains(left)) {
-        sum += v.cost();
-      } else {
-        shared.add(v);
-      }
-    }
+// 
+//     for (Variable v : idVars) {
+//       Term left = v.pair().left()[0];
+//       if (collision.contains(left)) {
+//         sum += v.cost();
+//       } else {
+//         shared.add(v);
+//       }
+//     }
 
     return sum;
   }
@@ -180,36 +180,36 @@ public record pGen(
     Set<Term> collision,
     List<Variable> idVars
   ) {
-    // Substition
-    HedgePair pair = v.pair();
-    
-    if (isIdPair(pair)) {
-      Term left = pair.left()[0];
-      Term right = pair.right()[0];
-
-      Term prev = idMap.putIfAbsent(left, right);
-      if (prev != null && !prev.equals(right)) {
-        collision.add(left);
-      }
-
-      idVars.add(v);
-      return 0;
-    }
+//     // Substition
+//     HedgePair pair = v.pair();
+//     
+//     if (isIdPair(pair)) {
+//       Term left = pair.left()[0];
+//       Term right = pair.right()[0];
+// 
+//       Term prev = idMap.putIfAbsent(left, right);
+//       if (prev != null && !prev.equals(right)) {
+//         collision.add(left);
+//       }
+// 
+//       idVars.add(v);
+//       return 0;
+//     }
 
     return v.cost();
   }
 
-  private static boolean isIdPair(HedgePair pair) {
-    Term[] left = pair.left();
-    Term[] right = pair.right();
-    if (left.length != 1 || right.length != 1) {
-      return false;
-    }
-    return (
-      left[0].top().startsWith("id#") &&
-      right[0].top().startsWith("id#")
-    );
-  }
+  // private static boolean isIdPair(HedgePair pair) {
+  //   Term[] left = pair.left();
+  //   Term[] right = pair.right();
+  //   if (left.length != 1 || right.length != 1) {
+  //     return false;
+  //   }
+  //   return (
+  //     left[0].top().startsWith("id#") &&
+  //     right[0].top().startsWith("id#")
+  //   );
+  // }
 
   // Traverse the parent chain
   // X1 -> X2, X3

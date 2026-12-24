@@ -3,7 +3,7 @@
 #SBATCH --job-name=alignments
 #SBATCH --output=_alignments_%j.txt
 #SBATCH --partition=tue.cpu3.q
-#SBATCH --time=20:00:00
+#SBATCH --time=10:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=1
@@ -17,9 +17,9 @@ module load Java/21.0.2
 source .venv/bin/activate
 # pip install -r requirements.txt
 
-# ./mvnw clean package
+./mvnw clean package
 
-# python scripts/database/transfer/runtime.py
+python scripts/database/transfer/runtime.py
 
 (
   cd mod-core &&

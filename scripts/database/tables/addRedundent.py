@@ -8,7 +8,7 @@ import duckdb
 
 DIR_DB = Path("data/_dbs/hpc.duckdb")
 DIR_OUT = Path("data/X.txt")
-TABLE = "hpc.main.CLONESFALSE"
+TABLE = "hpc.main.CLONESTRUE"
 
 ################################################################
 # SCRIPT
@@ -61,9 +61,8 @@ if __name__ == "__main__":
 
         -- update FUNCTIONS
         UPDATE FUNCTIONS AS f
-        SET REDUNDANT = (
-          f.ID IN (SELECT fid FROM redundant)
-        );
+        SET REDUNDANT = COALESCE(f.REDUNDANT, false)
+          OR f.ID IN (SELECT fid FROM redundant);
 
         DROP TABLE redundant;
       """

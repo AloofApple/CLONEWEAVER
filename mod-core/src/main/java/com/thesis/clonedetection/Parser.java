@@ -15,7 +15,11 @@ import com.github.javaparser.ast.body.VariableDeclarator;
 import com.github.javaparser.ast.expr.LiteralExpr;
 import com.github.javaparser.ast.expr.NameExpr;
 import com.github.javaparser.ast.expr.SimpleName;
+import com.github.javaparser.ast.nodeTypes.NodeWithBody;
 import com.github.javaparser.ast.stmt.BlockStmt;
+import com.github.javaparser.ast.stmt.IfStmt;
+import com.github.javaparser.ast.stmt.Statement;
+import com.github.javaparser.ast.stmt.SwitchEntry;
 import com.github.javaparser.metamodel.PropertyMetaModel;
 import com.github.javaparser.resolution.declarations.ResolvedValueDeclaration;
 import com.github.javaparser.symbolsolver.JavaSymbolSolver;
@@ -227,10 +231,16 @@ public final class Parser {
 
     // Lift the children to become siblings of node
     for (Node child : node.getChildNodes()) {
-      if (child instanceof BlockStmt && budget[0] > 0) {
+      if (budget[0] > 0 && isBody(node, child)) {
         budget[0]--;
-        for (Node grandChild : child.getChildNodes()) {
-          lifted.addAll(toTerms(grandChild, prod, budget));
+
+        List<Node> statements =
+          child instanceof BlockStmt
+            ? child.getChildNodes()
+            : List.of(child);
+
+        for (Node statement : statements) {
+          lifted.addAll(toTerms(statement, prod, budget));
         }
       } else {
         args.addAll(toTerms(child, prod, budget));
@@ -247,6 +257,17 @@ public final class Parser {
     result.addAll(lifted);
 
     return result;
+  }
+
+  private static boolean isBody(Node parent, Node child) {
+    if (parent instanceof BlockStmt) return false;
+    if (child instanceof BlockStmt) return true;
+
+    return (
+      child instanceof Statement &&
+      (parent instanceof IfStmt ||
+        parent instanceof NodeWithBody)
+    );
   }
 
   /***************************************************************

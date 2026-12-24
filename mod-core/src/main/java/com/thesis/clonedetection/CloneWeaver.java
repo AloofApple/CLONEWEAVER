@@ -130,8 +130,8 @@ public final class CloneWeaver {
     return switch (a) {
       case LCSQ -> new alLCSQ();
       case LCSS -> new alLCSS();
-      case NWnomis -> new alNW(1, -1, 0);
-      case NWnogap -> new alNW(1, 0, -1);
+      case NW01 -> new alNW(1, 0, -1);
+      case NW11 -> new alNW(1, -1, -1);
       case STM -> new alSTM();
     };
   }

@@ -16,12 +16,12 @@ public class expAlignments {
   private static final Path REPOS = Path.of(
     "../data/input/benchRuntime/input.txt"
   );
-  private static final Path OUTPUT = Path.of(
-    "../data/output/test"
-  );
   // private static final Path OUTPUT = Path.of(
-  //   "../data/output/alignments"
+  //   "../data/output/test"
   // );
+  private static final Path OUTPUT = Path.of(
+    "../data/output/alignments"
+  );
 
   private static final int MAX = 1000;
   private static final int[] BEAMWIDTHS = {
