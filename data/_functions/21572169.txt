@@ -1,0 +1,6 @@
+public class ClasspathURLStreamHandler {
+    public URLConnection openConnection(URL url) {
+        return new URLConnectionImpl(url);
+    }
+
+}

@@ -1,0 +1,6 @@
+public class URL2 {
+    public URLConnection openConnection() throws IOException {
+        return this.url.openConnection();
+    }
+
+}

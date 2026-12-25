@@ -1,0 +1,6 @@
+public class MD4Hasher {
+    public byte[] getDigest() {
+        return (md4.digest());
+    }
+
+}

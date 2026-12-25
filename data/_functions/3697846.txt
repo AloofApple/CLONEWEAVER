@@ -1,0 +1,6 @@
+public class DefaultURLInputStreamFactory {
+    public InputStream openStream(URL url) throws IOException {
+        return url.openStream();
+    }
+
+}

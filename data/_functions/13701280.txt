@@ -1,0 +1,6 @@
+public class MP3Stream {
+    public InputStream getStream() throws IOException {
+        return url.openStream();
+    }
+
+}

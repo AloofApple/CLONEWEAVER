@@ -1,0 +1,6 @@
+public class SHAUtils {
+    public static byte[] getSHADigest(byte source[]) throws NoSuchAlgorithmException {
+        return getSHADigestAlgorithm().digest(source);
+    }
+
+}

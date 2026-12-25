@@ -1,0 +1,6 @@
+public class MessageDigestOutputStream {
+    public byte[] digest() {
+        return _messageDigest.digest();
+    }
+
+}

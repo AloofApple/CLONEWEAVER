@@ -1,0 +1,6 @@
+public class MessageDigestAlgorithm {
+    public byte[] digest() {
+        return algorithm.digest();
+    }
+
+}

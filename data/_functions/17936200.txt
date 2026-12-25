@@ -1,0 +1,8 @@
+public class DefaultFSReport {
+    @Override
+    public InputStream getBundleFileAsStream() throws IOException {
+        URL url = mBundle.getResource(mBundleFile);
+        return url.openStream();
+    }
+
+}

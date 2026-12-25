@@ -1,0 +1,6 @@
+public class Vis5DTopoForm {
+    public synchronized DataImpl open(URL url) throws BadFormException, VisADException, IOException {
+        return open(url.openStream());
+    }
+
+}

@@ -1,0 +1,6 @@
+public class PreporcessorClassLoader {
+                public Object run() throws IOException {
+                    return url.openStream();
+                }
+
+}

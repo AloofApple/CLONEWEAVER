@@ -1,0 +1,6 @@
+public class FunctionFormFamily {
+        InputStream getStream() throws IOException {
+            return url.openStream();
+        }
+
+}

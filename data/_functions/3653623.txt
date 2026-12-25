@@ -1,0 +1,203 @@
+public class Plot {
+    public int parseArgs(String args[]) throws CmdLineArgException, FileNotFoundException, IOException {
+        int i = 0, j, argsread = 0;
+        boolean sawbararg = false;
+        boolean sawnlarg = false;
+        int savedmarks = 0;
+        boolean binary = false;
+        String arg;
+        String unsupportedOptions[] = { "-bd", "-brb", "-bw", "-gw", "-lw", "-zg", "-zw" };
+        while (i < args.length && (args[i].startsWith("-") || args[i].startsWith("="))) {
+            arg = args[i++];
+            if (arg.startsWith("-")) {
+                boolean badarg = false;
+                for (j = 0; j < unsupportedOptions.length; j++) {
+                    if (arg.equals(unsupportedOptions[j])) {
+                        System.err.println("pxgraph: " + arg + " is not yet supported");
+                        i++;
+                        badarg = true;
+                    }
+                }
+                if (badarg) continue;
+                if (arg.equals("-bb")) {
+                    continue;
+                } else if (arg.equals("-bg")) {
+                    setBackground(getColorByName(args[i++]));
+                    continue;
+                } else if (arg.equals("-brw")) {
+                    if (arg.indexOf(",") == -1) {
+                        if (!_parseLine("Bars: " + args[i++] + ",0")) {
+                            throw new CmdLineArgException("Failed to parse `" + arg + "'");
+                        }
+                    } else {
+                        if (!_parseLine("Bars: " + args[i++])) {
+                            throw new CmdLineArgException("Failed to parse `" + arg + "'");
+                        }
+                    }
+                    continue;
+                } else if (arg.equals("-lf")) {
+                    setLabelFont(args[i++]);
+                    continue;
+                } else if (arg.equals("-lx")) {
+                    if (!_parseLine("XRange: " + args[i++])) {
+                        throw new CmdLineArgException("Failed to parse `" + arg + "'");
+                    }
+                    continue;
+                } else if (arg.equals("-ly")) {
+                    if (!_parseLine("YRange: " + args[i++])) {
+                        throw new CmdLineArgException("Failed to parse `" + arg + "'");
+                    }
+                    continue;
+                } else if (arg.equals("-t")) {
+                    String title = args[i++];
+                    setTitle(title);
+                    continue;
+                } else if (arg.equals("-tf")) {
+                    setTitleFont(args[i++]);
+                    continue;
+                } else if (arg.equals("-x")) {
+                    setXLabel(args[i++]);
+                    continue;
+                } else if (arg.equals("-y")) {
+                    setYLabel(args[i++]);
+                    continue;
+                } else if (arg.equals("-bar")) {
+                    sawbararg = true;
+                    if (sawnlarg) {
+                        setImpulses(true);
+                    } else {
+                        setBars(true);
+                        savedmarks = _marks;
+                        setMarksStyle("none");
+                    }
+                    setConnected(false);
+                    continue;
+                } else if (arg.equals("-binary")) {
+                    binary = true;
+                    _endian = _NATIVE_ENDIAN;
+                    continue;
+                } else if (arg.equals("-bigendian")) {
+                    binary = true;
+                    _endian = _BIG_ENDIAN;
+                    continue;
+                } else if (arg.equals("-littleendian")) {
+                    binary = true;
+                    _endian = _LITTLE_ENDIAN;
+                    continue;
+                } else if (arg.equals("-db")) {
+                    continue;
+                } else if (arg.equals("-debug")) {
+                    continue;
+                } else if (arg.equals("-fg")) {
+                    setForeground(getColorByName(args[i++]));
+                    continue;
+                } else if (arg.equals("-help")) {
+                    continue;
+                } else if (arg.equals("-impulses")) {
+                    setImpulses(true);
+                    setConnected(false);
+                    continue;
+                } else if (arg.equals("-lnx")) {
+                    setXLog(true);
+                    continue;
+                } else if (arg.equals("-lny")) {
+                    setYLog(true);
+                    continue;
+                } else if (arg.equals("-m")) {
+                    setMarksStyle("various");
+                    continue;
+                } else if (arg.equals("-M")) {
+                    setMarksStyle("various");
+                    continue;
+                } else if (arg.equals("-nl")) {
+                    sawnlarg = true;
+                    if (sawbararg) {
+                        _marks = savedmarks;
+                        setBars(false);
+                        setImpulses(true);
+                    }
+                    setConnected(false);
+                    continue;
+                } else if (arg.equals("-o")) {
+                    i++;
+                    continue;
+                } else if (arg.equals("-p")) {
+                    setMarksStyle("points");
+                    continue;
+                } else if (arg.equals("-P")) {
+                    setMarksStyle("dots");
+                    continue;
+                } else if (arg.equals("-print")) {
+                    continue;
+                } else if (arg.equals("-rv")) {
+                    setBackground(getColorByName("black"));
+                    setForeground(getColorByName("white"));
+                    continue;
+                } else if (arg.equals("-test")) {
+                    continue;
+                } else if (arg.equals("-tk")) {
+                    setGrid(false);
+                    continue;
+                } else if (arg.equals("-v") || arg.equals("-version")) {
+                    continue;
+                } else if (arg.length() > 1 && arg.charAt(0) == '-') {
+                    try {
+                        Integer datasetnumberint = new Integer(arg.substring(1));
+                        int datasetnumber = datasetnumberint.intValue();
+                        if (datasetnumber >= 0) {
+                            addLegend(datasetnumber, args[i++]);
+                            continue;
+                        }
+                    } catch (NumberFormatException e) {
+                    }
+                }
+            } else {
+                if (arg.startsWith("=")) {
+                    _width = (int) Integer.valueOf(arg.substring(1, arg.indexOf('x'))).intValue();
+                    int plusIndex = arg.indexOf('+');
+                    int minusIndex = arg.indexOf('-');
+                    if (plusIndex != -1 || minusIndex != -1) {
+                        if (plusIndex != -1 && minusIndex != -1) {
+                            int index = minusIndex;
+                            if (plusIndex < minusIndex) {
+                                index = plusIndex;
+                            }
+                            _height = Integer.valueOf(arg.substring(arg.indexOf('x') + 1, index)).intValue();
+                        } else {
+                            if (plusIndex != -1) {
+                                _height = Integer.valueOf(arg.substring(arg.indexOf('x') + 1, plusIndex)).intValue();
+                            } else {
+                                _height = Integer.valueOf(arg.substring(arg.indexOf('x') + 1, minusIndex)).intValue();
+                            }
+                        }
+                    } else {
+                        if (arg.length() > arg.indexOf('x')) {
+                            _height = Integer.valueOf(arg.substring(arg.indexOf('x') + 1, arg.length())).intValue();
+                        }
+                    }
+                    continue;
+                }
+            }
+            throw new CmdLineArgException("Failed to parse `" + arg + "'");
+        }
+        argsread = i++;
+        setSize(_width, _height);
+        for (i = argsread; i < args.length; i++) {
+            InputStream instream;
+            try {
+                URL inurl = new URL(_documentBase, args[i]);
+                instream = inurl.openStream();
+            } catch (MalformedURLException ex) {
+                instream = new FileInputStream(args[i]);
+                _filename = args[i];
+            }
+            if (binary) {
+                readPxgraph(instream);
+            } else {
+                read(instream);
+            }
+        }
+        return argsread;
+    }
+
+}

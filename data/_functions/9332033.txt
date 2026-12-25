@@ -1,0 +1,6 @@
+public class SHA1 {
+    public byte[] digest() throws Exception {
+        return md.digest();
+    }
+
+}

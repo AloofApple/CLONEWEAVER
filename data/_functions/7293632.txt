@@ -1,0 +1,6 @@
+public class AndroidURLConnection {
+    public AndroidURLConnection(URL url) throws IOException {
+        this(url.openConnection());
+    }
+
+}

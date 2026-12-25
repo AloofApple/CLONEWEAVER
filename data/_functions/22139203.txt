@@ -1,0 +1,6 @@
+public class Resources {
+            public InputStream getInput() throws IOException {
+                return url.openStream();
+            }
+
+}

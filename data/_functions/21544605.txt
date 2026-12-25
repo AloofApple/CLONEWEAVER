@@ -1,0 +1,9 @@
+public class HashOutputStream {
+    @Override
+    public void close() {
+        if (digest == null) {
+            digest = hash.digest();
+        }
+    }
+
+}

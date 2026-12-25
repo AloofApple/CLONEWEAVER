@@ -1,0 +1,6 @@
+public class MD5 {
+    public byte[] digestNoCopy() {
+        return state.digest();
+    }
+
+}

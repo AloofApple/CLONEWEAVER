@@ -1,0 +1,13 @@
+public class MD5 {
+    public static final String asHex(byte[] data) {
+        StringBuffer buf = new StringBuffer(data.length * 2);
+        for (int i = 0; i < data.length; i++) {
+            if (((int) data[i] & 0xff) < 0x10) {
+                buf.append("0");
+            }
+            buf.append(Long.toString((int) data[i] & 0xff, 16));
+        }
+        return buf.toString();
+    }
+
+}

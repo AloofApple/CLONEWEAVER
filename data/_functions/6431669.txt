@@ -1,0 +1,6 @@
+public class NativeHashState {
+    public byte[] digest() {
+        return md.digest();
+    }
+
+}

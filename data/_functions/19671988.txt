@@ -1,0 +1,6 @@
+public class DigestFilter {
+    public byte[] getHashBytes() {
+        return digest.digest();
+    }
+
+}

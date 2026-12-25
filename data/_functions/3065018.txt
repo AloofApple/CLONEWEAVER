@@ -1,0 +1,6 @@
+public class MD5Signature {
+    public byte[] getSignature() {
+        return digester.digest();
+    }
+
+}

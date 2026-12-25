@@ -1,0 +1,6 @@
+public class KEGGDownloader {
+        public byte[] getDigest() {
+            return algorithm.digest();
+        }
+
+}

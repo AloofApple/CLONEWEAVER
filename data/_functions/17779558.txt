@@ -1,0 +1,6 @@
+public class ChecksumUtil {
+        public String getChecksumHexed() {
+            return StringUtil.hexify(digest.digest());
+        }
+
+}

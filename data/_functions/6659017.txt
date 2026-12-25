@@ -1,0 +1,6 @@
+public class NodeKey {
+    public static byte[] generateKeyID(byte[] key) {
+        return CCNDigestHelper.digest(key);
+    }
+
+}

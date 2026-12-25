@@ -1,0 +1,7 @@
+public class UrlResource {
+    @Override
+    protected InputStream getInputStream() throws IOException {
+        return url.openStream();
+    }
+
+}

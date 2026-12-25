@@ -1,0 +1,23 @@
+public class Loader {
+    public InputStream openTextIn(String filename) {
+        boolean relative = (filename.indexOf(":") == -1);
+        InputStream in = null;
+        try {
+            if (relative) {
+                URL url = new URL(base_url, filename);
+                in = url.openStream();
+            } else {
+                in = new FileInputStream(filename);
+            }
+            System.out.println("Open " + filename);
+        } catch (Exception e) {
+            System.out.println("Cannot open (in) " + filename);
+            System.out.println(e);
+            closeIn(in);
+            in = null;
+        } finally {
+        }
+        return in;
+    }
+
+}

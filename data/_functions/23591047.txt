@@ -1,0 +1,6 @@
+public class TMMH16 {
+    public byte[] digest() {
+        return this.digest(keystream);
+    }
+
+}

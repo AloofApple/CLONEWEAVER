@@ -1,0 +1,6 @@
+public class IALG {
+    public byte[] doFinal() {
+        return hmac.digest();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class SecuritySupport {
+                public Object run() throws IOException {
+                    return url.openStream();
+                }
+
+}

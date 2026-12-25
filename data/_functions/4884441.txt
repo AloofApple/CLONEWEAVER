@@ -1,0 +1,6 @@
+public class OFXV1Connection {
+    protected HttpURLConnection openConnection(URL url) throws IOException {
+        return (HttpURLConnection) url.openConnection();
+    }
+
+}

@@ -1,0 +1,6 @@
+public class WebScrollPane {
+            protected InputStream getStream(URL url) throws IOException {
+                return url.openStream();
+            }
+
+}

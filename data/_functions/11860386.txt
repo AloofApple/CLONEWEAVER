@@ -1,0 +1,6 @@
+public class CheckSum {
+    public String print() {
+        return print(digest.digest());
+    }
+
+}

@@ -1,0 +1,6 @@
+public class MD5InputStream {
+    public byte[] getMD5() {
+        return md5.digest();
+    }
+
+}

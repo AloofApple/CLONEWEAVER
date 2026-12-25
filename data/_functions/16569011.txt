@@ -1,0 +1,6 @@
+public class SHA1OutputStream {
+    public byte[] getChecksum() {
+        return md.digest();
+    }
+
+}

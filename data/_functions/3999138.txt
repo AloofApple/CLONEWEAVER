@@ -1,0 +1,6 @@
+public class JavaSHA1 {
+    public byte[] digest() {
+        return digest.digest();
+    }
+
+}

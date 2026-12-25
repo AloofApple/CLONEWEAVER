@@ -1,0 +1,14 @@
+public class MD5 {
+    public static final long hashValue(byte[] msg, boolean high) {
+        byte[] hash = MD5.digest(msg);
+        byte[] val = new byte[8];
+        if (high) {
+            System.arraycopy(hash, 8, val, 0, 8);
+        } else {
+            System.arraycopy(hash, 0, val, 0, 8);
+        }
+        System.out.println("Long from :" + asHex(val));
+        return bytes2long(val);
+    }
+
+}

@@ -1,0 +1,6 @@
+public class ByteStreams {
+            public byte[] getResult() {
+                return md.digest();
+            }
+
+}

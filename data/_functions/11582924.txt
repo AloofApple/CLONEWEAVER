@@ -1,0 +1,6 @@
+public class Session {
+                public Object run() throws IOException {
+                    return url.openStream();
+                }
+
+}

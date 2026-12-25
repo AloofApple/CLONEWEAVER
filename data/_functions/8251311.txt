@@ -1,0 +1,6 @@
+public class URLOpener {
+    public InputStream open() throws IOException {
+        return url.openStream();
+    }
+
+}

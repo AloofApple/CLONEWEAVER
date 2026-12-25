@@ -1,0 +1,6 @@
+public class EmailResolver {
+    public EmailResolver(URL resource) throws IOException {
+        _urls.load(resource.openStream());
+    }
+
+}

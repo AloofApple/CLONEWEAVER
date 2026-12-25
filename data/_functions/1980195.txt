@@ -1,0 +1,6 @@
+public class TestWebClient1 {
+        protected URLConnection openConnection(URL url) throws IOException {
+            return new StubHttpURLConnection(url);
+        }
+
+}

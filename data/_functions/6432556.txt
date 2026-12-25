@@ -1,0 +1,6 @@
+public class HashEngine {
+    public byte[] digest() {
+        return digest.digest();
+    }
+
+}

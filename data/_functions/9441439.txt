@@ -1,0 +1,6 @@
+public class TopicMapList {
+        protected InputStream internalOpen() throws IOException {
+            return url.openStream();
+        }
+
+}

@@ -1,0 +1,6 @@
+public class JCASHA1 {
+    public byte[] hash() throws OTRCryptException {
+        return sha.digest();
+    }
+
+}

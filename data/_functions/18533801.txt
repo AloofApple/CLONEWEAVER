@@ -1,0 +1,6 @@
+public class HCFA1500Util {
+    public static PDDocument newDocument(URL url) throws Exception {
+        return newDocument(url.openStream());
+    }
+
+}

@@ -1,0 +1,6 @@
+public class SHA1Hasher {
+    public HashWrapper getHash() {
+        return new HashWrapper(sha1.digest());
+    }
+
+}

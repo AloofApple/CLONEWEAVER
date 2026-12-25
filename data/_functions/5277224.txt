@@ -1,0 +1,6 @@
+public class URLBlob {
+    public URLBlob(URL url) throws IOException {
+        connection = url.openConnection();
+    }
+
+}

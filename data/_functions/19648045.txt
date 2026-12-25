@@ -1,0 +1,6 @@
+public class Hash {
+    public byte[] doFinal() {
+        return hash.digest();
+    }
+
+}

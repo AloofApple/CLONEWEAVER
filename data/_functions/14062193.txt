@@ -1,0 +1,6 @@
+public class XMLUtils {
+        public byte[] getResult() {
+            return digest.digest();
+        }
+
+}

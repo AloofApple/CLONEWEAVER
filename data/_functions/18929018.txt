@@ -1,0 +1,6 @@
+public class _hashlib {
+        private byte[] calculateDigest() {
+            return cloneDigest().digest();
+        }
+
+}

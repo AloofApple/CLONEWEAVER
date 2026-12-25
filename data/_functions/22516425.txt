@@ -1,0 +1,6 @@
+public class FileTool {
+    public static String loadTextFile(URL url) throws IOException {
+        return loadTextFile(url.openStream());
+    }
+
+}

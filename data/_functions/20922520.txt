@@ -1,0 +1,24 @@
+public class Loader {
+    public ObjectInputStream openIn(String filename) {
+        ObjectInputStream in = null;
+        try {
+            URL url = null;
+            try {
+                url = new URL(base_url, getCacheFilename(filename));
+                ZipInputStream zin = new ZipInputStream(url.openStream());
+                System.out.println("Open " + zin.getNextEntry().getName() + " from " + url);
+                in = new ObjectInputStream(zin);
+            } catch (Exception e) {
+                closeIn(in);
+                in = null;
+            }
+        } catch (Exception exception) {
+            System.out.println("Cannot open (in) " + filename);
+            System.out.println(exception);
+            closeIn(in);
+            in = null;
+        }
+        return in;
+    }
+
+}

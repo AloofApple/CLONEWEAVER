@@ -1,0 +1,6 @@
+public class CraiImpl {
+        public byte[] finish() {
+            return mMac.digest();
+        }
+
+}

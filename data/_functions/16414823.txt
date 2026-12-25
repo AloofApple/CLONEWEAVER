@@ -1,0 +1,6 @@
+public class URLFileLocation {
+    protected InputStream getInputStream() throws IOException {
+        return url.openStream();
+    }
+
+}

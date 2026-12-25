@@ -1,0 +1,6 @@
+public class MerkleTree {
+    public byte[] digest() {
+        return md.digest();
+    }
+
+}

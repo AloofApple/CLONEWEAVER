@@ -1,0 +1,6 @@
+public class MIDletClassLoader {
+                public Object run() throws IOException {
+                    return url.openStream();
+                }
+
+}

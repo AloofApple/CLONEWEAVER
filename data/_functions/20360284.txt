@@ -1,0 +1,6 @@
+public class SHA1Hasher {
+    public byte[] getDigest() {
+        return sha1.digest();
+    }
+
+}

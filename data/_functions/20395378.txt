@@ -1,0 +1,17 @@
+public class ImageTexture {
+                                        public Object run() {
+                                            try {
+                                                URLConnection connection = urlObj.openConnection();
+                                                if (encoding != null) {
+                                                    connection.setRequestProperty("Authorization", "Basic " + encoding);
+                                                }
+                                                InputStream inputStream = connection.getInputStream();
+                                                BufferedImage image = ImageIO.read(inputStream);
+                                                inputStream.close();
+                                                return image;
+                                            } catch (IOException e) {
+                                                throw new ImageException(e);
+                                            }
+                                        }
+
+}

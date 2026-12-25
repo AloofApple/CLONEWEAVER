@@ -1,0 +1,6 @@
+public class ChecksumUtil {
+        public byte[] getDigest() {
+            return digest.digest();
+        }
+
+}

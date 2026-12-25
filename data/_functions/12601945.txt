@@ -1,0 +1,6 @@
+public class UrlConnectionFactory {
+        public HttpURLConnection create(URL url) throws IOException {
+            return (HttpURLConnection) url.openConnection();
+        }
+
+}

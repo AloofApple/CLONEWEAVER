@@ -1,0 +1,6 @@
+public class URLDataSource {
+    public InputStream getInputStream() throws IOException {
+        return url.openStream();
+    }
+
+}

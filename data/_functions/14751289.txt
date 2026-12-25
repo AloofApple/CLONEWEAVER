@@ -1,0 +1,6 @@
+public class WebClient1 {
+    protected HttpURLConnection createHttpURLConnection(URL url) throws IOException {
+        return (HttpURLConnection) url.openConnection();
+    }
+
+}

@@ -1,0 +1,7 @@
+public class HashFunctionSHA1 {
+    @Override
+    public byte[] process(byte[] entireData) {
+        return messageDigest.digest(entireData);
+    }
+
+}

@@ -1,0 +1,6 @@
+public class MetaBuilder {
+    public List buildList(URL url) throws IOException {
+        return buildList(classLoader.parseClass(url.openStream()));
+    }
+
+}

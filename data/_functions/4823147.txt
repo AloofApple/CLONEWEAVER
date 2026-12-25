@@ -1,0 +1,6 @@
+public class OICSConnection {
+    public HttpResponse execute() {
+        return execute(getRequest());
+    }
+
+}

@@ -1,0 +1,6 @@
+public class OutputJspParser {
+    public void openStream() throws IOException {
+        stream = url.openStream();
+    }
+
+}

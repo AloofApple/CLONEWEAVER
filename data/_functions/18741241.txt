@@ -1,0 +1,6 @@
+public class DigesterOutputStream {
+    public byte[] getDigestValue() {
+        return mda.digest();
+    }
+
+}

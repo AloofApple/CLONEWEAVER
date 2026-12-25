@@ -1,0 +1,6 @@
+public class ExternalSignature {
+    private byte[] getBytes() {
+        return digest.digest();
+    }
+
+}

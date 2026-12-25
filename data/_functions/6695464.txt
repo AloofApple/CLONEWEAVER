@@ -1,0 +1,6 @@
+public class MessageDigestAdapter {
+    public byte[] engineDigest() {
+        return adaptee.digest();
+    }
+
+}
