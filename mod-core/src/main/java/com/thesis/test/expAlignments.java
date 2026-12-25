@@ -51,6 +51,7 @@ public class expAlignments {
             .setTheta(0.0)
             .setAlignment(strategy)
             .setMaxBranch(MAX)
+            .setOutdents(Integer.MAX_VALUE)
             .setBeamWidth(beamWidth)
             .setBeamMode(beamMode);
 

@@ -21,12 +21,239 @@ DIR_TMP = Path("data/_tmp_duckdb")
 TABLE_TRUE = 'hpc.main."CLONESTRUE"'
 TABLE_FALSE = 'hpc.main."CLONESFALSE"'
 TABLE_CONS_FALSE = 'hpc.main."CLONESCONSFALSE"'
-OVERLAP = 0.98
+
+MAX_LINES_OFF = 2  # NiCad has a differnet way annotations
 TARGET_PRECISIONS = [100, 98]
+
 
 ################################################################
 # HELPERS
 ################################################################
+
+
+def loadTruth(con, consistent):
+  con.execute(  # SQL
+    """
+    CREATE TEMP TABLE trueclones AS
+    SELECT
+      ROW_NUMBER() OVER () AS truthId,
+      FUNCTION_ID_ONE AS idOne,
+      START_ONE AS startOne, END_ONE AS endOne,
+      FUNCTION_ID_TWO AS idTwo,
+      START_TWO AS startTwo, END_TWO AS endTwo,
+      FUNCTIONALITY_ID::VARCHAR AS funcId,
+      SYNTACTIC_TYPE::INTEGER AS synType
+    FROM hpc.main.CLONESTRUE
+    WHERE REDUNDANT IS FALSE
+    """
+  )
+
+  if consistent:
+    source = "hpc.main.CLONESCONSFALSE"
+  else:
+    source = "hpc.main.CLONESFALSE WHERE REDUNDANT IS FALSE"
+
+  con.execute(  # SQL
+    f"""
+    CREATE TEMP TABLE falseclones AS
+    SELECT
+      FUNCTION_ID_ONE AS idOne,
+      START_ONE AS startOne, END_ONE AS endOne,
+      FUNCTION_ID_TWO AS idTwo,
+      START_TWO AS startTwo, END_TWO AS endTwo
+    FROM {source}
+    """
+  )
+
+
+def loadPredictions(con, table, file, truth):
+  if file.suffix.lower() == ".tsv":
+    con.execute(  # SQL
+      f"""
+      CREATE TEMP TABLE {table} AS
+      WITH preds AS (
+        SELECT
+          LEAST(column0::BIGINT, column1::BIGINT) AS idOne,
+          GREATEST(column0::BIGINT, column1::BIGINT) AS idTwo,
+          ROUND(column2::DOUBLE, 2) AS similarity
+        FROM read_csv(?, delim='\t', header=false)
+      ),
+      lines AS (
+        SELECT DISTINCT
+          idOne, startOne, endOne, idTwo, startTwo, endTwo
+        FROM {truth}
+      )
+      SELECT
+        idOne, startOne, endOne, idTwo, startTwo, endTwo,
+        similarity
+      FROM preds JOIN lines USING (idOne, idTwo)
+      """,
+      [str(file)],
+    )
+  else:
+    con.execute(  # SQL
+      f"""
+      CREATE TEMP TABLE {table} AS
+      SELECT
+        LEAST(id1, id2) AS idOne,
+        IF(id1 <= id2, start1, start2) AS startOne,
+        IF(id1 <= id2, end1, end2) AS endOne,
+        GREATEST(id1, id2) AS idTwo,
+        IF(id1 <= id2, start2, start1) AS startTwo,
+        IF(id1 <= id2, end2, end1) AS endTwo,
+        ROUND(similarity::DOUBLE, 2) AS similarity
+      FROM read_csv(?)
+      """,
+      [str(file)],
+    )
+
+
+def matchPredictions(con):
+  con.execute(  # SQL
+    f"""
+    CREATE TEMP MACRO isClose(a, b) AS
+      ABS(a - b) <= {MAX_LINES_OFF};
+
+    CREATE TEMP TABLE matches AS
+    SELECT p.*, TRUE AS isClone, c.funcId, c.truthId, c.synType
+    FROM predstrue p
+    JOIN trueclones c ON
+      p.idOne = c.idOne AND p.idTwo = c.idTwo AND
+      isClose(p.startOne, c.startOne) AND
+      isClose(p.endOne, c.endOne) AND
+      isClose(p.startTwo, c.startTwo) AND
+      isClose(p.endTwo, c.endTwo)
+    QUALIFY ROW_NUMBER() OVER (
+      PARTITION BY c.truthId
+      ORDER BY
+        ABS(p.startOne - c.startOne) +
+        ABS(p.endOne - c.endOne) +
+        ABS(p.startTwo - c.startTwo) +
+        ABS(p.endTwo - c.endTwo),
+        p.similarity DESC
+    ) = 1
+
+    UNION ALL
+
+    SELECT p.*, FALSE AS isClone, NULL, NULL, NULL
+    FROM predsfalse p
+    WHERE EXISTS (
+      SELECT 1 FROM falseclones c
+      WHERE
+        p.idOne = c.idOne AND p.idTwo = c.idTwo AND
+        isClose(p.startOne, c.startOne) AND
+        isClose(p.endOne, c.endOne) AND
+        isClose(p.startTwo, c.startTwo) AND
+        isClose(p.endTwo, c.endTwo)
+    );
+    """
+  )
+
+
+def printMatched(con):
+  for table, isClone in [
+    ("trueclones", True),
+    ("falseclones", False),
+  ]:
+    total = con.execute(
+      f"SELECT COUNT(*) FROM {table}"
+    ).fetchone()[0]
+    matched = con.execute(
+      "SELECT COUNT(*) FROM matches WHERE isClone = ?",
+      [isClone],
+    ).fetchone()[0]
+    print(f"Matched {matched} of {total} {table}")
+
+
+def precisionRecall(con):
+  totalClones = con.execute(
+    "SELECT COUNT(*) FROM trueclones"
+  ).fetchone()[0]
+
+  pr = (
+    con.execute(  # SQL
+      """
+      SELECT
+        similarity AS threshold,
+        COUNT(*) FILTER (WHERE isClone) AS tpStep,
+        COUNT(*) FILTER (WHERE NOT isClone) AS fpStep
+      FROM matches
+      GROUP BY similarity
+      ORDER BY threshold DESC
+      """
+    )
+    .df()
+    .set_index("threshold")
+  )
+
+  pr["tp"] = pr["tpStep"].cumsum()
+  pr["fp"] = pr["fpStep"].cumsum()
+  pr["precision"] = pr["tp"] / (pr["tp"] + pr["fp"])
+  pr["recall"] = pr["tp"] / totalClones
+  pr["f1"] = (
+    2
+    * pr["precision"]
+    * pr["recall"]
+    / (pr["precision"] + pr["recall"])
+  ).fillna(0)
+  return pr
+
+
+def recallPerType(con, threshold):
+  return (
+    con.execute(  # SQL
+      """
+      WITH detected AS (
+        SELECT
+          t.funcId,
+          t.synType,
+          (m.truthId IS NOT NULL)::INTEGER AS found
+        FROM trueclones t
+        LEFT JOIN matches m ON
+          t.truthId = m.truthId AND m.similarity >= ?
+      ),
+      micro AS (
+        SELECT
+          AVG(found) AS total,
+          AVG(found) FILTER (WHERE synType = 1) AS t1,
+          AVG(found) FILTER (WHERE synType = 2) AS t2,
+          AVG(found) FILTER (WHERE synType = 3) AS t3
+        FROM detected
+      ),
+      perFunc AS (
+        SELECT
+          AVG(found) AS total,
+          AVG(found) FILTER (WHERE synType = 1) AS t1,
+          AVG(found) FILTER (WHERE synType = 2) AS t2,
+          AVG(found) FILTER (WHERE synType = 3) AS t3
+        FROM detected
+        GROUP BY funcId
+      ),
+      macro AS (
+        SELECT
+          AVG(total) AS total,
+          AVG(t1) AS t1,
+          AVG(t2) AS t2,
+          AVG(t3) AS t3
+        FROM perFunc
+      )
+      SELECT
+        micro.total AS "Recall Micro",
+        micro.t1 AS "T1 Recall Micro",
+        micro.t2 AS "T2 Recall Micro",
+        micro.t3 AS "T3 Recall Micro",
+        macro.total AS "Recall Macro",
+        macro.t1 AS "T1 Recall Macro",
+        macro.t2 AS "T2 Recall Macro",
+        macro.t3 AS "T3 Recall Macro"
+      FROM micro, macro
+      """,
+      [threshold],
+    )
+    .df()
+    .iloc[0]
+    .to_dict()
+  )
 
 
 def fmt(val):
@@ -35,47 +262,37 @@ def fmt(val):
   return ""
 
 
-def formatReport(target, thresh, row, metrics):
+def makeReport(con, pr):
   bar = "#" * 64
-  mAll = fmt(metrics["microAll"])
-  micT1 = fmt(metrics["microT1"])
-  micT2 = fmt(metrics["microT2"])
-  micT3 = fmt(metrics["microT3"])
-  macAll = fmt(metrics["macroAll"])
-  macT1 = fmt(metrics["macroT1"])
-  macT2 = fmt(metrics["macroT2"])
-  macT3 = fmt(metrics["macroT3"])
-  f1 = fmt(row.f1)
+  report = []
 
-  return (
-    f"{bar}\n"
-    f"# Precision {target}\n"
-    f"{bar}\n\n"
-    f"Threshold:            {thresh:.2f}\n\n"
-    f"Recall Micro:         {mAll}\n"
-    f"T1 Recall Micro:      {micT1}\n"
-    f"T2 Recall Micro:      {micT2}\n"
-    f"T3 Recall Micro:      {micT3}\n"
-    f"Recall Macro:         {macAll}\n"
-    f"T1 Recall Macro:      {macT1}\n"
-    f"T2 Recall Macro:      {macT2}\n"
-    f"T3 Recall Macro:      {macT3}\n"
-    f"F1 score:             {f1}\n"
-  )
+  for target in TARGET_PRECISIONS:
+    valid = pr[pr["precision"] >= target / 100]
+    if valid.empty:
+      continue
+
+    threshold = float(valid.index.min())
+    scores = recallPerType(con, threshold)
+    scores["F1 score"] = pr.loc[threshold, "f1"]
+
+    lines = [bar, f"# Precision {target}", bar, ""]
+    lines.append(f"{'Threshold:':<22}{threshold:.2f}\n")
+    for name, value in scores.items():
+      lines.append(f"{name + ':':<22}{fmt(value)}")
+    report.append("\n".join(lines) + "\n")
+
+  return "\n".join(report)
 
 
-def plotMatchedSims(df, name, fileOut):
-  plot_df = df.dropna(subset=["similarity"])
-  bins = np.linspace(-0.005, 1.005, 102)
-
+def plotSimilarities(sims, name, fileOut):
   sns.set_theme(style="whitegrid")
   fig, ax = plt.subplots(figsize=(7, 5))
 
   sns.histplot(
-    data=plot_df,
+    data=sims.dropna(subset=["similarity"]),
     x="similarity",
     hue="isClone",
-    bins=bins,
+    bins=np.linspace(-0.005, 1.005, 102),
     stat="probability",
     common_norm=False,
     element="step",
@@ -83,7 +300,6 @@ def plotMatchedSims(df, name, fileOut):
     linewidth=1.5,
     ax=ax,
   )
-
   ax.set(
     title=f"Similarity Distribution {name}",
     xlabel="Similarity",
@@ -131,305 +347,34 @@ if __name__ == "__main__":
   DIR_PLOTS.mkdir(parents=True, exist_ok=True)
   DIR_TMP.mkdir(parents=True, exist_ok=True)
 
-  con = duckdb.connect(
-    str(DIR_DB),
-    config={
-      "memory_limit": "4GB",
-      "temp_directory": str(DIR_TMP.resolve()),
-      "preserve_insertion_order": False,
-    },
-  )
-
-  try:
-    con.execute(  # SQL
-      f"""
-      CREATE TEMP MACRO ov(ps, pe, cs, ce) AS
-        GREATEST(0, LEAST(pe, ce) - GREATEST(ps, cs) + 1)
-        ::DOUBLE / NULLIF(
-          GREATEST(pe, ce) - LEAST(ps, cs) + 1, 0
-        );
-
-      CREATE TEMP TABLE trueclones AS
-      SELECT
-        ROW_NUMBER() OVER () AS truthId,
-        FUNCTION_ID_ONE AS idOne,
-        START_ONE AS startOne, END_ONE AS endOne,
-        FUNCTION_ID_TWO AS idTwo,
-        START_TWO AS startTwo, END_TWO AS endTwo,
-        FUNCTIONALITY_ID::VARCHAR AS funcId,
-        SYNTACTIC_TYPE::INTEGER AS synType
-      FROM {TABLE_TRUE}
-      WHERE REDUNDANT IS FALSE;
-      """
+  config = {
+    "memory_limit": "4GB",
+    "temp_directory": str(DIR_TMP.resolve()),
+    "preserve_insertion_order": False,
+  }
+  with duckdb.connect(str(DIR_DB), config=config) as con:
+    loadTruth(con, CONS)
+    loadPredictions(con, "predstrue", FILE_TRUE, "trueclones")
+    loadPredictions(
+      con, "predsfalse", FILE_FALSE, "falseclones"
     )
+    matchPredictions(con)
+    printMatched(con)
 
-    if CONS:
-      con.execute(  # SQL
-        f"""
-        CREATE TEMP TABLE falseclones AS
-        SELECT
-          FUNCTION_ID_ONE AS idOne,
-          START_ONE AS startOne,
-          END_ONE AS endOne,
-          FUNCTION_ID_TWO AS idTwo,
-          START_TWO AS startTwo,
-          END_TWO AS endTwo
-        FROM {TABLE_CONS_FALSE};
-        """
-      )
-    else:
-      con.execute(  # SQL
-        f"""
-        CREATE TEMP TABLE falseclones AS
-        SELECT
-          FUNCTION_ID_ONE AS idOne,
-          START_ONE AS startOne,
-          END_ONE AS endOne,
-          FUNCTION_ID_TWO AS idTwo,
-          START_TWO AS startTwo,
-          END_TWO AS endTwo
-        FROM {TABLE_FALSE}
-        WHERE REDUNDANT IS FALSE;
-        """
-      )
-
-    rowCount = con.execute(
-      "SELECT COUNT(*) FROM trueclones"
-    ).fetchone()
-    totalClones = int(rowCount[0]) if rowCount else 0
-
-    if IS_TSV:
-      con.execute(  # SQL
-        """
-          CREATE TEMP MACRO predsTsv(filePath) AS TABLE
-          SELECT
-            LEAST(column0::BIGINT, column1::BIGINT) AS idOne,
-            GREATEST(column0::BIGINT, column1::BIGINT) AS idTwo,
-            ROUND(column2::DOUBLE, 2) AS similarity
-          FROM read_csv(filePath, delim='\t', header=false);
-
-          CREATE TEMP TABLE matches AS
-          SELECT
-            c.idOne, c.startOne, c.endOne,
-            c.idTwo, c.startTwo, c.endTwo,
-            p.similarity, TRUE AS isClone,
-            c.funcId, c.truthId, c.synType
-          FROM predsTsv(?) p
-          JOIN trueclones c ON
-            p.idOne = c.idOne AND p.idTwo = c.idTwo
-          QUALIFY ROW_NUMBER() OVER (
-            PARTITION BY c.truthId
-            ORDER BY p.similarity DESC
-          ) = 1
-
-          UNION ALL
-
-          SELECT
-            c.idOne, c.startOne, c.endOne,
-            c.idTwo, c.startTwo, c.endTwo,
-            p.similarity, FALSE AS isClone,
-            NULL::VARCHAR AS funcId,
-            NULL::BIGINT AS truthId,
-            NULL::INTEGER AS synType
-          FROM predsTsv(?) p
-          JOIN falseclones c ON
-            p.idOne = c.idOne AND p.idTwo = c.idTwo;
-        """,
-        [
-          str(FILE_TRUE.resolve()),
-          str(FILE_FALSE.resolve()),
-        ],
-      )
-    else:
-      con.execute(  # SQL
-        """
-        CREATE TEMP MACRO preds(filePath) AS TABLE
-        SELECT
-          LEAST(id1::BIGINT, id2::BIGINT) AS idOne,
-          IF(id1::BIGINT <= id2::BIGINT, start1, start2
-          )::BIGINT AS startOne,
-          IF(id1::BIGINT <= id2::BIGINT, end1, end2
-          )::BIGINT AS endOne,
-          GREATEST(id1::BIGINT, id2::BIGINT) AS idTwo,
-          IF(id1::BIGINT <= id2::BIGINT, start2, start1
-          )::BIGINT AS startTwo,
-          IF(id1::BIGINT <= id2::BIGINT, end2, end1
-          )::BIGINT AS endTwo,
-          ROUND(similarity::DOUBLE, 2) AS similarity
-        FROM read_csv(filePath);
-
-        CREATE TEMP TABLE matches AS
-        WITH matchesTrue AS (
-          SELECT
-            p.idOne, p.startOne, p.endOne,
-            p.idTwo, p.startTwo, p.endTwo,
-            p.similarity, TRUE AS isClone,
-            c.funcId, c.truthId, c.synType
-          FROM preds(?) p
-          JOIN trueclones c ON
-            p.idOne = c.idOne AND p.idTwo = c.idTwo AND
-            ov(p.startOne, p.endOne, c.startOne, c.endOne) >= ?
-            AND
-            ov(p.startTwo, p.endTwo, c.startTwo, c.endTwo) >= ?
-          QUALIFY ROW_NUMBER() OVER (
-            PARTITION BY c.truthId
-            ORDER BY
-              ov(p.startOne, p.endOne, c.startOne, c.endOne) +
-              ov(p.startTwo, p.endTwo, c.startTwo, c.endTwo) DESC,
-              p.similarity DESC
-          ) = 1
-        )
-        SELECT * FROM matchesTrue
-
-        UNION ALL
-
-        SELECT
-          p.idOne, p.startOne, p.endOne,
-          p.idTwo, p.startTwo, p.endTwo,
-          p.similarity, FALSE AS isClone,
-          NULL::VARCHAR AS funcId,
-          NULL::BIGINT AS truthId,
-          NULL::INTEGER AS synType
-        FROM preds(?) p
-        WHERE EXISTS (
-          SELECT 1 FROM falseclones c
-          WHERE p.idOne = c.idOne AND p.idTwo = c.idTwo AND
-            ov(p.startOne, p.endOne, c.startOne, c.endOne) >= ?
-            AND
-            ov(p.startTwo, p.endTwo, c.startTwo, c.endTwo) >= ?
-        );
-      """,
-        [
-          str(FILE_TRUE.resolve()),
-          OVERLAP,
-          OVERLAP,
-          str(FILE_FALSE.resolve()),
-          OVERLAP,
-          OVERLAP,
-        ],
-      )
-
-    con.execute(  # SQL
-      f"""
-        COPY matches
-        TO '{FILE_MATCHES.resolve()}' (HEADER, DELIMITER ',');
-      """
-    )
-
-    # Similarity Distribution
-    matchedSimsDf = con.execute(  # SQL
-      """
-      SELECT similarity, isClone
-      FROM matches
-      """
+    con.execute(f"COPY matches TO '{FILE_MATCHES}' (HEADER)")
+    sims = con.execute(
+      "SELECT similarity, isClone FROM matches"
     ).df()
-    plotMatchedSims(matchedSimsDf, NAME, FILE_PLOT)
+    pr = precisionRecall(con)
+    report = makeReport(con, pr)
 
-    avg_all = matchedSimsDf["similarity"].mean()
-    avg_true = matchedSimsDf.loc[
-      matchedSimsDf["isClone"], "similarity"
-    ].mean()
-    avg_false = matchedSimsDf.loc[
-      ~matchedSimsDf["isClone"], "similarity"
-    ].mean()
+  pr.to_csv(FILE_POINTS)
+  FILE_REPORT.write_text(report, encoding="utf-8")
+  plotSimilarities(sims, NAME, FILE_PLOT)
 
-    # Precision Calculation
-    pr = (
-      con.execute(  # SQL
-        """
-        SELECT
-          similarity AS threshold,
-          COUNT(*) FILTER (WHERE isClone) AS tpStep,
-          COUNT(*) FILTER (WHERE NOT isClone) AS fpStep
-        FROM matches
-        GROUP BY similarity
-        ORDER BY threshold DESC;
-        """
-      )
-      .df()
-      .set_index("threshold")
-    )
-
-    pr["tp"] = pr["tpStep"].cumsum()
-    pr["fp"] = pr["fpStep"].cumsum()
-    pr["precision"] = pr["tp"] / (pr["tp"] + pr["fp"])
-    pr["recall"] = pr["tp"] / totalClones
-    pr["f1"] = (
-      2
-      * pr["precision"]
-      * pr["recall"]
-      / (pr["precision"] + pr["recall"])
-    ).fillna(0)
-    pr.to_csv(FILE_POINTS)
-
-    report = []
-    for p in TARGET_PRECISIONS:
-      minPrec = p / 100.0
-      valid = pr[pr.precision >= (minPrec)]
-      if valid.empty:
-        continue
-
-      targetThresh = float(
-        valid.index.to_numpy(dtype=float).min()
-      )
-      row = pr.loc[targetThresh]
-
-      metrics = (
-        con.execute(  # SQL
-          """
-          WITH detected AS (
-            SELECT t.funcId, t.synType,
-              (p.truthId IS NOT NULL)::INTEGER AS isFound
-            FROM trueclones t
-            LEFT JOIN matches p ON
-              t.truthId = p.truthId AND p.similarity >= ?
-          ),
-          perFunc AS (
-            SELECT funcId,
-              AVG(isFound)
-                ::DOUBLE AS fAll,
-              AVG(isFound) FILTER (WHERE synType = 1)
-                ::DOUBLE AS fT1,
-              AVG(isFound) FILTER (WHERE synType = 2)
-                ::DOUBLE AS fT2,
-              AVG(isFound) FILTER (WHERE synType = 3)
-                ::DOUBLE AS fT3
-            FROM detected
-            GROUP BY funcId
-          )
-          SELECT
-            (SELECT AVG(isFound)::DOUBLE FROM detected)
-              AS microAll,
-            (SELECT AVG(isFound)::DOUBLE FROM detected
-              WHERE synType = 1) AS microT1,
-            (SELECT AVG(isFound)::DOUBLE FROM detected
-              WHERE synType = 2) AS microT2,
-            (SELECT AVG(isFound)::DOUBLE FROM detected
-              WHERE synType = 3) AS microT3,
-            AVG(fAll)::DOUBLE AS macroAll,
-            AVG(fT1)::DOUBLE AS macroT1,
-            AVG(fT2)::DOUBLE AS macroT2,
-            AVG(fT3)::DOUBLE AS macroT3
-          FROM perFunc;
-          """,
-          [targetThresh],
-        )
-        .df()
-        .iloc[0]
-        .to_dict()
-      )
-      report.append(formatReport(p, targetThresh, row, metrics))
-
-  finally:
-    con.execute("DROP TABLE IF EXISTS matches;")
-    con.execute("DROP TABLE IF EXISTS trueclones;")
-    con.execute("DROP TABLE IF EXISTS falseclones;")
-    con.close()
-
-  FILE_REPORT.write_text("\n".join(report), encoding="utf-8")
-
+  isClone = sims["isClone"]
   print(f"PR points saved: {FILE_POINTS}")
   print(f"Report saved: {FILE_REPORT}")
-  print(f"Avg Similarity:   {fmt(avg_all)}")
-  print(f"Avg True Similarity:  {fmt(avg_true)}")
-  print(f"Avg False Similarity: {fmt(avg_false)}")
+  print(f"Avg Similarity: {fmt(sims['similarity'].mean())}")
+  print(f"Avg T : {fmt(sims[isClone]['similarity'].mean())}")
+  print(f"Avg F : {fmt(sims[~isClone]['similarity'].mean())}")

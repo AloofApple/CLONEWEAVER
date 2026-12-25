@@ -14,19 +14,18 @@ dirResults = Path("data/output/accuracy")
 ################################################################
 
 
-def rowScore(entry, size, coefMap, prefix, scale):
-  if not entry or size == 0:
-    return 0.0
+def rowScore(entry, differences, size, coefMap, prefix):
+  total = float(differences)
 
-  total = 0.0
+  if entry:
+    for nodeType in entry.strip(";").split(";"):
+      nodeStr, countStr = nodeType.rsplit(":", 1)
+      weight = coefMap.get(f"{prefix}:{nodeStr}")
 
-  for nodeType in entry.strip(";").split(";"):
-    nodeStr, countStr = nodeType.rsplit(":", 1)
-    weight = coefMap.get(f"{prefix}:{nodeStr}", 0.0)
+      if weight is not None:
+        total += int(countStr) * (weight - 1.0)
 
-    total += int(countStr) * weight
-
-  return (scale * total) / size
+  return total / size
 
 
 def rowSize(entry):
@@ -57,9 +56,9 @@ if __name__ == "__main__":
 
   # Weighted unique difference penalty: Wd / T
   diffScores = [
-    rowScore(entry, size, coefMap, "diff", 1.0)
-    for entry, size in zip(
-      df["differenceTypes"].fillna(""), sizes
+    rowScore(entry, differences, size, coefMap, "diff")
+    for entry, differences, size in zip(
+      df["differenceTypes"].fillna(""), df["differences"], sizes
     )
   ]
 
