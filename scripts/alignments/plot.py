@@ -82,6 +82,9 @@ if __name__ == "__main__":
   df = pd.read_csv(DIR_DATA)
   df["beam_width_str"] = df["beam_width"].astype(str)
 
+  df["differences_norm"] = df["differences"]
+  df["diff_vs_stm_norm"] = df["diff_vs_best"]
+
   strats = ["LCSS", "LCSQ", "NW11", "NW01", "STM"]
   othStrategies = [s for s in strats if s != "STM"]
 

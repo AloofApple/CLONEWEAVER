@@ -68,6 +68,10 @@ if __name__ == "__main__":
     how="left",
   )
   df["diff_vs_stm"] = df["stm_differences"] - df["differences"]
+  bestPerPair = df.groupby(KEY_COLUMNS)[
+    "differences"
+  ].transform("min")  # + ["beam_width"]
+  df["diff_vs_best"] = df["differences"] - bestPerPair
   df = df.drop(columns=["stm_differences"])
 
   df = df.sort_values(

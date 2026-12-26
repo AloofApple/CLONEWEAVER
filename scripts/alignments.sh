@@ -18,8 +18,8 @@ source .venv/bin/activate
 # pip install -r requirements.txt
 
 ./mvnw clean package
-
-python scripts/database/transfer/runtime.py
+# 
+# python scripts/database/transfer/runtime.py
 
 (
   cd mod-core &&

@@ -2,14 +2,14 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import rankdata, wilcoxon
+from scipy.stats import binomtest
 
 ################################################################
 # CONFIG
 ################################################################
 
 INPUT_FILE = Path("data/plots/alignments.csv")
-OUTPUT_DIR = Path("data/plots/wilcoxon.csv")
+OUTPUT_FILE = Path("data/plots/signtest.csv")
 BESTSTRAT = "STM"
 
 KEY_COLUMNS = [
@@ -28,19 +28,27 @@ KEY_COLUMNS = [
 ################################################################
 
 
-def rb(stm, other):
+def sign_test(stm, other):
   diff = (stm - other).to_numpy()
-  nonzero = diff[diff != 0]
-  n = len(nonzero)
+  wins = int(np.sum(diff < 0))
+  losses = int(np.sum(diff > 0))
+  ties = int(np.sum(diff == 0))
+  n = wins + losses
+
   if n == 0:
-    return np.nan, 0
+    return np.nan, np.nan, wins, losses, ties, n
 
-  ranks = rankdata(np.abs(nonzero))
-  loss = ranks[nonzero > 0].sum()
-  wins = ranks[nonzero < 0].sum()
-  rb = (loss - wins) / (loss + wins)
+  res = binomtest(wins, n=n, p=0.5, alternative="greater")
+  win_ratio = wins / n
 
-  return float(rb), n
+  return (
+    float(res.pvalue),
+    float(win_ratio),
+    wins,
+    losses,
+    ties,
+    n,
+  )
 
 
 ################################################################
@@ -62,8 +70,6 @@ if __name__ == "__main__":
       values="differences",
     ).dropna()
 
-    # print(pivot.head())
-
     for strategy in pivot.columns:
       if strategy == BESTSTRAT:
         continue
@@ -71,12 +77,10 @@ if __name__ == "__main__":
       stm = pivot[BESTSTRAT]
       other = pivot[strategy]
 
-      statistic, p_value = wilcoxon(
-        stm,  # STM
-        other,  # - Other
-        alternative="less",  # D < 0
+      p_value, win_ratio, wins, losses, ties, n = sign_test(
+        stm,
+        other,
       )
-      r_rb, n_nonzero = rb(stm, other)
 
       results.append(
         {
@@ -85,11 +89,14 @@ if __name__ == "__main__":
           "median_STM": stm.median(),
           "median_strategy": other.median(),
           "p_value": p_value,
-          "rank_biserial": r_rb,
-          "n_nonzero": n_nonzero,
+          "win_ratio": win_ratio,
+          "wins": wins,
+          "losses": losses,
+          "ties": ties,
+          "n_nonzero": n,
         }
       )
 
   results = pd.DataFrame(results)
-  results.to_csv(OUTPUT_DIR, index=False)
+  results.to_csv(OUTPUT_FILE, index=False)
   print(results.to_string(index=False))

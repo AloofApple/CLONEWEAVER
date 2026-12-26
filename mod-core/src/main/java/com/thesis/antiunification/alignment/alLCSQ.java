@@ -79,14 +79,14 @@ public class alLCSQ implements alI {
         }
       }
 
-      if (dp[i - 1][j] == dp[i][j]) {
+      if (cell.size() < max && dp[i - 1][j] == dp[i][j]) {
         for (List<Match> suffix : back(i - 1, j)) {
           if (cell.size() >= max) break;
           cell.add(suffix);
         }
       }
 
-      if (dp[i][j - 1] == dp[i][j]) {
+      if (cell.size() < max && dp[i][j - 1] == dp[i][j]) {
         for (List<Match> suffix : back(i, j - 1)) {
           if (cell.size() >= max) break;
           cell.add(suffix);
