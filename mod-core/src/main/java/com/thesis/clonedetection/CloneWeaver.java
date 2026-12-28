@@ -6,7 +6,8 @@ import com.thesis.antiunification.au1Unranked;
 import com.thesis.antiunification.term.Term;
 import com.thesis.antiunification.term.TermPrinter;
 import com.thesis.antiunification.term.Variable;
-import com.thesis.antiunification.term.pGen;
+import com.thesis.antiunification.term.pGenR;
+import com.thesis.antiunification.term.pGenU;
 import com.thesis.enums.*;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -98,45 +99,61 @@ public final class CloneWeaver {
   }
 
   public ClonePair compare(Candidate m1, Candidate m2) {
-    pGen pgen;
-    Map<String, Integer> sharedTypes = null;
-    Map<String, Integer> diffTypes = null;
+    return ranked != null
+      ? compareRanked(m1, m2)
+      : compareUnranked(m1, m2);
+  }
 
-    if (ranked != null) {
-      pgen = ranked.getPGen(m1.ast(), m2.ast());
-    } else {
-      pgen = unranked.getPGen(
-        m1.ast(),
-        m2.ast(),
-        config.getMaxBranch(),
-        config.getBeamWidth()
-      );
-      if (config.getRichOutput()) {
-        // sharedTypes = pgen.getSharedTypes();
-        diffTypes = pgen.getDifferenceTypes();
-      }
-    }
+  private ClonePair compareRanked(Candidate m1, Candidate m2) {
+    pGenR pgen = ranked.getPGen(m1.ast(), m2.ast());
+    Term term = config.getDEBUG() ? pgen.toTerm() : null;
 
-    int totalSize = m1.size() + m2.size();
-    // int sharedSize = pgen.shared().size();
+    return toPair(m1, m2, pgen.cost(), null, term);
+  }
 
-    double sim = 1.0 - (double) pgen.cost() / totalSize;
-    // Weighted shared nodes + size of all variables - uniques
+  private ClonePair compareUnranked(
+    Candidate m1,
+    Candidate m2
+  ) {
+    pGenU pgen = unranked.getPGen(
+      m1.ast(),
+      m2.ast(),
+      config.getMaxBranch(),
+      config.getBeamWidth()
+    );
 
+    Map<String, Integer> diffTypes = config.getRichOutput()
+      ? pgen.getDifferenceTypes()
+      : null;
+
+    Term term = config.getDEBUG() ? pgen.toTerm() : null;
+
+    return toPair(m1, m2, pgen.cost(), diffTypes, term);
+  }
+
+  private ClonePair toPair(
+    Candidate m1,
+    Candidate m2,
+    int cost,
+    Map<String, Integer> diffTypes,
+    Term term
+  ) {
     // double sim =
     //   (double) (2 * sharedSize +
     //     totalSize -
     //     2 * sharedSize -
     //     pgen.cost()) / totalSize;
+    //
+    double sim = 1.0 - (double) cost / (m1.size() + m2.size());
 
     return new ClonePair(
       m1,
       m2,
       sim,
-      pgen.cost(),
-      sharedTypes,
+      cost,
+      null,
       diffTypes,
-      config.getDEBUG() ? pgen.toTerm() : null
+      term
     );
   }
 

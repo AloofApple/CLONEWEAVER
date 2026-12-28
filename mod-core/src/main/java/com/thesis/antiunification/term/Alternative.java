@@ -12,18 +12,20 @@ import java.util.Set;
 public record Alternative(
   List<Term> terms,
   List<Variable> vars,
-  List<Variable> open
+  List<Variable> expandable
 ) {
+  // List.of
   public static Alternative of(
     List<Term> terms,
     Set<Variable> expandable
   ) {
-    Set<Variable> found = new LinkedHashSet<>();
+    Set<Variable> seen = new LinkedHashSet<>();
     List<Variable> expandableVars = new ArrayList<>();
 
     for (Term t : terms) {
       Variable v = null;
 
+      // X1, f(X2), X1
       if (t instanceof Variable var) {
         v = var;
       } else if (
@@ -33,15 +35,16 @@ public record Alternative(
         v = var;
       }
 
-      if (v != null && found.add(v) && expandable.contains(v)) {
+      // If not seen yet add
+      if (v != null && seen.add(v) && expandable.contains(v)) {
         expandableVars.add(v);
       }
     }
 
     return new Alternative(
       terms,
-      List.copyOf(found),
-      List.copyOf(expandableVars)
+      List.copyOf(seen),
+      expandableVars
     );
   }
 }
