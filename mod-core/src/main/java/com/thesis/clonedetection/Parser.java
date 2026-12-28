@@ -274,62 +274,62 @@ public final class Parser {
    * SAVE PARSED TREES
    **************************************************************/
 
-  private static Kryo configureKryo() {
-    Kryo kryo = new Kryo();
-
-    kryo.setInstantiatorStrategy(
-      new DefaultInstantiatorStrategy(
-        new StdInstantiatorStrategy()
-      )
-    );
-
-    kryo.setRegistrationRequired(false);
-    kryo.setReferences(true);
-
-    kryo.register(ArrayList.class);
-    kryo.register(Candidate.class);
-    kryo.register(Candidate[].class);
-
-    kryo.register(Term.class);
-    kryo.register(Term[].class);
-
-    kryo.register(List.of().getClass());
-    kryo.register(List.of("a", "b").getClass());
-    kryo.register(Arrays.asList().getClass());
-    kryo.register(Collections.emptyList().getClass());
-
-    return kryo;
-  }
-
-  public static void saveCache(
-    List<Candidate> candidates,
-    String cacheName
-  ) throws IOException {
-    Files.createDirectories(CACHEDIR);
-
-    Path outP = CACHEDIR.resolve(cacheName + ".kryo");
-    Kryo kryo = configureKryo();
-
-    try (Output out = new Output(Files.newOutputStream(outP))) {
-      kryo.writeObject(out, candidates);
-    }
-  }
-
-  @SuppressWarnings("unchecked")
-  public static List<Candidate> loadCache(
-    String cacheName
-  ) throws IOException {
-    Kryo kryo = configureKryo();
-    Path inP = CACHEDIR.resolve(cacheName + ".kryo");
-
-    try (Input in = new Input(Files.newInputStream(inP))) {
-      return kryo.readObject(in, ArrayList.class);
-    }
-  }
-
-  public static void deleteCache(
-    String cacheName
-  ) throws IOException {
-    Files.deleteIfExists(CACHEDIR.resolve(cacheName + ".kryo"));
-  }
+  //   private static Kryo configureKryo() {
+  //     Kryo kryo = new Kryo();
+  //
+  //     kryo.setInstantiatorStrategy(
+  //       new DefaultInstantiatorStrategy(
+  //         new StdInstantiatorStrategy()
+  //       )
+  //     );
+  //
+  //     kryo.setRegistrationRequired(false);
+  //     kryo.setReferences(true);
+  //
+  //     kryo.register(ArrayList.class);
+  //     kryo.register(Candidate.class);
+  //     kryo.register(Candidate[].class);
+  //
+  //     kryo.register(Term.class);
+  //     kryo.register(Term[].class);
+  //
+  //     kryo.register(List.of().getClass());
+  //     kryo.register(List.of("a", "b").getClass());
+  //     kryo.register(Arrays.asList().getClass());
+  //     kryo.register(Collections.emptyList().getClass());
+  //
+  //     return kryo;
+  //   }
+  //
+  //   public static void saveCache(
+  //     List<Candidate> candidates,
+  //     String cacheName
+  //   ) throws IOException {
+  //     Files.createDirectories(CACHEDIR);
+  //
+  //     Path outP = CACHEDIR.resolve(cacheName + ".kryo");
+  //     Kryo kryo = configureKryo();
+  //
+  //     try (Output out = new Output(Files.newOutputStream(outP))) {
+  //       kryo.writeObject(out, candidates);
+  //     }
+  //   }
+  //
+  //   @SuppressWarnings("unchecked")
+  //   public static List<Candidate> loadCache(
+  //     String cacheName
+  //   ) throws IOException {
+  //     Kryo kryo = configureKryo();
+  //     Path inP = CACHEDIR.resolve(cacheName + ".kryo");
+  //
+  //     try (Input in = new Input(Files.newInputStream(inP))) {
+  //       return kryo.readObject(in, ArrayList.class);
+  //     }
+  //   }
+  //
+  //   public static void deleteCache(
+  //     String cacheName
+  //   ) throws IOException {
+  //     Files.deleteIfExists(CACHEDIR.resolve(cacheName + ".kryo"));
+  //   }
 }

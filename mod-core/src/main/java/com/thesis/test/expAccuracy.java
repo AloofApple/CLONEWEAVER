@@ -49,14 +49,20 @@ public class expAccuracy {
     "hpc.main.CLONESFALSE"
   );
 
-  private static final cwConfig CONFIG = new cwConfig()
+  private static final cwConfig CONFIG_U1 = new cwConfig()
     .setAUtype(eAUT.U1)
     .setTheta(0.0)
     .setAlignment(eALIGN.STM)
     .setMaxBranch(1000)
+    .setBeamWidth(4)
     .setRichOutput(false)
-    .setOutdents(Integer.MAX_VALUE)
-    .setBeamWidth(4);
+    .setOutdents(Integer.MAX_VALUE);
+
+  private static final cwConfig CONFIG_R1 = new cwConfig()
+    .setAUtype(eAUT.R1)
+    .setTheta(0.0)
+    .setRichOutput(false)
+    .setOutdents(Integer.MAX_VALUE);
 
   /*************************************************************
    * SCRIPT
@@ -65,33 +71,42 @@ public class expAccuracy {
   public static void main(String[] args)
     throws IOException, SQLException
   {
-    String outTrue = args.length > 0 ? args[0] : "U1true";
-    String outFalse = args.length > 1 ? args[1] : "U1false";
-    int outdents =
-      args.length > 2
-        ? Integer.parseInt(args[2])
-        : Integer.MAX_VALUE;
-    boolean richOutput =
-      args.length > 3 ? Boolean.parseBoolean(args[3]) : false;
+    String outU1True = args[0];
+    String outU1False = args[1];
+    String outR1True = args[2];
+    String outR1False = args[3];
+
+    int outdents = args[4].equalsIgnoreCase("MAX")
+      ? Integer.MAX_VALUE
+      : Integer.parseInt(args[4]);
+
+    boolean richOutput = Boolean.parseBoolean(args[5]);
 
     if (richOutput) {
       System.out.println("[I] Rich output enabled");
     }
 
-    List<Path> FILES_OUT = List.of(
-      ROOT.resolve("data/output/accuracy/" + outTrue + ".csv"),
-      ROOT.resolve("data/output/accuracy/" + outFalse + ".csv")
+    Path outDir = ROOT.resolve("data/output/accuracy");
+    List<Path> FILES_U1 = List.of(
+      outDir.resolve(outU1True + ".csv"),
+      outDir.resolve(outU1False + ".csv")
+    );
+    List<Path> FILES_R1 = List.of(
+      outDir.resolve(outR1True + ".csv"),
+      outDir.resolve(outR1False + ".csv")
     );
 
-    CONFIG.setOutdents(outdents);
-    CONFIG.setRichOutput(richOutput);
+    CONFIG_U1.setOutdents(outdents).setRichOutput(richOutput);
+    CONFIG_R1.setOutdents(outdents);
 
     for (int r = 0; r < TABLES.size(); r++) {
       String TABLE = TABLES.get(r);
-      Path FILE_OUT = FILES_OUT.get(r);
+      Path fileU1 = FILES_U1.get(r);
+      Path fileR1 = FILES_R1.get(r);
 
-      Files.deleteIfExists(FILE_OUT);
-      Files.createDirectories(FILE_OUT.getParent());
+      Files.deleteIfExists(fileU1);
+      Files.deleteIfExists(fileR1);
+      Files.createDirectories(outDir);
 
       List<Integer[]> pairs = new ArrayList<>();
       Set<Integer> uniqueFunctionIds = new HashSet<>();
@@ -149,7 +164,7 @@ public class expAccuracy {
             p,
             p.getParent(),
             prod,
-            CONFIG.getOutdents()
+            CONFIG_U1.getOutdents()
           ).get(0)
         );
         //   pb.step();
@@ -157,16 +172,20 @@ public class expAccuracy {
       }
       prod.clear();
 
-      CloneWeaver cw = new CloneWeaver(CONFIG);
+      CloneWeaver cwU1 = new CloneWeaver(CONFIG_U1);
+      CloneWeaver cwR1 = new CloneWeaver(CONFIG_R1);
       String is_clone = TABLE.toLowerCase().contains("true")
         ? "1"
         : "0";
 
       try (
-        BufferedWriter w = Files.newBufferedWriter(FILE_OUT)
+        BufferedWriter wU1 = Files.newBufferedWriter(fileU1);
+        BufferedWriter wR1 = Files.newBufferedWriter(fileR1)
       ) {
-        w.write(cw.header() + ",is_clone");
-        w.newLine();
+        wU1.write(cwU1.header() + ",is_clone");
+        wU1.newLine();
+        wR1.write(cwR1.header() + ",is_clone");
+        wR1.newLine();
 
         // try (
         //   ProgressBar pb = new ProgressBar(
@@ -177,17 +196,22 @@ public class expAccuracy {
         System.out.println("[I] Copmaring");
         for (int i = 0; i < pairs.size(); i++) {
           Integer[] pair = pairs.get(i);
+          Candidate m1 = uniqueFiles.get(pair[0]);
+          Candidate m2 = uniqueFiles.get(pair[1]);
 
-          ClonePair cp = cw.compare(
-            uniqueFiles.get(pair[0]),
-            uniqueFiles.get(pair[1])
-          );
+          ClonePair cpU1 = cwU1.compare(m1, m2);
+          String rowU1 = cwU1.row(cpU1) + "," + is_clone;
+          wU1.write(rowU1);
+          wU1.newLine();
 
-          String row = cw.row(cp) + "," + is_clone;
-          w.write(row);
-          w.newLine();
+          ClonePair cpR1 = cwR1.compare(m1, m2);
+          String rowR1 = cwR1.row(cpR1) + "," + is_clone;
+          wR1.write(rowR1);
+          wR1.newLine();
+
           if (i < 1) {
-            System.out.println(row);
+            System.out.println("[U1] " + rowU1);
+            System.out.println("[R1] " + rowR1);
           }
           //   pb.step();
           // }
@@ -195,9 +219,10 @@ public class expAccuracy {
       }
 
       System.out.printf(
-        "[I] Saved %d clone pairs to %s%n",
+        "[I] Saved %d clone pairs to:%n    %s%n    %s%n",
         pairs.size(),
-        FILE_OUT.toAbsolutePath().normalize()
+        fileU1.toAbsolutePath().normalize(),
+        fileR1.toAbsolutePath().normalize()
       );
     }
   }

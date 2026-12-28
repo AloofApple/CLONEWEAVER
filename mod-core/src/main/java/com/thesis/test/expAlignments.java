@@ -14,7 +14,7 @@ import me.tongfei.progressbar.ProgressBar;
 public class expAlignments {
 
   private static final Path REPOS = Path.of(
-    "../data/input/benchRuntime/input.txt"
+    "../data/input/alignments/input.txt"
   );
   // private static final Path OUTPUT = Path.of(
   //   "../data/output/test"
@@ -23,7 +23,8 @@ public class expAlignments {
     "../data/output/alignments"
   );
 
-  private static final int MAX = 1000;
+  private static final int MAX = 1000; // 1000;
+  private static final long LIMIT = Integer.MAX_VALUE; //1000
   private static final int[] BEAMWIDTHS = {
     1, 2, 4, 8, 16, 32, 64, 128, 256,
   };
@@ -37,11 +38,12 @@ public class expAlignments {
       .stream()
       .map(String::trim)
       .filter(line -> !line.isEmpty())
+      .limit(LIMIT)
       .map(root::resolve)
       .toList();
 
     for (eALIGN strategy : eALIGN.values()) {
-      // if (strategy != eALIGN.LCSQ) {
+      // if (strategy != eALIGN.STM) {
       //   continue;
       // }
       for (eBEAMMODE beamMode : eBEAMMODE.values()) {
@@ -60,12 +62,12 @@ public class expAlignments {
           List<ClonePair> allClones = new ArrayList<>();
           String label =
             strategy + " " + beamMode + " k=" + beamWidth;
-          // for (Path repo : ProgressBar.wrap(
-          //   repositories,
-          //   label
-          // )) {
-          System.out.println(label);
-          for (Path repo : repositories) {
+          for (Path repo : ProgressBar.wrap(
+            repositories,
+            label
+          )) {
+            // System.out.println(label);
+            // for (Path repo : repositories) {
             List<ClonePair> detected = cw
               .detect(repo, config)
               .stream()

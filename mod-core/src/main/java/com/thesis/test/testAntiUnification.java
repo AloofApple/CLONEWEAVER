@@ -8,7 +8,7 @@ import com.thesis.antiunification.au1Unranked;
 import com.thesis.antiunification.term.Term;
 import com.thesis.antiunification.term.TermGenerator;
 import com.thesis.antiunification.term.TermPrinter;
-import com.thesis.antiunification.term.pGen;
+import com.thesis.antiunification.term.pGenU;
 import com.thesis.clonedetection.Parser;
 
 /***************************************************************
@@ -53,7 +53,7 @@ public class testAntiUnification {
       new alNW(1, 0, -1)
     );
     System.out.println("Unranked STM");
-    pGen gen = unrankedSTM.getPGen(term1, term2, 1000, 8);
+    pGenU gen = unrankedSTM.getPGen(term1, term2, 1000, 8);
     System.out.println(gen);
     // unrankedSTM.printSubst();
     // unrankedSTM.printStore();

@@ -24,6 +24,7 @@ public final class CloneWeaver {
 
   public CloneWeaver(cwConfig config) {
     this.config = config;
+
     if (config.getAUtype() == eAUT.R1) {
       this.ranked = new au1Ranked(config.getHashCons());
       this.unranked = null;
@@ -38,15 +39,22 @@ public final class CloneWeaver {
     }
   }
 
-  public List<ClonePair> detect(
+  public List<Candidate> preprocess(
     Path source,
     cwConfig config
   ) throws IOException {
-    List<Candidate> methods = Parser.parse(
+    return Parser.parse(
       source,
       config.getHashCons(),
       config.getOutdents()
     );
+  }
+
+  public List<ClonePair> detect(
+    Path source,
+    cwConfig config
+  ) throws IOException {
+    List<Candidate> methods = preprocess(source, config);
 
     if (config.getDEBUG()) {
       for (Candidate m : methods) {
@@ -54,7 +62,13 @@ public final class CloneWeaver {
         TermPrinter.print(m.ast());
       }
     }
+
+    return compareAll(methods);
+  }
+
+  public List<ClonePair> compareAll(List<Candidate> methods) {
     double theta = config.getTheta();
+
     List<ClonePair> clones = new ArrayList<>();
 
     for (int i = 0; i < methods.size(); i++) {
@@ -67,19 +81,19 @@ public final class CloneWeaver {
 
         double maxSim =
           1.0 - (double) Math.abs(s1 - s2) / (s1 + s2);
+
         if (maxSim < theta) {
           continue;
         }
 
-        ClonePair pair = compare(
-          methods.get(i),
-          methods.get(j)
-        );
-        if (pair.similarity() >= config.getTheta()) {
+        ClonePair pair = compare(m1, m2);
+
+        if (pair.similarity() >= theta) {
           clones.add(pair);
         }
       }
     }
+
     return clones;
   }
 

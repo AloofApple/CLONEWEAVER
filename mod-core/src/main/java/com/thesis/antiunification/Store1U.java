@@ -3,7 +3,7 @@ package com.thesis.antiunification;
 import com.thesis.antiunification.term.HedgePair;
 import com.thesis.antiunification.term.Term;
 import com.thesis.antiunification.term.Variable;
-import com.thesis.antiunification.term.pGen;
+import com.thesis.antiunification.term.pGenU;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;

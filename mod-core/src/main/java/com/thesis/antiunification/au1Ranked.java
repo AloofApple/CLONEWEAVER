@@ -4,13 +4,15 @@ import com.thesis.antiunification.term.AUPT;
 import com.thesis.antiunification.term.Term;
 import com.thesis.antiunification.term.TermPair;
 import com.thesis.antiunification.term.Variable;
-import com.thesis.antiunification.term.pGen;
+import com.thesis.antiunification.term.pGenR;
+import com.thesis.antiunification.term.pGenU;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
@@ -22,9 +24,9 @@ public final class au1Ranked {
   private final boolean hashCons;
   private final Deque<AUPT> worklist = new ArrayDeque<>();
   private final Store1R store = new Store1R();
-  private final Map<Variable, Term> subst =
-    new LinkedHashMap<>();
+  private Map<Variable, Term> subst = new LinkedHashMap<>();
   private Variable X0;
+  private int cost;
 
   public au1Ranked(boolean hashCons) {
     this.hashCons = hashCons;
@@ -47,6 +49,8 @@ public final class au1Ranked {
         t1.args().length == t2.args().length
       ) {
         decompose(aup, t1, t2);
+      } else {
+        cost += aup.variable().cost();
       }
     }
   }
@@ -74,20 +78,20 @@ public final class au1Ranked {
 
       Variable newVar = store.get(pair);
 
-      if (newVar != null) {
-        arguments[i] = newVar;
-      } else {
+      if (newVar == null) {
         newVar = store.put(pair);
 
-        if (!lArg.top().equals(rArg.top())) {
-          arguments[i] = newVar;
-        } else if (lArg.args().length > 0) {
-          arguments[i] = newVar;
+        if (
+          lArg.top().equals(rArg.top()) &&
+          lArg.args().length == rArg.args().length
+        ) {
           worklist.add(new AUPT(newVar, pair));
         } else {
-          arguments[i] = new Term(lArg.top());
+          cost += newVar.cost();
         }
       }
+
+      arguments[i] = newVar;
     }
 
     subst.put(aup.variable(), new Term(left.top(), arguments));
@@ -97,36 +101,10 @@ public final class au1Ranked {
    * CREATE GENERALIZATION
    **************************************************************/
 
-  public pGen getPGen(Term t1, Term t2) {
+  public pGenR getPGen(Term t1, Term t2) {
     antiunify(t1, t2);
-
-    Term root = subst.get(X0);
-    if (root == null) {
-      return pGen.empty(X0);
-    }
-
-    Set<Variable> vars = new HashSet<>();
-    Deque<Term> worklist = new ArrayDeque<>();
-    worklist.push(subst.get(X0));
-
-    while (!worklist.isEmpty()) {
-      Term t = worklist.pop();
-
-      if (t instanceof Variable v) {
-        Term s = subst.get(v);
-        if (s == null) {
-          vars.add(v);
-        } else {
-          worklist.push(s);
-        }
-      } else {
-        for (Term arg : t.args()) {
-          worklist.push(arg);
-        }
-      }
-    }
-
-    return pGen.of(vars);
+    
+    return new pGenR(X0, cost, subst);
   }
 
   /***************************************************************
@@ -136,7 +114,8 @@ public final class au1Ranked {
   private void resetState() {
     worklist.clear();
     store.clear();
-    subst.clear();
+    cost = 0;
+    subst = new LinkedHashMap<>();
   }
 
   public void printSubst() {

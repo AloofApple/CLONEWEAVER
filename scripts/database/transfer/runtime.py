@@ -11,7 +11,7 @@ from tqdm import tqdm
 # CONFIG
 ################################################################
 
-TABLE = "benchRuntime"
+TABLE = "runtime"
 
 DIR_DB = Path("data/_dbs/hpc.duckdb")
 DIR_FUN = Path("data/_functions")
@@ -41,18 +41,22 @@ def link(fid, dir):
 
 if __name__ == "__main__":
   dirs = []
-  with db.connect(DIR_DB) as con:
+  with db.connect(str(DIR_DB)) as con:
     rows = con.execute(  # SQL
       f"""
         SELECT FUNCTION_ID_ONE, FUNCTION_ID_TWO
         FROM main.{TABLE}
+        ORDER BY binStart, FUNCTION_ID_ONE, FUNCTION_ID_TWO
       """
     ).fetchall()
 
   if DIR_OUT.exists():
     shutil.rmtree(DIR_OUT)
 
-  for idx, (f1, f2) in tqdm(enumerate(rows), total=len(rows)):
+  for idx, (f1, f2) in tqdm(
+    enumerate(rows, start=1),
+    total=len(rows),
+  ):
     dirClone = DIR_OUT / str(idx)
     dirClone.mkdir(parents=True, exist_ok=True)
 

@@ -4,7 +4,7 @@ import com.thesis.antiunification.alignment.*;
 import com.thesis.antiunification.au1Unranked;
 import com.thesis.antiunification.term.TermGenerator;
 import com.thesis.antiunification.term.TermPrinter;
-import com.thesis.antiunification.term.pGen;
+import com.thesis.antiunification.term.pGenU;
 import com.thesis.clonedetection.Candidate;
 import com.thesis.clonedetection.Parser;
 import com.thesis.enums.eBEAMMODE;
@@ -167,7 +167,7 @@ public final class printAlignments {
       System.out.println("\nRIGHT TREE");
       TermPrinter.print(right.ast());
 
-      pGen gen = au.getPGen(
+      pGenU gen = au.getPGen(
         left.ast(),
         right.ast(),
         MAX_BRANCH,
