@@ -15,11 +15,11 @@ EXPERIMENT = "warmuptreesB4"
 
 if __name__ == "__main__":
   for benchmark in BENCHMARKS:
-    pattern = f"{benchmark}-{EXPERIMENT}-part*.json"
+    pattern = f"{benchmark}-{EXPERIMENT}-C*.json"
     files = sorted(
       OUTPUT_DIR.glob(pattern),
-      key=lambda p: int(p.stem.rsplit("part", 1)[1]),
-    )
+      key=lambda p: int(p.stem.rsplit("C", 1)[1]),
+    ) # Sort based on Chunk C number
 
     merged = []
     for file in files:
@@ -29,5 +29,9 @@ if __name__ == "__main__":
     output_file = OUTPUT_DIR / f"{benchmark}-{EXPERIMENT}.json"
     with output_file.open("w") as f:
       json.dump(merged, f, indent=2)
+
+    for file in files:
+      file.unlink()
+      print(f"[D] Deleted {file}")
 
     print(f"[I] {output_file}")

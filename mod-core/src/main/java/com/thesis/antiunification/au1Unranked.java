@@ -222,9 +222,10 @@ public final class au1Unranked {
     return getPGen(left, right, max, k).toTerm();
   }
 
+  //TODO do it the other way around... adding vars...
   public pGenU getPGen(Term left, Term right, int max, int k) {
     antiunify(left, right, max);
-
+    
     Map<Variable, List<Substitution>> substA = new HashMap<>();
     Set<Variable> toDoVars = subst.keySet();
 

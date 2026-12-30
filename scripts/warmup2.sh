@@ -8,8 +8,12 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=4G
+#SBATCH --mem=1G
 #SBATCH --array=0-9%10
+#SBATCH --exclusive
+
+module load Umbrella/2024
+module load Java/21.0.2
 
 set -euo pipefail
 
@@ -24,4 +28,5 @@ java -cp mod-benchmark/target/benchmarks.jar \
   warmuptreesB4 \
   "$SLURM_ARRAY_TASK_ID" \
   10 \
-  comp
+  comp \
+  U
