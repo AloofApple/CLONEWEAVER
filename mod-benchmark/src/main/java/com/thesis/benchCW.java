@@ -69,7 +69,12 @@ public class benchCW {
     config = createConfig(au);
     weaver = new CloneWeaver(config);
 
-    methods = Parser.parse(repository, HASH_CONS, OUTDENTS);
+    methods = Parser.parse(
+      repository,
+      HASH_CONS,
+      OUTDENTS,
+      true
+    );
   }
 
   private static cwConfig createConfig(String detector) {
@@ -91,7 +96,7 @@ public class benchCW {
 
   @Benchmark
   public void preprocessing(Blackhole bh) throws IOException {
-    bh.consume(weaver.preprocess(repository, config));
+    bh.consume(weaver.preprocess(repository, config, true));
   }
 
   @Benchmark

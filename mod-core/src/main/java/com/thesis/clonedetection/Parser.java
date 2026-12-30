@@ -86,6 +86,14 @@ public final class Parser {
     }
   }
 
+  public static List<Candidate> parse(
+    Path folder,
+    boolean hashCons,
+    int outdents
+  ) {
+    return parse(folder, hashCons, outdents, false);
+  }
+
   public static List<Candidate> parse(Path folder) {
     return parse(folder, true, Integer.MAX_VALUE);
   }
@@ -93,7 +101,8 @@ public final class Parser {
   public static List<Candidate> parse(
     Path folder,
     boolean hashCons,
-    int outdents
+    int outdents,
+    boolean firstOnly
   ) {
     TermGenerator prod = new TermGenerator(hashCons);
 
@@ -109,7 +118,13 @@ public final class Parser {
     ) {
       return paths
         .flatMap(path ->
-          parseFile(path, folder, prod, outdents).stream()
+          parseFile(
+            path,
+            folder,
+            prod,
+            outdents,
+            firstOnly
+          ).stream()
         )
         .collect(Collectors.toCollection(ArrayList::new));
     } catch (IOException e) {
@@ -124,6 +139,16 @@ public final class Parser {
     Path folder,
     TermGenerator prod,
     int outdents
+  ) {
+    return parseFile(file, folder, prod, outdents, false);
+  }
+
+  public static List<Candidate> parseFile(
+    Path file,
+    Path folder,
+    TermGenerator prod,
+    int outdents,
+    boolean firstOnly
   ) {
     try {
       ParseResult<CompilationUnit> result = PARSER.parse(file);
@@ -165,6 +190,10 @@ public final class Parser {
             ast
           )
         );
+
+        if (firstOnly) {
+          break;
+        }
       }
 
       return methods;

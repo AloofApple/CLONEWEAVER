@@ -47,7 +47,21 @@ public final class CloneWeaver {
     return Parser.parse(
       source,
       config.getHashCons(),
-      config.getOutdents()
+      config.getOutdents(),
+      false
+    );
+  }
+
+  public List<Candidate> preprocess(
+    Path source,
+    cwConfig config,
+    boolean firstOnly
+  ) throws IOException {
+    return Parser.parse(
+      source,
+      config.getHashCons(),
+      config.getOutdents(),
+      firstOnly
     );
   }
 

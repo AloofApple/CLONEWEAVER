@@ -31,7 +31,7 @@ def link(fid, dir):
 
   dirOut = dir / f"{fid}.java"
   if not dirOut.exists() and not dirOut.is_symlink():
-    dirOut.symlink_to(os.path.relpath(file, dir))
+    dirOut.symlink_to(file.resolve())
 
 
 ################################################################

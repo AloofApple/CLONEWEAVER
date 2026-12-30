@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #SBATCH --job-name=embed
-#SBATCH --output=_embed_%j.txt
+#SBATCH --output=logs/embed_%j.txt
 #SBATCH --partition=tue.gpu2.q
 #SBATCH --time=20:00:00
 #SBATCH --nodes=1

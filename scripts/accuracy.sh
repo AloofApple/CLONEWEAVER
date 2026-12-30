@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #SBATCH --job-name=accuracy
-#SBATCH --output=_accuracy_%j.txt
+#SBATCH --output=logs/accuracy_%j.txt
 #SBATCH --partition=tue.cpu3.q
 #SBATCH --time=20:00:00
 #SBATCH --nodes=1
@@ -137,6 +137,6 @@ python scripts/accuracy/eval.py OMR1 OMR1true.csv OMR1false.csv
 python scripts/accuracy/plot.py pr 0.80 0.9688 \
   O0U1 O1U1 O2U1 O3U1 OMU1 \
   O0R1 O1R1 O2R1 O3R1 OMR1
-  
+
 # python scripts/accuracy/plot.py pr 0.80 0.9688 \
 #   O0U1 OMU1 WOMU1 SOURCERERCC NICAD NICADC NICADB TAMER codebert graphcodebert unixcoder

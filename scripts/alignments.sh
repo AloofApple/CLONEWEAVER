@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #SBATCH --job-name=alignments
-#SBATCH --output=_alignments_%j.txt
+#SBATCH --output=logs/alignments_%j.txt
 #SBATCH --partition=tue.cpu3.q
 #SBATCH --time=10:00:00
 #SBATCH --nodes=1

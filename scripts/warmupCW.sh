@@ -1,15 +1,13 @@
 #!/bin/bash
 
-#SBATCH --job-name=prep
-#SBATCH --output=logs/prep_%A_%a.txt
-#SBATCH --error=logs/prep_error_%A_%a.txt
+#SBATCH --job-name=warmup
+#SBATCH --output=logs/warmup%j.txt
 #SBATCH --partition=tue.cpu3.q
-#SBATCH --time=01:00:00
+#SBATCH --time=10:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=2G
-#SBATCH --array=0-9%10
+#SBATCH --mem=4G
 #SBATCH --exclusive
 
 module load Umbrella/2024
@@ -26,7 +24,7 @@ java -cp mod-benchmark/target/benchmarks.jar \
   1 \
   3 \
   warmuptreesB4 \
-  "$SLURM_ARRAY_TASK_ID" \
-  10 \
+  0 \
+  1 \
   prep \
   U

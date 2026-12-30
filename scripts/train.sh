@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #SBATCH --job-name=train
-#SBATCH --output=_train_%j.txt
+#SBATCH --output=logs/train_%j.txt
 #SBATCH --partition=tue.cpu3.q
 #SBATCH --time=10:00:00
 #SBATCH --nodes=1

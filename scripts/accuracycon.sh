@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #SBATCH --job-name=accuracycon
-#SBATCH --output=_accuracycon_%j.txt
+#SBATCH --output=logs/accuracycon_%j.txt
 #SBATCH --partition=tue.cpu3.q
 #SBATCH --time=20:00:00
 #SBATCH --nodes=1

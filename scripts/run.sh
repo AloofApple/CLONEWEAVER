@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #SBATCH --job-name=codebert
-#SBATCH --output=_codebert_%j.txt
+#SBATCH --output=logs/codebert_%j.txt
 #SBATCH --partition=tue.gpu2.q
 #SBATCH --time=24:00:00
 #SBATCH --nodes=1
