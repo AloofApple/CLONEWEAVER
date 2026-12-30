@@ -5,6 +5,7 @@ _tools
 data/*
 !data/_functions/
 docs
+mod-core/src/main/java/com/thesis/compression
 scratch
 target/
 __pycache__/
