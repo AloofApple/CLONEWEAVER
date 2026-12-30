@@ -4,9 +4,10 @@ import com.thesis.antiunification.alignment.*;
 import com.thesis.antiunification.term.AUPH;
 import com.thesis.antiunification.term.HedgePair;
 import com.thesis.antiunification.term.Match;
+import com.thesis.antiunification.term.Substitution;
 import com.thesis.antiunification.term.Term;
 import com.thesis.antiunification.term.Variable;
-import com.thesis.antiunification.term.pGen;
+import com.thesis.antiunification.term.pGenU;
 import com.thesis.enums.eBEAMMODE;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -14,10 +15,12 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Deque;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 
 public final class au1Unranked {
 
@@ -30,6 +33,7 @@ public final class au1Unranked {
   private final Store1U store = new Store1U();
   private final Map<Variable, List<List<Term>>> subst =
     new LinkedHashMap<>();
+  private final Map<Variable, Integer> Hns = new HashMap<>();
   private Variable X0;
 
   public au1Unranked() {
@@ -105,6 +109,7 @@ public final class au1Unranked {
     List<List<Term>> alternatives = new ArrayList<>();
 
     for (List<Match> alignment : alignments) {
+      // X1 -> [X1, f(X2), X3, g(X4)] f g matches...
       List<Term> gen = new ArrayList<>();
 
       int lPtr = 0;
@@ -119,28 +124,27 @@ public final class au1Unranked {
           gen.addAll(mismatch(left, right, lPtr, i, rPtr, j));
         }
 
+        if (left[i].equals(right[j])) {
+          gen.add(left[i]);
+          lPtr = i + 1;
+          rPtr = j + 1;
+          continue;
+        }
+
         // Match
         Term[] lArgs = left[i].args();
         Term[] rArgs = right[j].args();
 
-        if (lArgs.length == 0 && rArgs.length == 0) {
-          gen.add(new Term(left[i].top()));
-        } else {
-          HedgePair pair = new HedgePair(
-            lArgs,
-            rArgs,
-            hashCons
-          );
-          Variable newVar = store.get(pair);
+        HedgePair pair = new HedgePair(lArgs, rArgs, hashCons);
+        Variable newVar = store.get(pair);
 
-          if (newVar != null) {
-            gen.add(new Term(left[i].top(), newVar));
-          } else {
-            newVar = store.getOrCreate(pair);
-            gen.add(new Term(left[i].top(), newVar));
+        if (newVar == null) {
+          newVar = store.getOrCreate(pair);
+          if (lArgs.length > 0 && rArgs.length > 0) {
             worklist.add(new AUPH(newVar, pair));
           }
         }
+        gen.add(new Term(left[i].top(), newVar));
 
         lPtr = i + 1;
         rPtr = j + 1;
@@ -215,84 +219,131 @@ public final class au1Unranked {
    **************************************************************/
 
   public Term getGen(Term left, Term right, int max, int k) {
-    pGen gen = getPGen(left, right, max, k);
-
-    Term result = gen.toTerm();
-
-    return result;
+    return getPGen(left, right, max, k).toTerm();
   }
 
-  public pGen getPGen(Term left, Term right, int max, int k) {
+  public pGenU getPGen(Term left, Term right, int max, int k) {
     antiunify(left, right, max);
 
-    List<pGen> beam = List.of(pGen.empty(X0));
-    List<pGen> gens = new ArrayList<>();
+    Map<Variable, List<Substitution>> substA = new HashMap<>();
+    Set<Variable> toDoVars = subst.keySet();
+
+    // wrap each alternative into an substition
+    subst.forEach((v, alts) -> {
+      List<Substitution> subs = new ArrayList<>(alts.size());
+
+      for (List<Term> terms : alts) {
+        subs.add(Substitution.of(terms, toDoVars));
+      }
+
+      substA.put(v, subs);
+      Hns.put(v, Fn(v, subs));
+    });
+
+    pGenU root = pGenU.empty(X0, substA.containsKey(X0), Hns);
+
+    if (root.isDone()) return root;
+
+    List<pGenU> beam = List.of(root);
+    pGenU best = null;
+    int iteration = 0;
 
     while (!beam.isEmpty()) {
-      List<pGen> next = new ArrayList<>();
+      if (DEBUG) {
+        System.out.println("\nIteration " + iteration++);
+      }
 
-      for (pGen gen : beam) {
-        Variable v = gen.todoVars().iterator().next();
+      List<pGenU> choices = new ArrayList<>();
 
-        List<List<Term>> alts = subst.get(v);
+      for (pGenU gen : beam) {
+        Variable v = gen.peekOpen();
 
-        if (alts == null) {
-          addStep(gen.addVariable(v), next, gens);
-        } else {
-          for (List<Term> alt : alts) {
-            addStep(gen.addAlt(v, alt), next, gens);
+        if (DEBUG) {
+          System.out.println("Expand " + v + " from " + gen);
+        }
+
+        for (Substitution alt : substA.get(v)) {
+          pGenU g = gen.addAlt(v, alt);
+
+          if (DEBUG) {
+            System.out.println("CANDIDATES");
+          }
+
+          if (!g.isDone()) {
+            if (DEBUG) {
+              System.out.println(" -> " + g);
+            }
+            choices.add(g);
+          } else {
+            if (best == null || g.Gn() < best.Gn()) {
+              best = g;
+            }
+            if (DEBUG) {
+              System.out.println("  -> " + g + " [Completed] ");
+            }
           }
         }
       }
 
-      // if (DEBUG) {
-      //   System.out.println(
-      //     "\nCandidates (%d)".formatted(beam.size())
-      //   );
-      //   for (pGen gen : beam) {
-      //     System.out.println(" " + gen);
-      //   }
-      // }
+      beam = pickBeam(choices, k);
 
-      beam = pickBeam(next, k);
+      if (DEBUG) {
+        System.out.println("BEAM:");
+        for (pGenU g : beam) {
+          System.out.println(" -> " + g);
+        }
+      }
     }
 
-    return pickBest(gens, 1).get(0);
+    if (DEBUG) {
+      System.out.println("\nFINAL");
+      System.out.println(best);
+    }
+
+    return best;
   }
 
-  private List<pGen> pickBeam(List<pGen> candidates, int k) {
+  // Instead of remaining cost, estimated savings of expanding
+  private int Fn(Variable v, List<Substitution> alts) {
+    //     int cheapest = Integer.MAX_VALUE;
+    //
+    //     for (Substitution alt : alts) {
+    //       int cost = 0;
+    //       for (Variable x : alt.vars()) {
+    //         cost += x.cost();
+    //       }
+    //       cheapest = Math.min(cheapest, cost);
+    //     }
+
+    int cost = 0;
+
+    for (Variable x : alts.getFirst().vars()) {
+      cost += x.cost(); // The size of the unexpandable vars
+    }
+
+    // X1 -> [a, X2]
+    // X2 -> [b, X3] (X3 cost: 4)
+    // X1 cost: 5 - X2 cost: 4 = 1
+    return v.cost() - cost;
+  }
+
+  private List<pGenU> pickBeam(List<pGenU> candidates, int k) {
     if (candidates.size() <= k) {
       return candidates;
     }
 
     return switch (beamMode) {
       case RANDOM -> {
-        List<pGen> shuffled = new ArrayList<>(candidates);
-        Collections.shuffle(shuffled, random);
-        yield new ArrayList<>(shuffled.subList(0, k));
+        Collections.shuffle(candidates, random);
+        yield candidates.subList(0, k);
       }
       default -> pickBest(candidates, k);
     };
   }
 
-  private List<pGen> pickBest(List<pGen> candidates, int k) {
-    if (candidates.size() <= k) {
-      return candidates;
-    }
-    candidates.sort(Comparator.comparingInt(pGen::cost));
-    return new ArrayList<>(candidates.subList(0, k));
-  }
-
-  private void addStep(
-    pGen g,
-    List<pGen> next,
-    List<pGen> gens
-  ) {
-    if (g.isDone()) {
-      gens.add(g);
-    } else {
-      next.add(g);
-    }
+  private List<pGenU> pickBest(List<pGenU> candidates, int k) {
+    candidates.sort(Comparator.comparingInt(pGenU::Fn));
+    return candidates.subList(0, k);
   }
 
   /***************************************************************
@@ -303,6 +354,7 @@ public final class au1Unranked {
     worklist.clear();
     store.clear();
     subst.clear();
+    Hns.clear();
   }
 
   public void printSubst() {

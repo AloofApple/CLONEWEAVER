@@ -9,13 +9,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public record Alternative(
+public record Substitution(
   List<Term> terms,
   List<Variable> vars,
   List<Variable> expandable
 ) {
   // List.of
-  public static Alternative of(
+  public static Substitution of(
     List<Term> terms,
     Set<Variable> expandable
   ) {
@@ -41,7 +41,7 @@ public record Alternative(
       }
     }
 
-    return new Alternative(
+    return new Substitution(
       terms,
       List.copyOf(seen),
       expandableVars

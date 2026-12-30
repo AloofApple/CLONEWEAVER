@@ -12,16 +12,16 @@ public class testCloneWeaver {
   public static void main(String[] args) throws Exception {
     cwConfig config = new cwConfig();
     config.setAUtype(eAUT.U1);
-    config.setAlignment(eALIGN.STM);
-    config.setMaxBranch(1);
-    config.setBeamWidth(1);
+    config.setAlignment(eALIGN.LCSQ);
+    config.setMaxBranch(10);
+    config.setBeamWidth(2);
     config.setTheta(0.0);
     config.setOutdents(0);
     config.setDEBUG(true);
 
     CloneWeaver weaver = new CloneWeaver(config);
     ClonePair pair = weaver
-      .detect(Path.of("../data/test/test1T.java"), config)
+      .detect(Path.of("../data/test/testA.java"), config)
       .getFirst();
 
     System.out.println(pair.similarity());

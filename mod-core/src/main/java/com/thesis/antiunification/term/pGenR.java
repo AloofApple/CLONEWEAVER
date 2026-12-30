@@ -4,7 +4,7 @@ import java.util.Map;
 
 public record pGenR(
   Variable root,
-  int cost,
+  int Gn,
   Map<Variable, Term> subst
 ) {
   public Term toTerm() {

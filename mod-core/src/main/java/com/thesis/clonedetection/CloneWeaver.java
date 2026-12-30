@@ -108,7 +108,7 @@ public final class CloneWeaver {
     pGenR pgen = ranked.getPGen(m1.ast(), m2.ast());
     Term term = config.getDEBUG() ? pgen.toTerm() : null;
 
-    return toPair(m1, m2, pgen.cost(), null, term);
+    return toPair(m1, m2, pgen.Gn(), null, term);
   }
 
   private ClonePair compareUnranked(
@@ -128,7 +128,7 @@ public final class CloneWeaver {
 
     Term term = config.getDEBUG() ? pgen.toTerm() : null;
 
-    return toPair(m1, m2, pgen.cost(), diffTypes, term);
+    return toPair(m1, m2, pgen.Gn(), diffTypes, term);
   }
 
   private ClonePair toPair(
