@@ -236,16 +236,16 @@ public final class Parser {
     TermGenerator prod,
     int[] budget
   ) {
-    if (node instanceof LiteralExpr) {
-      return List.of(
-        prod.newTerm(node.getClass().getSimpleName())
-      );
-    }
+    // if (node instanceof LiteralExpr) {
+    //   return List.of(
+    //     prod.newTerm(node.getClass().getSimpleName())
+    //   );
+    // }
 
     List<Term> args = new ArrayList<>();
     List<Term> lifted = new ArrayList<>();
 
-    String prefix = node instanceof SimpleName ? "id#" : "";
+    // String prefix = node instanceof SimpleName ? "id#" : "";
 
     for (PropertyMetaModel property : node
       .getMetaModel()
@@ -255,7 +255,8 @@ public final class Parser {
       Object value = property.getValue(node);
       if (value == null) continue;
 
-      args.add(prod.newTerm(prefix + value));
+      // args.add(prod.newTerm(prefix + value));
+      args.add(prod.newTerm("" + value));
     }
 
     // Lift the children to become siblings of node

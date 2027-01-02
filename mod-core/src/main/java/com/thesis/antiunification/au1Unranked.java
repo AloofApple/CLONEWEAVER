@@ -225,7 +225,7 @@ public final class au1Unranked {
   //TODO do it the other way around... adding vars...
   public pGenU getPGen(Term left, Term right, int max, int k) {
     antiunify(left, right, max);
-    
+
     Map<Variable, List<Substitution>> substA = new HashMap<>();
     Set<Variable> toDoVars = subst.keySet();
 
@@ -241,7 +241,8 @@ public final class au1Unranked {
       Hns.put(v, Fn(v, subs));
     });
 
-    pGenU root = pGenU.empty(X0, substA.containsKey(X0), Hns);
+    // pGenU root = pGenU.empty(X0, substA.containsKey(X0), Hns);
+    pGenU root = pGenU.empty(X0, substA.containsKey(X0));
 
     if (root.isDone()) return root;
 
@@ -261,14 +262,11 @@ public final class au1Unranked {
 
         if (DEBUG) {
           System.out.println("Expand " + v + " from " + gen);
+          System.out.println("CANDIDATES");
         }
 
         for (Substitution alt : substA.get(v)) {
           pGenU g = gen.addAlt(v, alt);
-
-          if (DEBUG) {
-            System.out.println("CANDIDATES");
-          }
 
           if (!g.isDone()) {
             if (DEBUG) {
@@ -343,7 +341,8 @@ public final class au1Unranked {
   }
 
   private List<pGenU> pickBest(List<pGenU> candidates, int k) {
-    candidates.sort(Comparator.comparingInt(pGenU::Fn));
+    // candidates.sort(Comparator.comparingInt(pGenU::Fn));
+    candidates.sort(Comparator.comparingInt(pGenU::Gn));
     return candidates.subList(0, k);
   }
 

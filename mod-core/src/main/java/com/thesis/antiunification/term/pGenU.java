@@ -11,13 +11,128 @@ import java.util.Set;
 
 public final class pGenU {
 
+  private static final Set<String> ADT_TYPES = Set.of(
+    "AnnotationDeclaration",
+    "AnnotationExpr",
+    "AnnotationMemberDeclaration",
+    "ArrayAccessExpr",
+    "ArrayCreationExpr",
+    "ArrayCreationLevel",
+    "ArrayInitializerExpr",
+    "ArrayType",
+    "AssertStmt",
+    "AssignExpr",
+    "BinaryExpr",
+    "BlockStmt",
+    "BodyDeclaration",
+    "BooleanLiteralExpr",
+    "BreakStmt",
+    "CallableDeclaration",
+    "CastExpr",
+    "CatchClause",
+    "CharLiteralExpr",
+    "ClassExpr",
+    "ClassOrInterfaceDeclaration",
+    "ClassOrInterfaceType",
+    "CompactConstructorDeclaration",
+    "CompilationUnit",
+    "ComponentPatternExpr",
+    "ConditionalExpr",
+    "ConstructorDeclaration",
+    "ContinueStmt",
+    "DoStmt",
+    "DoubleLiteralExpr",
+    "EmptyStmt",
+    "EnclosedExpr",
+    "EnumConstantDeclaration",
+    "EnumDeclaration",
+    "ExplicitConstructorInvocationStmt",
+    "Expression",
+    "ExpressionStmt",
+    "FieldAccessExpr",
+    "FieldDeclaration",
+    "ForEachStmt",
+    "ForStmt",
+    "IfStmt",
+    "ImportDeclaration",
+    "InitializerDeclaration",
+    "InstanceOfExpr",
+    "IntegerLiteralExpr",
+    "IntersectionType",
+    "LabeledStmt",
+    "LambdaExpr",
+    "LiteralExpr",
+    "LiteralStringValueExpr",
+    "LocalClassDeclarationStmt",
+    "LocalRecordDeclarationStmt",
+    "LongLiteralExpr",
+    "MarkerAnnotationExpr",
+    "MatchAllPatternExpr",
+    "MemberValuePair",
+    "MethodCallExpr",
+    "MethodDeclaration",
+    "MethodReferenceExpr",
+    "Modifier",
+    "ModuleDeclaration",
+    "ModuleDirective",
+    "ModuleExportsDirective",
+    "ModuleOpensDirective",
+    "ModuleProvidesDirective",
+    "ModuleRequiresDirective",
+    "ModuleUsesDirective",
+    "NameExpr",
+    "Name",
+    "Node",
+    "NormalAnnotationExpr",
+    "NullLiteralExpr",
+    "ObjectCreationExpr",
+    "PackageDeclaration",
+    "Parameter",
+    "PatternExpr",
+    "PrimitiveType",
+    "ReceiverParameter",
+    "RecordDeclaration",
+    "RecordPatternExpr",
+    "ReferenceType",
+    "ReturnStmt",
+    "SimpleName",
+    "SingleMemberAnnotationExpr",
+    "Statement",
+    "StringLiteralExpr",
+    "SuperExpr",
+    "SwitchEntry",
+    "SwitchExpr",
+    "SwitchStmt",
+    "SynchronizedStmt",
+    "TextBlockLiteralExpr",
+    "ThisExpr",
+    "ThrowStmt",
+    "TryStmt",
+    "TypeDeclaration",
+    "TypeExpr",
+    "Type",
+    "TypeParameter",
+    "TypePatternExpr",
+    "UnaryExpr",
+    "UnionType",
+    "UnknownType",
+    "UnparsableStmt",
+    "VarType",
+    "VariableDeclarationExpr",
+    "VariableDeclarator",
+    "VoidType",
+    "WhileStmt",
+    "WildcardType",
+    "YieldStmt"
+  );
+
   private final pGenU parent;
   private final Variable expandedVar;
   private final Substitution subst;
   private final int Gn; // Size of the anti substitions sofar
   private final int openCount; // Num of vars still expandable
-  private final Map<Variable, Integer> Hns;
-  private final int Hn; // Heuristic function
+  // private final Map<Variable, Integer> Hns;
+  // private final int Hn; // Heuristic function
 
   private BitSet seen;
   private ArrayDeque<Variable> openVars;
@@ -27,9 +142,9 @@ public final class pGenU {
     Variable expandedVar,
     Substitution subst,
     int Gn,
-    int openCount,
-    Map<Variable, Integer> Hns,
-    int Hn
+    int openCount
+    // Map<Variable, Integer> Hns,
+    // int Hn
   ) {
     this.parent = parent;
     this.expandedVar = expandedVar;
@@ -37,24 +152,18 @@ public final class pGenU {
     this.Gn = Gn;
     this.openCount = openCount;
     // Maybe these savings can be put outside of this class
-    this.Hns = Hns;
-    this.Hn = Hn;
+    // this.Hns = Hns;
+    // this.Hn = Hn;
   }
 
-  public static pGenU empty(
-    Variable root,
-    boolean expandable,
-    Map<Variable, Integer> savings
-  ) {
-    pGenU g = new pGenU(
-      null,
-      root,
-      null,
-      root.cost(),
-      expandable ? 1 : 0,
-      savings,
-      expandable ? savings.getOrDefault(root, 0) : 0
-    );
+  public static pGenU empty(Variable root, boolean expandable) {
+    pGenU g;
+
+    if (expandable) {
+      g = new pGenU(null, root, null, 0, 1);
+    } else {
+      g = new pGenU(null, root, null, root.cost(), 0);
+    }
 
     g.seen = new BitSet();
     g.seen.set(root.id());
@@ -73,16 +182,18 @@ public final class pGenU {
 
   // Cost of current pGen
   public int Fn() {
-    return Gn - Hn;
+    // return Gn - Hn;
+    return Gn;
   }
 
   public int Gn() {
     return Gn;
   }
 
-  public int Hn() {
-    return Hn;
-  }
+  //
+  //   public int Hn() {
+  //     return Hn;
+  //   }
 
   public Variable peekOpen() {
     updateState();
@@ -93,34 +204,35 @@ public final class pGenU {
   public pGenU addAlt(Variable v, Substitution alt) {
     updateState();
 
-    // Expanding v so remove its cost and estimated savings
-    int newCost = Gn - v.cost();
-    int newOpenCount = openCount - 1;
-    int newHn = Hn - Hns.getOrDefault(v, 0);
+    int nGn = Gn - cost(alt.expandable()) + cost(alt.vars());
+    int nOpenCount =
+      openCount - 1 + openCount(alt.expandable());
 
-    for (Variable x : alt.vars()) {
+    return new pGenU(this, v, alt, nGn, nOpenCount);
+  }
+
+  private int cost(Iterable<Variable> variables) {
+    int cost = 0;
+
+    for (Variable x : variables) {
       if (!seen.get(x.id())) {
-        newCost += x.cost();
+        cost += x.cost();
       }
     }
 
-    for (Variable x : alt.expandable()) {
+    return cost;
+  }
+
+  private int openCount(Iterable<Variable> variables) {
+    int count = 0;
+
+    for (Variable x : variables) {
       if (!seen.get(x.id())) {
-        newOpenCount++;
-        newHn += Hns.getOrDefault(x, 0);
+        count++;
       }
     }
 
-    // (seen = null, openVars = null)
-    return new pGenU(
-      this,
-      v,
-      alt,
-      newCost,
-      newOpenCount,
-      Hns,
-      newHn
-    );
+    return count;
   }
 
   private void updateState() {
@@ -238,18 +350,15 @@ public final class pGenU {
     Map<String, Integer> types
   ) {
     for (Term term : terms) {
-      types.merge(term.top(), 1, Integer::sum);
+      if (ADT_TYPES.contains(term.top())) {
+        types.merge(term.top(), 1, Integer::sum);
+      }
       collectTypes(term.args(), types);
     }
   }
 
   @Override
   public String toString() {
-    return "pGenU(Fn = %d, Gn = %d, Hn = %d, vars = %s)".formatted(
-      Fn(),
-      Gn,
-      Hn,
-      vars()
-    );
+    return "pGenU(Fn = %d, vars = %s)".formatted(Fn(), vars());
   }
 }
